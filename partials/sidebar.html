@@ -219,20 +219,47 @@
 </div>
 
 <!-- BLOCCO METEO PROTETTO DA DATA-NOSNIPPET -->
-<div class="sidebar-box" aria-label="Meteo Italia – 7 Giorni" style="margin-top:20px;">
+<div class="sidebar-box" aria-label="Meteo Italia – 7 Giorni" style="margin-top:20px; box-sizing:border-box; overflow:hidden;">
     <h3 style="color:#00eaff; text-shadow:0 0 6px #00eaff; margin-bottom:10px;">
         Meteo Italia – 7 Giorni
     </h3>
-    <div id="bmeteo-container" style="min-height:415px; display:flex; align-items:center; justify-content:center; color:#88c9d6; font-size:13px;">
-    Muovi o scorri per caricare il meteo...
-</div>
+    
+    <!-- Contenitore con regole CSS per scalare e contenere l'iframe di 3BMeteo -->
+    <div id="bmeteo-container" style="
+        width: 100% !important;
+        min-height: 415px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        color: #88c9d6; 
+        font-size: 13px; 
+        box-sizing: border-box; 
+        overflow: hidden;
+    ">
+        Muovi o scorri per caricare il meteo...
+    </div>
+
     <a href="https://www.3bmeteo.com/meteo/italia"
        target="_blank"
        rel="noopener noreferrer nofollow"
-       style="color:#00eaff; text-decoration:none; font-size:13px;">
+       style="color:#00eaff; text-decoration:none; font-size:13px; display:inline-block; margin-top:8px;">
        Previsioni complete →
     </a>
 </div>
+
+<!-- Regola di adattamento per il widget di terze parti -->
+<style>
+  #bmeteo-container iframe, 
+  #bmeteo-container img,
+  #bmeteo-container table {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #bmeteo-container {
+    transform: scale(0.97);
+    transform-origin: top center;
+  }
+</style>
 
 <div class="sidebar-box anonbot-box" id="anonlab-anonbot"
      aria-label="AnonBot, l'assistente AI di AnonLab"
