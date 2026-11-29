@@ -226,7 +226,7 @@
     
     <div id="bmeteo-container" style="
         width: 100% !important;
-        min-height: 460px; 
+        min-height: 480px; 
         display: flex; 
         align-items: center; 
         justify-content: center; 
@@ -246,15 +246,20 @@
     </a>
 </div>
 
-<!-- Ottimizzazione simmetrica per riempire lo spazio vuoto a destra di sabato -->
+<!-- Regolazione dell'altezza e della scala per mostrare tutta l'Italia (Sicilia inclusa) -->
 <style>
   #bmeteo-container {
     width: 100% !important;
     max-width: 100% !important;
-    transform: scale(1.03); /* Allarga del 3% per riempire lo spazio vuoto senza alterare il calendario */
+    height: 470px !important; /* Dà spazio verticale all'intera mappa */
+    overflow: hidden !important;
+  }
+  
+  /* Se l'iframe interno è leggermente alto, lo ridimensioniamo uniformemente in scala proporzionale */
+  #bmeteo-container iframe {
+    height: 100% !important;
+    transform: scale(0.98);
     transform-origin: top center;
-    margin-top: 5px;
-    margin-bottom: 5px;
   }
 </style>
 
