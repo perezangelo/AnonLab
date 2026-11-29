@@ -60,7 +60,16 @@ async function initSystemStatus() {
 
     async function loadStatus() {
         try {
-            const res = await fetch("https://angelonline.altervista.org/backend/system-status.php?ts=" + Date.now());
+            // ⭐ credentials: 'omit' impedisce qualsiasi scambio di cookie cross-site
+            const res = await fetch("https://angelonline.altervista.org/backend/system-status.php?ts=" + Date.now(), {
+                method: "GET",
+                credentials: "omit",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!res.ok) throw new Error("Risposta non valida dal server");
             const status = await res.json();
 
             const grid = document.createElement("div");
@@ -86,16 +95,6 @@ async function initSystemStatus() {
                 card.style.borderRadius = "10px";
                 card.style.padding = "18px";
                 card.style.boxShadow = "0 0 12px rgba(0,255,255,0.08)";
-                card.style.transition = "transform .2s ease, boxShadow .2s ease";
-
-                card.onmouseenter = () => {
-                    card.style.transform = "translateY(-4px)";
-                    card.style.boxShadow = "0 0 18px rgba(0,255,255,0.15)";
-                };
-                card.onmouseleave = () => {
-                    card.style.transform = "translateY(0)";
-                    card.style.boxShadow = "0 0 12px rgba(0,255,255,0.08)";
-                };
 
                 const statusText = item.data?.status || "offline";
                 const color = getStatusColor(statusText);
@@ -155,5 +154,7 @@ async function initSystemStatus() {
     }
 
     loadStatus();
-    setInterval(loadStatus, 10000);
+    setInterval(loadStatus, 20000); // 20s per non sovraccaricare la CPU nei benchmark
 }
+
+document.addEventListener("DOMContentLoaded", initSystemStatus);
