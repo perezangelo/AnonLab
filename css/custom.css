@@ -1386,3 +1386,17 @@ details input {
     height: 160px;
   }
 }
+
+/* Forza qualsiasi iframe, tabella o widget nella sidebar a rispettare i 100% della larghezza senza uscire */
+.sidebar iframe,
+.sidebar-box iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Correzione specifica per il Calendario di Google per farlo rientrare perfettamente */
+.sidebar-box iframe[src*="calendar.google.com"] {
+  width: 100% !important;
+  transform: none !important;
+}
