@@ -84,15 +84,16 @@ h3 {
 ============================================================ */
 
 .page {
-  max-width: 1200px;
+  max-width: 1280px; /* Portato a 1280px per dare più spazio ai widget */
   margin: 0 auto;
   padding: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 2.3fr) minmax(280px, 1fr);
-  gap: 20px;
+  /* Sidebar bloccata a 350px precisi e colonna principale fluida */
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 25px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
   .page {
     grid-template-columns: 1fr;
   }
@@ -104,7 +105,7 @@ h3 {
   justify-content: space-between;
   padding: 14px 18px;
   margin: 12px auto 10px;
-  max-width: 1200px;
+  max-width: 1280px; /* Aggiornato alla stessa larghezza della pagina */
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
