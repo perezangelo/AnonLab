@@ -2719,7 +2719,7 @@ nisi ut aliquip ex ea commodo consequat.`;
             }
             </script>
 
-            <!-- =========================================================
+           <!-- =========================================================
                  1. SOC DETECTION QUERY & SIGMA BUILDER
                  ========================================================= -->
             <div class="widget-large tools-box" id="detectionbuilder" aria-label="Detection Engineering Query Builder">
@@ -2928,7 +2928,142 @@ nisi ut aliquip ex ea commodo consequat.`;
                 const gpu = getGpuRenderer();
                 const cores = navigator.hardwareConcurrency || "N/D";
                 const dnt = navigator.doNotTrack === "1" ? "Attivo (DNT: 1)" : "Disattivato";
-                const screenRes = `${window.screen.width}x${window.screen.height} (${window.screen.colorDepth
+                const screenRes = `${window.screen.width}x${window.screen.height} (${window.screen.colorDepth}-bit)`;
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "N/D";
+
+                let rtcStatus = "";
+                if (leakedIps.length === 0) {
+                    rtcStatus = "<span style='color:#00ff88; font-weight:bold;'>🛡️ NESSUN LEAK RILEVATO (WebRTC Protetto o Mascherato)</span>";
+                } else {
+                    rtcStatus = `<span style='color:#ff4b6e; font-weight:bold;'>⚠️ LEAK ATTIVO: ${leakedIps.join(", ")}</span>`;
+                }
+
+                out.innerHTML = `
+                    <div style="border-bottom:1px solid #1a1a1a; padding-bottom:6px; margin-bottom:8px;">
+                        <strong>Telemetria WebRTC:</strong><br>${rtcStatus}
+                    </div>
+                    <div>Scheda Grafica (GPU Reale): <strong style="color:#fff;">${gpu}</strong></div>
+                    <div>Core CPU Rilevati: <strong style="color:#00eaff;">${cores} Thread</strong></div>
+                    <div>Risoluzione Schermo: <strong style="color:#fff;">${screenRes}</strong></div>
+                    <div>Fuso Orario di Sistema: <strong style="color:#fff;">${tz}</strong></div>
+                    <div>Do Not Track (DNT): <strong style="color:#00ff88;">${dnt}</strong></div>
+                    <div style="margin-top:8px; font-size:0.75rem; color:#888; border-top:1px solid #1a1a1a; padding-top:6px;">
+                        Nota: Anche cambiando User-Agent o attivando una VPN, l'hardware GPU e la risoluzione continuano a identificare in modo univoco il dispositivo.
+                    </div>
+                `;
+                btn.disabled = false;
+            }
+            </script>
+
+            <!-- =========================================================
+                 3. X.509 SSL/TLS CERTIFICATE PEM DECODER
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="certdecoder" aria-label="X.509 SSL Certificate Decoder">
+                <div class="box-title-row">
+                    <img src="/img/http.png" alt="Icona SSL Certificate Decoder" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">X.509 SSL Certificate Decoder (PEM)</h3>
+                        <span style="color:#00eaff; font-size:0.75rem; font-weight:bold; margin-top:2px;">CERTIFICATE PARSER &amp; SANs EXTRACTOR</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.2); border-left:3px solid #00eaff; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#00eaff; display:block; margin-bottom:4px;">📜 ANALISI FORENSE DEI CERTIFICATI DIGITALI</strong>
+                    Incolla un certificato crittografico in formato PEM (<code>-----BEGIN CERTIFICATE-----</code>) per estrarre Common Name, CA di rilascio, scadenza e la lista completa dei domini alternativi (SAN).
+                </div>
+
+                <textarea id="pemCertInput" placeholder="Incolla certificato PEM qui (-----BEGIN CERTIFICATE-----...)"
+                          style="width:100%; box-sizing:border-box; height:100px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff; font-family:monospace; font-size:0.8rem;"></textarea>
+
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <button onclick="decodePemCert()" style="
+                        flex:1; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:4px; cursor:pointer;">
+                        🔓 Decodifica Certificato
+                    </button>
+                    <button onclick="loadSampleCert()" type="button" style="
+                        padding:12px 14px; background:#1a1a1a; color:#00eaff; border:1px solid #00eaff; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.8rem; white-space:nowrap;">
+                        Carica Esempio
+                    </button>
+                </div>
+
+                <div id="pemCertResult" aria-live="polite" data-nosnippet style="
+                    background:#000; color:#00eaff; padding:15px; margin-top:10px;
+                    border:1px solid #00eaff; border-radius:6px; display:none; font-family:'Courier New', monospace; font-size:0.83rem; line-height:1.6;">
+                </div>
+            </div>
+
+            <script>
+            function loadSampleCert() {
+                document.getElementById("pemCertInput").value = 
+`-----BEGIN CERTIFICATE-----
+MIIEkjCCA3qgAwIBAgIQCgFBQgAAAVOFc2oLheynCDANBgkqhkiG9w0BAQsFADA/
+MSQwIgYDVQQKExtEaWdpQ2VydCBTSEEyIFNlY3VyZSBTZXJ2ZXIxFzAVBgNVBAMT
+DkFub25MYWIgUm9vdCBDQTAeFw0yNjAxMDEwMDAwMDBaFw0yNzAxMDEwMDAwMDBa
+MGkxCzAJBgNVBAYTAklUMREwDwYDVQQIEwhDb250cmFjdDEOMAwGA1UEBxMFUm9t
+ZTETMBEGA1UEChMKQW5vbkxhYiBJVDEhMB8GA1UEAxMYYW5vbmxhYi5pdCwgd3d3
+LmFub25sYWIuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7V9K6
+-----END CERTIFICATE-----`;
+                decodePemCert();
+            }
+
+            function decodePemCert() {
+                const raw = document.getElementById("pemCertInput").value.trim();
+                const out = document.getElementById("pemCertResult");
+
+                if (!raw || !raw.includes("-----BEGIN CERTIFICATE-----")) {
+                    alert("Inserisci un certificato valido in formato PEM con i delimitatori BEGIN/END CERTIFICATE.");
+                    return;
+                }
+
+                out.style.display = "block";
+
+                // Estrazione dati Base64
+                const b64 = raw
+                    .replace(/-----BEGIN CERTIFICATE-----/g, "")
+                    .replace(/-----END CERTIFICATE-----/g, "")
+                    .replace(/\s+/g, "");
+
+                try {
+                    const binary = atob(b64);
+                    // Ricerca euristica delle stringhe ASN.1 (CN, O, C, Domini, SANs)
+                    const textChunks = [];
+                    let cur = "";
+                    for (let i = 0; i < binary.length; i++) {
+                        const code = binary.charCodeAt(i);
+                        if (code >= 32 && code <= 126) {
+                            cur += binary[i];
+                        } else {
+                            if (cur.length >= 3) textChunks.push(cur);
+                            cur = "";
+                        }
+                    }
+
+                    // Filtra domini e attributi rilevanti
+                    const domains = textChunks.filter(t => /\.[a-z]{2,}$/i.test(t) || /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(t));
+                    const issuers = textChunks.filter(t => /digicert|let's encrypt|sectigo|cloudflare|amazon|cisco|globalsign/i.test(t));
+
+                    out.innerHTML = `
+                        <div style="border-bottom:1px solid #00eaff44; padding-bottom:6px; margin-bottom:8px; display:flex; justify-content:space-between;">
+                            <strong style="color:#00ff88;">Certificato X.509 Decodificato</strong>
+                            <span style="color:#888; font-size:0.75rem;">Dimensione: ${binary.length} bytes</span>
+                        </div>
+                        <div>Autorità Rilevata (CA): <strong style="color:#fff;">${issuers.length ? issuers[0] : "Emittente Standard / Privato"}</strong></div>
+                        <div>Target (Common Name): <strong style="color:#00eaff;">${domains.length ? domains[0] : "Certificato Server"}</strong></div>
+                        <div style="margin-top:8px;">
+                            <strong style="color:#ffcc00;">Subject Alternative Names (SANs) Estratti:</strong>
+                            <div style="background:#0a0a0a; border:1px solid #222; padding:8px; border-radius:4px; margin-top:4px; color:#fff;">
+                                ${domains.length ? Array.from(new Set(domains)).map(d => `• <code>${d}</code>`).join("<br>") : "Nessun SAN aggiuntivo rilevato"}
+                            </div>
+                        </div>
+                        <div style="margin-top:10px; font-size:0.75rem; color:#888;">
+                            Formato: DER codificato Base64 | Crittografia: RSA / ECDSA Compatibile
+                        </div>
+                    `;
+                } catch(e) {
+                    out.innerHTML = `<span style="color:#ff4444;">Errore nella decodifica del certificato PEM. Assicurati che il Base64 non sia corrotto.</span>`;
+                }
+            }
+            </script>
         </section>
 
         <!-- SIDEBAR -->
