@@ -81,23 +81,50 @@
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/custom.css">
 
-    <style>
+<style>
+        /* ============================================================
+           ANONLAB TOOLS — LAYOUT A PIENA LARGHEZZA (ADDIO VUOTO NERO)
+        ============================================================ */
+
+        /* 1. Allarga il contenitore principale della pagina a 1280px */
+        .page {
+            max-width: 1280px !important;
+            margin: 0 auto !important;
+            padding: 16px !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) 320px !important; /* Colonna sinistra fluida, sidebar destra a 320px */
+            gap: 25px !important;
+        }
+
+        @media (max-width: 950px) {
+            .page {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* 2. I WIDGET DEI TOOL ORA OCCUPANO IL 100% DELLA COLONNA (800-850px) */
         .tools-box {
-            max-width: 540px;
-            margin: 0 auto 40px auto;
-            width: 100%;
+            width: 100% !important;
+            max-width: 100% !important; /* ⭐ Rimosso il limite di 540px */
+            margin: 0 0 30px 0 !important;
             background: #0a0f14;
             border: 1px solid #00eaff55;
             box-shadow: 0 0 12px #00eaff55, 0 0 24px #00eaff33 inset;
             border-radius: 10px;
-            padding: 20px;
+            padding: 22px;
             box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tools-box:hover {
+            border-color: #00eaff;
+            box-shadow: 0 0 16px rgba(0, 234, 255, 0.4), 0 0 24px rgba(0, 234, 255, 0.15) inset;
         }
 
         .box-title-row {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         .box-title-icon {
@@ -108,53 +135,67 @@
             border: 1px solid rgba(0, 170, 255, 0.28);
             box-shadow: 0 0 12px rgba(0, 170, 255, 0.28);
             opacity: 0.95;
-            margin-right: 12px;
+            margin-right: 14px;
+            flex-shrink: 0;
         }
 
+        /* 3. HERO INTRODUTTIVO A TUTTA LARGHEZZA */
         .tools-hero {
-            max-width: 540px;
-            margin: 0 auto 30px auto;
-            text-align: center;
+            width: 100% !important;
+            max-width: 100% !important; /* ⭐ Rimosso il limite di 540px */
+            margin: 0 0 25px 0 !important;
+            text-align: left !important;
         }
 
         .tools-hero-img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: 250px !important;
+            object-fit: cover !important;
+            border-radius: 8px !important;
+            border: 1px solid rgba(0, 234, 255, 0.3) !important;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.15) !important;
+            display: block !important;
         }
 
-        /* QUICK JUMP BAR CATEGORIZZATA */
+        /* 4. QUICK JUMP BAR A TUTTA LARGHEZZA */
         .tools-quicknav {
-            max-width: 540px;
-            margin: 0 auto 35px auto;
+            width: 100% !important;
+            max-width: 100% !important; /* ⭐ Rimosso il limite di 540px */
+            margin: 0 0 30px 0 !important;
             background: #06090e;
             border: 1px solid #1e293b;
             border-radius: 8px;
-            padding: 14px;
+            padding: 16px;
             box-sizing: border-box;
         }
+
         .tools-nav-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
+            gap: 8px;
+            margin-top: 10px;
         }
+
         .tools-nav-pills a {
             background: #0a0f14;
             color: #7fdfff;
             border: 1px solid #00eaff33;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: 4px;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             white-space: nowrap;
         }
+
         .tools-nav-pills a:hover {
             background: #00eaff;
             color: #000;
             border-color: #00eaff;
             font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+            transform: translateY(-1px);
         }
 
         html { scroll-behavior: smooth; }
@@ -219,14 +260,61 @@
     <main class="page">
         <section class="main-column">
 
-            <!-- HERO INTRODUTTIVO -->
+            <!-- HERO INTRODUTTIVO (A PIENA LARGHEZZA) -->
             <section class="tools-hero">
-                <img src="/img/tools-hero.png" alt="Cyber Tools Center AnonLab" width="540" height="220" class="tools-hero-img">
-                <div class="tools-hero-text" style="margin-top: 15px;">
-                    <h1 style="color:#00eaff; margin-bottom:8px;">Cyber Tools Center</h1>
-                    <p style="color:#cbd5e1; font-size:0.92rem; line-height:1.6;">
-                        Strumenti avanzati per analisi, diagnostica di rete, sicurezza perimetrale e investigazioni OSINT.
-                        Questa console raccoglie utility in tempo reale per verificare domini, IP, protocolli crittografici e indicatori di compromissione.
+                <img 
+                    src="/img/tools-hero.png" 
+                    alt="Cyber Tools Center AnonLab" 
+                    width="850" 
+                    height="346" 
+                    class="tools-hero-img"
+                    fetchpriority="high"
+                    decoding="async"
+                    style="
+                        width: 100%;
+                        height: auto;
+                        max-height: 250px;
+                        object-fit: cover;
+                        object-position: center;
+                        border-radius: 10px;
+                        border: 1px solid rgba(0, 234, 255, 0.35);
+                        box-shadow: 0 0 18px rgba(0, 234, 255, 0.15);
+                        display: block;
+                    "
+                >
+
+                <div class="tools-hero-text" style="margin-top: 18px;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                        <span style="
+                            background: rgba(0, 234, 255, 0.1);
+                            color: #00eaff;
+                            border: 1px solid rgba(0, 234, 255, 0.3);
+                            font-size: 0.72rem;
+                            font-weight: bold;
+                            padding: 2px 8px;
+                            border-radius: 4px;
+                            letter-spacing: 0.5px;
+                        ">
+                            ⚡ SUITE OPERATIVA ATTIVA
+                        </span>
+                        <span style="color: #8fa3b5; font-size: 0.78rem;">
+                            Diagnostica di Rete • Cifratura • OSINT Recon
+                        </span>
+                    </div>
+
+                    <h1 style="
+                        color: #00eaff;
+                        margin-bottom: 8px;
+                        font-size: 1.85rem;
+                        font-weight: 700;
+                        text-shadow: 0 0 12px rgba(0, 234, 255, 0.4);
+                        letter-spacing: 0.5px;
+                    ">
+                        Cyber Tools &amp; OSINT Operations Center
+                    </h1>
+
+                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.65; margin: 0;">
+                        Console modulare con utility in tempo reale per analisi perimetrale, diagnostica DNS e routing IP, verifica di protocolli crittografici, deoffuscamento malware e rilevamento di indicatori di compromissione (IoC).
                     </p>
                 </div>
             </section>
