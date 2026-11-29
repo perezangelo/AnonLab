@@ -88,19 +88,19 @@
 
         /* 1. Allarga il contenitore principale della pagina a 1280px */
         .page {
-            max-width: 1280px !important;
-            margin: 0 auto !important;
-            padding: 16px !important;
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) 320px !important; /* Colonna sinistra fluida, sidebar destra a 320px */
-            gap: 25px !important;
-        }
-
-        @media (max-width: 950px) {
-            .page {
-                grid-template-columns: 1fr !important;
-            }
-        }
+max-width: 1350px;
+margin: 0 auto;
+padding: 16px;
+display: grid;
+/* Colonna principale fluida + Sidebar a 400px */
+grid-template-columns: minmax(0, 1fr) 400px;
+gap: 25px;
+}
+@media (max-width: 1050px) {
+.page {
+grid-template-columns: 1fr;
+}
+}
 
         /* 2. I WIDGET DEI TOOL ORA OCCUPANO IL 100% DELLA COLONNA (800-850px) */
         .tools-box {
