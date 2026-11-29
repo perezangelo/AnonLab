@@ -84,15 +84,16 @@ h3 {
 ============================================================ */
 
 .page {
-  max-width: 1200px;
+  max-width: 1300px; /* Allargato a 1300px per dare più respiro generale */
   margin: 0 auto;
   padding: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 2.3fr) minmax(280px, 1fr);
-  gap: 20px;
+  /* Colonna principale fluida + Sidebar bloccata a 380px (spazio perfetto per il meteo) */
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 25px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .page {
     grid-template-columns: 1fr;
   }
