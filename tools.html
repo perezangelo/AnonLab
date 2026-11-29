@@ -2401,6 +2401,315 @@ nisi ut aliquip ex ea commodo consequat.`;
                 updateAuditScore();
             });
             </script>
+
+            <!-- =========================================================
+                 1. CISA KEV & CVE EXPLOIT CHECKER
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="cvechecker" aria-label="CISA KEV & Exploit Checker">
+                <div class="box-title-row">
+                    <img src="/img/threat-1.webp" alt="Icona CVE Checker" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">CISA KEV &amp; Threat Intelligence Verifier</h3>
+                        <span style="color:#ff7b00; font-size:0.75rem; font-weight:bold; margin-top:2px;">KNOWN EXPLOITED VULNERABILITIES CATALOG</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(255, 75, 110, 0.05); border:1px solid rgba(255, 75, 110, 0.25); border-left:3px solid #ff4b6e; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#ff4b6e; display:block; margin-bottom:4px;">🎯 VERIFICA EXPLOITATION IN NATURA (CISA KEV)</strong>
+                    Controlla istantaneamente se una CVE è inserita nel catalogo federale CISA delle vulnerabilità attivamente sfruttate da gruppi APT e campagne ransomware.
+                </div>
+
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <input id="cveInput" type="text" placeholder="es: CVE-2023-34362 oppure CVE-2021-44228"
+                           style="flex:1; padding:10px; background:#111; color:#fff; border:1px solid #00eaff; border-radius:4px; font-family:monospace; font-size:0.95rem; text-transform:uppercase;">
+                    <button onclick="checkCveKev()" id="btnCheckCve" style="
+                        padding:10px 16px; background:#ff4b6e; color:#fff; font-weight:bold; border:none; border-radius:4px; cursor:pointer; font-size:0.85rem; box-shadow:0 0 10px rgba(255,75,110,0.4);">
+                        Verifica KEV
+                    </button>
+                </div>
+
+                <div id="cveResult" aria-live="polite" data-nosnippet style="
+                    background:#000; color:#00eaff; padding:15px; margin-top:10px;
+                    border:1px solid #00eaff; border-radius:6px; display:none; font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.6;">
+                </div>
+            </div>
+
+            <script>
+            let cisaKevCache = null;
+
+            async function checkCveKev() {
+                const raw = document.getElementById("cveInput").value.trim().toUpperCase();
+                const out = document.getElementById("cveResult");
+                const btn = document.getElementById("btnCheckCve");
+
+                const cveMatch = raw.match(/CVE-\d{4}-\d{4,7}/);
+                if (!cveMatch) {
+                    alert("Inserisci un codice CVE valido (es: CVE-2023-34362).");
+                    return;
+                }
+                const cveId = cveMatch[0];
+
+                out.style.display = "block";
+                out.innerHTML = `<span style="color:#ffcc00;">⏳ Interrogazione catalogo ufficiale CISA KEV...</span>`;
+                btn.disabled = true;
+
+                try {
+                    if (!cisaKevCache) {
+                        const res = await fetch("https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json");
+                        cisaKevCache = await res.json();
+                    }
+
+                    const item = cisaKevCache.vulnerabilities.find(v => v.cveID === cveId);
+
+                    const nvdLink = `https://nvd.nist.gov/vuln/detail/${cveId}`;
+                    const edbLink = `https://www.exploit-db.com/search?cve=${cveId.replace('CVE-', '')}`;
+                    const ghLink = `https://github.com/search?q=${cveId}+poc`;
+
+                    if (item) {
+                        out.innerHTML = `
+                            <div style="border-bottom:1px solid #ff4b6e44; padding-bottom:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+                                <h4 style="color:#ff4b6e; margin:0; font-size:1.05rem;">🚨 PRESENTE IN CISA KEV</h4>
+                                <span style="background:#ff4b6e; color:#000; padding:2px 8px; border-radius:4px; font-weight:bold; font-size:0.75rem;">ATTIVAMENTE SFRUTTATA</span>
+                            </div>
+                            <div>Vulnerabilità: <strong style="color:#fff;">${item.cveID}</strong></div>
+                            <div>Vendor / Prodotto: <strong style="color:#00eaff;">${item.vendorProject} - ${item.product}</strong></div>
+                            <div>Nome Minaccia: <strong style="color:#ffcc00;">${item.vulnerabilityName}</strong></div>
+                            <div>Data Aggiunta KEV: <strong style="color:#fff;">${item.dateAdded}</strong></div>
+                            <div>Campagne Ransomware Noti: <strong style="color:${item.knownRansomwareCampaignUse === 'Known' ? '#ff4b6e' : '#00ff88'};">${item.knownRansomwareCampaignUse}</strong></div>
+                            <div style="margin-top:6px; color:#ccc; font-size:0.8rem; background:#0a0a0a; padding:8px; border-left:3px solid #ff4b6e;">
+                                <strong>Azione Obbligatoria (Remediation):</strong><br>${item.requiredAction}
+                            </div>
+                            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid #1a1a1a; padding-top:10px;">
+                                <a href="${nvdLink}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; text-decoration:underline;">NVD NIST ↗</a>
+                                <a href="${edbLink}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; text-decoration:underline;">Exploit-DB ↗</a>
+                                <a href="${ghLink}" target="_blank" rel="noopener noreferrer" style="color:#00ff88; text-decoration:underline;">GitHub PoC Code ↗</a>
+                            </div>
+                        `;
+                    } else {
+                        out.innerHTML = `
+                            <div style="border-bottom:1px solid #00ff8844; padding-bottom:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+                                <h4 style="color:#00ff88; margin:0; font-size:1.05rem;">🛡️ NON PRESENTE NEL KEV</h4>
+                                <span style="background:#00ff88; color:#000; padding:2px 8px; border-radius:4px; font-weight:bold; font-size:0.75rem;">ZERO EXPLOIT ATTIVO NOTO</span>
+                            </div>
+                            <p style="color:#ccc; font-size:0.85rem; margin:0 0 10px 0;">
+                                La vulnerabilità <strong style="color:#fff;">${cveId}</strong> non risulta attualmente inserita nel catalogo CISA delle minacce sfruttate in attacchi massivi o ransomware.
+                            </p>
+                            <div style="display:flex; gap:10px; border-top:1px solid #1a1a1a; padding-top:8px;">
+                                <a href="${nvdLink}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; text-decoration:underline;">Verifica CVSS su NVD ↗</a>
+                                <a href="${ghLink}" target="_blank" rel="noopener noreferrer" style="color:#00ff88; text-decoration:underline;">Cerca PoC su GitHub ↗</a>
+                            </div>
+                        `;
+                    }
+                } catch(e) {
+                    out.innerHTML = `<span style="color:#ff4444;">Impossibile interrogare il registro CISA. Verifica la tua connessione.</span>`;
+                } finally {
+                    btn.disabled = false;
+                }
+            }
+            </script>
+
+            <!-- =========================================================
+                 2. CRYPTOGRAPHIC HASH IDENTIFIER (HASHID)
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="hashidentifier" aria-label="Cryptographic Hash Identifier">
+                <div class="box-title-row">
+                    <img src="/img/hash.png" alt="Icona Hash Identifier" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">Hash Identifier &amp; Analyzer</h3>
+                        <span style="color:#00ff88; font-size:0.75rem; font-weight:bold; margin-top:2px;">SIGNATURE &amp; HASHCAT/JTR DETECTOR</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.2); border-left:3px solid #00eaff; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#00eaff; display:block; margin-bottom:4px;">🔍 ANALISI FORENSE DEGLI HASH</strong>
+                    Incolla una stringa di hash crittografico per determinarne la lunghezza in bit, la tipologia (MD5, NTLM, SHA, bcrypt) e il corrispondente modulo Hashcat per il password cracking.
+                </div>
+
+                <input id="hashIdentInput" type="text" placeholder="Incolla l'hash da analizzare (es: e4d909c290d0fb1ca068ffaddf22cbd0)..."
+                       style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff; font-family:monospace; font-size:0.9rem;"
+                       oninput="identifyHashString()">
+
+                <div id="hashIdentResult" aria-live="polite" data-nosnippet style="
+                    background:#000; color:#00eaff; padding:15px; margin-top:5px;
+                    border:1px solid #00eaff; border-radius:6px; display:none; font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.6;">
+                </div>
+            </div>
+
+            <script>
+            function identifyHashString() {
+                const raw = document.getElementById("hashIdentInput").value.trim();
+                const out = document.getElementById("hashIdentResult");
+
+                if (!raw) {
+                    out.style.display = "none";
+                    return;
+                }
+
+                out.style.display = "block";
+                const len = raw.length;
+                let candidates = [];
+
+                if (/^[a-fA-F0-9]{32}$/.test(raw)) {
+                    candidates.push({ name: "MD5", cat: "0", jtr: "raw-md5" });
+                    candidates.push({ name: "NTLM", cat: "1000", jtr: "nt" });
+                    candidates.push({ name: "MD4", cat: "900", jtr: "raw-md4" });
+                } else if (/^[a-fA-F0-9]{40}$/.test(raw)) {
+                    candidates.push({ name: "SHA-1", cat: "100", jtr: "raw-sha1" });
+                    candidates.push({ name: "RIPEMD-160", cat: "6000", jtr: "ripemd-160" });
+                } else if (/^[a-fA-F0-9]{56}$/.test(raw)) {
+                    candidates.push({ name: "SHA-224", cat: "1300", jtr: "raw-sha224" });
+                    candidates.push({ name: "SHA3-224", cat: "17300", jtr: "raw-sha3-224" });
+                } else if (/^[a-fA-F0-9]{64}$/.test(raw)) {
+                    candidates.push({ name: "SHA-256", cat: "1400", jtr: "raw-sha256" });
+                    candidates.push({ name: "SHA3-256", cat: "17400", jtr: "raw-sha3-256" });
+                    candidates.push({ name: "Keccak-256", cat: "17800", jtr: "keccak-256" });
+                } else if (/^[a-fA-F0-9]{96}$/.test(raw)) {
+                    candidates.push({ name: "SHA-384", cat: "10800", jtr: "raw-sha384" });
+                } else if (/^[a-fA-F0-9]{128}$/.test(raw)) {
+                    candidates.push({ name: "SHA-512", cat: "1700", jtr: "raw-sha512" });
+                    candidates.push({ name: "Whirlpool", cat: "6100", jtr: "whirlpool" });
+                } else if (/^\$2[ayb]\$[0-9]{2}\$[A-Za-z0-9\.\/]{53}$/.test(raw)) {
+                    candidates.push({ name: "bcrypt (Blowfish)", cat: "3200", jtr: "bcrypt" });
+                } else if (/^\$6\$[A-Za-z0-9\.\/]{1,16}\$[A-Za-z0-9\.\/]{86}$/.test(raw)) {
+                    candidates.push({ name: "SHA-512 Crypt (Linux /etc/shadow)", cat: "1800", jtr: "sha512crypt" });
+                } else if (/^\$argon2(id|i|d)\$/.test(raw)) {
+                    candidates.push({ name: "Argon2", cat: "7300", jtr: "argon2" });
+                }
+
+                if (candidates.length === 0) {
+                    out.innerHTML = `
+                        <div style="color:#ffcc00; font-weight:bold;">⚠️ Formato Hash non convenzionale</div>
+                        <div style="font-size:0.8rem; color:#aaa; margin-top:4px;">Lunghezza: ${len} caratteri. Potrebbe essere un hash con Salt, un digest personalizzato o un token proprietario.</div>
+                    `;
+                    return;
+                }
+
+                const vtLink = `https://www.virustotal.com/gui/search/${encodeURIComponent(raw)}`;
+                const mbLink = `https://bazaar.abuse.ch/browse.php?search=${encodeURIComponent(raw)}`;
+
+                let listHtml = candidates.map(c => `
+                    <li style="border-bottom:1px solid #1a1a1a; padding:6px 0; display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="color:#00ff88; font-size:0.95rem;">${c.name}</strong>
+                        <span style="font-size:0.75rem; color:#ccc;">Hashcat: <code style="color:#00eaff;">-m ${c.cat}</code> | JtR: <code style="color:#ff7b00;">${c.jtr}</code></span>
+                    </li>
+                `).join("");
+
+                out.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #00eaff44; padding-bottom:6px; margin-bottom:10px;">
+                        <span>Lunghezza Rilevata: <strong style="color:#fff;">${len} caratteri (${len * 4} bit)</strong></span>
+                        <span style="color:#00eaff;">${candidates.length} Corrispondenze</span>
+                    </div>
+                    <ul style="list-style:none; padding:0; margin:0 0 10px 0;">${listHtml}</ul>
+                    <div style="border-top:1px solid #1a1a1a; padding-top:8px; display:flex; gap:12px; font-size:0.8rem;">
+                        <a href="${vtLink}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; text-decoration:underline;">Cerca Malware su VirusTotal ↗</a>
+                        <a href="${mbLink}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; text-decoration:underline;">Cerca su MalwareBazaar ↗</a>
+                    </div>
+                `;
+            }
+            </script>
+
+            <!-- =========================================================
+                 3. POWERSHELL MALWARE DEOBFUSCATOR & REVERSE TOOL
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="psdeobfuscator" aria-label="PowerShell Malware Deobfuscator">
+                <div class="box-title-row">
+                    <img src="/img/url.png" alt="Icona Payload Deobfuscator" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">PowerShell Deobfuscator &amp; IoC Finder</h3>
+                        <span style="color:#c084fc; font-size:0.75rem; font-weight:bold; margin-top:2px;">REVERSE ENGINEERING &amp; PAYLOAD ANALYSIS</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(192, 132, 252, 0.05); border:1px solid rgba(192, 132, 252, 0.25); border-left:3px solid #c084fc; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#c084fc; display:block; margin-bottom:4px;">⚡ DE-OFFUSCAMENTO SCRIPT &amp; STAGER</strong>
+                    Decodifica automaticamente payload codificati in Base64 UTF-16LE (tipici di <code>powershell.exe -enc</code>), rimuove i caratteri di escape (backtick) ed estrae comandi ed IoC malevoli nascosti.
+                </div>
+
+                <textarea id="psPayloadInput" placeholder="Incolla payload PowerShell (es: powershell.exe -e JABjACAAPQAgACcAdABlAHMAdAAnAA== oppure stringhe con backtick `)..."
+                          style="width:100%; box-sizing:border-box; height:90px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff; font-family:monospace; font-size:0.85rem;"></textarea>
+
+                <button onclick="deobfuscatePS()" style="
+                    width:100%; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:4px; cursor:pointer;">
+                    ⚡ Deoffusca Payload &amp; Estrai IoC
+                </button>
+
+                <div id="psPayloadResult" aria-live="polite" data-nosnippet style="
+                    background:#000; color:#00eaff; padding:15px; margin-top:10px;
+                    border:1px solid #00eaff; border-radius:6px; display:none; font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.5;">
+                </div>
+            </div>
+
+            <script>
+            function deobfuscatePS() {
+                const input = document.getElementById("psPayloadInput").value.trim();
+                const out = document.getElementById("psPayloadResult");
+
+                if (!input) {
+                    alert("Inserisci un payload PowerShell da analizzare.");
+                    return;
+                }
+
+                out.style.display = "block";
+                let decodedText = input;
+
+                // 1. Cerca parametri Base64 UTF-16LE (-enc, -encodedcommand, ecc.)
+                const b64Match = input.match(/(?:-e|-enc|-encodedcommand)\s+([A-Za-z0-9+/=]{10,})/i);
+                let wasBase64 = false;
+
+                if (b64Match && b64Match[1]) {
+                    try {
+                        const binary = atob(b64Match[1]);
+                        let str = "";
+                        for (let i = 0; i < binary.length; i += 2) {
+                            str += String.fromCharCode(binary.charCodeAt(i) | (binary.charCodeAt(i + 1) << 8));
+                        }
+                        decodedText = str;
+                        wasBase64 = true;
+                    } catch(e) {}
+                }
+
+                // 2. Rimuove i caratteri di escape backtick ` usati per mascherare i comandi
+                const hadBackticks = /`[a-zA-Z]/.test(decodedText);
+                decodedText = decodedText.replace(/`([a-zA-Z0-9_\-\$])/g, "$1");
+
+                // 3. Estrazione degli IoC e delle parole chiave sospette
+                const suspicious = ["DOWNLOADSTRING", "INVOKE-EXPRESSION", "IEX", "INVOKE-WEBREQUEST", "IWR", "START-PROCESS", "BYPASS", "HIDDEN", "BITSTRANSFER", "NET.WEBCLIENT", "SYSTEM.REFLECTION"];
+                let foundKeywords = [];
+                suspicious.forEach(kw => {
+                    if (decodedText.toUpperCase().includes(kw)) foundKeywords.push(kw);
+                });
+
+                // Cerca URL e IP
+                const urls = decodedText.match(/https?:\/\/[^\s"'`<>]+/gi) || [];
+                const ips = decodedText.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || [];
+
+                let iocHtml = "";
+                if (foundKeywords.length > 0) {
+                    iocHtml += `<div><strong>Cmdlet &amp; Flag Sospetti:</strong> <span style="color:#ff4b6e; font-weight:bold;">${foundKeywords.join(", ")}</span></div>`;
+                }
+                if (urls.length > 0) {
+                    iocHtml += `<div><strong>URL Individuati:</strong> <span style="color:#00ff88; word-break:break-all;">${urls.join(", ")}</span></div>`;
+                }
+                if (ips.length > 0) {
+                    iocHtml += `<div><strong>Indirizzi IP:</strong> <span style="color:#ffcc00;">${ips.join(", ")}</span></div>`;
+                }
+
+                out.innerHTML = `
+                    <div style="border-bottom:1px solid #00eaff44; padding-bottom:6px; margin-bottom:8px; display:flex; justify-content:space-between;">
+                        <span style="color:#00ff88; font-weight:bold;">Script Deoffuscato con Successo</span>
+                        <span style="color:#888; font-size:0.75rem;">${wasBase64 ? 'UTF-16LE Decodificato' : 'Testo Diretto'} ${hadBackticks ? '• Backtick Rimossi' : ''}</span>
+                    </div>
+
+                    <pre style="background:#0a0a0a; border:1px solid #222; padding:10px; color:#fff; white-space:pre-wrap; word-break:break-all; max-height:220px; overflow-y:auto;">${escapeHtmlTool(decodedText)}</pre>
+
+                    ${iocHtml ? `<div style="background:#081017; border:1px solid #1f364d; border-radius:4px; padding:10px; margin-top:8px; font-size:0.8rem;">${iocHtml}</div>` : ''}
+                `;
+            }
+
+            function escapeHtmlTool(str) {
+                return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+            }
+            </script>
         </section>
 
         <!-- SIDEBAR -->
