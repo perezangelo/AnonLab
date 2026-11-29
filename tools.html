@@ -285,6 +285,14 @@
 
                     <a href="/osint-investigation-case-study.html" style="color:#00eaff;">Case Study OSINT</a> —
                     indagine forense reale basata su metodologie OSINT.
+
+                    <a href="#cvechecker" style="border-color:#ff4444; color:#ff7b7b;">🔥 CISA KEV Checker</a>
+<a href="#hashidentifier">Hash Identifier</a>
+<a href="#psdeobfuscator">PowerShell Deobfuscator</a>
+
+                    <a href="#detectionbuilder" style="border-color:#00ff88; color:#00ff88;">🛡️ Detection Builder (KQL/SPL)</a>
+<a href="#webrtcleak">WebRTC &amp; Fingerprint</a>
+<a href="#certdecoder">X.509 Cert Decoder</a>
                 </div>
             </div>
 
@@ -2710,6 +2718,217 @@ nisi ut aliquip ex ea commodo consequat.`;
                 return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
             }
             </script>
+
+            <!-- =========================================================
+                 1. SOC DETECTION QUERY & SIGMA BUILDER
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="detectionbuilder" aria-label="Detection Engineering Query Builder">
+                <div class="box-title-row">
+                    <img src="/img/threat-2.webp" alt="Icona Detection Builder" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">Detection Rule Builder (KQL, SPL, Sigma)</h3>
+                        <span style="color:#00ff88; font-size:0.75rem; font-weight:bold; margin-top:2px;">SOC DETECTION ENGINEERING LAB</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(0, 255, 136, 0.04); border:1px solid rgba(0, 255, 136, 0.25); border-left:3px solid #00ff88; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#00ff88; display:block; margin-bottom:4px;">🎯 REGOLE DI MONITORAGGIO PRONTE PER IL SIEM</strong>
+                    Seleziona uno scenario di attacco reale per generare la query di rilevamento per <strong>Microsoft Sentinel (KQL)</strong>, <strong>Splunk (SPL)</strong> o lo standard <strong>Sigma Rule</strong>.
+                </div>
+
+                <label for="detectionScenario" style="color:#aaa; font-size:0.8rem; display:block; margin-bottom:6px;">Seleziona Scenario di Minaccia:</label>
+                <select id="detectionScenario" onchange="generateDetectionQuery()" style="
+                    width:100%; box-sizing:border-box; padding:10px; margin-bottom:12px; background:#111; color:#00eaff; border:1px solid #00eaff; border-radius:4px; font-size:0.88rem;">
+                    <option value="lsass">LSASS Memory Dump (Mimikatz / T1003.001)</option>
+                    <option value="vssadmin">Ransomware: Eliminazione Shadow Copies (vssadmin / T1490)</option>
+                    <option value="ps_download">PowerShell Download Cradle &amp; WebClient (T1059.001)</option>
+                    <option value="certutil">LOLBAS: Download malevolo con Certutil.exe (T1105)</option>
+                    <option value="sethc">Sticky Keys Persistence Backdoor (sethc.exe / T1546.008)</option>
+                    <option value="bruteforce">Brute Force RDP / Logon Failure Massivo (Event 4625 / T1110)</option>
+                </select>
+
+                <!-- TAB SWITCHER FORMATI -->
+                <div style="display:flex; gap:6px; margin-bottom:10px;">
+                    <button type="button" class="det-tab active" onclick="switchDetFormat('kql', this)" style="background:#00eaff; color:#000; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; font-size:0.8rem; cursor:pointer;">
+                        Microsoft Sentinel (KQL)
+                    </button>
+                    <button type="button" class="det-tab" onclick="switchDetFormat('spl', this)" style="background:#091624; color:#00eaff; border:1px solid rgba(0,234,255,0.3); padding:6px 12px; border-radius:4px; font-weight:bold; font-size:0.8rem; cursor:pointer;">
+                        Splunk (SPL)
+                    </button>
+                    <button type="button" class="det-tab" onclick="switchDetFormat('sigma', this)" style="background:#091624; color:#00eaff; border:1px solid rgba(0,234,255,0.3); padding:6px 12px; border-radius:4px; font-weight:bold; font-size:0.8rem; cursor:pointer;">
+                        Sigma Rule (YAML)
+                    </button>
+                </div>
+
+                <div style="position:relative;">
+                    <pre id="detectionOutput" data-nosnippet style="
+                        background:#050c14; border:1px solid #00eaff44; border-radius:6px; padding:12px; color:#d7e7f5;
+                        font-family:'Courier New', monospace; font-size:0.82rem; line-height:1.5; white-space:pre-wrap; word-break:break-all; max-height:220px; overflow-y:auto;"></pre>
+                    <button onclick="copyDetectionQuery()" id="btnCopyDet" style="
+                        position:absolute; top:8px; right:8px; background:#0d2230; border:1px solid #00eaff44; color:#00eaff;
+                        border-radius:4px; padding:4px 8px; font-size:0.75rem; font-weight:bold; cursor:pointer;">
+                        📋 Copia
+                    </button>
+                </div>
+            </div>
+
+            <script>
+            let currentDetFormat = "kql";
+
+            const detectionRules = {
+                lsass: {
+                    kql: `// Rilevamento Dump LSASS tramite Process Access (Sysmon Event ID 10)\nSecurityEvent\n| where EventID == 4656 or EventID == 4663\n| where ProcessName has "lsass.exe" and AccessMask in ("0x1010", "0x1410", "0x1fffff")\n| project TimeGenerated, Computer, Account, ProcessName, AccessMask`,
+                    spl: `index=windows sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=10 TargetImage="*\\\\lsass.exe"\n| eval GrantedAccess=lower(GrantedAccess)\n| search GrantedAccess="0x1010" OR GrantedAccess="0x1410" OR GrantedAccess="0x1fffff"\n| table _time, host, SourceImage, TargetImage, GrantedAccess`,
+                    sigma: `title: Accesso Sospetto a LSASS per Memory Dump\nid: 5b4c12ef-7d43-4b9e-990a-lsass001\nstatus: stable\nlogsource:\n    category: process_access\n    product: windows\ndetection:\n    selection:\n        TargetImage|endswith: '\\lsass.exe'\n        GrantedAccess|contains:\n            - '0x1010'\n            - '0x1410'\n            - '0x1fffff'\n    condition: selection\nlevel: high\ntags:\n    - attack.credential_access\n    - attack.t1003.001`
+                },
+                vssadmin: {
+                    kql: `// Rilevamento Cancellazione Shadow Copies (Attacco Ransomware Tipico)\nDeviceProcessEvents\n| where FileName in~ ("vssadmin.exe", "wmic.exe", "wbadmin.exe", "bcdedit.exe")\n| where ProcessCommandLine has_any ("delete shadows", "shadowcopy delete", "resize shadowstorage", "recoveryenabled no")\n| project TimeGenerated, DeviceName, AccountName, FileName, ProcessCommandLine`,
+                    spl: `index=windows (EventCode=4688 OR EventCode=1) (Image="*\\\\vssadmin.exe" OR Image="*\\\\wmic.exe" OR Image="*\\\\bcdedit.exe")\n| search CommandLine="*delete shadows*" OR CommandLine="*shadowcopy delete*" OR CommandLine="*recoveryenabled no*"\n| table _time, host, user, Image, CommandLine`,
+                    sigma: `title: Cancellazione Volume Shadow Copies da Ransomware\nid: 9a2f4c11-8890-41da-a764-ransomvss\nstatus: stable\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection:\n        Image|endswith:\n            - '\\vssadmin.exe'\n            - '\\wmic.exe'\n            - '\\bcdedit.exe'\n        CommandLine|contains:\n            - 'delete shadows'\n            - 'shadowcopy delete'\n            - 'recoveryenabled no'\n    condition: selection\nlevel: critical\ntags:\n    - attack.impact\n    - attack.t1490`
+                },
+                ps_download: {
+                    kql: `// Download Cradle PowerShell con WebClient o IWR\nDeviceProcessEvents\n| where FileName in~ ("powershell.exe", "pwsh.exe")\n| where ProcessCommandLine has_any ("DownloadString", "DownloadFile", "Invoke-WebRequest", "Net.WebClient", "curl ", "wget ")\n| project TimeGenerated, DeviceName, InitiatingProcessAccountName, ProcessCommandLine`,
+                    spl: `index=windows EventCode=4104 (ScriptBlockText="*DownloadString*" OR ScriptBlockText="*Net.WebClient*" OR ScriptBlockText="*Invoke-WebRequest*")\n| table _time, host, User, ScriptBlockText`,
+                    sigma: `title: PowerShell Web Download Cradle\nid: 76f108bc-8912-4a0b-91bb-pscradle\nstatus: stable\nlogsource:\n    category: ps_script\n    product: windows\ndetection:\n    selection:\n        ScriptBlockText|contains:\n            - 'DownloadString'\n            - 'Net.WebClient'\n            - 'Invoke-WebRequest'\n    condition: selection\nlevel: high\ntags:\n    - attack.execution\n    - attack.t1059.001`
+                },
+                certutil: {
+                    kql: `// Uso di Certutil per download file esterni (LOLBAS)\nDeviceProcessEvents\n| where FileName =~ "certutil.exe"\n| where ProcessCommandLine has_any ("-urlcache", "/urlcache", "-split", "/split")\n| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine`,
+                    spl: `index=windows (EventCode=4688 OR EventCode=1) Image="*\\\\certutil.exe" (CommandLine="*-urlcache*" OR CommandLine="*-split*")\n| table _time, host, user, CommandLine`,
+                    sigma: `title: Download File Tramite Certutil (LOLBAS)\nid: 881e19ab-4412-4c00-bb65-certutil01\nstatus: stable\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection:\n        Image|endswith: '\\certutil.exe'\n        CommandLine|contains:\n            - '-urlcache'\n            - '/urlcache'\n    condition: selection\nlevel: high\ntags:\n    - attack.command_and_control\n    - attack.t1105`
+                },
+                sethc: {
+                    kql: `// Backdoor Sticky Keys (Sostituzione sethc.exe o utilman.exe)\nDeviceProcessEvents\n| where FileName in~ ("cmd.exe", "powershell.exe")\n| where InitiatingProcessFileName in~ ("sethc.exe", "utilman.exe", "osk.exe", "Magnify.exe")\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, FileName, ProcessCommandLine`,
+                    spl: `index=windows (EventCode=4688 OR EventCode=1) ParentImage="*\\\\sethc.exe" OR ParentImage="*\\\\utilman.exe"\n| table _time, host, ParentImage, Image, CommandLine`,
+                    sigma: `title: Esecuzione Shell tramite Sticky Keys Backdoor\nid: 45da81ee-9011-41fb-89c0-stickyback\nstatus: stable\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection:\n        ParentImage|endswith:\n            - '\\sethc.exe'\n            - '\\utilman.exe'\n        Image|endswith:\n            - '\\cmd.exe'\n            - '\\powershell.exe'\n    condition: selection\nlevel: critical\ntags:\n    - attack.persistence\n    - attack.t1546.008`
+                },
+                bruteforce: {
+                    kql: `// Rilevamento Tentativi di Accesso Falliti Multipli (Brute Force RDP/Windows)\nSecurityEvent\n| where EventID == 4625\n| summarize FailureCount = count() by TargetAccount, IpAddress, bin(TimeGenerated, 5m)\n| where FailureCount >= 10\n| sort by FailureCount desc`,
+                    spl: `index=windows EventCode=4625\n| stats count as FailureCount by TargetUserName, Source_Network_Address\n| where FailureCount >= 10\n| sort - FailureCount`,
+                    sigma: `title: Brute Force Logon Failures Massivi\nid: 11ac99ee-3412-45ff-8812-bruteforce01\nstatus: stable\nlogsource:\n    product: windows\n    service: security\ndetection:\n    selection:\n        EventID: 4625\n    timeframe: 5m\n    condition: selection | count() by TargetUserName > 10\nlevel: medium\ntags:\n    - attack.credential_access\n    - attack.t1110`
+                }
+            };
+
+            function generateDetectionQuery() {
+                const sc = document.getElementById("detectionScenario").value;
+                const out = document.getElementById("detectionOutput");
+                if (detectionRules[sc] && detectionRules[sc][currentDetFormat]) {
+                    out.innerText = detectionRules[sc][currentDetFormat];
+                }
+            }
+
+            function switchDetFormat(fmt, btn) {
+                currentDetFormat = fmt;
+                document.querySelectorAll(".det-tab").forEach(b => {
+                    b.style.background = "#091624";
+                    b.style.color = "#00eaff";
+                    b.style.border = "1px solid rgba(0,234,255,0.3)";
+                });
+                if (btn) {
+                    btn.style.background = "#00eaff";
+                    btn.style.color = "#000";
+                    btn.style.border = "none";
+                }
+                generateDetectionQuery();
+            }
+
+            async function copyDetectionQuery() {
+                const text = document.getElementById("detectionOutput").innerText;
+                const btn = document.getElementById("btnCopyDet");
+                try {
+                    await navigator.clipboard.writeText(text);
+                    btn.innerText = "✅ Copiato!";
+                    btn.style.borderColor = "#00ff88";
+                    btn.style.color = "#00ff88";
+                    setTimeout(() => {
+                        btn.innerText = "📋 Copia";
+                        btn.style.borderColor = "#00eaff44";
+                        btn.style.color = "#00eaff";
+                    }, 2000);
+                } catch(e) {}
+            }
+
+            document.addEventListener("DOMContentLoaded", generateDetectionQuery);
+            </script>
+
+            <!-- =========================================================
+                 2. BROWSER FINGERPRINT & WEBRTC LEAK INSPECTOR
+                 ========================================================= -->
+            <div class="widget-large tools-box" id="webrtcleak" aria-label="WebRTC and Browser Fingerprint Inspector">
+                <div class="box-title-row">
+                    <img src="/img/ip.png" alt="Icona Privacy Inspector" width="46" height="46" class="box-title-icon">
+                    <div style="display:flex; flex-direction:column;">
+                        <h3 style="margin:0; color:#00eaff;">Browser Privacy &amp; WebRTC Leak Test</h3>
+                        <span style="color:#ff7b00; font-size:0.75rem; font-weight:bold; margin-top:2px;">ANTI-FINGERPRINTING &amp; VPN AUDIT</span>
+                    </div>
+                </div>
+
+                <div style="background:rgba(255, 123, 0, 0.05); border:1px solid rgba(255, 123, 0, 0.25); border-left:3px solid #ff7b00; border-radius:6px; padding:10px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.45; color:#cbd5e1;">
+                    <strong style="color:#ff7b00; display:block; margin-bottom:4px;">🛡️ TEST DI ANONIMATO E TELEMETRIE ESPOSTE</strong>
+                    Verifica se il browser rilascia il tuo indirizzo IP locale attraverso richieste STUN WebRTC (vulnerabilità nota delle VPN) e analizza l'hardware GPU reale tramite WebGL.
+                </div>
+
+                <button onclick="runPrivacyAudit()" id="btnRunPrivacy" style="
+                    width:100%; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:4px; cursor:pointer;">
+                    🔍 Avvia Ispezione Fingerprint &amp; Leak
+                </button>
+
+                <div id="privacyResult" aria-live="polite" data-nosnippet style="
+                    background:#000; color:#00eaff; padding:15px; margin-top:10px;
+                    border:1px solid #00eaff; border-radius:6px; display:none; font-family:'Courier New', monospace; font-size:0.83rem; line-height:1.6;">
+                </div>
+            </div>
+
+            <script>
+            async function getWebRtcIps() {
+                return new Promise(resolve => {
+                    const ips = new Set();
+                    const rtc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+                    rtc.createDataChannel("");
+                    rtc.createOffer().then(o => rtc.setLocalDescription(o)).catch(() => {});
+                    
+                    rtc.onicecandidate = e => {
+                        if (!e || !e.candidate) {
+                            resolve(Array.from(ips));
+                            return;
+                        }
+                        const candidate = e.candidate.candidate;
+                        const match = candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-fA-F0-9:]+)/);
+                        if (match && match[1] && !match[1].endsWith(".local")) {
+                            ips.add(match[1]);
+                        }
+                    };
+
+                    setTimeout(() => {
+                        rtc.close();
+                        resolve(Array.from(ips));
+                    }, 1200);
+                });
+            }
+
+            function getGpuRenderer() {
+                try {
+                    const canvas = document.createElement("canvas");
+                    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+                    if (!gl) return "WebGL Non Supportato";
+                    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+                    return debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : "GPU Mascherata / Generica";
+                } catch(e) {
+                    return "Non Rilevabile";
+                }
+            }
+
+            async function runPrivacyAudit() {
+                const out = document.getElementById("privacyResult");
+                const btn = document.getElementById("btnRunPrivacy");
+                out.style.display = "block";
+                out.innerHTML = `<span style="color:#ffcc00;">⏳ Scansione socket WebRTC, canvas e hardware fingerprint in corso...</span>`;
+                btn.disabled = true;
+
+                const leakedIps = await getWebRtcIps();
+                const gpu = getGpuRenderer();
+                const cores = navigator.hardwareConcurrency || "N/D";
+                const dnt = navigator.doNotTrack === "1" ? "Attivo (DNT: 1)" : "Disattivato";
+                const screenRes = `${window.screen.width}x${window.screen.height} (${window.screen.colorDepth
         </section>
 
         <!-- SIDEBAR -->
