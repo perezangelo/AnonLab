@@ -2,14 +2,17 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>AnonLab: Cybersecurity & Monitoraggio Attacchi Live</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnonLab: Cybersecurity & Monitoraggio Attacchi Live</title>
+
+  <!-- ⭐ 1. RISORSA CRITICA LCP (Priorità massima al primissimo millisecondo) -->
+  <link rel="preload" as="image" href="/img/hero-bg.webp" fetchpriority="high">
 
   <!-- ⭐ META SEO -->
   <meta name="description" content="AnonLab: osservatorio di cybersecurity e threat intelligence con monitoraggio attacchi in tempo reale, analisi CVE e assistente AI.">
   <meta name="keywords" content="cybersecurity, threat intelligence, SOC, OSINT, vulnerabilità, CVE, attacchi informatici, sicurezza informatica, cyber threat, analisi tecnica, AI security, digital forensics">
   <meta name="author" content="AnonLab">
-  <link rel="canonical" href="https://anonlab.it/" />
+  <link rel="canonical" href="https://anonlab.it/">
 
   <!-- ⭐ ROBOTS -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -23,23 +26,14 @@
   <meta name="google-site-verification" content="Ezo8uFhQT8ufUXUtlJxJ3CXbqJl_ep2v4vSLKBphbR8">
   <meta name="yandex-verification" content="a7f6e10820111245">
   <meta name="indexnow" content="https://anonlab.it/indexnow.txt">
-  <meta name="msvalidate.01" content="ACC9FA4070110C6475B017AD990B7256"/>
+  <meta name="msvalidate.01" content="ACC9FA4070110C6475B017AD990B7256">
 
-<!-- ⭐ 1. PRECONNECT & DNS-PREFETCH -->
+  <!-- ⭐ PRECONNECT FONTS (Solo le connessioni critiche immediate) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cs.iubenda.com">
-  <link rel="dns-prefetch" href="https://cdn.iubenda.com">
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 
-  <!-- ⭐ PRELOAD ASSET LCP -->
-  <link rel="preload" as="image" href="/img/hero-bg.webp" fetchpriority="high">
-
-  <!-- ⭐ 2. CSS IN CIMA + FONT ASINCRONO -->
+  <!-- ⭐ CSS CRITICO OTTIMIZZATO -->
   <style>
-  /* ============================================================
-     CSS CRITICO HOME — ANONLAB (ZERO CODICE MORTO)
-  ============================================================ */
   :root {
     --bg-main: #000;
     --bg-elevated: #0d0d0d;
@@ -149,21 +143,28 @@
     .main-nav.open { display: flex; }
   }
 
-  /* HERO */
+  /* HERO (Ottimizzata: rimosso background-image per eliminare la contesa con il tag IMG) */
   .hero-big {
-    background-image: url('/img/hero-bg.webp') !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
+    background-color: var(--bg-card) !important;
     min-height: 420px !important;
     padding: 40px 20px !important;
     border-radius: 12px !important;
     border: 2px solid var(--border-subtle) !important;
     box-shadow: inset 0 0 40px rgba(0, 200, 255, 0.15), 0 0 22px rgba(0, 234, 255, 0.18) !important;
     text-align: center !important;
-    overflow: visible !important;
     position: relative !important;
+    overflow: visible !important;
     margin-bottom: 30px !important;
+  }
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    z-index: 0;
+    pointer-events: none;
   }
   .hero-big h1 {
     position: absolute !important; top: 20px !important; left: 20px !important; margin: 0 !important;
@@ -177,15 +178,16 @@
     margin-top: 300px !important; text-shadow: 0 0 10px rgba(0, 200, 255, 0.5) !important;
     background: rgba(0, 0, 0, 0.35) !important; padding: 6px 12px !important; border-radius: 6px !important;
     text-align: center !important; display: block !important;
+    position: relative !important; z-index: 2 !important;
   }
   .hero-favicon {
     position: absolute; left: 50%; top: 38%; transform: translateX(-85%);
     width: 32%; max-width: 260px; height: auto;
-    filter: drop-shadow(0 0 12px rgba(0, 234, 255, 0.18)); z-index: 6;
+    filter: drop-shadow(0 0 12px rgba(0, 234, 255, 0.18)); z-index: 2;
     mask-image: radial-gradient(circle, black 50%, transparent 100%);
     -webkit-mask-image: radial-gradient(circle, black 50%, transparent 100%);
   }
-  .hero-big .dropdown-news { margin-top: 40px !important; text-align: center !important; display: block !important; }
+  .hero-big .dropdown-news { margin-top: 40px !important; text-align: center !important; display: block !important; position: relative !important; z-index: 4 !important; }
   .hero-big .hero-button {
     font-weight: 700 !important; color: #fff !important;
     background: linear-gradient(90deg, #007bff, #00eaff) !important;
@@ -313,7 +315,7 @@
   .sidebar-box form button:hover { background: #00c4e6; box-shadow: 0 0 12px rgba(0, 234, 255, 0.35); }
   .sidebar-box a { color: inherit !important; }
 
-  /* COMPONENTI SIDEBAR (RADIO, CONTATORE, TOUCH) */
+  /* COMPONENTI SIDEBAR */
   .radio-logo { width: 100%; max-height: 120px; object-fit: contain; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 0 15px #00eaff; }
   .radio-select { width: 100%; background: rgba(0,0,0,0.6); color: #00eaff; border: 1px solid #00eaff; border-radius: 4px; padding: 6px; font-size: 14px; }
   .visit-box { background: rgba(0,0,0,0.6); border: 1px solid #00eaff; border-radius: 6px; box-shadow: 0 0 15px #00eaff; padding: 10px; margin-bottom: 15px; color: #00eaff; }
@@ -328,7 +330,7 @@
   .about-section a, #about a { color: #00eaff; font-weight: 600; text-shadow: 0 0 8px rgba(0,255,255,0.6); }
   .about-link { display: inline-block; margin-top: 10px; color: #00eaff !important; font-weight: 600 !important; text-shadow: 0 0 10px rgba(0,255,255,0.7) !important; }
 
-  /* PULSANTE BACK TO TOP */
+  /* BACK TO TOP */
   #backToTop {
     position: fixed; bottom: 80px; right: 25px; width: 45px; height: 45px; border-radius: 50%;
     background: #00eaff; color: #000; font-size: 22px; font-weight: bold; border: none; cursor: pointer;
@@ -342,7 +344,7 @@
   .footer-links a:hover { color: #00faff !important; text-shadow: 0 0 12px rgba(0,255,255,1) !important; }
   .footer-copy { margin-top: 10px; color: #baf7ff !important; font-size: 0.9rem; text-shadow: 0 0 6px rgba(0,255,255,0.35) !important; }
 
-  /* ANON SLIDER */
+  /* SLIDER */
   .anon-slider-wrapper { margin: 40px 0 25px 0; position: relative; }
   .anon-slider { display: flex; gap: 20px; overflow-x: hidden; scroll-behavior: smooth; padding-bottom: 10px; }
   .anon-slide { flex: 0 0 380px; border-radius: 12px; overflow: hidden; border: 2px solid #ff7b00; box-shadow: 0 0 14px #ff7b00; cursor: pointer; }
@@ -375,6 +377,7 @@
     .google-wrapper button { padding: 10px 14px !important; }
   }
   </style>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"></noscript>
 
@@ -394,17 +397,15 @@
   <meta name="twitter:title" content="AnonLab — Cybersecurity, SOC e Threat Intelligence">
   <meta name="twitter:description" content="Analisi tecniche, threat intelligence, vulnerabilità e strumenti per la sicurezza informatica.">
   <meta name="twitter:image" content="https://anonlab.it/img/eyes.webp">
-  <!-- Disabilita l'invio del Referrer per permettere il caricamento delle immagini da Blogger -->
   <meta name="referrer" content="no-referrer"> 
 
-  <!-- ⭐ FIX SYSTEM STATUS GRID -->
   <style>
     #system-status-grid {
-        display: block !important;
-        width: 100% !important;
-        min-height: 250px !important;
-        padding: 20px !important;
-        overflow: visible !important;
+      display: block !important;
+      width: 100% !important;
+      min-height: 250px !important;
+      padding: 20px !important;
+      overflow: visible !important;
     }
   </style>
 
@@ -442,21 +443,21 @@
   }
   </script>
 
-  <!-- ⭐ ADSENSE (ATTIVAZIONE SU INTERAZIONE O DOPO 5 SECONDI) -->
+  <!-- ⭐ ADSENSE (Differito all'interazione o a 8s) -->
   <meta name="google-adsense-account" content="ca-pub-1655066977213725">
   <script>
     function caricaAdSense() {
-        if (window.adsenseCaricato) return;
-        window.adsenseCaricato = true;
-        const script = document.createElement('script');
-        script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725";
-        script.async = true;
-        script.crossOrigin = "anonymous";
-        document.head.appendChild(script);
+      if (window.adsenseCaricato) return;
+      window.adsenseCaricato = true;
+      const script = document.createElement('script');
+      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      document.head.appendChild(script);
     }
     window.addEventListener('scroll', caricaAdSense, { once: true, passive: true });
     window.addEventListener('touchstart', caricaAdSense, { once: true, passive: true });
-    setTimeout(caricaAdSense, 9000); /* Portato a 5 secondi per non incrociare il test PageSpeed */
+    setTimeout(caricaAdSense, 8000);
   </script>
 
   <!-- ⭐ IUBENDA COOKIE BANNER -->
@@ -495,53 +496,51 @@
       s.src = "https://cdn.iubenda.com/cs/iubenda_cs.js";
       s.async = true;
       document.head.appendChild(s);
-    }, 800);
+    }, 1200);
   }, { once: true });
   </script>
 </head>
 
 <body class="dark-mode">
 
-<!-- WRAPPER GPU -->
 <div id="app" class="gpu-boost">
 
-  <!-- HEADER (caricato dal partial) -->
+  <!-- HEADER -->
   <div id="header"></div>
 
-  <!-- ⭐ TICKER (caricato dal partial, NON inline) -->
+  <!-- TICKER -->
   <div id="ticker"></div>
-
-  <!-- ⭐ TICKER JS (UNO SOLO, percorso corretto) -->
   <script src="/js/ticker.js" defer></script>
 
   <main class="page">
-    
     <section class="main-column">
       
-<!-- HERO PRINCIPALE -->
-<section class="hero-big">
-  <img
-    src="/img/hero-bg.webp"
-    alt="AnonLab Cybersecurity e Threat Intelligence Background"
-    fetchpriority="high"
-    decoding="sync"
-    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;z-index:0;pointer-events:none;"
-  >
+      <!-- HERO PRINCIPALE (Completamente ottimizzata per LCP) -->
+      <section class="hero-big">
+        <img
+          src="/img/hero-bg.webp"
+          alt="AnonLab Cybersecurity e Threat Intelligence Background"
+          class="hero-bg-img"
+          width="1200"
+          height="420"
+          fetchpriority="high"
+          decoding="async"
+        >
 
-  <h1 data-text="ANONLAB" style="font-size:1.8rem;">ANONLAB</h1>
+        <h1 data-text="ANONLAB" style="font-size:1.8rem;">ANONLAB</h1>
 
-  <img
-    src="/img/eyes.webp"
-    alt="AnonLab Eyes"
-    class="hero-favicon"
-    width="478"
-    height="93"
-    loading="eager"
-    decoding="sync"
-  >
+        <img
+          src="/img/eyes.webp"
+          alt="AnonLab Eyes"
+          class="hero-favicon"
+          width="478"
+          height="93"
+          loading="eager"
+          decoding="async"
+        >
 
-  <p class="hero-sub">Cybersecurity • Tecnologia • Cultura Digitale</p>
-</section>
+        <p class="hero-sub">Cybersecurity • Tecnologia • Cultura Digitale</p>
+      </section>
 
 <!-- ==========================================
      RIGA 1: DOCK NEWS (SINISTRA) + ADMIN (DESTRA)
