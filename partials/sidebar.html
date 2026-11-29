@@ -224,9 +224,10 @@
         Meteo Italia – 7 Giorni
     </h3>
     
+    <!-- Contenitore con altezza bloccata che taglia la sezione "Roma" in basso -->
     <div id="bmeteo-container" style="
         width: 100% !important;
-        min-height: 480px; 
+        height: 440px !important; 
         display: flex; 
         align-items: center; 
         justify-content: center; 
@@ -234,6 +235,8 @@
         font-size: 13px; 
         box-sizing: border-box; 
         overflow: hidden;
+        position: relative;
+        border-radius: 6px;
     ">
         Muovi o scorri per caricare il meteo...
     </div>
@@ -241,23 +244,27 @@
     <a href="https://www.3bmeteo.com/meteo/italia"
        target="_blank"
        rel="noopener noreferrer nofollow"
-       style="color:#00eaff; text-decoration:none; font-size:13px; display:inline-block; margin-top:8px;">
+       style="color:#00eaff; text-decoration:none; font-size:13px; display:inline-block; margin-top:10px;">
        Previsioni complete →
     </a>
 </div>
 
-<!-- Regolazione dell'altezza e della scala per mostrare tutta l'Italia (Sicilia inclusa) -->
+<!-- Regolazione geometrica per tagliare il box bianco "Roma" in basso -->
 <style>
   #bmeteo-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 470px !important; /* Dà spazio verticale all'intera mappa */
+    height: 435px !important; /* Accorcia l'altezza visibile */
     overflow: hidden !important;
+    position: relative;
   }
   
-  /* Se l'iframe interno è leggermente alto, lo ridimensioniamo uniformemente in scala proporzionale */
-  #bmeteo-container iframe {
-    height: 100% !important;
+  /* Se il widget è un iframe o una tabella, tiriamo su il contenuto per nascondere il footer bianco */
+  #bmeteo-container iframe,
+  #bmeteo-container div {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 505px !important; /* Compensa l'altezza per far sparire la barra inferiore */
     transform: scale(0.98);
     transform-origin: top center;
   }
