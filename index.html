@@ -81,17 +81,17 @@
   padding: 16px;
   box-sizing: border-box;
   display: grid;
-  /* Desktop: Main fluida + Sidebar a 400px */
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 25px;
+  /* Desktop: Main fluida + Sidebar che si adatta tra 360px e 400px */
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 400px);
+  gap: 20px;
 }
 
-/* Sotto 1050px collassa a colonna singola fluida a larghezza zero-minima */
-@media (max-width: 1050px) {
+/* Collasso sotto solo quando lo schermo è realmente inferiore a 960px */
+@media (max-width: 960px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding: 14px 10px; /* Ridotto leggermente per far respirare i box su mobile */
+    padding: 14px 10px;
   }
 }
 
