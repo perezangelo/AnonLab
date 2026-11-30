@@ -1214,13 +1214,30 @@ details input {
 }
 
 /* ============================================================
-   FIX LAYOUT MOBILE ANONLAB — (ZERO IMPATTO SU HERO E DESKTOP)
+   FIX LAYOUT ANONLAB — (DESKTOP + RESPONSIVE 960px)
 ============================================================ */
 html, body {
     max-width: 100% !important;
     overflow-x: hidden !important;
 }
 
+/* ⭐ 1. ALTEZZA METEO GLOBALE (Attiva sia su Desktop che su Mobile: la Sicilia si vede tutta!) */
+#bmeteo-container {
+    min-height: 490px !important;
+    height: 490px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+#bmeteo-container iframe {
+    min-height: 490px !important;
+    height: 490px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ⭐ 2. COLLASSO FLUIDO SOTTO I 960px (Smartphone e Tablet verticali) */
 @media screen and (max-width: 960px) {
     .page, .main-column, .sidebar {
         width: 100% !important;
@@ -1229,14 +1246,10 @@ html, body {
         box-sizing: border-box !important;
     }
 
+    /* Tutti gli iframe e i box si adattano alla larghezza dello schermo */
     .sidebar iframe,
     .sidebar embed,
     .sidebar object,
-    #bmeteo-container,
-    #bmeteo-container iframe {
-    height: 445px !important;
-    min-height: 445px !important;
-}
     .sidebar-box,
     .anonbot-box {
         max-width: 100% !important;
