@@ -1216,12 +1216,47 @@ details input {
 /* ============================================================
    FIX LAYOUT MOBILE ANONLAB — (ZERO IMPATTO SU HERO E DESKTOP)
 ============================================================ */
+html, body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+@media screen and (max-width: 1050px) {
+    .page, .main-column, .sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .sidebar iframe,
+    .sidebar embed,
+    .sidebar object,
+    #bmeteo-container,
+    #bmeteo-container iframe,
+    .sidebar-box,
+    .anonbot-box {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .sidebar-box img,
+    .anonbot-box img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
+
 @media screen and (max-width: 768px) {
 
-    /* 1. FIX OVERFLOW NAVBAR: impedisce al menu di sforare lo schermo */
+    .sidebar-box {
+        padding: 14px 10px !important;
+    }
+
+    /* 1. FIX OVERFLOW NAVBAR (Usa 100% e non 100vw) */
     .main-nav {
         box-sizing: border-box !important;
-        max-width: 100vw !important;
+        max-width: 100% !important;
     }
 
     /* 2. Permette ai link di Feed dal Mondo e On Air di incolonnarsi */
@@ -1238,21 +1273,13 @@ details input {
         justify-content: flex-start !important;
     }
 
-    /* 3. Permette alla Dock News e ai box inline di adattarsi alla larghezza del telefono */
-    div[style*="min-width: 300px"],
-    div[style*="min-width: 280px"],
-    div[style*="min-width: 150px"] {
-        min-width: 100% !important;
-        align-items: center !important;
-    }
-
-    /* 4. Protezione contro scorrimenti anomali senza toccare la Hero */
+    /* 3. Protezione contro scorrimenti anomali (100% evita lo scorrimento laterale) */
     .main-column, .page {
-        max-width: 100vw !important;
+        max-width: 100% !important;
         overflow-x: hidden !important;
     }
 
-    .soc-card, .cyber-card, .tech-card {
+    .soc-card, .cyber-card, .tech-card, .tools-box {
         box-sizing: border-box !important;
         max-width: 100% !important;
     }
