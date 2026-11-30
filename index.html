@@ -75,19 +75,24 @@
   #hacker-activity { min-height: 240px; }
   #cve-today { min-height: 120px; }
 
-  .page {
-max-width: 1350px;
-margin: 0 auto;
-padding: 16px;
-display: grid;
-/* Colonna principale fluida + Sidebar a 400px */
-grid-template-columns: minmax(0, 1fr) 400px;
-gap: 25px;
-}
-@media (max-width: 1050px) {
 .page {
-grid-template-columns: 1fr;
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  display: grid;
+  /* Desktop: Main fluida + Sidebar a 400px */
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 25px;
 }
+
+/* Sotto 1050px collassa a colonna singola fluida a larghezza zero-minima */
+@media (max-width: 1050px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 14px 10px; /* Ridotto leggermente per far respirare i box su mobile */
+  }
 }
 
   /* HEADER & NAV */
