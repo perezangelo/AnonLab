@@ -219,56 +219,20 @@
 </div>
 
 <!-- BLOCCO METEO PROTETTO DA DATA-NOSNIPPET -->
-<div class="sidebar-box" aria-label="Meteo Italia – 7 Giorni" style="margin-top:20px; box-sizing:border-box; overflow:hidden;">
+<div class="sidebar-box" aria-label="Meteo Italia – 7 Giorni" style="margin-top:20px;">
     <h3 style="color:#00eaff; text-shadow:0 0 6px #00eaff; margin-bottom:10px;">
         Meteo Italia – 7 Giorni
     </h3>
-    
-    <!-- Contenitore con altezza bloccata che taglia la sezione "Roma" in basso -->
-    <div id="bmeteo-container" style="
-        width: 100% !important;
-        height: 440px !important; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        color: #88c9d6; 
-        font-size: 13px; 
-        box-sizing: border-box; 
-        overflow: hidden;
-        position: relative;
-        border-radius: 6px;
-    ">
-        Muovi o scorri per caricare il meteo...
-    </div>
-
+    <div id="bmeteo-container" style="min-height:415px; display:flex; align-items:center; justify-content:center; color:#88c9d6; font-size:13px;">
+    Muovi o scorri per caricare il meteo...
+</div>
     <a href="https://www.3bmeteo.com/meteo/italia"
        target="_blank"
        rel="noopener noreferrer nofollow"
-       style="color:#00eaff; text-decoration:none; font-size:13px; display:inline-block; margin-top:10px;">
+       style="color:#00eaff; text-decoration:none; font-size:13px;">
        Previsioni complete →
     </a>
 </div>
-
-<!-- Regolazione geometrica per tagliare il box bianco "Roma" in basso -->
-<style>
-  #bmeteo-container {
-    height: 435px !important; /* Accorcia l'altezza visibile */
-    overflow: hidden !important;
-    position: relative;
-  }
-  
-  /* Se il widget è un iframe o una tabella, tiriamo su il contenuto per nascondere il footer bianco */
-  #bmeteo-container iframe,
-  #bmeteo-container div {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 505px !important; /* Compensa l'altezza per far sparire la barra inferiore */
-    transform: scale(0.98);
-    transform-origin: top center;
-  }
-</style>
 
 <div class="sidebar-box anonbot-box" id="anonlab-anonbot"
      aria-label="AnonBot, l'assistente AI di AnonLab"
@@ -294,7 +258,7 @@
   </a>
 
   <!-- invito -->
-  <p style="margin:11px 0 0;font-size:12.0px;line-height:1.5;color:#b5d9ff;">
+  <p style="margin:12px 0 0;font-size:12.5px;line-height:1.55;color:#b5d9ff;">
     AnonBot è l'assistente AI di AnonLab: risponde su cybersecurity, OSINT,
     threat intelligence e molto altro.
     <span style="color:#00ff88;font-weight:700;">L'accesso è riservato agli utenti registrati.</span>
@@ -1094,7 +1058,7 @@
 </div>
 
 <!-- CALENDARIO GOOGLE -->
-<div class="sidebar-box" aria-label="Calendario eventi" style="overflow: hidden; box-sizing: border-box;">
+<div class="sidebar-box" aria-label="Calendario eventi">
   <h3>Calendario</h3>
   <div style="text-align:center; margin-bottom:10px;">
     <img src="/img/calendar.png" 
@@ -1103,14 +1067,12 @@
          loading="lazy" decoding="async"
          style="width:100%; height:auto; aspect-ratio: 315 / 180; border-radius:6px;">
   </div>
-  <div style="width: 100%; overflow: hidden; border-radius: 6px;">
-    <iframe src="https://calendar.google.com/calendar/embed?src=c_classroom6b3d5b0b%40group.calendar.google.com&ctz=Europe%2FRome"
-          style="border:0; width:100%; height:300px; display: block;"
-          scrolling="no" loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen="" data-iub-no-consent="true"
-          title="Calendario eventi"></iframe>
-  </div>
+  <iframe src="https://calendar.google.com/calendar/embed?src=c_classroom6b3d5b0b%40group.calendar.google.com&ctz=Europe%2FRome"
+        style="border:0; width:100%; height:300px; border-radius:6px;"
+        scrolling="no" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen="" data-iub-no-consent="true"
+        title="Calendario eventi"></iframe>
 </div>
      
 <div class="sidebar-box" style="text-align:center; margin-top:20px;">
