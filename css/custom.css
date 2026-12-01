@@ -1222,23 +1222,22 @@ html, body {
 }
 
 /* ⭐ ALTEZZA METEO CALIBRATA */
-/* ⭐ METEO 3BMETEO: 7 GIORNI SU UNA RIGA + ELIMINAZIONE BLOCCO BIANCO ROMA */
 #bmeteo-container {
-    min-height: 310px !important;
-    height: 310px !important;          /* Taglia esattamente via il blocco bianco con Roma sotto la cartina */
+    display: block !important;          /* ⭐ Rimuove il flex che tagliava la testata in cima */
     width: 100% !important;
     max-width: 100% !important;
-    overflow: hidden !important;        /* Nasconde tutto ciò che sborda */
+    height: 350px !important;          /* ⭐ Taglia esattamente sotto la cartina, eliminando il blocco bianco di Roma */
+    min-height: 350px !important;
+    overflow: hidden !important;        /* Nasconde Roma */
     position: relative !important;
 }
 
 #bmeteo-container iframe {
-    width: 360px !important;           /* Larghezza virtuale: obbliga 3BMeteo a disporre i 7 giorni su un'unica riga */
-    height: 420px !important;
-    min-height: auto !important;
-    transform: scale(0.79) !important;  /* Riduce in scala per entrare nei 284px utili del box */
-    transform-origin: top left !important;
+    display: block !important;
+    width: 100% !important;            /* Occupa il 100% del box: zero bande nere a destra */
+    height: 500px !important;
     border: none !important;
+    transform: none !important;        /* Niente rimpicciolimenti: caratteri e cartina nitidi al 100% */
 }
 
     /* Tutti gli iframe e i box si adattano alla larghezza dello schermo */
