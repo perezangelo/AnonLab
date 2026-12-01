@@ -1221,20 +1221,28 @@ html, body {
     overflow-x: hidden !important;
 }
 
-/* ⭐ ALTEZZA METEO CALIBRATA */
+/* ⭐ METEO: 7 giorni su 1 riga + taglio perfetto della fascia Roma */
 #bmeteo-container {
-    min-height: 435px !important;
-    height: 435px !important;
+    position: relative !important;
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
+    height: 330px !important;          /* Regola qui: se vedi ancora un filo bianco scendi a 320px */
+    min-height: 0 !important;
     overflow: hidden !important;
 }
 
 #bmeteo-container iframe {
-    min-height: 435px !important;
-    height: 435px !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: calc(100% / 0.72) !important;  /* Allarga internamente a ~390px */
+    max-width: none !important;            /* FONDAMENTALE: sblocca la larghezza */
+    height: 560px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    transform: scale(0.72) !important;     /* Rientra esattamente al 100% */
+    transform-origin: top left !important;
 }
 
     /* Tutti gli iframe e i box si adattano alla larghezza dello schermo */
@@ -1419,4 +1427,26 @@ html, body {
   .anon-slide img {
     height: 160px;
   }
+}
+
+/* ⭐ GOOGLE CALENDAR: griglia mensile completa da Lun a Dom */
+.gcal-frame {
+    position: relative !important;
+    width: 100% !important;
+    height: 270px !important;
+    overflow: hidden !important;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.gcal-frame iframe {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: calc(100% / 0.65) !important;  /* Allarga internamente a ~430px per far entrare la Domenica */
+    max-width: none !important;            /* FONDAMENTALE: impedisce il taglio della Domenica */
+    height: 400px !important;
+    border: 0 !important;
+    transform: scale(0.65) !important;
+    transform-origin: top left !important;
 }
