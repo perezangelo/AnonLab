@@ -76,20 +76,18 @@
   #cve-today { min-height: 120px; }
 
 .page {
-  max-width: 1350px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 16px;
   box-sizing: border-box;
   display: grid;
-  /* Desktop: Main fluida + Sidebar che si adatta tra 360px e 400px */
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 400px);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 25px;
 }
 
-/* Collasso sotto solo quando lo schermo è realmente inferiore a 960px */
-@media (max-width: 960px) {
+@media (max-width: 950px) {
   .page {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 20px;
     padding: 14px 10px;
   }
@@ -371,16 +369,6 @@
   .anon-modal-caption { margin: 20px auto; text-align: center; color: #ffbb55; font-size: 1.2rem; }
   .anon-close { position: absolute; top: 20px; right: 35px; color: #ff7b00; font-size: 40px; cursor: pointer; text-shadow: 0 0 10px #ff7b00; }
   @media (max-width: 768px) { .anon-slide { flex: 0 0 260px; } .anon-slide img { height: 160px; } }
-
-  /* FIX RESPONSIVE MOBILE */
-  @media screen and (max-width: 960px) {
-    .page, .main-column, .sidebar {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-    }
-  }
 
   @media screen and (max-width: 768px) {
     .sidebar-box { padding: 14px 10px !important; }
