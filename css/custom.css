@@ -1219,6 +1219,7 @@ details input {
 html, body {
     max-width: 100% !important;
     overflow-x: hidden !important;
+    overflow-x: clip !important;
 }
 
 /* ⭐ METEO: 7 giorni su 1 riga + taglio perfetto della fascia Roma */
@@ -1227,7 +1228,7 @@ html, body {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: 350px !important;          /* Regola qui: se vedi ancora un filo bianco scendi a 320px */
+    height: 350px !important;
     min-height: 0 !important;
     overflow: hidden !important;
 }
@@ -1236,20 +1237,35 @@ html, body {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
-    width: calc(100% / 0.72) !important;  /* Allarga internamente a ~390px */
-    max-width: none !important;            /* FONDAMENTALE: sblocca la larghezza */
+    width: calc(100% / 0.72) !important;
+    max-width: none !important;
     height: 560px !important;
     min-height: 0 !important;
     border: 0 !important;
-    transform: scale(0.72) !important;     /* Rientra esattamente al 100% */
+    transform: scale(0.72) !important;
     transform-origin: top left !important;
 }
 
-    /* Tutti gli iframe e i box si adattano alla larghezza dello schermo */
+@media (max-width: 960px) {
+    .page {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 10px !important;
+        gap: 14px !important;
+    }
+
+    .main-column,
+    .sidebar,
+    .widget-large,
+    .sidebar-box,
+    .tools-box {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
     .sidebar iframe,
     .sidebar embed,
     .sidebar object,
-    .sidebar-box,
     .anonbot-box {
         max-width: 100% !important;
         box-sizing: border-box !important;
@@ -1263,21 +1279,112 @@ html, body {
 }
 
 @media screen and (max-width: 768px) {
-
-    .sidebar-box {
-        padding: 14px 10px !important;
+    html, body {
+        font-size: 14px !important;
     }
 
-    /* 1. FIX OVERFLOW NAVBAR (Usa 100% e non 100vw) */
+    .site-header {
+        padding: 10px 14px !important;
+        margin: 8px 10px !important;
+    }
+
+    .logo {
+        font-size: 1.05rem !important;
+        gap: 6px !important;
+    }
+
+    #session-timer {
+        font-size: 0.78rem !important;
+    }
+
+    .hero-big {
+        min-height: 260px !important;
+        padding: 20px 14px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .hero-big h1 {
+        font-size: 1.75rem !important;
+        top: 12px !important;
+        left: 12px !important;
+        padding: 5px 10px !important;
+    }
+
+    .hero-big .hero-sub {
+        margin-top: 155px !important;
+        font-size: 0.95rem !important;
+        padding: 5px 10px !important;
+    }
+
+    .hero-big .dropdown-news {
+        margin-top: 16px !important;
+    }
+
+    .page-title,
+    .main-column h1 {
+        font-size: 1.45rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    .main-column h2,
+    .box-title-row h2 {
+        font-size: 1.15rem !important;
+    }
+
+    .box-title-row {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .widget-large,
+    .tools-box,
+    .soc-card,
+    .cyber-card,
+    .tech-card,
+    .cyber-panel,
+    .tech-panel,
+    .news-panel,
+    .contact-box,
+    .privacy-box,
+    .cookie-box,
+    .terms-box {
+        padding: 14px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .sidebar-box {
+        padding: 12px 10px !important;
+    }
+
     .main-nav {
         box-sizing: border-box !important;
         max-width: 100% !important;
     }
 
-    /* 2. Permette ai link di Feed dal Mondo e On Air di incolonnarsi */
-    section.widget-large div[style*="display:flex; justify-content:space-between"] {
-        flex-direction: column !important;
+    /* Griglie compatte anti-sfondamento su tutte le pagine */
+    .soc-grid,
+    .cyber-grid,
+    .tech-grid,
+    .cyber-row,
+    .tech-grid-mini,
+    #tools,
+    #tech-radar {
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 12px !important;
+    }
+
+    pre, code, table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        word-break: break-word !important;
+    }
+
+    /* Permette ai link di Feed dal Mondo e On Air di incolonnarsi */
+    section.widget-large div[style*="display:flex; justify-content:space-between"],
+    section.widget-large div[style*="display:flex; align-items:center; justify-content:space-between"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
     }
 
     section.widget-large div[style*="text-align:right"] {
@@ -1287,6 +1394,7 @@ html, body {
     section.widget-large div[style*="justify-content:flex-end"] {
         justify-content: flex-start !important;
     }
+}
 
     /* 3. Protezione contro scorrimenti anomali (100% evita lo scorrimento laterale) */
     .main-column, .page {
