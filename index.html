@@ -2468,7 +2468,7 @@ async function loadSocTV() {
     function showNews() {
       if (document.hidden) return;
       const item = data[index];
-      const targetUrl = optimizeSocImage((item.image || "").trim());
+      let targetUrl = optimizeSocImage((item.image || "").trim());
 
       // 1. Dissolvenza in uscita
       img.style.opacity = "0.2";
