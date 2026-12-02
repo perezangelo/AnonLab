@@ -1,72 +1,72 @@
 [
   {
-    "id": "CVE-2026-137199",
-    "summary": "cross-spawn: Command injection on Windows when spawning batch files",
-    "severity": "CRITICAL",
-    "published": "2026-12-01T02:58:48Z",
-    "ghsa": "GHSA-ghv9-86vm-4v8m"
-  },
-  {
-    "id": "CVE-2026-137200",
-    "summary": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+    "id": "CVE-2026-140234",
+    "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
     "severity": "HIGH",
-    "published": "2026-12-01T02:56:43Z",
-    "ghsa": "GHSA-v775-f652-7rv6"
+    "published": "2026-12-02T01:45:20Z",
+    "ghsa": "GHSA-wpwg-r92p-fjjh"
   },
   {
-    "id": "CVE-2026-137181",
-    "summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+    "id": "CVE-2026-140235",
+    "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
     "severity": "HIGH",
-    "published": "2026-12-01T02:54:09Z",
-    "ghsa": "GHSA-637h-v79h-mvqf"
+    "published": "2026-12-02T01:38:49Z",
+    "ghsa": "GHSA-rgjp-p5j7-w36x"
   },
   {
-    "id": "CVE-2026-139995",
-    "summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+    "id": "CVE-2026-140236",
+    "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
     "severity": "HIGH",
-    "published": "2026-12-01T02:39:03Z",
-    "ghsa": "GHSA-2rq8-3rm6-2w8f"
+    "published": "2026-12-02T01:38:09Z",
+    "ghsa": "GHSA-qv2w-fc3h-pm27"
   },
   {
-    "id": "CVE-2026-139996",
-    "summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+    "id": "CVE-2026-140237",
+    "summary": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+    "severity": "MODERATE",
+    "published": "2026-12-02T01:33:14Z",
+    "ghsa": "GHSA-p96f-8xj2-g85p"
+  },
+  {
+    "id": "CVE-2026-140238",
+    "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
     "severity": "HIGH",
-    "published": "2026-12-01T02:36:18Z",
-    "ghsa": "GHSA-qhgm-jj2j-75wj"
+    "published": "2026-12-02T01:26:18Z",
+    "ghsa": "GHSA-mpg7-vg3p-wc3m"
   },
   {
-    "id": "CVE-2026-139994",
-    "summary": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
-    "severity": "MODERATE",
-    "published": "2026-12-01T02:31:25Z",
-    "ghsa": "GHSA-mjj8-rxh9-q8f5"
+    "id": "CVE-2026-140239",
+    "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+    "severity": "HIGH",
+    "published": "2026-12-02T01:25:07Z",
+    "ghsa": "GHSA-ffhw-4r4q-5cwv"
   },
   {
-    "id": "GHSA-4whp-jx7j-xvrm",
-    "summary": "Hugo highlight wrapperClass option allows stored cross-site scripting",
-    "severity": "MODERATE",
-    "published": "2026-12-01T02:24:46Z",
-    "ghsa": "GHSA-4whp-jx7j-xvrm"
+    "id": "CVE-2026-140240",
+    "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+    "severity": "HIGH",
+    "published": "2026-12-02T01:23:10Z",
+    "ghsa": "GHSA-7c32-79xj-j3jp"
   },
   {
-    "id": "GHSA-r48v-r4vw-h9v8",
-    "summary": "Hugo: Build-host file disclosure through path traversal in vendored module metadata",
-    "severity": "MODERATE",
-    "published": "2026-12-01T02:23:54Z",
-    "ghsa": "GHSA-r48v-r4vw-h9v8"
+    "id": "CVE-2026-140241",
+    "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+    "severity": "HIGH",
+    "published": "2026-12-02T01:15:55Z",
+    "ghsa": "GHSA-72fp-85cc-g945"
   },
   {
-    "id": "GHSA-cx3c-rmcx-ff35",
-    "summary": "OpenTelemetry Collector: exporterhelper metadata partition-key collisions allow cross-tenant telemetry mixture",
-    "severity": "MODERATE",
-    "published": "2026-12-01T01:59:32Z",
-    "ghsa": "GHSA-cx3c-rmcx-ff35"
+    "id": "CVE-2026-140242",
+    "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+    "severity": "HIGH",
+    "published": "2026-12-02T01:14:32Z",
+    "ghsa": "GHSA-ph3c-p786-j4rp"
   },
   {
-    "id": "CVE-2026-137196",
-    "summary": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
-    "severity": "MODERATE",
-    "published": "2026-12-01T01:39:39Z",
-    "ghsa": "GHSA-qxr8-q827-836c"
+    "id": "CVE-2026-140244",
+    "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+    "severity": "HIGH",
+    "published": "2026-12-02T01:10:55Z",
+    "ghsa": "GHSA-mhqm-9wj8-w7r4"
   }
 ]
