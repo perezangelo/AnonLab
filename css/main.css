@@ -94,7 +94,13 @@ h3 {
 
 @media (max-width: 900px) {
   .page {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    gap: 14px;
+  }
+  .main-column,
+  .sidebar {
+    min-width: 0;
   }
 }
 
