@@ -1,0 +1,36 @@
+name: Aggiorna feed BleepingComputer
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scarica feed e og:image
+        run: python scripts/fetch_bleeping.py
+
+      - name: Commit JSON se aggiornato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bleepingcomputer.json
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica a data/bleepingcomputer.json"
+          else
+            git commit -m "Update BleepingComputer feed JSON"
+            git push
+          fi
