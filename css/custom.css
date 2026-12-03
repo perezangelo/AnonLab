@@ -1382,7 +1382,6 @@ html, body {
     section.widget-large div[style*="justify-content:flex-end"] {
         justify-content: flex-start !important;
     }
-}
 
     /* 3. Protezione contro scorrimenti anomali (100% evita lo scorrimento laterale) */
     .main-column, .page {
@@ -1414,17 +1413,22 @@ html, body {
   }
 }
 
-        /* WRAPPER */
+/* WRAPPER */
 .anon-slider-wrapper {
   margin: 40px 0 25px 0;
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 /* SLIDER ORIZZONTALE */
 .anon-slider {
   display: flex;
   gap: 20px;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   scroll-behavior: smooth;
   padding-bottom: 10px;
 }
