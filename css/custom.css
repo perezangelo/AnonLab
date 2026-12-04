@@ -568,15 +568,23 @@
     display: flex;
     align-items: center;
     gap: 10px;
+   flex-shrink: 0 !important;
 }
 
 @media (min-width: 821px) {
     .main-nav {
         display: flex;
-        gap: 18px;
+        gap: clamp(6px, 1.1vw, 16px);
         align-items: center;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        flex-wrap: nowrap !important;
+        justify-content: center;
+        flex-shrink: 1;
+    }
+
+    .main-nav a {
+        font-size: clamp(0.72rem, 0.88vw, 0.95rem);
+        white-space: nowrap;
+        padding: 6px 0;
     }
 }
 
