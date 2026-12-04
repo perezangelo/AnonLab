@@ -3327,12 +3327,19 @@ window.addEventListener("load", () => setTimeout(caricaClarity, 9000), { once: t
   };
   </script>
   <script>
+  function avviaIubenda() {
+    if (window.iubendaCaricato) return;
+    window.iubendaCaricato = true;
+    var s = document.createElement("script");
+    s.src = "https://cdn.iubenda.com/cs/iubenda_cs.js";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  // Si avvia se l'utente tocca lo schermo o scorre, oppure automaticamente dopo 3,5 secondi
+  window.addEventListener("scroll", avviaIubenda, { once: true, passive: true });
+  window.addEventListener("touchstart", avviaIubenda, { once: true, passive: true });
   window.addEventListener("load", function () {
-    setTimeout(function () {
-      var s = document.createElement("script");
-      s.src = "https://cdn.iubenda.com/cs/iubenda_cs.js";
-      s.async = true;
-      document.head.appendChild(s);
-    }, 1200);
+    setTimeout(avviaIubenda, 3500);
   }, { once: true });
   </script>
