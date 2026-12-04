@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AnonLab: Cybersecurity & Monitoraggio Attacchi Live</title>
 
-  <!-- ⭐ 1. RISORSA CRITICA LCP (Priorità massima al primissimo millisecondo) -->
+  <!-- Preload responsive perfetto per Lighthouse -->
   <link rel="preload" as="image" href="/img/hero-bg-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high">
-
+	
   <!-- ⭐ META SEO -->
   <meta name="description" content="AnonLab: osservatorio di cybersecurity e threat intelligence con monitoraggio attacchi in tempo reale, analisi CVE e assistente AI.">
   <meta name="keywords" content="cybersecurity, threat intelligence, SOC, OSINT, vulnerabilità, CVE, attacchi informatici, sicurezza informatica, cyber threat, analisi tecnica, AI security, digital forensics">
@@ -518,19 +518,18 @@
       
  <!-- HERO PRINCIPALE (Completamente ottimizzata per LCP) -->
       <section class="hero-big">
-        <picture>
-          <source media="(max-width: 768px)" srcset="/img/hero-bg-mobile.webp" width="480" height="260">
-          <img
-            src="/img/hero-bg.webp"
-            alt="AnonLab Cybersecurity e Threat Intelligence Background"
-            class="hero-bg-img"
-            width="1200"
-            height="420"
-            fetchpriority="high"
-            decoding="async"
-          >
-        </picture>
-
+        <img
+          src="/img/hero-bg.webp"
+          srcset="/img/hero-bg-mobile.webp 768w, /img/hero-bg.webp 1200w"
+          sizes="(max-width: 768px) 100vw, 1200px"
+          alt="AnonLab Cybersecurity e Threat Intelligence Background"
+          class="hero-bg-img"
+          width="1200"
+          height="420"
+          fetchpriority="high"
+          decoding="async"
+        >
+		  
         <h1 data-text="ANONLAB" style="font-size:1.8rem;">ANONLAB</h1>
 
         <img
