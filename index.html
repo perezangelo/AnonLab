@@ -6,7 +6,8 @@
   <title>AnonLab: Cybersecurity & Monitoraggio Attacchi Live</title>
 
   <!-- ⭐ 1. RISORSA CRITICA LCP (Priorità massima al primissimo millisecondo) -->
-  <link rel="preload" as="image" href="/img/hero-bg.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/hero-bg-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high">
 
   <!-- ⭐ META SEO -->
   <meta name="description" content="AnonLab: osservatorio di cybersecurity e threat intelligence con monitoraggio attacchi in tempo reale, analisi CVE e assistente AI.">
@@ -515,17 +516,20 @@
   <main class="page">
     <section class="main-column">
       
-      <!-- HERO PRINCIPALE (Completamente ottimizzata per LCP) -->
+ <!-- HERO PRINCIPALE (Completamente ottimizzata per LCP) -->
       <section class="hero-big">
-        <img
-          src="/img/hero-bg.webp"
-          alt="AnonLab Cybersecurity e Threat Intelligence Background"
-          class="hero-bg-img"
-          width="1200"
-          height="420"
-          fetchpriority="high"
-          decoding="async"
-        >
+        <picture>
+          <source media="(max-width: 768px)" srcset="/img/hero-bg-mobile.webp" width="480" height="260">
+          <img
+            src="/img/hero-bg.webp"
+            alt="AnonLab Cybersecurity e Threat Intelligence Background"
+            class="hero-bg-img"
+            width="1200"
+            height="420"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
 
         <h1 data-text="ANONLAB" style="font-size:1.8rem;">ANONLAB</h1>
 
