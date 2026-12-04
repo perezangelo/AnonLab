@@ -562,24 +562,98 @@
         <p class="hero-sub">Cybersecurity • Tecnologia • Cultura Digitale</p>
       </section>
 
-<!-- ==========================================
-     RIGA 1: DOCK NEWS (SINISTRA) + ADMIN (DESTRA)
-     ========================================== -->
-<div style="
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 25px;
-  margin-top: 25px;
-  margin-bottom: 35px;
-  width: 100%;
-  flex-wrap: wrap;
-">
+<!-- ============================================================
+     SEZIONE UNIFICATA: NEWS + ADMIN + AI-SOC + CERCA
+     (Su Desktop: 2 righe classiche | Su Mobile: AI-SOC e Admin AFFIANCATI)
+     ============================================================ -->
+<style>
+  .cyber-grid-container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 25px;
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 35px;
+  }
+  .grid-news {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 650px;
+  }
+  .grid-admin {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .grid-aisoc {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .grid-search {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    min-width: 280px;
+  }
 
-  <!-- DOCK NEWS FISSA: 2 SOPRA E 2 SOTTO -->
-  <div style="flex: 1; min-width: 300px; max-width: 650px;">
+  /* ========================================================
+     SOLO SU MOBILE (<= 768px): Affianca AI-SOC e ADMIN/HERO4
+     ======================================================== */
+  @media (max-width: 768px) {
+    .cyber-grid-container {
+      grid-template-columns: 1fr 1fr; /* Crea 2 colonne per affiancarli */
+      gap: 10px;
+    }
+    .grid-news {
+      grid-column: 1 / -1;            /* Le news rimangono in cima a tutta larghezza */
+      grid-row: 1;
+    }
+    .grid-aisoc {
+      grid-column: 1;                 /* AI-SOC a SINISTRA */
+      grid-row: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-aisoc img {
+      width: 100% !important;
+      max-width: 175px !important;
+      height: auto !important;
+    }
+    .grid-admin {
+      grid-column: 2;                 /* ADMIN + HERO4 a DESTRA, AFFIANCATI AD AI-SOC */
+      grid-row: 2;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .grid-admin img {
+      width: 100% !important;
+      max-width: 130px !important;
+      height: auto !important;
+    }
+    .grid-search {
+      grid-column: 1 / -1;            /* Ricerca Google in basso a tutta larghezza */
+      grid-row: 3;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .grid-search form {
+      max-width: 100% !important;
+    }
+  }
+</style>
 
-    <!-- TITOLO DI SEZIONE SOTTILE -->
+<div class="cyber-grid-container">
+
+  <!-- 1. DOCK NEWS -->
+  <div class="grid-news">
     <div style="
       display: flex;
       align-items: center;
@@ -594,16 +668,9 @@
     </div>
 
     <!-- GRIGLIA 2x2 -->
-    <div style="
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    ">
-      <!-- TheHackerNews -->
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
       <a href="https://thehackernews.com" target="_blank" rel="noopener noreferrer"
-         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px; transition:all 0.2s ease;"
-         onmouseenter="this.style.borderColor='#ff7b00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255,123,0,0.2)';"
-         onmouseleave="this.style.borderColor='rgba(255,123,0,0.3)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="color:#ffffff; font-size:0.95rem;">TheHackerNews</strong>
           <span style="color:#ff7b00; font-size:0.85rem;">↗</span>
@@ -611,11 +678,8 @@
         <span style="color:#8b8b95; font-size:0.75rem; margin-top:4px;">Exploits & Threats</span>
       </a>
 
-      <!-- BleepingComputer -->
       <a href="https://www.bleepingcomputer.com" target="_blank" rel="noopener noreferrer"
-         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px; transition:all 0.2s ease;"
-         onmouseenter="this.style.borderColor='#ff7b00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255,123,0,0.2)';"
-         onmouseleave="this.style.borderColor='rgba(255,123,0,0.3)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="color:#ffffff; font-size:0.95rem;">BleepingComputer</strong>
           <span style="color:#ff7b00; font-size:0.85rem;">↗</span>
@@ -623,11 +687,8 @@
         <span style="color:#8b8b95; font-size:0.75rem; margin-top:4px;">Ransomware & Alerts</span>
       </a>
 
-      <!-- DarkReading -->
       <a href="https://www.darkreading.com" target="_blank" rel="noopener noreferrer"
-         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px; transition:all 0.2s ease;"
-         onmouseenter="this.style.borderColor='#ff7b00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255,123,0,0.2)';"
-         onmouseleave="this.style.borderColor='rgba(255,123,0,0.3)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="color:#ffffff; font-size:0.95rem;">DarkReading</strong>
           <span style="color:#ff7b00; font-size:0.85rem;">↗</span>
@@ -635,11 +696,8 @@
         <span style="color:#8b8b95; font-size:0.75rem; margin-top:4px;">Threats & Defense</span>
       </a>
 
-      <!-- SecurityWeek -->
       <a href="https://www.securityweek.com" target="_blank" rel="noopener noreferrer"
-         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px; transition:all 0.2s ease;"
-         onmouseenter="this.style.borderColor='#ff7b00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255,123,0,0.2)';"
-         onmouseleave="this.style.borderColor='rgba(255,123,0,0.3)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+         style="display:flex; flex-direction:column; justify-content:space-between; background:rgba(255,123,0,0.05); border:1px solid rgba(255,123,0,0.3); border-radius:8px; padding:12px 14px; text-decoration:none; min-height:68px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="color:#ffffff; font-size:0.95rem;">SecurityWeek</strong>
           <span style="color:#ff7b00; font-size:0.85rem;">↗</span>
@@ -649,15 +707,8 @@
     </div>
   </div>
 
-<!-- DASH ADMIN IMAGE BUTTON + HERO4 -->
-  <div style="
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-      min-width: 150px;
-  ">
-      <!-- Immagine Hero4: WebP + Lazy loading -->
+  <!-- 2. DASH ADMIN IMAGE BUTTON + HERO4 -->
+  <div class="grid-admin">
       <img src="/img/Hero4.webp"
            alt="Hero4 Visual Cyber Graphic"
            width="150"
@@ -672,7 +723,6 @@
               display: block;
            ">
 
-      <!-- Accesso amministratore OIP: WebP + Lazy loading -->
       <a href="https://anonlab.it/login.html" style="display:inline-block;">
           <img src="/img/OIP.webp"
                alt="Admin Access"
@@ -686,29 +736,12 @@
                   filter: drop-shadow(0 0 12px #ff0000);
                   transition: 0.2s;
                   display: block;
-               "
-               onmouseover="this.style.filter='drop-shadow(0 0 18px #ff3333)';"
-               onmouseout="this.style.filter='drop-shadow(0 0 12px #ff0000)';">
+               ">
       </a>
   </div>
 
-</div>
-
-<!-- ==========================================
-     RIGA 2: AI-SOC (SINISTRA) + SEARCH/NEWSLETTER (DESTRA)
-     ========================================== -->
-<div style="
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  margin-bottom: 40px;
-  width: 100%;
-  flex-wrap: wrap;
-">
-
-  <!-- IMMAGINE AI-SOC: WebP + Lazy loading -->
-  <div>
+  <!-- 3. IMMAGINE AI-SOC -->
+  <div class="grid-aisoc">
     <img src="/img/ai-soc.webp"
          alt="AI SOC"
          width="295"
@@ -725,139 +758,29 @@
          ">
   </div>
 
-  <!-- GOOGLE SEARCH + NEWSLETTER -->
-  <div style="
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 16px;
-      flex: 1;
-      min-width: 280px;
-  ">
-
+  <!-- 4. GOOGLE SEARCH + NEWSLETTER -->
+  <div class="grid-search">
       <!-- GOOGLE SEARCH -->
-      <div style="
-          display: flex;
-          justify-content: flex-end;
-          align-items: center;
-          gap: 15px;
-          width: 100%;
-      ">
-          <img src="/img/gears.webp"
-               alt=""
-               aria-hidden="true"
-               class="box-title-icon"
-               width="32"
-               height="32"
-               loading="lazy"
-               decoding="async"
-               style="filter:drop-shadow(0 0 10px #00eaff);">
-
-          <form action="https://www.google.com/search" method="GET"
-                role="search"
-                aria-label="Cerca su Google"
-                style="
-                  display: flex;
-                  gap: 8px;
-                  width: 100%;
-                  max-width: 320px;
-                  justify-content: flex-end;
-                ">
-              <input type="text" name="q"
-                     placeholder="Cerca su Google..."
-                     aria-label="Cerca su Google"
-                     autocomplete="off"
-                     style="
-                       width: 100%;
-                       padding: 10px 12px;
-                       font-size: 0.95rem;
-                       border-radius: 8px;
-                       border: 1px solid #00eaff;
-                       background: #000814;
-                       color: #e0faff;
-                       box-shadow: 0 0 10px #00eaff55;
-                     ">
-
-              <button type="submit"
-                      aria-label="Avvia ricerca Google"
-                      style="
-                        padding: 10px 14px;
-                        background: #00eaff;
-                        color: #000;
-                        font-weight: bold;
-                        border: none;
-                        border-radius: 8px;
-                        cursor: pointer;
-                        box-shadow: 0 0 10px #00eaffaa;
-                        white-space: nowrap;
-                      ">
-                Cerca
-              </button>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
+          <img src="/img/gears.webp" alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
+          <form action="https://www.google.com/search" method="GET" role="search" aria-label="Cerca su Google"
+                style="display: flex; gap: 8px; width: 100%; max-width: 320px; justify-content: flex-end;">
+              <input type="text" name="q" placeholder="Cerca su Google..." autocomplete="off"
+                     style="width: 100%; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+              <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
           </form>
       </div>
 
       <!-- NEWSLETTER -->
-      <div style="
-          display: flex;
-          justify-content: flex-end;
-          align-items: center;
-          gap: 15px;
-          width: 100%;
-      ">
-          <img src="/img/newsletter.webp"
-               alt=""
-               aria-hidden="true"
-               class="box-title-icon"
-               width="32"
-               height="32"
-               loading="lazy"
-               decoding="async"
-               style="filter:drop-shadow(0 0 10px #00eaff);">
-
-          <form onsubmit="return sendNewsletter(event)"
-                aria-label="Iscrizione alla newsletter"
-                style="
-                  display: flex;
-                  gap: 8px;
-                  width: 100%;
-                  max-width: 320px;
-                  justify-content: flex-end;
-                ">
-              <input type="email" id="newsletterEmail"
-                     name="email"
-                     placeholder="La tua email..."
-                     aria-label="Indirizzo email per la newsletter"
-                     autocomplete="email"
-                     required
-                     style="
-                       width: 100%;
-                       padding: 10px 12px;
-                       font-size: 0.95rem;
-                       border-radius: 8px;
-                       border: 1px solid #00eaff;
-                       background: #000814;
-                       color: #e0faff;
-                       box-shadow: 0 0 10px #00eaff55;
-                     ">
-
-              <button type="submit"
-                      aria-label="Iscriviti alla newsletter"
-                      style="
-                        padding: 10px 14px;
-                        background: #00eaff;
-                        color: #000;
-                        font-weight: bold;
-                        border: none;
-                        border-radius: 6px;
-                        cursor: pointer;
-                        box-shadow: 0 0 10px #00eaffaa;
-                        white-space: nowrap;
-                      ">
-                Iscriviti gratis
-              </button>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
+          <img src="/img/newsletter.webp" alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
+          <form onsubmit="return sendNewsletter(event)" aria-label="Iscrizione alla newsletter"
+                style="display: flex; gap: 8px; width: 100%; max-width: 320px; justify-content: flex-end;">
+              <input type="email" id="newsletterEmail" name="email" placeholder="La tua email..." autocomplete="email" required
+                     style="width: 100%; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+              <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap;">Iscriviti gratis</button>
           </form>
       </div>
-
   </div>
 
 </div>
