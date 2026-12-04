@@ -632,13 +632,13 @@
     </div>
   </div>
 
-  <!-- DASH ADMIN IMAGE BUTTON + HERO4 -->
+<!-- DASH ADMIN IMAGE BUTTON + HERO4 (AFFIANCATI IN ORIZZONTALE) -->
   <div style="
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-      min-width: 150px;
+      flex-direction: row;            /* Le affianca in orizzontale su tutti i dispositivi */
+      justify-content: center;         /* Centrate nello spazio a disposizione */
+      align-items: center;
+      gap: 12px;                      /* Spazio tra le due immagini */
   ">
       <!-- Immagine Hero4: WebP + Lazy loading -->
       <img src="/img/Hero4.webp"
@@ -649,6 +649,7 @@
            decoding="async"
            style="
               width: 150px;
+              max-width: 45vw;         /* Si adatta se lo schermo è molto stretto */
               height: auto;
               border-radius: 8px;
               filter: drop-shadow(0 0 10px #00eaff44);
@@ -665,6 +666,7 @@
                decoding="async"
                style="
                   width: 150px;
+                  max-width: 45vw;     /* Si adatta se lo schermo è molto stretto */
                   height: auto;
                   filter: drop-shadow(0 0 12px #ff0000);
                   transition: 0.2s;
@@ -674,9 +676,8 @@
                onmouseout="this.style.filter='drop-shadow(0 0 12px #ff0000)';">
       </a>
   </div>
-
+	
 </div>
-
 
 <!-- ==========================================
      RIGA 2: AI-SOC (SINISTRA) + SEARCH/NEWSLETTER (DESTRA)
