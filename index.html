@@ -412,6 +412,13 @@
     .main-nav { box-sizing: border-box !important; max-width: 100% !important; }
     .main-column, .page { max-width: 100% !important; overflow-x: hidden !important; }
   }
+
+	  /* Prevenzione salto grafico griglie su mobile */
+    #tools, #tech-radar, #system-status-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
 	  
   @media (max-width: 480px) {
     .google-wrapper { max-width: 260px !important; }
@@ -447,14 +454,18 @@
   <meta name="referrer" content="no-referrer"> 
 
   <style>
+  #system-status-grid {
+    width: 100% !important;
+    min-height: 250px !important;
+    padding: 20px !important;
+    overflow: visible !important;
+  }
+  @media (max-width: 768px) {
     #system-status-grid {
-      display: block !important;
-      width: 100% !important;
-      min-height: 250px !important;
-      padding: 20px !important;
-      overflow: visible !important;
+      padding: 10px !important;
     }
-  </style>
+  }
+</style>
 
   <!-- ⭐ JSON-LD DATI STRUTTURATI -->
   <script type="application/ld+json">
