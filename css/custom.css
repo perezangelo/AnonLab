@@ -1300,6 +1300,21 @@ html, body {
         height: 580px !important; 
     }
 
+   /* ⭐ ANONBOT COMPATTO ORIZZONTALE SU MOBILE */
+    .anonbot-chat-container div[style*="text-align:center"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        text-align: left !important;
+        gap: 12px !important;
+    }
+    .anonbot-chat-container img[src*="anonbot.webp"] {
+        width: 80px !important;
+        max-width: 80px !important;
+        height: auto !important;
+        margin-bottom: 0 !important;
+    }
+   
     .site-header {
         padding: 10px 14px !important;
         margin: 8px 10px !important;
@@ -1378,18 +1393,38 @@ html, body {
         max-width: 100% !important;
     }
 
-    /* Griglie compatte anti-sfondamento su tutte le pagine */
+    /* Griglie a 1 colonna per contenuti larghi */
     .soc-grid,
     .cyber-grid,
     .tech-grid,
     .cyber-row,
-    .tech-grid-mini,
-    #tools,
-    #tech-radar {
+    .tech-grid-mini {
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 12px !important;
     }
 
+    /* ⭐ GRIGLIE COMPATTE A 2 COLONNE SU MOBILE (Salvaspazio -50% altezza) */
+    #tools,
+    #tech-radar,
+    #system-status-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important; /* 2 schede affiancate */
+        gap: 10px !important;
+    }
+
+    /* Ottimizzazione padding interno per non far sbordare le schede */
+    #tools > div,
+    #tech-radar > div,
+    #system-status-grid > div {
+        padding: 10px !important;
+    }
+
+    #tools img, 
+    #tech-radar img {
+        width: 32px !important;
+        height: 32px !important;
+    }
+   
     pre, code, table {
         max-width: 100% !important;
         overflow-x: auto !important;
