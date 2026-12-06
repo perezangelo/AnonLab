@@ -577,8 +577,8 @@
   </div>
 </div>
 
-      <!-- ANONYMOUS LIVE OPERATIONS FEED -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- ANONYMOUS LIVE OPERATIONS FEED (COLLEGATO A OSINT & HACKREAD WIRE) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -586,12 +586,19 @@
           border-radius:8px;
           box-shadow:0 0 12px #00eaffaa;
       ">
-        <h3 style="color:#00eaff;">Anonymous — Live Operations Feed</h3>
-        <p style="color:#ccc; margin-bottom:15px;">
-          Attività operative, comunicati e movimenti del collettivo Anonymous monitorati in tempo reale.
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#00eaff; margin:0;">Anonymous &amp; Hacktivism — Live Operations Feed</h3>
+          <span style="font-family:monospace; font-size:11px; color:#00eaff; border:1px solid #00eaff55; background:rgba(0,234,255,0.08); padding:2px 7px; border-radius:4px;">
+            ● OSINT OPERATIONS WIRE
+          </span>
+        </div>
+
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:16px; line-height:1.5;">
+          Monitoraggio in tempo reale di operazioni informatiche rivendicate, campagne DDoS geopolitiche, comunicati e attività hacktiviste globali.
         </p>
-        <div id="anon-live-feed" style="color:#fff; line-height:1.7;">
-          Caricamento feed...
+
+        <div id="anon-live-feed" style="color:#fff; line-height:1.6; font-family:monospace; font-size:13px;">
+          <div style="color:#888;">Sincronizzazione dispacci OSINT in corso...</div>
         </div>
 
         <script>
@@ -599,32 +606,51 @@
             const box = document.getElementById("anon-live-feed");
             if (!box) return setTimeout(startAnonLiveFeed, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadAnonOps() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/anon_live_ops.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/anon_live_ops.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
 
-                    box.innerHTML = "";
-                    data.forEach(item => {
-                        const [operazione, ora, fonte, link] = item;
-                        box.innerHTML += `
-                            <div style="margin-bottom:12px;">
-                                <strong style="color:#00eaff;">${operazione}</strong><br>
-                                <span style="color:#7fdfff;">${ora}</span><br>
-                                <span style="color:#ccc;">Fonte: ${fonte}</span><br>
-                                <a href="${link}" target="_blank" style="color:#00eaff;">Dettagli →</a>
+                    if (!Array.isArray(data) || !data.length) {
+                        box.innerHTML = "<div style='color:#888;'>Nessuna nuova operazione segnalata nelle ultime ore.</div>";
+                        return;
+                    }
+
+                    box.innerHTML = data.map(item => {
+                        const operazione = esc(item[0]);
+                        const ora = esc(item[1]);
+                        const fonte = esc(item[2] || "OSINT Feed");
+                        const link = esc(item[3] || "#");
+
+                        return `
+                            <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; padding:12px 14px; border-radius:4px; margin-bottom:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                                    <span style="color:#38bdf8; font-size:11px; font-weight:bold; text-transform:uppercase;">📡 ${fonte}</span>
+                                    <span style="color:#64748b; font-size:11px;">${ora}</span>
+                                </div>
+                                <div style="color:#f8fafc; font-weight:bold; font-size:13.5px; margin-bottom:6px; line-height:1.4;">
+                                    ${operazione}
+                                </div>
+                                <div>
+                                    <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-size:12px; font-weight:bold; text-decoration:underline;">
+                                        ANALISI &amp; DETTAGLI OPERAZIONE ↗
+                                    </a>
+                                </div>
                             </div>
                         `;
-                    });
+                    }).join("");
 
                 } catch (error) {
                     console.error("Errore Anonymous Live Feed:", error);
-                    box.innerHTML = "<span style='color:#888;'>Sincronizzazione feed in corso...</span>";
+                    box.innerHTML = "<div style='color:#f66;'>Sincronizzazione feed OSINT momentaneamente non disponibile.</div>";
                 }
             }
 
             loadAnonOps();
-            setInterval(loadAnonOps, 20000);
+            setInterval(loadAnonOps, 60000);
         }
         startAnonLiveFeed();
         </script>
