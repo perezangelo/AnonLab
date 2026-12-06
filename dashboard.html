@@ -1228,8 +1228,8 @@ startMalwareMonitor();
         </script>
       </div>
 
-      <!-- DARK WEB SIGNALS -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- DARK WEB SIGNALS (COLLEGATO A RANSOMWARE.LIVE LEAK SITES) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #7a00ffaa;
           padding:25px;
@@ -1237,60 +1237,92 @@ startMalwareMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #7a00ffaa;
       ">
-        <h3 style="color:#b366ff;">Dark Web Signals</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Segnalazioni rilevanti provenienti dal dark web.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#b366ff; margin:0;">Dark Web Signals &amp; Ransomware Leaks</h3>
+          <span style="font-family:monospace; font-size:11px; color:#b366ff; border:1px solid #7a00ff55; background:rgba(122,0,255,0.08); padding:2px 7px; border-radius:4px;">
+            ● TOR DLS MONITOR
+          </span>
+        </div>
 
-        <table style="width:100%; border-collapse:collapse; color:#fff;">
-          <thead>
-            <tr style="background:#111;">
-              <th style="padding:10px; border-bottom:1px solid #333;">Titolo</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Fonte</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Rischio</th>
-            </tr>
-          </thead>
-          <tbody id="darkweb-table"></tbody>
-        </table>
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; line-height:1.5;">
+          Monitoraggio continuo delle rivendicazioni e dei dump di dati esfiltrati pubblicati sui Data Leak Sites (DLS) e portali Tor dalle principali cyber-gang internazionali.
+        </p>
 
-        <script>
-        function startDarkWebSignals() {
-            const table = document.getElementById("darkweb-table");
-            if (!table) return setTimeout(startDarkWebSignals, 200);
-
-            async function loadDarkWeb() {
-                try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/darkweb_signals.php");
-                    const data = await res.json();
-                    table.innerHTML = "";
-
-                    data.forEach(row => {
-                        const [titolo, fonte, rischio, link] = row;
-                        const color =
-                            rischio === "ALTO" ? "#ff0044" :
-                            rischio === "MEDIO" ? "#ffaa00" :
-                            "#00ff99";
-
-                        table.innerHTML += `
-                            <tr>
-                                <td style="padding:10px;">
-                                    <a href="${link}" target="_blank" style="color:#b366ff;">${titolo}</a>
-                                </td>
-                                <td style="padding:10px;">${fonte}</td>
-                                <td style="padding:10px; color:${color}; font-weight:bold;">${rischio}</td>
-                            </tr>
-                        `;
-                    });
-                } catch (error) {
-                    console.error("Errore Dark Web Signals:", error);
-                    table.innerHTML = `<tr><td colspan="3" style="padding:10px; color:#888;">Sincronizzazione dati in corso...</td></tr>`;
-                }
-            }
-
-            loadDarkWeb();
-            setInterval(loadDarkWeb, 15000);
-        }
-        startDarkWebSignals();
-        </script>
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table style="width:100%; border-collapse:collapse; color:#fff; font-family:monospace; font-size:13px;">
+            <thead>
+              <tr style="background:#030712; border-bottom:2px solid #1e293b; color:#8ca3b8;">
+                <th style="padding:10px; text-align:left;">VITTIMA / TARGET (DATA)</th>
+                <th style="padding:10px; text-align:left;">SORGENTE / CYBER GANG</th>
+                <th style="padding:10px; text-align:right;">LIVELLO RISCHIO</th>
+              </tr>
+            </thead>
+            <tbody id="darkweb-table">
+              <tr>
+                <td colspan="3" style="padding:15px; text-align:center; color:#888;">
+                  Sincronizzazione segnalazioni dai nodi Tor del dark web...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+
+      <script>
+      function startDarkWebSignals() {
+          const table = document.getElementById("darkweb-table");
+          if (!table) return setTimeout(startDarkWebSignals, 200);
+
+          const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+          async function loadDarkWeb() {
+              try {
+                  const res = await fetch("https://angelonline.altervista.org/soc/darkweb_signals.php?t=" + Date.now());
+                  if (!res.ok) throw new Error("HTTP " + res.status);
+                  const data = await res.json();
+
+                  if (!Array.isArray(data) || !data.length) {
+                      table.innerHTML = "<tr><td colspan='3' style='padding:12px; text-align:center; color:#888;'>Nessuna nuova rivendicazione rilevata nelle ultime ore.</td></tr>";
+                      return;
+                  }
+
+                  table.innerHTML = data.map(row => {
+                      const titolo = esc(row[0]);
+                      const fonte = esc(row[1]);
+                      const rischio = esc(row[2] || "CRITICO");
+                      const link = esc(row[3] || "#");
+
+                      const color = rischio === "CRITICO" ? "#ff2828" : "#ffaa00";
+
+                      return `
+                          <tr style="border-bottom:1px solid #111e2e;">
+                              <td style="padding:10px;">
+                                  <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:#b366ff; font-weight:bold; text-decoration:underline;">
+                                      ${titolo} ↗
+                                  </a>
+                              </td>
+                              <td style="padding:10px;">
+                                  <span style="color:#00eaff; background:rgba(0,234,255,0.06); border:1px solid rgba(0,234,255,0.2); padding:2px 7px; border-radius:3px; font-size:11.5px;">
+                                      ${fonte}
+                                  </span>
+                              </td>
+                              <td style="padding:10px; text-align:right;">
+                                  <span style="color:${color}; font-weight:bold;">${rischio}</span>
+                              </td>
+                          </tr>
+                      `;
+                  }).join("");
+
+              } catch (error) {
+                  console.error("Errore Dark Web Signals:", error);
+                  table.innerHTML = "<tr><td colspan='3' style='padding:12px; text-align:center; color:#f66;'>Sincronizzazione Dark Web Signals momentaneamente non disponibile.</td></tr>";
+              }
+          }
+
+          loadDarkWeb();
+      }
+      startDarkWebSignals();
+      </script>
 
       <!-- REAL-TIME THREAT SURFACE MONITOR -->
 		  <div class="cyber-box" data-nosnippet style="
