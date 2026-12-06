@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Telemetria attacchi in tempo reale, indicatori IoC, exploit zero-day e analisi tattiche APT.">
   <meta name="twitter:image" content="https://anonlab.it/img/cyber-og.jpg">
 
-  <!-- DATI STRUTTURATI SCHEMA.ORG: CollectionPage + TechArticle + DefinedTermSet (Glossario GEO) + Breadcrumbs -->
+ <!-- DATI STRUTTURATI SCHEMA.ORG: CollectionPage + TechArticle + DefinedTermSet (20 Termini) + Breadcrumbs -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,8 +68,22 @@
           { "@type": "DefinedTerm", "name": "Zero-Day (0-Day)", "description": "Vulnerabilità software non nota al produttore o priva di patch ufficiale, sfruttata attivamente." },
           { "@type": "DefinedTerm", "name": "RaaS (Ransomware-as-a-Service)", "description": "Modello criminale in cui gli sviluppatori affittano malware e infrastruttura ad affiliati." },
           { "@type": "DefinedTerm", "name": "TTPs (Tactics, Techniques, & Procedures)", "description": "Modello comportamentale di gruppi APT descritto secondo le matrici MITRE ATT&CK." },
+          { "@type": "DefinedTerm", "name": "EDR / XDR", "description": "Soluzioni avanzate di sicurezza per il monitoraggio continuo degli endpoint e risposta agli incidenti." },
           { "@type": "DefinedTerm", "name": "C2 / Command & Control", "description": "Infrastruttura gestita da attaccanti per inviare comandi ed esfiltrare dati da sistemi infetti." },
+          { "@type": "DefinedTerm", "name": "MFA Bypass / Adversary-in-the-Middle", "description": "Tecniche di phishing capaci di intercettare credenziali e cookie di sessione MFA in tempo reale." },
+          { "@type": "DefinedTerm", "name": "Sigma Rules", "description": "Formato aperto e standardizzato per scrivere regole di detection di eventi e log di sistema." },
+          { "@type": "DefinedTerm", "name": "BEC (Business Email Compromise)", "description": "Truffa mirata che compromette account email aziendali per autorizzare bonifici fraudolenti." },
+          { "@type": "DefinedTerm", "name": "Threat Hunting", "description": "Pratica proattiva condotta da analisti SOC per individuare minacce che hanno eluso i controlli." },
+          { "@type": "DefinedTerm", "name": "APT (Advanced Persistent Threat)", "description": "Campagna d'attacco prolungata condotta da gruppi informatici sponsorizzati da stati." },
           { "@type": "DefinedTerm", "name": "Zero Trust Architecture", "description": "Approccio alla sicurezza basato sulla verifica continua e nessun trust perimetrale predefinito." },
+          { "@type": "DefinedTerm", "name": "SIEM (Security Information & Event Management)", "description": "Piattaforma centralizzata che raccoglie e analizza in tempo reale i log di sicurezza." },
+          { "@type": "DefinedTerm", "name": "Lateral Movement", "description": "Tecniche utilizzate dagli attaccanti per muoversi all'interno di una rete compromessa." },
+          { "@type": "DefinedTerm", "name": "Incident Response (IR)", "description": "Approccio strutturato per gestire e mitigare le conseguenze di una violazione di sicurezza." },
+          { "@type": "DefinedTerm", "name": "Living off the Land (LotL)", "description": "Tecnica che sfrutta strumenti di sistema legittimi (PowerShell, WMI) per eludere i controlli." },
+          { "@type": "DefinedTerm", "name": "IoC (Indicator of Compromise)", "description": "Artefatto digitale osservato su una rete che indica con certezza un attacco in corso." },
+          { "@type": "DefinedTerm", "name": "SOAR", "description": "Tecnologia che automatizza i playbook del SOC per rispondere alle minacce a velocità macchina." },
+          { "@type": "DefinedTerm", "name": "Credential Stuffing", "description": "Attacco automatizzato che impiega credenziali trafugate su molteplici altri servizi web." },
+          { "@type": "DefinedTerm", "name": "HoneyPot & Deception", "description": "Sistemi esca vulnerabili posizionati nella rete per attirare e tracciare gli attaccanti." },
           { "@type": "DefinedTerm", "name": "Cyber Kill Chain", "description": "Modello in 7 fasi (Lockheed Martin) che schematizza l'intrusione cibernetica dalla ricognizione all'obiettivo." }
         ]
       },
@@ -316,19 +330,58 @@
   </script>
 </div>
 
+<!-- CYBER KILL CHAIN DINAMICA -->
 <div class="cyber-box" style="background:#000814;border:1px solid #7a00ffaa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #7a00ffaa;">
-  <h3 style="color:#b366ff;">Cyber Kill Chain Breakdown</h3>
-  <p style="color:#ccc;margin-bottom:15px;">Le 7 fasi del modello Lockheed Martin per l’analisi degli attacchi.</p>
-  <ol style="color:#fff;line-height:1.8;">
-    <li><strong>Reconnaissance</strong> — raccolta informazioni</li>
-    <li><strong>Weaponization</strong> — preparazione payload</li>
-    <li><strong>Delivery</strong> — invio vettore d’attacco</li>
-    <li><strong>Exploitation</strong> — sfruttamento vulnerabilità</li>
-    <li><strong>Installation</strong> — installazione malware</li>
-    <li><strong>Command &amp; Control</strong> — comunicazione con server C2</li>
-    <li><strong>Actions on Objectives</strong> — esfiltrazione/distruzione</li>
-  </ol>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <h3 style="color:#b366ff; margin:0;">Cyber Kill Chain — Correlazione Live</h3>
+    <span style="font-size:11px; color:#b366ff; border:1px solid #7a00ff55; background:rgba(122,0,255,0.08); padding:2px 7px; border-radius:4px; font-family:monospace;">
+      7 FASI LOCKHEED MARTIN
+    </span>
+  </div>
+
+  <p style="color:#8ca3b8; font-size:12.5px; line-height:1.5; margin:8px 0 16px 0;">
+    Modello strutturato d'intrusione correlato con le tecniche TTPs e gli indicatori di compromissione intercettati nelle ultime 24 ore dai sensori di sicurezza.
+  </p>
+
+  <div id="killchain-list" style="display:flex; flex-direction:column; gap:10px;">
+    <p style="color:#888;">Caricamento correlazione Kill Chain...</p>
+  </div>
 </div>
+
+<script>
+(function loadKillChain() {
+  const container = document.getElementById("killchain-list");
+  if (!container) return;
+
+  const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+  fetch("https://angelonline.altervista.org/soc/killchain-feed.php?t=" + Date.now(), { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(steps => {
+      if (!Array.isArray(steps) || !steps.length) throw new Error("Dati non validi");
+
+      container.innerHTML = steps.map(s => `
+        <div style="background:#030a14; border:1px solid #141c2b; border-left:3px solid ${s.sev}; padding:10px 14px; border-radius:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="color:#fff; font-size:13.5px;">
+              <span style="color:${s.sev}; font-family:monospace; margin-right:6px;">Fase ${s.step}:</span>${esc(s.phase)}
+            </strong>
+            <span style="font-size:11px; color:#94a3b8;">${esc(s.desc)}</span>
+          </div>
+          <div style="margin-top:6px; font-size:12px; color:#00eaff; font-family:monospace; background:rgba(0,234,255,0.04); padding:4px 8px; border-radius:3px;">
+            ● Rilevamento Live: <span style="color:#e2e8f0;">${esc(s.live)}</span>
+          </div>
+        </div>
+      `).join("");
+    })
+    .catch(() => {
+      container.innerHTML = "<p style='color:#f66; font-size:12px;'>Feed Kill Chain temporaneamente non disponibile.</p>";
+    });
+})();
+</script>
 
 <div class="cyber-box" style="background:#000814;border:1px solid #00ff99aa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #00ff99aa;">
   <h3 style="color:#00ff99;">Weekly Threat Trends</h3>
@@ -2458,7 +2511,7 @@ setInterval(loadZeroDay, 60000);
 setInterval(loadOpsDashboard, 60000);
 </script>
 
-		<!-- START: Cyber Dictionary & Knowledge Base Section -->
+		<!-- START: Cyber Dictionary & Knowledge Base Section (HTML Nativo Ottimizzato SEO) -->
 <section class="cyber-dictionary-section" style="margin-top: 40px; margin-bottom: 40px; padding: 25px; border: 1px solid #222; background: #0b0c10; color: #c5c6c7; font-family: monospace; border-radius: 4px;">
     
     <!-- Intestazione del Modulo -->
@@ -2470,236 +2523,164 @@ setInterval(loadOpsDashboard, 60000);
             <span style="font-size: 0.75rem; color: #666; font-family: monospace;">GLOSSARIO OPERATIVO &amp; PILLOLE TECNICHE</span>
         </div>
         
-        <!-- Controlli: Barra di Ricerca e Selezione Categoria -->
+        <!-- Controlli: Barra di Ricerca e Categoria -->
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-            <select id="dict-category-select" onchange="filterDictionary()" style="background: #11141a; border: 1px solid #333; color: #66fcf1; padding: 8px 12px; font-family: monospace; font-size: 0.8rem; border-radius: 4px; outline: none; cursor: pointer;">
+            <select id="dict-category-select" onchange="filterGlossary()" style="background: #11141a; border: 1px solid #333; color: #66fcf1; padding: 8px 12px; font-family: monospace; font-size: 0.8rem; border-radius: 4px; outline: none; cursor: pointer;">
                 <option value="ALL">Tutte le Categorie</option>
                 <option value="THREATS">Minacce &amp; Malware</option>
                 <option value="OPS">Operazioni SOC &amp; Intel</option>
                 <option value="DEFENSE">Difesa &amp; Mitigazione</option>
             </select>
             
-            <input type="text" id="dict-search-input" placeholder="🔍 Cerca termine (es. TTP, Zero-Day)..." onkeyup="filterDictionary()" style="background: #11141a; border: 1px solid #333; color: #45f3ff; padding: 8px 12px; font-family: monospace; font-size: 0.8rem; border-radius: 4px; outline: none; min-width: 220px;" onfocus="this.style.borderColor='#45f3ff'" onblur="this.style.borderColor='#333'">
+            <input type="text" id="dict-search-input" placeholder="🔍 Cerca termine..." onkeyup="filterGlossary()" style="background: #11141a; border: 1px solid #333; color: #45f3ff; padding: 8px 12px; font-family: monospace; font-size: 0.8rem; border-radius: 4px; outline: none; min-width: 200px;">
         </div>
     </div>
 
-    <!-- Pillola "Termine del Giorno / Quick Highlight" -->
+    <!-- Spotlight: Termine in Evidenza -->
     <div id="dict-spotlight" style="background: #11141a; border: 1px solid #1f2833; border-left: 4px solid #66fcf1; padding: 15px; margin-bottom: 25px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div>
             <span style="background: rgba(102, 252, 241, 0.15); color: #66fcf1; border: 1px solid #66fcf1; padding: 2px 8px; font-size: 0.7rem; font-weight: bold; border-radius: 3px; text-transform: uppercase;">⚡ TERMINE IN EVIDENZA</span>
-            <h4 id="spotlight-title" style="margin: 8px 0 4px 0; color: #ffffff; font-size: 1.1rem;">-</h4>
-            <p id="spotlight-desc" style="margin: 0; color: #85929E; font-size: 0.85rem; line-height: 1.4;">-</p>
+            <h4 id="spotlight-title" style="margin: 8px 0 4px 0; color: #ffffff; font-size: 1.1rem;">Zero-Day (0-Day) [Vulnerabilità]</h4>
+            <p id="spotlight-desc" style="margin: 0; color: #85929E; font-size: 0.85rem; line-height: 1.4;">Una vulnerabilità software non ancora nota al produttore o priva di patch di sicurezza, sfruttata attivamente.</p>
         </div>
-        <button onclick="rotateSpotlight()" style="background: transparent; color: #45f3ff; border: 1px solid #45f3ff; padding: 6px 12px; font-family: monospace; font-size: 0.75rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.background='#45f3ff'; this.style.color='#0b0c10';" onmouseout="this.style.background='transparent'; this.style.color='#45f3ff';">
+        <button onclick="rotateSpotlight()" style="background: transparent; color: #45f3ff; border: 1px solid #45f3ff; padding: 6px 12px; font-family: monospace; font-size: 0.75rem; border-radius: 4px; cursor: pointer;">
            🎲 RUOTA TERMINE
         </button>
     </div>
 
-    <!-- Griglia Principale del Glossario -->
+    <!-- Griglia Statica Nativa delle 20 Schede (100% SEO Friendly) -->
     <div id="dict-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
-        <!-- Card dinamiche generate da JS -->
+        
+        <div class="dict-card" data-cat="THREATS" data-term="Zero-Day (0-Day) Vulnerabilità" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Zero-Day (0-Day)</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Vulnerabilità</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Vulnerabilità software non nota al produttore o priva di patch, sfruttata in finestra di totale esposizione.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="RaaS Ransomware-as-a-Service Cybercrime" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">RaaS</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Cybercrime Model</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Modello in cui gli sviluppatori affittano malware e infrastruttura ad affiliati che eseguono gli attacchi.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="TTPs Tactics Techniques Procedures Threat Intelligence" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">TTPs</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">Threat Intelligence</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Modello comportamentale di un gruppo criminale: identifica come opera, cosa usa e i passi operativi.</p>
+        </div>
+
+        <div class="dict-card" data-cat="DEFENSE" data-term="EDR XDR Endpoint Defense" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">EDR / XDR</strong><span style="color:#ff8c00; font-size:0.65rem; border:1px solid #ff8c00; padding:2px 6px; border-radius:3px;">Endpoint Defense</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Soluzioni avanzate che monitorano continuamente gli endpoint per identificare e bloccare comportamenti anomali.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="C2 Command Control Infrastruttura" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">C2 / Command & Control</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Infrastruttura</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Server gestito da attaccanti per inviare comandi ed esfiltrare dati riservati dai sistemi infetti.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="MFA Bypass AitM Evilginx Phishing" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">MFA Bypass / AitM</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Social Engineering</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Tecniche di phishing che intercettano credenziali e cookie di sessione MFA in tempo reale.</p>
+        </div>
+
+        <div class="dict-card" data-cat="DEFENSE" data-term="Sigma Rules Detection Engineering" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Sigma Rules</strong><span style="color:#ff8c00; font-size:0.65rem; border:1px solid #ff8c00; padding:2px 6px; border-radius:3px;">Detection Engineering</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Formato standard universale per scrivere regole di rilevamento log convertibili per qualsiasi SIEM.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="BEC Business Email Compromise Fraud" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">BEC</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Cyber Fraud</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Truffa mirata che compromette account email aziendali per autorizzare bonifici contabili fraudolenti.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="Threat Hunting Proactive Security SOC" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Threat Hunting</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">Proactive Security</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Ricerca proattiva manuale di intrusioni già presenti nella rete che hanno eluso i controlli automatici.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="APT Advanced Persistent Threat State" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">APT</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">State-Sponsored</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Campagna prolungata condotta da gruppi statali per spionaggio o sabotaggio strategico prolungato.</p>
+        </div>
+
+        <div class="dict-card" data-cat="DEFENSE" data-term="Zero Trust Architecture Security Model" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Zero Trust</strong><span style="color:#ff8c00; font-size:0.65rem; border:1px solid #ff8c00; padding:2px 6px; border-radius:3px;">Security Model</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Approccio 'mai fidarsi, verificare sempre': ogni identità e dispositivo è verificato continuamente.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="SIEM Security Information Event Management SOC" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">SIEM</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">SOC Infrastructure</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Piattaforma centralizzata che raccoglie e correla i log di sicurezza per identificare incidenti in tempo reale.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="Lateral Movement Attack Chain" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Lateral Movement</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Attack Chain</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Tecniche usate per muoversi all'interno di una rete compromessa per raggiungere asset privilegiati.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="Incident Response IR Forensics" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Incident Response</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">SOC Operations</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Metodologia strutturata per contenere, eradicare e ripristinare i sistemi a seguito di una violazione.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="Living off the Land LotL Evasion" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Living off the Land</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Evasion</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Uso di strumenti legittimi già presenti nel sistema operativo (PowerShell, WMI) per eludere gli antivirus.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="IoC Indicator of Compromise Forensics" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">IoC</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">Forensics</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Artefatto digitale (hash, IP malevolo, dominio) che indica con certezza un'intrusione informatica.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="SOAR Orchestration Automation Response" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">SOAR</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">Automation</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Tecnologia per automatizzare i playbook del SOC e bloccare attacchi a velocità macchina.</p>
+        </div>
+
+        <div class="dict-card" data-cat="THREATS" data-term="Credential Stuffing Identity Attack" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Credential Stuffing</strong><span style="color:#ff4a4a; font-size:0.65rem; border:1px solid #ff4a4a; padding:2px 6px; border-radius:3px;">Identity Attack</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Attacco automatizzato che prova elenchi di password trafugate su molteplici altri servizi web.</p>
+        </div>
+
+        <div class="dict-card" data-cat="DEFENSE" data-term="HoneyPot Deception Technology Defense" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">HoneyPot</strong><span style="color:#ff8c00; font-size:0.65rem; border:1px solid #ff8c00; padding:2px 6px; border-radius:3px;">Active Defense</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Sistemi esca deliberatamente vulnerabili per tracciare e rallentare gli attaccanti senza rischi.</p>
+        </div>
+
+        <div class="dict-card" data-cat="OPS" data-term="Cyber Kill Chain Attack Framework" style="background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong style="color:#fff;">Cyber Kill Chain</strong><span style="color:#45f3ff; font-size:0.65rem; border:1px solid #45f3ff; padding:2px 6px; border-radius:3px;">Attack Framework</span></div>
+            <p style="margin:0; color:#85929E; font-size:0.8rem; line-height:1.4;">Modello concettuale in 7 fasi (Lockheed Martin) che schematizza l'intrusione dalla ricognizione all'obiettivo.</p>
+        </div>
+
     </div>
 
 </section>
 
-<!-- Script JS per la Gestione del Glossario -->
+<!-- Micro-Script di Ricerca (Solo 15 righe, leggerissimo!) -->
 <script>
-const cyberTerms = [
-    {
-        term: "Zero-Day (0-Day)",
-        category: "THREATS",
-        tag: "Vulnerabilità",
-        desc: "Una vulnerabilità software non ancora nota al produttore o per la quale non esiste ancora una patch di sicurezza. Viene sfruttata dagli attaccanti in finestra di totale vulnerabilità."
-    },
-    {
-        term: "RaaS (Ransomware-as-a-Service)",
-        category: "THREATS",
-        tag: "Cybercrime Model",
-        desc: "Modello di business criminale in cui gli sviluppatori di ransomware affittano il loro malware e la relativa infrastruttura ad affiliati che eseguono gli attacchi effettivi."
-    },
-    {
-        term: "TTPs (Tactics, Techniques, & Procedures)",
-        category: "OPS",
-        tag: "Threat Intelligence",
-        desc: "Il modello comportamentale di un gruppo APT o criminale. Identifica 'come' opera un attaccante (Tattiche), 'cosa' usa (Tecniche) e 'i passi specifici' eseguiti (Procedure)."
-    },
-    {
-        term: "EDR / XDR",
-        category: "DEFENSE",
-        tag: "Endpoint Defense",
-        desc: "Endpoint / Extended Detection and Response. Soluzioni avanzate di sicurezza che monitorano continuamente gli endpoint per identificare, bloccare e rispondere a comportamenti anomali."
-    },
-    {
-        term: "C2 / C&C (Command & Control)",
-        category: "THREATS",
-        tag: "Infrastruttura",
-        desc: "Server gestito dagli attaccanti per inviare comandi da remoto a computer o server compromessi e per esfiltrare dati riservati dalla rete della vittima."
-    },
-    {
-        term: "MFA Bypass / Adversary-in-the-Middle",
-        category: "THREATS",
-        tag: "Social Engineering",
-        desc: "Tecniche avanzate di phishing (es. Evilginx) capaci di intercettare credenziali e cookie di sessione MFA in tempo reale, aggirando l'autenticazione a due fattori."
-    },
-    {
-        term: "Sigma Rules",
-        category: "DEFENSE",
-        tag: "Detection Engineering",
-        desc: "Formato aperto e standardizzato per scrivere regole di detection di eventi e log di sistema, convertibili per qualsiasi SIEM (Splunk, Elastic, Sentinel)."
-    },
-    {
-        term: "BEC (Business Email Compromise)",
-        category: "THREATS",
-        tag: "Cyber Fraud",
-        desc: "Truffa cibernetica mirata in cui un attaccante compromette o falsifica un account email aziendale legittimo per autorizzare bonifici contabili fraudolenti."
-    },
-    {
-        term: "Threat Hunting",
-        category: "OPS",
-        tag: "Proactive Security",
-        desc: "Pratica proattiva condotta da analisti SOC per cercare e individuare minacce o intrusioni già presenti nella rete che hanno eluso i sistemi di sicurezza automatici."
-    },
-    {
-        term: "APT (Advanced Persistent Threat)",
-        category: "THREATS",
-        tag: "State-Sponsored",
-        desc: "Campagna d'attacco prolungata e mirata in cui un gruppo informatico (spesso finanziato da governi) si infiltra furtivamente in una rete per rubare dati o spiare a lungo termine."
-    },
-    {
-        term: "Zero Trust Architecture",
-        category: "DEFENSE",
-        tag: "Security Model",
-        desc: "Paradigma di sicurezza basato sul principio 'mai fidarsi, verificare sempre'. Ogni utente e dispositivo deve essere autenticato e autorizzato continuamente, anche se già all'interno del perimetro."
-    },
-    {
-        term: "SIEM (Security Information & Event Management)",
-        category: "OPS",
-        tag: "SOC Infrastructure",
-        desc: "Piattaforma centralizzata che raccoglie, aggrega e analizza in tempo reale i log di sicurezza provenienti da tutta l'infrastruttura IT per rilevare anomalie e incidenti."
-    },
-    {
-        term: "Lateral Movement",
-        category: "THREATS",
-        tag: "Attack Chain",
-        desc: "Tecniche utilizzate dagli attaccanti per muoversi all'interno di una rete compromessa dopo l'accesso iniziale, allo scopo di raggiungere asset critici o account di dominio privileged."
-    },
-    {
-        term: "Incident Response (IR)",
-        category: "OPS",
-        tag: "SOC Operations",
-        desc: "Approccio strutturato per gestire e mitigare le conseguenze di una violazione di sicurezza o di un cyberattacco, articolato in fasi: preparazione, contenimento, eradicazione e recupero."
-    },
-    {
-        term: "Living off the Land (LotL)",
-        category: "THREATS",
-        tag: "Evasion Technique",
-        desc: "Tecnica in cui gli attaccanti sfruttano strumenti di sistema legittimi e già presenti sul computer target (es. PowerShell, WMI) per eseguire azioni malevole ed eludere i controlli EDR."
-    },
-    {
-        term: "IoC (Indicator of Compromise)",
-        category: "OPS",
-        tag: "Forensics",
-        desc: "Artefatto digitale osservato su una rete o host che indica con alta probabilità un'attività intrusiva o un attacco informatico (es. hash di file maligni, IP di C2, domini sospetti)."
-    },
-    /* --- NUOVE 4 SCHEDE PER COMPLETARE IL FONDO PAGINA --- */
-    {
-        term: "SOAR (Orchestration, Automation & Response)",
-        category: "OPS",
-        tag: "SOC Automation",
-        desc: "Tecnologia che consente ai team SOC di definire playbook automatizzati per correlare gli alert di sicurezza e rispondere tempestivamente agli attacchi a velocità macchina."
-    },
-    {
-        term: "Credential Stuffing",
-        category: "THREATS",
-        tag: "Identity Attack",
-        desc: "Attacco automatizzato in cui gli hacker utilizzano liste di credenziali (username/password) trafugate da passate violazioni per tentare l'accesso su molteplici altri servizi web."
-    },
-    {
-        term: "HoneyPot & Deception Technology",
-        category: "DEFENSE",
-        tag: "Active Defense",
-        desc: "Sistemi, server o dati esca deliberatamente vulnerabili posizionati nella rete per attirare gli attaccanti, rallentarne l'avanzata e tracciarne tecniche e intenzioni senza rischi."
-    },
-    {
-        term: "Cyber Kill Chain",
-        category: "OPS",
-        tag: "Attack Framework",
-        desc: "Modello concettuale sviluppato da Lockheed Martin che descrive le 7 fasi di un attacco informatico: dalla ricognizione iniziale (Recon) fino al completamento degli obiettivi (Actions on Objectives)."
-    }
-];
-
-document.addEventListener("DOMContentLoaded", function() {
-    renderDictionary(cyberTerms);
-    rotateSpotlight();
-});
-
-function renderDictionary(data) {
-    const grid = document.getElementById("dict-grid");
-    grid.innerHTML = "";
-
-    if (data.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 20px; text-align: center; color: #ff4a4a;">Nessun termine trovato nel glossario per la ricerca effettuata.</div>`;
-        return;
-    }
-
-    data.forEach(item => {
-        const card = document.createElement("div");
-        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 15px; border-radius: 4px; transition: all 0.2s ease;";
-        
-        card.onmouseover = function() { 
-            this.style.borderColor = "#45f3ff"; 
-            this.style.transform = "translateY(-3px)"; 
-            this.style.boxShadow = "0 4px 12px rgba(69, 243, 255, 0.08)";
-        };
-        card.onmouseout = function() { 
-            this.style.borderColor = "#1f2833"; 
-            this.style.transform = "translateY(0)"; 
-            this.style.boxShadow = "none";
-        };
-
-        let tagColor = "#45f3ff";
-        if (item.category === "THREATS") tagColor = "#ff4a4a";
-        if (item.category === "DEFENSE") tagColor = "#ff8c00";
-
-        card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <span style="font-weight: bold; color: #ffffff; font-size: 0.95rem;">${item.term}</span>
-                <span style="background: rgba(255, 255, 255, 0.05); color: ${tagColor}; border: 1px solid ${tagColor}; padding: 2px 6px; font-size: 0.65rem; border-radius: 3px; font-weight: bold;">
-                    ${item.tag}
-                </span>
-            </div>
-            <p style="margin: 0; color: #85929E; font-size: 0.8rem; line-height: 1.4;">
-                ${item.desc}
-            </p>
-        `;
-
-        grid.appendChild(card);
-    });
-}
-
-function filterDictionary() {
-    const query = document.getElementById("dict-search-input").value.toLowerCase();
-    const cat = document.getElementById("dict-category-select").value;
-
-    const filtered = cyberTerms.filter(item => {
-        const matchesQuery = item.term.toLowerCase().includes(query) || 
-                             item.desc.toLowerCase().includes(query) || 
-                             item.tag.toLowerCase().includes(query);
-        const matchesCat = (cat === "ALL") || (item.category === cat);
-        
-        return matchesQuery && matchesCat;
-    });
-
-    renderDictionary(filtered);
+function filterGlossary() {
+  const q = document.getElementById("dict-search-input").value.toLowerCase();
+  const cat = document.getElementById("dict-category-select").value;
+  document.querySelectorAll(".dict-card").forEach(c => {
+    const text = (c.getAttribute("data-term") || "").toLowerCase() + " " + c.innerText.toLowerCase();
+    const itemCat = c.getAttribute("data-cat");
+    const matchesQ = text.includes(q);
+    const matchesC = (cat === "ALL") || (itemCat === cat);
+    c.style.display = (matchesQ && matchesC) ? "block" : "none";
+  });
 }
 
 function rotateSpotlight() {
-    const randomTerm = cyberTerms[Math.floor(Math.random() * cyberTerms.length)];
-    document.getElementById("spotlight-title").textContent = randomTerm.term + " [" + randomTerm.tag + "]";
-    document.getElementById("spotlight-desc").textContent = randomTerm.desc;
+  const cards = Array.from(document.querySelectorAll(".dict-card"));
+  if (!cards.length) return;
+  const pick = cards[Math.floor(Math.random() * cards.length)];
+  const title = pick.querySelector("strong")?.innerText || "";
+  const tag = pick.querySelector("span")?.innerText || "";
+  const desc = pick.querySelector("p")?.innerText || "";
+  document.getElementById("spotlight-title").textContent = `${title} [${tag}]`;
+  document.getElementById("spotlight-desc").textContent = desc;
 }
 </script>
-<!-- END: Cyber Dictionary & Knowledge Base Section -->
+<!-- END: Cyber Dictionary Section -->
 
     </section>
 
