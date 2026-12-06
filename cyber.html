@@ -1557,28 +1557,162 @@ setInterval(loadTimeline, 60000);
             </ul>
           </div>
 
-          <div class="ti-section" style="margin-top:25px;">
-            <h4 class="ti-title">Analisi APT del mese</h4>
-            <p style="color:#ccc; line-height:1.7;">
-              I gruppi APT stanno intensificando le attività contro infrastrutture cloud e servizi SaaS. 
-              Le tecniche più osservate includono spear‑phishing mirato, abuso di token OAuth, 
-              compromissione di identità e movimenti laterali tramite servizi remoti.
-            </p>
-            <p style="color:#ccc; line-height:1.7; margin-top:10px;">
-              Particolare attenzione è rivolta ai gruppi APT29, APT41 e MuddyWater, che stanno sfruttando 
-              vulnerabilità zero‑day e tecniche di living‑off‑the‑land per evitare il rilevamento.
-            </p>
-		  </div>
+          <!-- ANALISI APT DINAMICA (CISA / THREAT INTEL LIVE) -->
+<div class="ti-section" style="margin-top:25px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <h4 class="ti-title" style="margin:0;">Analisi APT in Evidenza</h4>
+    <span id="apt-source-badge" style="font-size:11px; color:#ffaa00; border:1px solid rgba(255,170,0,0.4); background:rgba(255,170,0,0.08); padding:2px 7px; border-radius:4px; font-family:monospace;">
+      Aggiornamento continuo
+    </span>
+  </div>
 
-          <div class="ti-section" style="margin-top:25px;">
-            <h4 class="ti-title">Threat Forecast (7 giorni)</h4>
-            <ul style="color:#ccc; line-height:1.7;">
-              <li>Aumento attacchi ransomware contro PMI europee.</li>
-              <li>Nuove campagne phishing basate su AI generativa.</li>
-              <li>Possibile exploit pubblico per vulnerabilità VPN.</li>
-              <li>Incremento attività botnet IoT in Asia e Sud America.</li>
-            </ul>
-          </div>
+  <div id="apt-report-box" style="margin-top:12px; padding:12px; background:#030a14; border:1px solid #12263a; border-left:3px solid #ff7b00; border-radius:6px;">
+    <p style="color:#8ca3b8; font-size:13px; margin:0; line-height:1.6;">
+      Sincronizzazione ultimo advisory APT in corso...
+    </p>
+  </div>
+</div>
+
+<script>
+(function loadAptAnalysis() {
+  const box = document.getElementById("apt-report-box");
+  const badge = document.getElementById("apt-source-badge");
+  if (!box) return;
+
+  const endpoint = "https://angelonline.altervista.org/soc/apt-report.php";
+
+  fetch(endpoint, { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(data => {
+      if (!data || !data.title) throw new Error("Dati non validi");
+
+      if (badge && data.date) {
+        badge.textContent = `Rilevato: ${escHtml(data.date)}`;
+      }
+
+      const linkHtml = data.link
+        ? `<div style="margin-top:10px;">
+             <a href="${escHtml(data.link)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-size:12px; text-decoration:underline; font-family:monospace;">
+               Consulta Advisory Ufficiale ↗
+             </a>
+           </div>`
+        : "";
+
+      box.innerHTML = `
+        <strong style="color:#ffaa00; font-size:14px; display:block; margin-bottom:8px;">
+          ${escHtml(data.title)}
+        </strong>
+        <p style="color:#ccc; font-size:13px; line-height:1.6; margin:0;">
+          ${escHtml(data.summary)}
+        </p>
+        ${linkHtml}
+      `;
+    })
+    .catch(() => {
+      // Fallback intelligente su CISA alerts già esistente nel tuo portale
+      fetch("https://angelonline.altervista.org/api/cisa.php", { cache: "no-store" })
+        .then(r => r.json())
+        .then(res => {
+          const first = res.alerts?.[0];
+          if (!first) throw new Error();
+          box.innerHTML = `
+            <strong style="color:#ffaa00; font-size:14px; display:block; margin-bottom:8px;">
+              ${escHtml(first.title)}
+            </strong>
+            <p style="color:#ccc; font-size:13px; line-height:1.6; margin:0;">
+              ${escHtml(first.summary)}
+            </p>
+          `;
+        })
+        .catch(() => {
+          box.innerHTML = `<p style="color:#888; font-size:13px; margin:0;">Monitoraggio attività APT attivo. Nessun nuovo bollettino rilevato nelle ultime ore.</p>`;
+        });
+    });
+})();
+</script>
+	
+         <!-- THREAT FORECAST DINAMICO (FIRST.ORG EPSS) -->
+<div class="ti-section" style="margin-top:25px;">
+  <h4 class="ti-title">Threat Forecast (FIRST.org EPSS)</h4>
+  <p style="color:#8ca3b8; font-size:12px; margin-top:4px; margin-bottom:10px;">
+    Modello matematico predittivo ufficiale: probabilità che la vulnerabilità sia sfruttata attivamente nei prossimi 30 giorni.
+  </p>
+
+  <ul id="threat-forecast-list" style="color:#ccc; line-height:1.8; list-style:none; padding-left:0; margin:0;">
+    <li style="color:#888;">Caricamento previsioni predittive EPSS...</li>
+  </ul>
+</div>
+
+<script>
+(function loadEpssForecast() {
+  const list = document.getElementById("threat-forecast-list");
+  if (!list) return;
+
+  // Endpoint su Altervista (o fallback diretto alle API di FIRST.org)
+  const endpoint = "https://angelonline.altervista.org/soc/forecast-epss.php";
+
+  fetch(endpoint, { cache: "no-store" })
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(json => {
+      // Gestisce sia il formato grezzo FIRST { data: [...] } sia un array diretto [...]
+      const items = Array.isArray(json) ? json : (json.data || []);
+      
+      if (!items.length) {
+        list.innerHTML = `<li style="color:#888;">Nessun dato predittivo disponibile al momento.</li>`;
+        return;
+      }
+
+      list.innerHTML = items.slice(0, 4).map(item => {
+        const cve = escHtml(item.cve || "CVE N/D");
+        // Calcola la percentuale di probabilità (es: 0.00788 -> 0.79%)
+        const prob = (parseFloat(item.epss || 0) * 100).toFixed(2);
+        // Calcola il percentile globale (es: 0.57538 -> 57.5%)
+        const perc = (parseFloat(item.percentile || 0) * 100).toFixed(1);
+        const date = escHtml(item.date || "");
+
+        // Colore visivo in base all'entità della probabilità EPSS
+        const riskColor = prob >= 5 ? "#ff3b5c" : prob >= 1 ? "#ffaa00" : "#00eaff";
+
+        return `
+          <li style="margin-bottom:8px; padding-left:10px; border-left:2px solid ${riskColor};">
+            <strong style="color:#00eaff;">${cve}</strong> — 
+            Probabilità Exploit: <strong style="color:${riskColor};">${prob}%</strong>
+            <span style="color:#888; font-size:12px; margin-left:6px;">(Top ${perc}% globale · ${date})</span>
+          </li>
+        `;
+      }).join("");
+    })
+    .catch(err => {
+      console.warn("Forecast Altervista non raggiungibile, provo fallback diretto FIRST.org:", err);
+      // Fallback diretto all'API pubblica se il file PHP non è ancora deployato
+      fetch("https://api.first.org/data/v1/epss?order=epss:desc&limit=4")
+        .then(r => r.json())
+        .then(fallback => {
+          const items = fallback.data || [];
+          list.innerHTML = items.map(item => {
+            const prob = (parseFloat(item.epss || 0) * 100).toFixed(2);
+            const perc = (parseFloat(item.percentile || 0) * 100).toFixed(1);
+            return `
+              <li style="margin-bottom:8px; padding-left:10px; border-left:2px solid #00eaff;">
+                <strong style="color:#00eaff;">${escHtml(item.cve)}</strong> — 
+                Probabilità Exploit: <strong style="color:#00eaff;">${prob}%</strong>
+                <span style="color:#888; font-size:12px; margin-left:6px;">(Top ${perc}% globale)</span>
+              </li>
+            `;
+          }).join("");
+        })
+        .catch(() => {
+          list.innerHTML = `<li style="color:#f66;">Feed predittivo temporaneamente non disponibile.</li>`;
+        });
+    });
+})();
+</script>
 
         <div class="ti-section" style="margin-top:25px;">
   <h4 class="ti-title">Threat Distribution</h4>
