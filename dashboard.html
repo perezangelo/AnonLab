@@ -757,8 +757,8 @@ startNetworkTrafficMonitor();
         </script>
       </div>
 
-      <!-- VULNERABILITÀ ATTIVE CVSS -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- VULNERABILITÀ ATTIVE CVSS (COLLEGATE A CISA KEV & NVD - INDICIZZABILI) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #7a00ffaa;
           padding:25px;
@@ -766,65 +766,93 @@ startNetworkTrafficMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #7a00ffaa;
       ">
-        <h3 style="color:#b366ff;">Vulnerabilità attive (CVSS)</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Elenco delle vulnerabilità critiche rilevate sui sistemi monitorati.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#b366ff; margin:0;">Vulnerabilità Critiche Attive (CVSS &ge; 9.0)</h3>
+          <span style="font-family:monospace; font-size:11px; color:#b366ff; border:1px solid #7a00ff55; background:rgba(122,0,255,0.08); padding:2px 7px; border-radius:4px;">
+            CISA KEV FEED
+          </span>
+        </div>
 
-        <table style="width:100%; border-collapse:collapse; color:#fff;">
-          <thead>
-            <tr style="background:#111;">
-              <th style="padding:10px; border-bottom:1px solid #333;">CVE</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">CVSS</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Stato</th>
-            </tr>
-          </thead>
-          <tbody id="cvss-table"></tbody>
-        </table>
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; line-height:1.5;">
+          Monitoraggio delle falle di sicurezza a massima severità attivamente sfruttate da attori malevoli e ransomware nel panorama internazionale.
+        </p>
 
-        <script>
-        function startCVSSList() {
-            const table = document.getElementById("cvss-table");
-            if (!table) return setTimeout(startCVSSList, 200);
-
-            async function loadCVSS() {
-                try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/cvss_list.php");
-                    const data = await res.json();
-
-                    table.innerHTML = "";
-                    data.forEach(v => {
-                        const [cve, score, stato] = v;
-                        const color =
-                            score >= 9 ? "#ff0044" :
-                            score >= 7 ? "#ffaa00" :
-                            "#00eaff";
-
-                        table.innerHTML += `
-                            <tr>
-                                <td style="padding:10px;">${cve}</td>
-                                <td style="padding:10px; color:${color}; font-weight:bold;">${score}</td>
-                                <td style="padding:10px;">${stato}</td>
-                            </tr>
-                        `;
-                    });
-
-                } catch (error) {
-                    console.error("Errore CVSS:", error);
-                    table.innerHTML = `
-                        <tr>
-                            <td colspan="3" style="padding:10px; color:#888;">
-                                Sincronizzazione vulnerabilità in corso...
-                            </td>
-                        </tr>
-                    `;
-                }
-            }
-
-            loadCVSS();
-            setInterval(loadCVSS, 10000);
-        }
-        startCVSSList();
-        </script>
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table style="width:100%; border-collapse:collapse; color:#fff; font-family:monospace; font-size:13px;">
+            <thead>
+              <tr style="background:#030712; border-bottom:2px solid #1e293b; color:#8ca3b8;">
+                <th style="padding:10px; text-align:left;">CVE IDENTIFIER</th>
+                <th style="padding:10px; text-align:left;">PRODOTTO / VENDOR</th>
+                <th style="padding:10px; text-align:center;">CVSS SCORE</th>
+                <th style="padding:10px; text-align:right;">STATO TELEMETRIA</th>
+              </tr>
+            </thead>
+            <tbody id="cvss-table">
+              <tr>
+                <td colspan="4" style="padding:15px; text-align:center; color:#888;">
+                  Sincronizzazione vulnerabilità critiche con CISA KEV...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+
+      <script>
+      function startCVSSList() {
+          const table = document.getElementById("cvss-table");
+          if (!table) return setTimeout(startCVSSList, 200);
+
+          const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+          async function loadCVSS() {
+              try {
+                  const res = await fetch("https://angelonline.altervista.org/soc/cvss_list.php?t=" + Date.now());
+                  if (!res.ok) throw new Error("HTTP " + res.status);
+                  const data = await res.json();
+
+                  if (!Array.isArray(data) || !data.length) {
+                      table.innerHTML = "<tr><td colspan='4' style='padding:12px; text-align:center; color:#888;'>Nessuna vulnerabilità critica attiva segnalata.</td></tr>";
+                      return;
+                  }
+
+                  table.innerHTML = data.map(v => {
+                      const cve = esc(v[0]);
+                      const score = parseFloat(v[1]);
+                      const stato = esc(v[2]);
+                      const product = esc(v[3] || "Sistemi Enterprise");
+
+                      const color = score >= 9.5 ? "#ff2828" : score >= 9.0 ? "#ffaa00" : "#00eaff";
+                      const nvdUrl = "https://nvd.nist.gov/vuln/detail/" + encodeURIComponent(cve);
+
+                      return `
+                          <tr style="border-bottom:1px solid #111e2e;">
+                              <td style="padding:10px;">
+                                  <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-weight:bold; text-decoration:underline;">
+                                      ${cve} ↗
+                                  </a>
+                              </td>
+                              <td style="padding:10px; color:#cbd5e1;">${product}</td>
+                              <td style="padding:10px; text-align:center;">
+                                  <span style="color:${color}; font-weight:bold; background:rgba(0,0,0,0.3); border:1px solid ${color}44; padding:2px 8px; border-radius:3px;">
+                                      ${score.toFixed(1)}
+                                  </span>
+                              </td>
+                              <td style="padding:10px; text-align:right; color:${color}; font-weight:600;">${stato}</td>
+                          </tr>
+                      `;
+                  }).join("");
+
+              } catch (error) {
+                  console.error("Errore CVSS:", error);
+                  table.innerHTML = "<tr><td colspan='4' style='padding:12px; text-align:center; color:#f66;'>Sincronizzazione feed vulnerabilità momentaneamente non disponibile.</td></tr>";
+              }
+          }
+
+          loadCVSS();
+      }
+      startCVSSList();
+      </script>
 
       <!-- SOC DAILY REPORT -->
       <div class="cyber-box" data-nosnippet style="
