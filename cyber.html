@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+	(() => {
+  window.__registeredTimers = [];
+  const originalSetInterval = window.setInterval;
+
+  window.setInterval = function (fn, delay, ...args) {
+    const fnName = fn.name || "anonima";
+    const timerInfo = {
+      id: null,
+      funzione: fnName,
+      ogni_secondi: delay / 1000,
+      chiamato_da: new Error().stack.split("\n")[2].trim()
+    };
+    const id = originalSetInterval(fn, delay, ...args);
+    timerInfo.id = id;
+    window.__registeredTimers.push(timerInfo);
+    return id;
+  };
+
+  // Funzione rapida per stampare il report
+  window.mostraTimer = () => console.table(window.__registeredTimers);
+  
+  // Funzione nucleare per spegnerli TUTTI all'istante
+  window.stopAllTimers = () => {
+    window.__registeredTimers.forEach(t => clearInterval(t.id));
+    console.warn("TUTTI I TIMER DISATTIVATI.");
+  };
+
+  console.log("Radar attivo! Digita mostraTimer() o stopAllTimers()");
+})();
   <meta charset="UTF-8">
   <title>Cybersecurity — Analisi, Minacce e Cultura Cyber | AnonLab</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
