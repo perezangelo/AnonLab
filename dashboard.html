@@ -1199,8 +1199,8 @@ startMalwareMonitor();
         </script>
       </div>
 
-      <!-- HONEYPOT ATTACK LOG -->
-      <div class="cyber-box" data-nosnippet style="
+<!-- HONEYPOT ATTACK LOG (TELEMETRIA LIVE INTRUSION DETECTION) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #ff8800aa;
           padding:25px;
@@ -1208,49 +1208,90 @@ startMalwareMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #ff8800aa;
       ">
-        <h3 style="color:#ff8800;">Honeypot Attack Log</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Attività malevole rilevate dall’honeypot.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#ff8800; margin:0;">Honeypot Attack Log &amp; Perimeter Traps</h3>
+          <span style="font-family:monospace; font-size:11px; color:#ff8800; border:1px solid #ff880055; background:rgba(255,136,0,0.08); padding:2px 7px; border-radius:4px;">
+            ● SENSOR ACTIVE
+          </span>
+        </div>
 
-        <table style="width:100%; border-collapse:collapse; color:#fff;">
-          <thead>
-            <tr style="background:#111;">
-              <th style="padding:10px; border-bottom:1px solid #333;">IP</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Tipo Attacco</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Timestamp</th>
-            </tr>
-          </thead>
-          <tbody id="honeypot-table"></tbody>
-        </table>
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; line-height:1.5;">
+          Tracciamento in tempo reale delle connessioni malevole e delle sonde automatizzate intercettate dalle trappole perimetrali e nodi honeypot distribuiti.
+        </p>
+
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table style="width:100%; border-collapse:collapse; color:#fff; font-family:monospace; font-size:13px;">
+            <thead>
+              <tr style="background:#030712; border-bottom:2px solid #1e293b; color:#8ca3b8;">
+                <th style="padding:10px; text-align:left;">INTRUDER IP (SOURCE)</th>
+                <th style="padding:10px; text-align:left;">VETTORE / TIPO ATTACCO</th>
+                <th style="padding:10px; text-align:center;">LIVELLO</th>
+                <th style="padding:10px; text-align:right;">TIMESTAMP (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="honeypot-table">
+              <tr>
+                <td colspan="4" style="padding:15px; text-align:center; color:#888;">
+                  Sincronizzazione log honeypot in corso...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <script>
         function startHoneypotLog() {
             const table = document.getElementById("honeypot-table");
             if (!table) return setTimeout(startHoneypotLog, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadHoneypot() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/honeypot.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/honeypot.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
-                    table.innerHTML = "";
 
-                    data.forEach(row => {
-                        const [ip, tipo, ts] = row;
-                        table.innerHTML += `
-                            <tr>
-                                <td style="padding:10px;">${ip}</td>
-                                <td style="padding:10px;">${tipo}</td>
-                                <td style="padding:10px;">${ts}</td>
+                    if (!Array.isArray(data) || !data.length) {
+                        table.innerHTML = "<tr><td colspan='4' style='padding:12px; text-align:center; color:#888;'>Nessuna sonda intercettata nelle ultime ore.</td></tr>";
+                        return;
+                    }
+
+                    table.innerHTML = data.map(row => {
+                        const ip = esc(row[0]);
+                        const tipo = esc(row[1]);
+                        const ts = esc(row[2]);
+                        const link = esc(row[3] || ("https://www.abuseipdb.com/check/" + ip));
+                        const livello = esc(row[4] || "ALTO");
+
+                        const color = livello === "CRITICO" ? "#ff2828" : (livello === "ALTO" ? "#ffaa00" : "#00ff99");
+
+                        return `
+                            <tr style="border-bottom:1px solid #17110c;">
+                                <td style="padding:10px;">
+                                    <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:#ff9933; font-weight:bold; text-decoration:underline;">
+                                        ${ip} ↗
+                                    </a>
+                                </td>
+                                <td style="padding:10px; color:#cbd5e1;">${tipo}</td>
+                                <td style="padding:10px; text-align:center;">
+                                    <span style="color:${color}; font-weight:bold; font-size:11px; background:rgba(0,0,0,0.3); border:1px solid ${color}44; padding:2px 7px; border-radius:3px;">
+                                        ${livello}
+                                    </span>
+                                </td>
+                                <td style="padding:10px; text-align:right; color:#94a3b8;">${ts}</td>
                             </tr>
                         `;
-                    });
+                    }).join("");
+
                 } catch (error) {
                     console.error("Errore Honeypot:", error);
-                    table.innerHTML = `<tr><td colspan="3" style="padding:10px; color:#888;">Sincronizzazione log in corso...</td></tr>`;
+                    table.innerHTML = `<tr><td colspan="4" style="padding:12px; text-align:center; color:#f66;">Sincronizzazione log momentaneamente non disponibile.</td></tr>`;
                 }
             }
 
             loadHoneypot();
-            setInterval(loadHoneypot, 10000);
+            setInterval(loadHoneypot, 30000);
         }
         startHoneypotLog();
         </script>
