@@ -882,8 +882,8 @@ startNetworkTrafficMonitor();
       startCVSSList();
       </script>
 
-      <!-- SOC DAILY REPORT -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- SOC DAILY REPORT (BOLLETTINO GIORNALIERO AUTOMATIZZATO) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -892,10 +892,19 @@ startNetworkTrafficMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #00eaffaa;
       ">
-        <h3 style="color:#00eaff;">SOC Daily Report</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Riepilogo giornaliero delle attività del SOC.</p>
-        <div id="soc-daily-report" style="color:#fff; line-height:1.7;">
-          Caricamento report...
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#00eaff; margin:0;">SOC Daily Threat &amp; Operations Briefing</h3>
+          <span id="soc-report-badge" style="font-family:monospace; font-size:11px; color:#00eaff; border:1px solid #00eaff55; background:rgba(0,234,255,0.08); padding:2px 7px; border-radius:4px;">
+            ● BRIEFING LIVE
+          </span>
+        </div>
+
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
+          Sintesi esecutiva delle attività di monitoraggio e difesa perimetrale elaborate dai daemon di sicurezza nelle ultime 24 ore.
+        </p>
+
+        <div id="soc-daily-report" style="color:#fff; line-height:1.8; font-family:monospace; font-size:13px;">
+          <span style="color:#888;">Elaborazione bollettino di sicurezza in corso...</span>
         </div>
 
         <script>
@@ -903,29 +912,57 @@ startNetworkTrafficMonitor();
             const box = document.getElementById("soc-daily-report");
             if (!box) return setTimeout(startSOCDailyReport, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadDailyReport() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/daily_report.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/daily_report.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
 
-                    box.innerHTML = `
-                      • <strong>Minacce rilevate:</strong> ${data.minacce}<br>
-                      • <strong>Incidenti gestiti:</strong> ${data.incidenti}<br>
-                      • <strong>Allarmi critici:</strong> ${data.allarmi}<br>
-                      • <strong>Host monitorati:</strong> ${data.host}<br>
-                      • <strong>Traffico anomalo:</strong> ${data.anomalo} eventi<br><br>
+                    const badge = document.getElementById("soc-report-badge");
+                    if (badge && data.data_report) {
+                        badge.textContent = "● BRIEFING: " + data.data_report;
+                    }
 
-                      La situazione generale è <strong>${data.stato}</strong>.<br>
-                      ${data.note}
+                    const statoColor = data.stato.includes("CRITICO") ? "#ff2828" : (data.stato.includes("ELEVATA") ? "#ffaa00" : "#34d399");
+
+                    box.innerHTML = `
+                      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
+                        <div style="background:#030712; padding:8px 12px; border:1px solid #1e293b; border-radius:4px;">
+                          <span style="color:#8ca3b8; font-size:11.5px;">MINACCE FILTRATE:</span><br>
+                          <strong style="color:#00eaff; font-size:15px;">${esc(data.minacce)}</strong>
+                        </div>
+                        <div style="background:#030712; padding:8px 12px; border:1px solid #1e293b; border-radius:4px;">
+                          <span style="color:#8ca3b8; font-size:11.5px;">INCIDENTI GESTITI:</span><br>
+                          <strong style="color:#38bdf8; font-size:15px;">${esc(data.incidenti)}</strong>
+                        </div>
+                        <div style="background:#030712; padding:8px 12px; border:1px solid #1e293b; border-radius:4px;">
+                          <span style="color:#8ca3b8; font-size:11.5px;">ALLARMI CRITICI:</span><br>
+                          <strong style="color:#ff4466; font-size:15px;">${esc(data.allarmi)}</strong>
+                        </div>
+                        <div style="background:#030712; padding:8px 12px; border:1px solid #1e293b; border-radius:4px;">
+                          <span style="color:#8ca3b8; font-size:11.5px;">EVENTI ANOMALI:</span><br>
+                          <strong style="color:#fbbf24; font-size:15px;">${esc(data.anomalo)}</strong>
+                        </div>
+                      </div>
+
+                      <div style="padding:10px 12px; background:#030712; border:1px solid #1e293b; border-left:3px solid ${statoColor}; border-radius:4px; margin-bottom:10px;">
+                        POSTURA GLOBALE: <strong style="color:${statoColor};">${esc(data.stato)}</strong>
+                      </div>
+
+                      <div style="color:#cbd5e1; font-size:12.5px; line-height:1.6; border-top:1px dashed #1e293b; padding-top:10px;">
+                        ℹ️ ${esc(data.note)}
+                      </div>
                     `;
                 } catch (error) {
                     console.error("Errore Daily Report:", error);
-                    box.innerHTML = "<span style='color:#888;'>Sincronizzazione report in corso...</span>";
+                    box.innerHTML = "<span style='color:#f66;'>Sincronizzazione report temporaneamente non disponibile.</span>";
                 }
             }
 
             loadDailyReport();
-            setInterval(loadDailyReport, 15000);
+            setInterval(loadDailyReport, 60000);
         }
         startSOCDailyReport();
         </script>
