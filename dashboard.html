@@ -1472,8 +1472,8 @@ startMalwareMonitor();
       loadIOCSearch();
       </script>
 
-      <!-- IOC ANALYZER -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- IOC ANALYZER & RESOLVER -->
+      <div class="cyber-box" style="
           background:#001a11;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -1481,48 +1481,122 @@ startMalwareMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #00eaffaa;
       ">
-        <h3 style="color:#00eaff;">IOC Analyzer</h3>
-        <p style="color:#999; font-size:13px; margin-top:10px; line-height:1.6;">
-          Analizza un IOC per ottenere informazioni WHOIS, DNS e geolocalizzazione del server.
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#00eaff; margin:0;">IOC Analyzer &amp; DNS/Geo Intelligence</h3>
+          <span style="font-family:monospace; font-size:11px; color:#00ff99; border:1px solid #00ff9955; background:rgba(0,255,153,0.08); padding:2px 7px; border-radius:4px;">
+            ● LIVE RESOLVER
+          </span>
+        </div>
+
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; line-height:1.5;">
+          Ispezione immediata di indirizzi IP e domini per ricavare provider (ASN/ISP), geolocalizzazione e record DNS attivi.
         </p>
 
-        <input id="ioc-analyze" type="text" placeholder="Inserisci un IOC (URL/IP)" 
-          style="width:100%; padding:10px; background:#000; color:#00eaff; border:1px solid #00eaff;">
-        
-        <button onclick="analyzeIOC()" style="
-            margin-top:10px; padding:10px 20px; background:#00eaff; border:none; color:#000; cursor:pointer; font-weight:bold;">
-          Analizza
-        </button>
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+          <input id="ioc-analyze" type="text" placeholder="Inserisci IP o Dominio (es. 8.8.8.8 o google.com)..." 
+            style="flex:1; min-width:240px; padding:10px 14px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:4px; font-family:monospace; font-size:13px; outline:none;"
+            onfocus="this.style.borderColor='#00eaff'" onblur="this.style.borderColor='#1e293b'">
+          
+          <button onclick="analyzeIOC()" style="
+              padding:10px 22px; background:#00eaff; border:none; color:#030712; cursor:pointer; font-weight:bold; font-family:monospace; font-size:13px; border-radius:4px;">
+            ANALIZZA
+          </button>
+        </div>
 
         <div id="ioc-analysis" style="margin-top:20px; color:#ccc;"></div>
       </div>
 
       <script>
       async function analyzeIOC() {
-        const ioc = document.getElementById("ioc-analyze").value.trim();
+        const input = document.getElementById("ioc-analyze");
         const box = document.getElementById("ioc-analysis");
-        if (!ioc) {
-          box.innerHTML = "<div style='color:#ffaa00;'>Inserisci un IOC.</div>";
+        const val = input.value.trim();
+
+        if (!val) {
+          box.innerHTML = "<div style='color:#ffaa00; font-family:monospace; font-size:13px;'>⚠️ Inserisci un indirizzo IP o un dominio valido.</div>";
           return;
         }
-        box.innerHTML = "Analisi in corso...";
+
+        box.innerHTML = "<div style='color:#00eaff; font-family:monospace; font-size:13px;'>⏳ Interrogazione nodi DNS & GeoIP in corso...</div>";
 
         try {
-          const whois = await fetch(`https://api.hackertarget.com/whois/?q=${ioc}`).then(r => r.text());
-          const dns = await fetch(`https://api.hackertarget.com/dnslookup/?q=${ioc}`).then(r => r.text());
-          const geo = await fetch(`https://api.hackertarget.com/geoip/?q=${ioc}`).then(r => r.text());
+          // Chiama direttamente il file esistente ioc-lookup.php su Altervista
+          const res = await fetch(`https://angelonline.altervista.org/soc/ioc-lookup.php?target=${encodeURIComponent(val)}&t=${Date.now()}`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+
+          if (data.status !== "success") {
+            box.innerHTML = `<div style="color:#ff4444; font-family:monospace; font-size:13px;">Errore: ${data.message || "Impossibile analizzare il target."}</div>`;
+            return;
+          }
+
+          const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+          const geo = data.geo;
+
+          let geoHtml = `<div style="color:#888; font-size:12px;">Dati geografici non disponibili.</div>`;
+          if (geo) {
+            geoHtml = `
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; font-family:monospace; font-size:12px;">
+                <div style="background:#030712; padding:8px 10px; border:1px solid #1e293b; border-radius:4px;">
+                  <span style="color:#8ca3b8;">PAESE / CITTÀ:</span><br>
+                  <strong style="color:#fff;">${esc(geo.country)} (${esc(geo.countryCode)}) — ${esc(geo.city || "N/D")}</strong>
+                </div>
+                <div style="background:#030712; padding:8px 10px; border:1px solid #1e293b; border-radius:4px;">
+                  <span style="color:#8ca3b8;">ISP / ORGANIZZAZIONE:</span><br>
+                  <strong style="color:#00eaff;">${esc(geo.isp || geo.org || "N/D")}</strong>
+                </div>
+                <div style="background:#030712; padding:8px 10px; border:1px solid #1e293b; border-radius:4px;">
+                  <span style="color:#8ca3b8;">ASN:</span><br>
+                  <strong style="color:#ffaa00;">${esc(geo.as || "N/D")}</strong>
+                </div>
+                <div style="background:#030712; padding:8px 10px; border:1px solid #1e293b; border-radius:4px;">
+                  <span style="color:#8ca3b8;">REVERSE DNS:</span><br>
+                  <strong style="color:#34d399;">${esc(geo.reverse || data.resolved_ip)}</strong>
+                </div>
+              </div>
+            `;
+          }
+
+          let dnsHtml = "";
+          if (data.dns && data.dns.length > 0) {
+            const rows = data.dns.map(d => `
+              <tr style="border-bottom:1px solid #111e2e;">
+                <td style="padding:6px 8px; color:#ffaa00; font-weight:bold;">${esc(d.type)}</td>
+                <td style="padding:6px 8px; color:#e2e8f0;">${esc(d.target)}</td>
+                <td style="padding:6px 8px; color:#64748b; text-align:right;">TTL ${esc(d.ttl)}s</td>
+              </tr>
+            `).join("");
+
+            dnsHtml = `
+              <div style="margin-top:14px;">
+                <div style="font-family:monospace; font-size:12px; color:#38bdf8; font-weight:bold; margin-bottom:6px;">RECORD DNS ATTIVI:</div>
+                <table style="width:100%; border-collapse:collapse; font-family:monospace; font-size:12px; background:#030712; border:1px solid #1e293b; border-radius:4px;">
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            `;
+          }
 
           box.innerHTML = `
-            <pre style="color:#00eaff;">WHOIS:\n${whois}</pre>
-            <pre style="color:#00eaff;">DNS:\n${dns}</pre>
-            <pre style="color:#00eaff;">GeoIP:\n${geo}</pre>
+            <div style="padding:14px; background:#05121e; border:1px solid #0e2a47; border-left:3px solid #00eaff; border-radius:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+                <span style="font-family:monospace; font-size:13px; color:#fff;">
+                  TARGET: <strong style="color:#00eaff;">${esc(data.target)}</strong>
+                  ${!data.is_ip ? `<span style="color:#8ca3b8; font-size:11.5px;">(IP Risolto: ${esc(data.resolved_ip)})</span>` : ''}
+                </span>
+                <span style="font-family:monospace; font-size:11px; color:#64748b;">Analizzato alle ${data.timestamp}</span>
+              </div>
+              ${geoHtml}
+              ${dnsHtml}
+            </div>
           `;
-        } catch (e) {
-          box.innerHTML = "<div style='color:#888;'>Servizio di analisi temporaneamente occupato. Riprova a breve.</div>";
+
+        } catch (err) {
+          box.innerHTML = "<div style='color:#ff4444; font-family:monospace; font-size:13px;'>Errore durante l'interrogazione del nodo di intelligence.</div>";
         }
       }
       </script>
-
+		
       <!-- IOC REPUTATION -->
       <div class="cyber-box" data-nosnippet style="
           background:#001a00;
