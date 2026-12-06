@@ -1651,65 +1651,44 @@ setInterval(loadTimeline, 60000);
   const list = document.getElementById("threat-forecast-list");
   if (!list) return;
 
-  // Endpoint su Altervista (o fallback diretto alle API di FIRST.org)
-  const endpoint = "https://angelonline.altervista.org/soc/forecast-epss.php";
-
-  fetch(endpoint, { cache: "no-store" })
-    .then(res => {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
+  fetch("https://angelonline.altervista.org/soc/forecast-epss.php?t=" + Date.now())
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
     })
-    .then(json => {
-      // Gestisce sia il formato grezzo FIRST { data: [...] } sia un array diretto [...]
-      const items = Array.isArray(json) ? json : (json.data || []);
-      
-      if (!items.length) {
-        list.innerHTML = `<li style="color:#888;">Nessun dato predittivo disponibile al momento.</li>`;
+    .then(items => {
+      if (!Array.isArray(items) || !items.length) {
+        list.innerHTML = "<li style='color:#888;'>Dati predittivi non disponibili.</li>";
         return;
       }
 
-      list.innerHTML = items.slice(0, 4).map(item => {
-        const cve = escHtml(item.cve || "CVE N/D");
-        // Calcola la percentuale di probabilità (es: 0.00788 -> 0.79%)
-        const prob = (parseFloat(item.epss || 0) * 100).toFixed(2);
-        // Calcola il percentile globale (es: 0.57538 -> 57.5%)
-        const perc = (parseFloat(item.percentile || 0) * 100).toFixed(1);
-        const date = escHtml(item.date || "");
+      list.innerHTML = items.map(item => {
+        // Conversione corretta: da 0.97234 -> 97.23%
+        const prob = (item.epss * 100).toFixed(2);
+        // Conversione corretta: da 0.99990 -> 99.9%
+        const perc = (item.percentile * 100).toFixed(1);
+        const cve = escHtml(item.cve);
+        const date = escHtml(item.date);
 
-        // Colore visivo in base all'entità della probabilità EPSS
-        const riskColor = prob >= 5 ? "#ff3b5c" : prob >= 1 ? "#ffaa00" : "#00eaff";
+        // Colori in base al pericolo reale
+        const badgeColor = prob >= 60 ? "#ff2828" : prob >= 20 ? "#ffaa00" : "#00eaff";
 
         return `
-          <li style="margin-bottom:8px; padding-left:10px; border-left:2px solid ${riskColor};">
-            <strong style="color:#00eaff;">${cve}</strong> — 
-            Probabilità Exploit: <strong style="color:${riskColor};">${prob}%</strong>
-            <span style="color:#888; font-size:12px; margin-left:6px;">(Top ${perc}% globale · ${date})</span>
+          <li style="margin-bottom:12px; padding-left:10px; border-left:3px solid ${badgeColor};">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <strong style="color:#00eaff; font-size:14px;">${cve}</strong>
+              <span style="color:${badgeColor}; font-weight:bold; font-size:13px;">${prob}% Exploit</span>
+            </div>
+            <div style="color:#888; font-size:11.5px; margin-top:2px;">
+              Top <strong style="color:#ccc;">${perc}%</strong> globale · Rilevamento: ${date}
+            </div>
           </li>
         `;
       }).join("");
     })
     .catch(err => {
-      console.warn("Forecast Altervista non raggiungibile, provo fallback diretto FIRST.org:", err);
-      // Fallback diretto all'API pubblica se il file PHP non è ancora deployato
-      fetch("https://api.first.org/data/v1/epss?order=epss:desc&limit=4")
-        .then(r => r.json())
-        .then(fallback => {
-          const items = fallback.data || [];
-          list.innerHTML = items.map(item => {
-            const prob = (parseFloat(item.epss || 0) * 100).toFixed(2);
-            const perc = (parseFloat(item.percentile || 0) * 100).toFixed(1);
-            return `
-              <li style="margin-bottom:8px; padding-left:10px; border-left:2px solid #00eaff;">
-                <strong style="color:#00eaff;">${escHtml(item.cve)}</strong> — 
-                Probabilità Exploit: <strong style="color:#00eaff;">${prob}%</strong>
-                <span style="color:#888; font-size:12px; margin-left:6px;">(Top ${perc}% globale)</span>
-              </li>
-            `;
-          }).join("");
-        })
-        .catch(() => {
-          list.innerHTML = `<li style="color:#f66;">Feed predittivo temporaneamente non disponibile.</li>`;
-        });
+      console.warn("Errore forecast EPSS:", err);
+      list.innerHTML = "<li style='color:#f66;'>Feed predittivo temporaneamente non disponibile.</li>";
     });
 })();
 </script>
