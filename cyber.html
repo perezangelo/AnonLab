@@ -1,57 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<script>
-// RADAR CHIRURGICO ANONLAB
-window.__registeredTimers = [];
-
-// Definiamo subito le funzioni globali così sono SEMPRE disponibili
-window.mostraTimer = function() {
-  if (!window.__registeredTimers.length) {
-    console.warn("Nessun timer intercettato finora.");
-    return;
-  }
-  console.table(window.__registeredTimers);
-};
-
-window.stopAllTimers = function() {
-  window.__registeredTimers.forEach(t => clearInterval(t.id));
-  console.warn("🛑 TUTTI I " + window.__registeredTimers.length + " TIMER SONO STATI FERMATI!");
-};
-
-// Intercettore trasparente di setInterval
-(function() {
-  const originalSetInterval = window.setInterval;
-
-  window.setInterval = function(fn, delay, ...args) {
-    let caller = "Sconosciuto";
-    try {
-      const err = new Error();
-      const lines = (err.stack || "").split("\n");
-      // Prende la riga che ha effettuato la chiamata
-      caller = (lines[2] || lines[1] || "").trim();
-    } catch (e) {}
-
-    let fnName = "anonima";
-    if (typeof fn === "function" && fn.name) {
-      fnName = fn.name;
-    } else if (typeof fn === "string") {
-      fnName = fn.substring(0, 30);
-    }
-
-    const id = originalSetInterval(fn, delay, ...args);
-
-    window.__registeredTimers.push({
-      id: id,
-      funzione: fnName,
-      ogni_secondi: (delay || 0) / 1000,
-      riga_sorgente: caller
-    });
-
-    return id;
-  };
-})();
-</script>
   <meta charset="UTF-8">
   <title>Cybersecurity — Analisi, Minacce e Cultura Cyber | AnonLab</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
