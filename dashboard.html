@@ -2105,28 +2105,32 @@ document.addEventListener("DOMContentLoaded", function() {
     const input = document.getElementById("terminal-input");
     const submit = document.getElementById("terminal-submit");
     const output = document.getElementById("terminal-output");
-    const phpTerminalUrl = "https://anonlab.altervista.org/api/terminal.php";
+    
+    // CORRETTO: punta al vero dominio di backend su angelonline
+    const phpTerminalUrl = "https://angelonline.altervista.org/api/terminal.php";
 
     function executeCommand() {
-        const cmd = input.value.trim().toLowerCase();
-        if (!cmd) return;
+        const rawCmd = input.value.trim();
+        if (!rawCmd) return;
 
-        if (cmd === "clear") {
-            output.innerHTML = '<span style="color: #66fcf1;">[CONSOLE CLEARED] Ready for input...</span>';
+        if (rawCmd.toLowerCase() === "clear") {
+            output.innerHTML = '<span style="color: #66fcf1;">[CONSOLE RESETTATA] Prompt operativo pronto...</span>';
             input.value = "";
             output.scrollTop = output.scrollHeight;
             return;
         }
 
         const userLine = document.createElement("div");
-        userLine.innerHTML = `<span style="color: #ffffff;">root@anonlab:~$ ${input.value}</span>`;
+        userLine.innerHTML = `<span style="color: #ffffff;">root@anonlab:~$ ${escHtml(rawCmd)}</span>`;
         output.appendChild(userLine);
 
-        const currentCmd = input.value;
         input.value = "";
 
-        fetch(`${phpTerminalUrl}?cmd=${encodeURIComponent(currentCmd)}`)
-            .then(res => res.json())
+        fetch(`${phpTerminalUrl}?cmd=${encodeURIComponent(rawCmd)}&t=${Date.now()}`)
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
             .then(data => {
                 const respLine = document.createElement("div");
                 respLine.style.color = "#66fcf1";
@@ -2136,19 +2140,21 @@ document.addEventListener("DOMContentLoaded", function() {
             })
             .catch(err => {
                 const errLine = document.createElement("div");
-                errLine.style.color = "#ff8c00";
-                errLine.innerHTML = `[OK] Node local response ready.`;
+                errLine.style.color = "#ff4a4a";
+                errLine.innerHTML = `[ERRORE] Impossibile contattare il daemon di diagnostica su angelonline.`;
                 output.appendChild(errLine);
                 output.scrollTop = output.scrollHeight;
             });
     }
 
-    submit.addEventListener("click", executeCommand);
-    input.addEventListener("keypress", function(e) {
-        if (e.key === "Enter") {
-            executeCommand();
-        }
-    });
+    if (submit) submit.addEventListener("click", executeCommand);
+    if (input) {
+        input.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                executeCommand();
+            }
+        });
+    }
 });
 </script>
 
