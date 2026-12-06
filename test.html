@@ -1,32 +1,420 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Babbo Natale per Beatrice</title>
-
 <style>
-html,body{
-    margin:0;
-    width:100%;
-    height:100%;
-    background:#000;
-    overflow:hidden;
-}
+  /* === ANONLAB SIDEBAR THEME === */
+  .anon-sidebar {
+    --bg-card: rgba(10, 16, 26, 0.75);
+    --border-color: rgba(0, 234, 255, 0.14);
+    --border-hover: rgba(0, 234, 255, 0.45);
+    --accent-cyan: #00eaff;
+    --accent-green: #00ff9d;
+    --accent-orange: #ff9100;
+    --text-primary: #e6edf3;
+    --text-muted: #7d8b99;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
 
-video{
-    width:100vw;
-    height:100vh;
-    object-fit:cover;
-}
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .anon-box {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Linea decorativa neon in alto a ogni box */
+  .anon-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.6;
+  }
+
+  .anon-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-cyan);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .anon-desc {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  }
+
+  .anon-grid-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .anon-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .anon-nav-link:hover {
+    background: rgba(0, 234, 255, 0.08);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    transform: translateY(-1px);
+  }
+
+  .anon-badge-sec {
+    background: rgba(0, 234, 255, 0.1);
+    color: var(--accent-cyan);
+  }
+
+  .anon-badge-pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+  }
+
+  /* Divisore di categoria */
+  .anon-cat-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 8px 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+  }
+
+  .anon-cat-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 234, 255, 0.3), transparent);
+  }
+
+  .anon-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Elemento lista risorsa */
+  .anon-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .anon-item:hover {
+    background: rgba(0, 234, 255, 0.06);
+    border-color: var(--border-hover);
+    transform: translateX(4px);
+  }
+
+  .anon-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .anon-item-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .anon-item-title {
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+  }
+
+  .anon-item:hover .anon-item-title {
+    color: var(--accent-cyan);
+  }
+
+  .anon-item-sub {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .anon-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .anon-item:hover .anon-tag {
+    border-color: rgba(0, 234, 255, 0.3);
+    color: var(--accent-cyan);
+  }
 </style>
-</head>
 
-<body>
+<aside class="anon-sidebar">
 
-<video autoplay controls playsinline>
-    <source src="beatrice.mp4" type="video/mp4">
-</video>
+  <!-- ==================== BOX 1: RISORSE INTERNE & HUB RAPIDO ==================== -->
+  <div class="anon-box">
+    <div class="anon-title">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      Console & Hub Rapido
+    </div>
+    
+    <p class="anon-desc">
+      Accesso alle sezioni operative interne e utility di monitoraggio per <strong>AnonLab</strong>.
+    </p>
 
-</body>
-</html>
+    <!-- Navigazione interna compatta a griglia -->
+    <div class="anon-grid-nav">
+      <a href="/news.html" class="anon-nav-link">
+        <span class="anon-badge-pulse"></span> Ultime News
+      </a>
+      <a href="/cyber.html" class="anon-nav-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Cybersec
+      </a>
+      <a href="/tech.html" class="anon-nav-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        Tech Dev
+      </a>
+      <a href="/dashboard.html" class="anon-nav-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Dashboard
+      </a>
+      <a href="/tools.html" class="anon-nav-link" style="grid-column: span 2;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        Strumenti & Toolkit
+      </a>
+    </div>
+
+    <!-- Quick Links Internazionali essenziali -->
+    <div class="anon-cat-divider">Security Threat Feeds</div>
+    <ul class="anon-link-list">
+      <li>
+        <a href="https://thehackernews.com" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span class="anon-item-title">The Hacker News</span>
+          </div>
+          <span class="anon-tag">INT</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.bleepingcomputer.com" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+            <span class="anon-item-title">BleepingComputer</span>
+          </div>
+          <span class="anon-tag">SEC</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.darkreading.com" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span class="anon-item-title">Dark Reading</span>
+          </div>
+          <span class="anon-tag">ANALYTICS</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="anon-cat-divider">AI & Dev Tools</div>
+    <ul class="anon-link-list">
+      <li>
+        <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <span style="font-size: 13px;">🤗</span>
+            <span class="anon-item-title">Hugging Face</span>
+          </div>
+          <span class="anon-tag">MODELS</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span class="anon-item-title">MDN Web Docs</span>
+          </div>
+          <span class="anon-tag">DOCS</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- ==================== BOX 2: FONTI EDITORIALI ACCREDITATE ==================== -->
+  <div class="anon-box">
+    <div class="anon-title">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 12 12 16 14"></polygon></svg>
+      Fonti & Intelligence
+    </div>
+
+    <!-- CYBERSECURITY -->
+    <div class="anon-cat-divider">Cybersecurity & Privacy</div>
+    <ul class="anon-link-list">
+      <li>
+        <a href="https://www.cybersecurity360.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">Cybersecurity360</span>
+              <span class="anon-item-sub">Normative, incidenti e policy</span>
+            </div>
+          </div>
+          <span class="anon-tag">ITA</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.ilsoftware.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">IlSoftware.it</span>
+              <span class="anon-item-sub">Sicurezza applicativa e sistemi</span>
+            </div>
+          </div>
+          <span class="anon-tag">SYS</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.punto-informatico.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">Punto Informatico</span>
+              <span class="anon-item-sub">Privacy, diritti digitali e web</span>
+            </div>
+          </div>
+          <span class="anon-tag">WEB</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- TECH & INNOVATION -->
+    <div class="anon-cat-divider">Tech & Architettura</div>
+    <ul class="anon-link-list">
+      <li>
+        <a href="https://arstechnica.com" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">Ars Technica</span>
+              <span class="anon-item-sub">Deep-dive hardware & policy</span>
+            </div>
+          </div>
+          <span class="anon-tag">GLOBAL</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.wired.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">Wired Italia</span>
+              <span class="anon-item-sub">Innovazione e scenari futuri</span>
+            </div>
+          </div>
+          <span class="anon-tag">INNO</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.hdblog.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">HDblog / DDay</span>
+              <span class="anon-item-sub">Consumer tech e mobile</span>
+            </div>
+          </div>
+          <span class="anon-tag">DEV</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- SCIENZA & ATTUALITÀ -->
+    <div class="anon-cat-divider">Scienza & Agenzie</div>
+    <ul class="anon-link-list">
+      <li>
+        <a href="https://www.geopop.it" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">Geopop / Le Scienze</span>
+              <span class="anon-item-sub">Divulgazione scientifica e dati</span>
+            </div>
+          </div>
+          <span class="anon-tag">SCI</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.ansa.it/sito/notizie/tecnologia/" target="_blank" rel="noopener noreferrer" class="anon-item">
+          <div class="anon-item-left">
+            <svg width="15" height="15" stroke="var(--accent-cyan)" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+            <div class="anon-item-info">
+              <span class="anon-item-title">ANSA / RaiNews</span>
+              <span class="anon-item-sub">Feed agenzie stampa</span>
+            </div>
+          </div>
+          <span class="anon-tag">LIVE</span>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+</aside>
