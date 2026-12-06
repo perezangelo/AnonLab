@@ -264,20 +264,22 @@
 
   <h2 class="cyber-section-title">Analisi avanzata delle minacce</h2>
 
-  <div class="cyber-box" style="background:#000814;border:1px solid #ffaa00aa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #ffaa00aa;">
-    <h3 style="color:#ffaa00;">Threat Intelligence Summary</h3>
-    <p style="color:#ccc;margin-bottom:15px;">Riepilogo delle principali minacce attive rilevate nelle ultime 24 ore.</p>
+<div class="cyber-box" style="background:#000814;border:1px solid #ffaa00aa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #ffaa00aa;">
+  <h3 style="color:#ffaa00;">Threat Intelligence Summary</h3>
+  <p style="color:#ccc;margin-bottom:15px;">Riepilogo delle principali minacce attive rilevate nelle ultime 24 ore.</p>
 
-    <ul id="tiSummaryBox" style="color:#fff;line-height:1.8;">
-      <li>Sincronizzazione riepilogo Threat Intelligence in corso...</li>
-    </ul>
-  <li><strong>Threat Level:</strong> <span id="ti-threat-level">--</span>%</li>
-  <li><strong>Zero‑Day Attivi:</strong> <span id="ti-zero-day">--</span></li>
-  <li><strong>Exploit Pubblici:</strong> <span id="ti-exploits">--</span></li>
-  <li style="color:#aaa;font-size:12px;">Last Update: <span id="ti-last-update">--:--:--</span></li>
-</ul>
-	  
-  </div>     
+  <ul id="tiSummaryBox" style="color:#fff;line-height:1.8;">
+    <li>Sincronizzazione riepilogo Threat Intelligence in corso...</li>
+  </ul>
+
+  <ul style="color:#fff;line-height:1.8;margin-top:14px;padding-top:12px;border-top:1px dashed #ffaa0044;">
+    <li><strong>Threat Level:</strong> <span id="ti-threat-level">--</span>%</li>
+    <li><strong>Zero‑Day Attivi:</strong> <span id="ti-zero-day">--</span></li>
+    <li><strong>Exploit Pubblici:</strong> <span id="ti-exploits">--</span></li>
+    <li style="color:#aaa;font-size:12px;">Last Update: <span id="ti-last-update">--:--:--</span></li>
+  </ul>
+</div>
+	
 <div class="cyber-box" style="background:#000814;border:1px solid #00eaffaa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #00eaffaa;">
   <h3 style="color:#00eaff;">MITRE ATT&amp;CK Techniques</h3>
   <p style="color:#ccc;margin-bottom:15px;">Tecniche più utilizzate dagli attaccanti nelle ultime campagne osservate.</p>
@@ -1900,10 +1902,12 @@ async function loadMitre() {
 }
 
 // 4) THREAT LEVEL
+	<script>
 async function loadThreatLevel() {
   const text = document.getElementById("thLevelText");
   const fill = document.getElementById("thLevelFill");
-  if (!text || !fill) return;
+  const tiLvl = document.getElementById("ti-threat-level");
+  if (!text && !fill && !tiLvl) return;
 
   try {
     const res = await fetch("https://angelonline.altervista.org/api/threat_level.php", { cache: "no-store" });
@@ -1911,14 +1915,17 @@ async function loadThreatLevel() {
     const data = await res.json();
     const level = Math.max(0, Math.min(100, Number(data.level) || 0));
 
-    fill.style.width = `${level}%`;
-    text.textContent = `${data.status ?? "N/D"} — ${level}%`;
+    if (fill) fill.style.width = `${level}%`;
+    if (text) text.textContent = `${data.status ?? "N/D"} — ${level}%`;
+    if (tiLvl) tiLvl.textContent = level;
   } catch (e) {
     console.error("Errore nel caricamento del Threat Level:", e);
-    text.textContent = "Errore nel caricamento del Threat Level";
+    if (text) text.textContent = "Errore nel caricamento del Threat Level";
+    if (tiLvl) tiLvl.textContent = "--";
   }
 }
-
+		</script>
+	
 // 5) THREAT DISTRIBUTION
 async function loadThreatDistribution() {
   try {
@@ -2402,46 +2409,41 @@ setInterval(loadThreatLandscape, 60000);
 
 <script>
 async function loadHeatIndex() {
-    const el = document.getElementById("heatIndexValue");
-    if (!el) return;
+  const el    = document.getElementById("heatIndexValue");
+  const tiExp = document.getElementById("ti-exploits");
+  const tiUpd = document.getElementById("ti-last-update");
+  if (!el && !tiExp && !tiUpd) return;
 
-    try {
-        const res = await fetch(
-            "https://angelonline.altervista.org/soc/heat-index.php",
-            { cache: "no-store" }
-        );
+  try {
+    const res = await fetch("https://angelonline.altervista.org/soc/heat-index.php", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
 
-        if (!res.ok) {
-            throw new Error("HTTP " + res.status);
-        }
-
-        const d = await res.json();
-
-        if (d.status === "unavailable" || d.peak == null) {
-            throw new Error("Dati non disponibili");
-        }
-
-        const stato = d.status === "stale"
-            ? " — dati precedenti in cache"
-            : "";
-
-        el.textContent =
-            `Indice: ${d.peak}/100 — ${d.note}${stato} | ` +
-            `CVE ultime 24h: ${d.cve_24h} ` +
-            `(considerate: ${d.cve_considered}) | ` +
-            `KEV ultimi 7 giorni: ${d.kev_7d} ` +
-            `(considerate: ${d.kev_considered}) | ` +
-            `Aggiornato: ${d.updated_at}`;
-
-    } catch (error) {
-        el.textContent =
-            "Indice temporaneamente non disponibile";
-        console.error("Errore Heat Index:", error);
+    const d = await res.json();
+    if (d.status === "unavailable" || d.peak == null) {
+      throw new Error("Dati non disponibili");
     }
-}
 
-loadHeatIndex();
-setInterval(loadHeatIndex, 30000);
+    const stato = d.status === "stale" ? " — dati precedenti in cache" : "";
+
+    if (el) {
+      el.textContent =
+        `Indice: ${d.peak}/100 — ${d.note}${stato} | ` +
+        `CVE ultime 24h: ${d.cve_24h} (considerate: ${d.cve_considered}) | ` +
+        `KEV ultimi 7 giorni: ${d.kev_7d} (considerate: ${d.kev_considered}) | ` +
+        `Aggiornato: ${d.updated_at}`;
+    }
+
+    if (tiExp && d.kev_7d != null) {
+      tiExp.textContent = `${d.kev_7d} (KEV ultimi 7g)`;
+    }
+    if (tiUpd) {
+      tiUpd.textContent = new Date().toLocaleTimeString("it-IT", { hour12: false });
+    }
+  } catch (error) {
+    if (el) el.textContent = "Indice temporaneamente non disponibile";
+    console.error("Errore Heat Index:", error);
+  }
+}
 </script>
 		
       <!-- Cyber Operations Dashboard -->
@@ -2475,42 +2477,27 @@ setInterval(loadHeatIndex, 30000);
 
     </div>
 	  </div>
-	
-<script>
+<script>	
 async function loadZeroDay() {
-    try {
-        const res = await fetch("https://angelonline.altervista.org/soc/zero-day.php");
-        const data = await res.json();
+  const zdVal = document.getElementById("zeroDayValue");
+  const zdUpd = document.getElementById("zeroDayUpdate");
+  const tiZd  = document.getElementById("ti-zero-day");
 
-        document.getElementById("zeroDayValue").textContent = data.zeroDay;
-        document.getElementById("zeroDayUpdate").textContent = "Aggiornamento: " + data.updated;
+  try {
+    const res = await fetch("https://angelonline.altervista.org/soc/zero-day.php", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
 
-    } catch {
-        document.getElementById("zeroDayValue").textContent = "ERR";
-    }
+    if (zdVal) zdVal.textContent = data.zeroDay ?? "--";
+    if (zdUpd) zdUpd.textContent = "Aggiornamento: " + (data.updated ?? "--");
+    if (tiZd)  tiZd.textContent  = data.zeroDay ?? "--";
+  } catch {
+    if (zdVal) zdVal.textContent = "ERR";
+    if (tiZd)  tiZd.textContent  = "--";
+  }
 }
-
-async function loadOpsDashboard() {
-    try {
-        const res = await fetch("https://angelonline.altervista.org/soc/ops-dashboard.php");
-        const d = await res.json();
-
-        document.getElementById("opsIncidenti").innerText = d.incidenti;
-        document.getElementById("opsCritiche").innerText = d.critiche;
-
-    } catch {
-        document.getElementById("opsIncidenti").innerText = "ERR";
-        document.getElementById("opsCritiche").innerText = "ERR";
-    }
-}
-
-loadZeroDay();
-loadOpsDashboard();
-
-setInterval(loadZeroDay, 60000);
-setInterval(loadOpsDashboard, 60000);
 </script>
-
+		
 		<!-- START: Cyber Dictionary & Knowledge Base Section (HTML Nativo Ottimizzato SEO) -->
 <section class="cyber-dictionary-section" style="margin-top: 40px; margin-bottom: 40px; padding: 25px; border: 1px solid #222; background: #0b0c10; color: #c5c6c7; font-family: monospace; border-radius: 4px;">
     
