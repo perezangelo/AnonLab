@@ -71,18 +71,15 @@ async function initSystemStatus() {
             if (!res.ok) throw new Error("Risposta non valida dal server");
             const status = await res.json();
 
-            // ⭐ Rileva se è mobile
             const isMobile = window.innerWidth <= 768;
 
-            const grid = document.createElement("div");
-            grid.id = "system-status-inner-grid";
-            grid.style.display = "grid";
-            // ⭐ SU MOBILE FORZA 2 COLONNE AFFIANCATE (repeat(2, 1fr))
-            grid.style.gridTemplateColumns = isMobile ? "repeat(2, 1fr)" : "repeat(auto-fit, minmax(240px, 1fr))";
-            grid.style.gap = isMobile ? "8px" : "18px";
-            grid.style.marginTop = "10px";
-            grid.style.width = "100%";
-            grid.style.boxSizing = "border-box";
+            // ⭐ Configuriamo direttamente BOX al 100% della larghezza (nessun div intermedio!)
+            box.style.display = "grid";
+            box.style.gridTemplateColumns = isMobile ? "repeat(2, 1fr)" : "repeat(auto-fit, minmax(260px, 1fr))";
+            box.style.gap = isMobile ? "10px" : "18px";
+            box.style.width = "100%";
+            box.style.boxSizing = "border-box";
+            box.innerHTML = ""; // Svuota il contenitore prima di ripopolarlo
 
             const items = [
                 { name: "Server", data: status.server, icon: serverSVG() },
@@ -99,11 +96,10 @@ async function initSystemStatus() {
                 card.style.background = "#111";
                 card.style.border = "1px solid #222";
                 card.style.borderRadius = "10px";
-                card.style.padding = isMobile ? "10px 8px" : "18px";
+                card.style.padding = isMobile ? "12px 10px" : "18px";
                 card.style.boxShadow = "0 0 12px rgba(0,255,255,0.08)";
-                card.style.minWidth = "0";             // ⭐ Impedisce l'allargamento anomalo
+                card.style.minWidth = "0";
                 card.style.boxSizing = "border-box";
-                card.style.wordBreak = "break-word";
 
                 const statusText = item.data?.status || "offline";
                 const color = getStatusColor(statusText);
@@ -111,27 +107,27 @@ async function initSystemStatus() {
                 let extra = "";
 
                 if (item.data?.latency)
-                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.74rem' : '0.85rem'};margin-bottom:8px;">Latency: ${item.data.latency}</div>`;
+                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.78rem' : '0.85rem'};margin-bottom:8px;">Latency: ${item.data.latency}</div>`;
 
                 if (item.data?.uptime)
-                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.74rem' : '0.85rem'};margin-bottom:8px;">Uptime: ${item.data.uptime}</div>`;
+                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.78rem' : '0.85rem'};margin-bottom:8px;">Uptime: ${item.data.uptime}</div>`;
 
                 if (item.data?.days_left !== undefined)
-                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.74rem' : '0.85rem'};margin-bottom:8px;">Scade tra: ${item.data.days_left} gg</div>`;
+                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.78rem' : '0.85rem'};margin-bottom:8px;">Scade tra: ${item.data.days_left} gg</div>`;
 
                 if (item.data?.items)
-                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.74rem' : '0.85rem'};margin-bottom:8px;">Items: ${item.data.items}</div>`;
+                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.78rem' : '0.85rem'};margin-bottom:8px;">Items: ${item.data.items}</div>`;
 
                 if (item.data?.details)
-                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.74rem' : '0.85rem'};margin-bottom:8px;">${item.data.details}</div>`;
+                    extra += `<div style="color:#ccc;font-size:${isMobile ? '0.78rem' : '0.85rem'};margin-bottom:8px;">${item.data.details}</div>`;
 
                 card.innerHTML = `
-                    <div style="display:flex;align-items:center;gap:${isMobile ? '6px' : '12px'};margin-bottom:${isMobile ? '8px' : '12px'};">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
                         ${item.icon}
-                        <h3 style="margin:0;color:#00eaff;font-size:${isMobile ? '14px' : '18px'};font-weight:700;">${item.name}</h3>
+                        <h3 style="margin:0;color:#00eaff;font-size:${isMobile ? '15px' : '18px'};font-weight:700;white-space:nowrap;">${item.name}</h3>
                     </div>
 
-                    <div style="color:#fff;font-size:${isMobile ? '0.78rem' : '0.95rem'};margin-bottom:8px;">
+                    <div style="color:#fff;font-size:${isMobile ? '0.82rem' : '0.95rem'};margin-bottom:8px;">
                         Stato: ${statusText}
                     </div>
 
@@ -139,9 +135,9 @@ async function initSystemStatus() {
 
                     <span style="
                         display:inline-block;
-                        padding:${isMobile ? '2px 7px' : '4px 10px'};
+                        padding:${isMobile ? '3px 8px' : '4px 10px'};
                         border-radius:5px;
-                        font-size:${isMobile ? '10px' : '12px'};
+                        font-size:${isMobile ? '11px' : '12px'};
                         color:#000;
                         font-weight:bold;
                         background:${color};
@@ -150,11 +146,9 @@ async function initSystemStatus() {
                     </span>
                 `;
 
-                grid.appendChild(card);
+                // ⭐ Agganciamo la scheda direttamente al box
+                box.appendChild(card);
             });
-
-            box.innerHTML = "";
-            box.appendChild(grid);
 
         } catch (err) {
             box.innerHTML = "<p style='color:#ff7b00;'>Errore caricamento System Status</p>";
