@@ -1180,8 +1180,8 @@ startNetworkTrafficMonitor();
         </script>
       </div>
 
-      <!-- GEOIP THREAT ORIGINS -->
-      <div class="cyber-box" data-nosnippet style="
+<!-- GEOIP THREAT ORIGINS (MATRICE GEOGRAFICA VETTORI ATTACCO) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #ffaa00aa;
           padding:25px;
@@ -1189,54 +1189,85 @@ startNetworkTrafficMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #ffaa00aa;
       ">
-        <h3 style="color:#ffaa00;">GeoIP Threat Origins</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Paesi da cui provengono le principali attività malevole rilevate.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#ffaa00; margin:0;">GeoIP Threat Origins &amp; Regional Vectors</h3>
+          <span style="font-family:monospace; font-size:11px; color:#ffaa00; border:1px solid #ffaa0055; background:rgba(255,170,0,0.08); padding:2px 7px; border-radius:4px;">
+            ● GEO TELEMETRY
+          </span>
+        </div>
 
-        <table style="width:100%; border-collapse:collapse; color:#fff;">
-          <thead>
-            <tr style="background:#111;">
-              <th style="padding:10px; border-bottom:1px solid #333;">Paese</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Attività</th>
-              <th style="padding:10px; border-bottom:1px solid #333;">Rischio</th>
-            </tr>
-          </thead>
-          <tbody id="geoip-table"></tbody>
-        </table>
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
+          Classifica geografica delle aree territoriali da cui ha origine il maggior volume di attività malevole e scansioni ostili intercettate.
+        </p>
+
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; color:#fff; font-family:monospace; font-size:13px;">
+            <thead>
+              <tr style="background:#030712; border-bottom:2px solid #1e293b; color:#8ca3b8;">
+                <th style="padding:10px; text-align:left;">PAESE / ORIGINE</th>
+                <th style="padding:10px; text-align:left;">VETTORE PRINCIPALE</th>
+                <th style="padding:10px; text-align:center;">VOLUME ATTACCHI</th>
+                <th style="padding:10px; text-align:right;">RISCHIO</th>
+              </tr>
+            </thead>
+            <tbody id="geoip-table">
+              <tr>
+                <td colspan="4" style="padding:15px; text-align:center; color:#888;">
+                  Sincronizzazione matrice telemetria GeoIP in corso...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <script>
         function startGeoIPThreats() {
             const table = document.getElementById("geoip-table");
             if (!table) return setTimeout(startGeoIPThreats, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadGeoIP() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/geoip_threats.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/geoip_threats.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
-                    table.innerHTML = "";
 
-                    data.forEach(row => {
-                        const [paese, attivita, rischio] = row;
-                        const color =
-                            rischio === "ALTO" ? "#ff0044" :
-                            rischio === "MEDIO" ? "#ffaa00" :
-                            "#00eaff";
+                    if (!Array.isArray(data) || !data.length) {
+                        table.innerHTML = "<tr><td colspan='4' style='padding:12px; text-align:center; color:#888;'>Nessun dato geografico disponibile al momento.</td></tr>";
+                        return;
+                    }
 
-                        table.innerHTML += `
-                            <tr>
-                                <td style="padding:10px;">${paese}</td>
-                                <td style="padding:10px;">${attivita}</td>
-                                <td style="padding:10px; color:${color}; font-weight:bold;">${rischio}</td>
+                    table.innerHTML = data.map(row => {
+                        const country = esc(row.country || row[0]);
+                        const activity = esc(row.activity || row[1]);
+                        const risk = esc(row.risk || row[2] || "MEDIO");
+                        const volume = esc(row.volume || "--");
+
+                        const color = risk === "CRITICO" ? "#ff2828" : (risk === "ALTO" ? "#ffaa00" : "#34d399");
+
+                        return `
+                            <tr style="border-bottom:1px solid #1c1508;">
+                                <td style="padding:10px; font-weight:bold; color:#f8fafc;">${country}</td>
+                                <td style="padding:10px; color:#cbd5e1;">${activity}</td>
+                                <td style="padding:10px; text-align:center; color:#38bdf8;">${volume}</td>
+                                <td style="padding:10px; text-align:right;">
+                                    <span style="color:${color}; font-weight:bold; font-size:11px; background:rgba(0,0,0,0.3); border:1px solid ${color}44; padding:2px 7px; border-radius:3px;">
+                                        ${risk}
+                                    </span>
+                                </td>
                             </tr>
                         `;
-                    });
+                    }).join("");
+
                 } catch (error) {
                     console.error("Errore GeoIP:", error);
-                    table.innerHTML = `<tr><td colspan="3" style="padding:10px; color:#888;">Sincronizzazione dati in corso...</td></tr>`;
+                    table.innerHTML = `<tr><td colspan="4" style="padding:12px; text-align:center; color:#f66;">Sincronizzazione GeoIP momentaneamente non disponibile.</td></tr>`;
                 }
             }
 
             loadGeoIP();
-            setInterval(loadGeoIP, 10000);
+            setInterval(loadGeoIP, 60000);
         }
         startGeoIPThreats();
         </script>
