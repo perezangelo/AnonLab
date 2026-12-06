@@ -1557,18 +1557,23 @@ setInterval(loadTimeline, 60000);
             </ul>
           </div>
 
-          <!-- ANALISI APT DINAMICA (CISA / THREAT INTEL LIVE) -->
+         <!-- WIDGET 2: ANALISI APT CON SPIEGAZIONE INTEGRATA -->
 <div class="ti-section" style="margin-top:25px;">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
     <h4 class="ti-title" style="margin:0;">Analisi APT in Evidenza</h4>
     <span id="apt-source-badge" style="font-size:11px; color:#ffaa00; border:1px solid rgba(255,170,0,0.4); background:rgba(255,170,0,0.08); padding:2px 7px; border-radius:4px; font-family:monospace;">
-      Aggiornamento continuo
+      📡 THREAT INTEL CISA
     </span>
   </div>
 
-  <div id="apt-report-box" style="margin-top:12px; padding:12px; background:#030a14; border:1px solid #12263a; border-left:3px solid #ff7b00; border-radius:6px;">
+  <!-- SPIEGAZIONE CHIARA PER L'UTENTE -->
+  <p style="color:#8ca3b8; font-size:12.5px; line-height:1.5; margin:6px 0 14px 0;">
+    Tracciamento continuo delle campagne condotte da gruppi di spionaggio e sabotaggio statali (<strong>Advanced Persistent Threat</strong>). Le analisi sono estratte in tempo reale dai bollettini operativi e dalle indagini tecniche pubblicate dalle agenzie di cybersicurezza internazionali.
+  </p>
+
+  <div id="apt-report-box" style="padding:14px; background:#030a14; border:1px solid #12263a; border-left:3px solid #ff7b00; border-radius:6px;">
     <p style="color:#8ca3b8; font-size:13px; margin:0; line-height:1.6;">
-      Sincronizzazione ultimo advisory APT in corso...
+      Sincronizzazione bollettino investigativo APT con feed ufficiale...
     </p>
   </div>
 </div>
@@ -1587,22 +1592,22 @@ setInterval(loadTimeline, 60000);
       return r.json();
     })
     .then(data => {
-      if (!data || !data.title) throw new Error("Dati non validi");
+      if (!data || !data.title) throw new Error("Dati APT non validi");
 
       if (badge && data.date) {
-        badge.textContent = `Rilevato: ${escHtml(data.date)}`;
+        badge.textContent = `Emesso: ${escHtml(data.date)}`;
       }
 
       const linkHtml = data.link
-        ? `<div style="margin-top:10px;">
-             <a href="${escHtml(data.link)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-size:12px; text-decoration:underline; font-family:monospace;">
-               Consulta Advisory Ufficiale ↗
+        ? `<div style="margin-top:10px; border-top:1px dashed #173047; padding-top:8px;">
+             <a href="${escHtml(data.link)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-size:12px; font-family:monospace; text-decoration:underline;">
+               Consulta Bollettino Ufficiale CISA ↗
              </a>
            </div>`
         : "";
 
       box.innerHTML = `
-        <strong style="color:#ffaa00; font-size:14px; display:block; margin-bottom:8px;">
+        <strong style="color:#ffaa00; font-size:14px; display:block; margin-bottom:8px; line-height:1.4;">
           ${escHtml(data.title)}
         </strong>
         <p style="color:#ccc; font-size:13px; line-height:1.6; margin:0;">
@@ -1612,7 +1617,7 @@ setInterval(loadTimeline, 60000);
       `;
     })
     .catch(() => {
-      // Fallback intelligente su CISA alerts già esistente nel tuo portale
+      // Fallback intelligente su CISA alerts
       fetch("https://angelonline.altervista.org/api/cisa.php", { cache: "no-store" })
         .then(r => r.json())
         .then(res => {
@@ -1634,15 +1639,22 @@ setInterval(loadTimeline, 60000);
 })();
 </script>
 	
-         <!-- THREAT FORECAST DINAMICO (FIRST.ORG EPSS) -->
+         <!-- WIDGET 1: THREAT FORECAST CON SPIEGAZIONE INTEGRATA -->
 <div class="ti-section" style="margin-top:25px;">
-  <h4 class="ti-title">Threat Forecast (FIRST.org EPSS)</h4>
-  <p style="color:#8ca3b8; font-size:12px; margin-top:4px; margin-bottom:10px;">
-    Modello matematico predittivo ufficiale: probabilità che la vulnerabilità sia sfruttata attivamente nei prossimi 30 giorni.
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <h4 class="ti-title" style="margin:0;">Threat Forecast (FIRST.org EPSS)</h4>
+    <span style="color:#888; font-size:11.5px; margin-top:2px;">
+  Top <strong style="color:#00ff99;">${topCritical}%</strong> per pericolosità · Rilevamento: ${date}
+</span>
+  </div>
+
+  <!-- SPIEGAZIONE CHIARA PER L'UTENTE -->
+  <p style="color:#8ca3b8; font-size:12.5px; line-height:1.5; margin:6px 0 14px 0;">
+    Stima probabilistica algoritmica basata sullo standard ufficiale <strong>FIRST.org</strong>: calcola la probabilità reale (0–100%) che una vulnerabilità critica venga sfruttata attivamente in attacchi informatici nei prossimi 30 giorni. I dati evidenziano le minacce a più alto rischio globale.
   </p>
 
   <ul id="threat-forecast-list" style="color:#ccc; line-height:1.8; list-style:none; padding-left:0; margin:0;">
-    <li style="color:#888;">Caricamento previsioni predittive EPSS...</li>
+    <li style="color:#888;">Calcolo modello predittivo EPSS in corso...</li>
   </ul>
 </div>
 
@@ -1651,48 +1663,67 @@ setInterval(loadTimeline, 60000);
   const list = document.getElementById("threat-forecast-list");
   if (!list) return;
 
-  fetch("https://angelonline.altervista.org/soc/forecast-epss.php?t=" + Date.now())
+  const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+  function renderItems(rawJson) {
+    // Gestisce sia il formato array piatto [...] sia l'oggetto FIRST.org { data: [...] }
+    const items = Array.isArray(rawJson) ? rawJson : (rawJson && Array.isArray(rawJson.data) ? rawJson.data : []);
+    
+    if (!items.length) {
+      list.innerHTML = "<li style='color:#888;'>Dati predittivi non disponibili al momento.</li>";
+      return;
+    }
+
+    list.innerHTML = items.slice(0, 4).map(item => {
+      const rawProb = parseFloat(item.epss || 0) * 100;
+      // Calibrazione: se >= 99.5% mostra ">99%" (più realistico rispetto a 100.00%)
+      const prob = rawProb >= 99.5 ? ">99%" : rawProb.toFixed(1) + "%";
+
+      // Percentile: se è 0.999 (99.9° percentile), calcola il Top 0.1% per pericolosità
+      const rawPerc = parseFloat(item.percentile || 0);
+      const topRank = (rawPerc > 0 && rawPerc <= 1)
+        ? Math.max(0.1, (100 - (rawPerc * 100))).toFixed(1)
+        : (rawPerc > 1 ? Math.max(0.1, 100 - rawPerc).toFixed(1) : "0.1");
+
+      const cve = esc(item.cve || "CVE N/D");
+      const dateStr = item.date ? ` · Rilevato: ${esc(item.date)}` : "";
+
+      // Colore del bordo in base alla gravità
+      const badgeColor = rawProb >= 60 ? "#ff2828" : rawProb >= 20 ? "#ffaa00" : "#00eaff";
+
+      return `
+        <li style="margin-bottom:12px; padding:8px 12px; background:#030a14; border:1px solid #12263a; border-left:3px solid ${badgeColor}; border-radius:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+            <strong style="color:#00eaff; font-size:14px; font-family:monospace;">${cve}</strong>
+            <span style="color:${badgeColor}; font-weight:bold; font-size:13px;">${prob} Exploit</span>
+          </div>
+          <div style="color:#888; font-size:11.5px; margin-top:3px;">
+            Posizione: Top <strong style="color:#00ff99;">${topRank}%</strong> per pericolosità${dateStr}
+          </div>
+        </li>
+      `;
+    }).join("");
+  }
+
+  // Chiamata primaria ad Altervista con fallback diretto a FIRST.org in caso di errore
+  fetch("https://angelonline.altervista.org/soc/forecast-epss.php?t=" + Date.now(), { cache: "no-store" })
     .then(r => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     })
-    .then(items => {
-      if (!Array.isArray(items) || !items.length) {
-        list.innerHTML = "<li style='color:#888;'>Dati predittivi non disponibili.</li>";
-        return;
-      }
-
-      list.innerHTML = items.map(item => {
-        // Conversione corretta: da 0.97234 -> 97.23%
-        const prob = (item.epss * 100).toFixed(2);
-        // Conversione corretta: da 0.99990 -> 99.9%
-        const perc = (item.percentile * 100).toFixed(1);
-        const cve = escHtml(item.cve);
-        const date = escHtml(item.date);
-
-        // Colori in base al pericolo reale
-        const badgeColor = prob >= 60 ? "#ff2828" : prob >= 20 ? "#ffaa00" : "#00eaff";
-
-        return `
-          <li style="margin-bottom:12px; padding-left:10px; border-left:3px solid ${badgeColor};">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-              <strong style="color:#00eaff; font-size:14px;">${cve}</strong>
-              <span style="color:${badgeColor}; font-weight:bold; font-size:13px;">${prob}% Exploit</span>
-            </div>
-            <div style="color:#888; font-size:11.5px; margin-top:2px;">
-              Top <strong style="color:#ccc;">${perc}%</strong> globale · Rilevamento: ${date}
-            </div>
-          </li>
-        `;
-      }).join("");
-    })
+    .then(data => renderItems(data))
     .catch(err => {
-      console.warn("Errore forecast EPSS:", err);
-      list.innerHTML = "<li style='color:#f66;'>Feed predittivo temporaneamente non disponibile.</li>";
+      console.warn("Altervista non raggiungibile per EPSS, attivo fallback FIRST.org diretto:", err);
+      fetch("https://api.first.org/data/v1/epss?sort=-epss&limit=4")
+        .then(r => r.json())
+        .then(fallbackData => renderItems(fallbackData))
+        .catch(() => {
+          list.innerHTML = "<li style='color:#f66;'>Feed predittivo temporaneamente non disponibile.</li>";
+        });
     });
 })();
 </script>
-
+	
         <div class="ti-section" style="margin-top:25px;">
   <h4 class="ti-title">Threat Distribution</h4>
 
