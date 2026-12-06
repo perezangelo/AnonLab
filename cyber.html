@@ -1902,7 +1902,6 @@ async function loadMitre() {
 }
 
 // 4) THREAT LEVEL
-	<script>
 async function loadThreatLevel() {
   const text = document.getElementById("thLevelText");
   const fill = document.getElementById("thLevelFill");
@@ -1924,7 +1923,6 @@ async function loadThreatLevel() {
     if (tiLvl) tiLvl.textContent = "--";
   }
 }
-		</script>
 	
 // 5) THREAT DISTRIBUTION
 async function loadThreatDistribution() {
@@ -2406,7 +2404,6 @@ setInterval(loadThreatLandscape, 60000);
     </p>
 </div>
 
-
 <script>
 async function loadHeatIndex() {
   const el    = document.getElementById("heatIndexValue");
@@ -2444,6 +2441,9 @@ async function loadHeatIndex() {
     console.error("Errore Heat Index:", error);
   }
 }
+
+loadHeatIndex();
+setInterval(loadHeatIndex, 30000);
 </script>
 		
       <!-- Cyber Operations Dashboard -->
@@ -2477,7 +2477,8 @@ async function loadHeatIndex() {
 
     </div>
 	  </div>
-<script>	
+		
+<script>
 async function loadZeroDay() {
   const zdVal = document.getElementById("zeroDayValue");
   const zdUpd = document.getElementById("zeroDayUpdate");
@@ -2496,6 +2497,25 @@ async function loadZeroDay() {
     if (tiZd)  tiZd.textContent  = "--";
   }
 }
+
+async function loadOpsDashboard() {
+  try {
+    const res = await fetch("https://angelonline.altervista.org/soc/ops-dashboard.php", { cache: "no-store" });
+    const d = await res.json();
+
+    document.getElementById("opsIncidenti").innerText = d.incidenti;
+    document.getElementById("opsCritiche").innerText = d.critiche;
+  } catch {
+    document.getElementById("opsIncidenti").innerText = "ERR";
+    document.getElementById("opsCritiche").innerText = "ERR";
+  }
+}
+
+loadZeroDay();
+loadOpsDashboard();
+
+setInterval(loadZeroDay, 60000);
+setInterval(loadOpsDashboard, 60000);
 </script>
 		
 		<!-- START: Cyber Dictionary & Knowledge Base Section (HTML Nativo Ottimizzato SEO) -->
