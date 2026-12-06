@@ -268,7 +268,9 @@
     <h3 style="color:#ffaa00;">Threat Intelligence Summary</h3>
     <p style="color:#ccc;margin-bottom:15px;">Riepilogo delle principali minacce attive rilevate nelle ultime 24 ore.</p>
 
-    <ul id="tiSummaryBox" data-nosnippet style="color:#fff;line-height:1.8;">
+    <ul id="tiSummaryBox" style="color:#fff;line-height:1.8;">
+      <li>Sincronizzazione riepilogo Threat Intelligence in corso...</li>
+    </ul>
   <li><strong>Threat Level:</strong> <span id="ti-threat-level">--</span>%</li>
   <li><strong>Zero‑Day Attivi:</strong> <span id="ti-zero-day">--</span></li>
   <li><strong>Exploit Pubblici:</strong> <span id="ti-exploits">--</span></li>
@@ -280,7 +282,7 @@
   <h3 style="color:#00eaff;">MITRE ATT&amp;CK Techniques</h3>
   <p style="color:#ccc;margin-bottom:15px;">Tecniche più utilizzate dagli attaccanti nelle ultime campagne osservate.</p>
 
-  <ul id="mitre-list" data-nosnippet style="color:#fff;line-height:1.8;">
+  <ul id="mitre-list" style="color:#fff;line-height:1.8;">
     <li>Caricamento...</li>
   </ul>
 
@@ -307,7 +309,7 @@
   <h3 style="color:#ff0044;">Threat Actors Spotlight</h3>
   <p style="color:#ccc;margin-bottom:15px;">Attori malevoli più attivi nelle ultime settimane.</p>
 
-  <ul id="actors-list" data-nosnippet style="color:#fff;line-height:1.8;">
+  <ul id="actors-list" style="color:#fff;line-height:1.8;">
     <li>Caricamento...</li>
   </ul>
 
@@ -387,7 +389,7 @@
   <h3 style="color:#00ff99;">Weekly Threat Trends</h3>
   <p style="color:#ccc;margin-bottom:15px;">Andamento delle principali categorie di minacce nell’ultima settimana.</p>
 
-  <ul id="trends-list" data-nosnippet style="color:#fff;line-height:1.8;">
+  <ul id="trends-list" style="color:#fff;line-height:1.8;">
     <li>Caricamento...</li>
   </ul>
 
@@ -414,7 +416,7 @@
   <h3 style="color:#ffaa00;">Zero‑Day Monitor</h3>
   <p style="color:#ccc;margin-bottom:15px;">Vulnerabilità zero‑day attualmente sfruttate attivamente.</p>
 
-  <ul id="zeroday-list" data-nosnippet style="color:#fff;line-height:1.8;">
+  <ul id="zeroday-list" style="color:#fff;line-height:1.8;">
     <li>Caricamento...</li>
   </ul>
 
@@ -1082,7 +1084,7 @@ setInterval(loadIncidentTimeline, 60000);
   <p style="color:#999; font-size:13px; margin-top:6px; margin-bottom:12px;">
     Vulnerabilità critiche realmente sfruttate in rete sincronizzate dal catalogo ufficiale CISA KEV. Nessun dato simulato.
   </p>
-  <ul id="siemList" data-nosnippet style="color:#fff;line-height:1.8;list-style:none;padding:0;margin:0;">
+  <ul id="siemList" style="color:#fff;line-height:1.8;list-style:none;padding:0;margin:0;">
     <li style="color:#ccc;">Caricamento segnalazioni reali...</li>
   </ul>
   <p id="siemStatus" style="color:#777; font-size:11.5px; margin-top:10px; margin-bottom:0;">
@@ -1455,7 +1457,7 @@ setInterval(loadStatusStats, 60000);
 	<!-- Ransomware Trends -->
 <div class="ti-section" style="margin-top:25px;">
   <h4 style="color:#ff7b00;">Ransomware Trends 2026</h4>
-  <ul id="ransomList" data-nosnippet style="color:#ccc; line-height:1.7;">
+  <ul id="ransomList" style="color:#ccc; line-height:1.7;">
     <li>Caricamento...</li>
   </ul>
 </div>
@@ -1521,7 +1523,7 @@ setInterval(loadHeatmap, 30000);
 <!-- Timeline attacchi recenti -->
 <div class="ti-section" style="margin-top:25px;">
   <h4 style="color:#ff7b00;">Timeline attacchi recenti</h4>
-  <ul id="timelineList" data-nosnippet style="color:#ccc; line-height:1.7;">
+  <ul id="timelineList" style="color:#ccc; line-height:1.7;">
     <li>Caricamento...</li>
   </ul>
 </div>
@@ -1556,21 +1558,21 @@ setInterval(loadTimeline, 60000);
 
           <div class="ti-section">
   <h4 class="ti-title">Ultime dal mondo TI</h4>
-  <ul id="tiNews" data-nosnippet class="ti-list">
+  <ul id="tiNews" class="ti-list">
     <li>Caricamento...</li>
   </ul>
 </div>
 	
          <div class="ti-section">
   <h4 class="ti-title">Indicatori di Compromissione (IoC)</h4>
-  <ul id="iocList" data-nosnippet class="ti-list">
+  <ul id="iocList" class="ti-list">
     <li>Caricamento...</li>
   </ul>
 </div>
 
           <div class="ti-section">
   <h4 class="ti-title">TTP più osservate (MITRE ATT&CK)</h4>
-  <ul id="mitreList" data-nosnippet class="ti-list">
+  <ul id="mitreList" class="ti-list">
     <li>Caricamento...</li>
 </ul>
 </div>
@@ -1988,7 +1990,7 @@ setInterval(loadThreatDistribution, 60000);
 <!-- ATTACCHI INFORMATICI -->
 <div class="ti-section" style="margin-top:25px;">
   <h4 class="ti-title">Attacchi Informatici</h4>
-  <ul id="sec-attacchi" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
+  <ul id="sec-attacchi" style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
     <li>Caricamento dati...</li>
   </ul>
 </div>
@@ -1996,7 +1998,7 @@ setInterval(loadThreatDistribution, 60000);
 <!-- DIFESA & SICUREZZA -->
 <div class="ti-section" style="margin-top:25px;">
   <h4 class="ti-title">Difesa & Sicurezza</h4>
-  <ul id="sec-difesa" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
+  <ul id="sec-difesa" style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
     <li>Caricamento dati...</li>
   </ul>
 </div>
@@ -2004,7 +2006,7 @@ setInterval(loadThreatDistribution, 60000);
 <!-- CULTURA CYBER -->
 <div class="ti-section" style="margin-top:25px; margin-bottom:20px;">
   <h4 class="ti-title">Cultura Cyber</h4>
-  <ul id="sec-cultura" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
+  <ul id="sec-cultura" style="color:#ccc; line-height:1.7; font-size:14px; margin-top:8px;">
     <li>Caricamento dati...</li>
   </ul>
 </div>
@@ -2019,7 +2021,7 @@ setInterval(loadThreatDistribution, 60000);
     box-shadow:0 0 12px #ffffff33;
 ">
   <h3 style="color:#fff; margin-bottom:12px;">Cyber Awareness Tips</h3>
-  <ul id="awareness-tips" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px;">
+  <ul id="awareness-tips" style="color:#ccc; line-height:1.7; font-size:14px;">
     <li>Caricamento suggerimenti...</li>
   </ul>
 </div>
@@ -2027,7 +2029,7 @@ setInterval(loadThreatDistribution, 60000);
 <!-- CYBER OPERATIONS CHECKLIST -->
 <div class="ti-section" style="margin-top:25px; text-align:center;">
   <h4 class="ti-title" style="text-align:center;">Cyber Operations Checklist</h4>
-  <ul id="ops-checklist" data-nosnippet style="
+  <ul id="ops-checklist" style="
       color:#ccc;
       line-height:1.7;
       font-size:14px;
@@ -2065,7 +2067,7 @@ setInterval(loadThreatDistribution, 60000);
     prima della disponibilità di aggiornamenti ufficiali.
   </p>
 
-  <ul id="zero-day-watchlist" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px; margin-top:10px;">
+  <ul id="zero-day-watchlist" style="color:#ccc; line-height:1.7; font-size:14px; margin-top:10px;">
     <li>Caricamento vulnerabilità...</li>
   </ul>
 </div>
@@ -2079,7 +2081,7 @@ setInterval(loadThreatDistribution, 60000);
     nelle ultime 24–48 ore.
   </p>
 
-  <ul id="ta-activity" data-nosnippet style="color:#ccc; line-height:1.7; font-size:14px; margin-top:10px;">
+  <ul id="ta-activity" style="color:#ccc; line-height:1.7; font-size:14px; margin-top:10px;">
     <li>Caricamento attività...</li>
   </ul>
 </div>
