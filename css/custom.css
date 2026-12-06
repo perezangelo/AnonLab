@@ -1406,17 +1406,35 @@ html, body {
     /* ⭐ GRIGLIE COMPATTE A 2 COLONNE SU MOBILE (Salvaspazio -50% altezza) */
     #tools,
     #tech-radar,
-    #system-status-grid {
+    #system-status-grid,
+    #system-status,
+    .system-status-grid,
+    .system-status,
+    #status-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important; /* 2 schede affiancate */
-        gap: 10px !important;
+        gap: 8px !important;
     }
 
-    /* Ottimizzazione padding interno per non far sbordare le schede */
+    /* Ottimizzazione padding interno e sblocco restringimento */
     #tools > div,
     #tech-radar > div,
-    #system-status-grid > div {
-        padding: 10px !important;
+    #system-status-grid > div,
+    #system-status > div,
+    .system-status-grid > div,
+    .system-status > div,
+    #status-grid > div {
+        min-width: 0 !important;             /* FONDAMENTALE: impedisce al testo di forzare 1 sola colonna */
+        box-sizing: border-box !important;
+        padding: 10px 8px !important;
+        word-break: break-word !important;    /* Manda a capo stringhe lunghe (Let's Encrypt, ecc.) */
+    }
+
+    #system-status-grid div,
+    #system-status div,
+    .system-status-grid div,
+    .system-status div {
+        font-size: 0.80rem;
     }
 
     #tools img, 
