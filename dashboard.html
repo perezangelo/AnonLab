@@ -1993,17 +1993,17 @@ function renderGithubPulse(items) {
 }
 </script>
 
-		<!-- AUTOMATED LIVE CYBER NEWS STREAM -->
-<div class="dashboard-widget auto-news-widget" data-nosnippet style="background: #11141a; border: 1px solid #1f2833; border-top: 3px solid #ff4a4a; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+		<!-- AUTOMATED LIVE CYBER NEWS STREAM (COLLEGATO A BLEEPINGCOMPUTER & THE HACKER NEWS) -->
+<div class="dashboard-widget auto-news-widget" style="background: #11141a; border: 1px solid #1f2833; border-top: 3px solid #ff4a4a; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
         <div>
             <h4 style="margin: 0; color: #ff4a4a; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;">
                 📰 Autonomous Global Cyber News Wire
             </h4>
-            <span style="font-size: 0.72rem; color: #666;">AGGIORNAMENTI IN TEMPO REALE DA FONTI ESTERNE</span>
+            <span style="font-size: 0.72rem; color: #94a3b8;">DISPACCI E ALLERTE DI SICUREZZA IN TEMPO REALE DAI FEED INTERNAZIONALI</span>
         </div>
         <span style="background: rgba(255, 74, 74, 0.15); color: #ff4a4a; border: 1px solid #ff4a4a; padding: 2px 8px; font-size: 0.7rem; border-radius: 3px; font-weight: bold;">
-            RSS LIVE
+            ● RSS LIVE STREAM
         </span>
     </div>
 
@@ -2016,60 +2016,66 @@ function renderGithubPulse(items) {
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    const newsApiUrl = "https://angelonline.altervista.org/api/news-feed.php";
+    const newsApiUrl = "https://angelonline.altervista.org/api/news-feed.php?t=" + Date.now();
+    const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
 
     fetch(newsApiUrl)
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+        })
         .then(data => {
-            if (data.status === "success" && data.articles) {
+            if (data.status === "success" && Array.isArray(data.articles) && data.articles.length > 0) {
                 renderAutoNews(data.articles);
             } else {
-                throw new Error("Errore formato notizie");
+                throw new Error("Nessun articolo valido");
             }
         })
         .catch(err => {
             console.error("Errore fetch news:", err);
             document.getElementById("auto-news-container").innerHTML = `
                 <div style="grid-column: 1 / -1; padding: 12px; background: #0b0c10; border: 1px solid #334155; color: #85929E; text-align: center; font-size: 0.8rem;">
-                    Feed notizie in aggiornamento programmato.
+                    Sincronizzazione feed notizie in aggiornamento programmato.
                 </div>`;
         });
-});
 
-function renderAutoNews(articles) {
-    const container = document.getElementById("auto-news-container");
-    container.innerHTML = "";
+    function renderAutoNews(articles) {
+        const container = document.getElementById("auto-news-container");
+        container.innerHTML = "";
 
-    articles.forEach(art => {
-        const title = art.title || "Notizia di Sicurezza";
-        const source = art.source || "Cyber Feed";
-        const snippet = art.description || "";
-        const link = art.url || "#";
+        articles.forEach(art => {
+            const title = esc(art.title || "Notizia di Sicurezza");
+            const source = esc(art.source || "Cyber Feed");
+            const snippet = esc(art.description || "");
+            const link = esc(art.url || "#");
+            const date = esc(art.date_fmt || "");
 
-        const card = document.createElement("div");
-        card.style.cssText = "background: #0b0c10; border: 1px solid #222; padding: 12px; border-radius: 3px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; transition: border-color 0.2s;";
-        card.onmouseover = function() { this.style.borderColor = '#ff4a4a'; };
-        card.onmouseout = function() { this.style.borderColor = '#222'; };
+            const card = document.createElement("div");
+            card.style.cssText = "background: #0b0c10; border: 1px solid #1e293b; padding: 14px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; transition: border-color 0.2s;";
+            card.onmouseover = function() { this.style.borderColor = '#ff4a4a'; };
+            card.onmouseout = function() { this.style.borderColor = '#1e293b'; };
 
-        card.innerHTML = `
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="color: #ff4a4a; font-size: 0.68rem; font-weight: bold; text-transform: uppercase;">${source}</span>
+            card.innerHTML = `
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="color: #ff4a4a; font-size: 0.68rem; font-weight: bold; text-transform: uppercase;">${source}</span>
+                        ${date ? `<span style="color: #64748b; font-size: 0.68rem;">${date}</span>` : ''}
+                    </div>
+                    <div style="color: #ffffff; font-size: 0.82rem; font-weight: bold; margin-bottom: 6px; line-height: 1.35;">${title}</div>
+                    <p style="margin: 0; color: #94a3b8; font-size: 0.75rem; line-height: 1.4;">${snippet}</p>
                 </div>
-                <div style="color: #ffffff; font-size: 0.82rem; font-weight: bold; margin-bottom: 4px;">${title}</div>
-                <p style="margin: 0; color: #85929E; font-size: 0.75rem; line-height: 1.3;">${snippet}</p>
-            </div>
-            <div style="text-align: right; margin-top: 5px;">
-                <a href="${link}" target="_blank" rel="noopener noreferrer" style="color: #66fcf1; text-decoration: none; font-size: 0.72rem; font-weight: bold;">
-                    LEGGI ARTICOLO →
-                </a>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-}
+                <div style="text-align: right; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #1e293b;">
+                    <a href="${link}" target="_blank" rel="noopener noreferrer" style="color: #66fcf1; text-decoration: none; font-size: 0.72rem; font-weight: bold;">
+                        LEGGI ARTICOLO ↗
+                    </a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+});
 </script>
-
+		
 		<!-- GLOBAL THREAT INTELLIGENCE RADAR -->
 <div class="dashboard-widget threat-radar-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff4a4a; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
