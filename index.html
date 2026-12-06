@@ -461,8 +461,22 @@
     overflow: visible !important;
   }
   @media (max-width: 768px) {
+    /* Forza la griglia a 2 colonne su mobile */
     #system-status-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
       padding: 10px !important;
+    }
+    /* Sblocca la larghezza minima delle schede permettendo il dimezzamento */
+    #system-status-grid > div {
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      padding: 10px 8px !important;
+      word-break: break-word !important;
+    }
+    #system-status-grid div {
+      font-size: 0.80rem !important;
     }
   }
 </style>
