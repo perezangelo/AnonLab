@@ -704,8 +704,8 @@ startNetworkTrafficMonitor();
 </script>
       </div>
 
-      <!-- TOP 5 IP SOSPETTI -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- TOP 5 IP SOSPETTI (COLLEGATO A BLOCKLIST.DE & FAIL2BAN TELEMETRY) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #ff0044aa;
           padding:25px;
@@ -713,48 +713,77 @@ startNetworkTrafficMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #ff0044aa;
       ">
-        <h3 style="color:#ff0044;">Top 5 IP Sospetti</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Indirizzi IP con attività anomala rilevata nelle ultime ore.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#ff0044; margin:0;">Top 5 IP Sospetti &amp; Intrusion Attempts</h3>
+          <span style="font-family:monospace; font-size:11px; color:#ff0044; border:1px solid #ff004455; background:rgba(255,0,68,0.08); padding:2px 7px; border-radius:4px;">
+            ● FAIL2BAN LIVE FEED
+          </span>
+        </div>
 
-        <div id="top-ip-list" style="color:#fff; line-height:1.8;"></div>
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
+          Indirizzi IP isolati dai sistemi perimetrali e nodi sentinella nelle ultime ore per tentativi ripetuti di intrusione non autorizzata.
+        </p>
+
+        <div id="top-ip-list" style="color:#fff; line-height:1.8; font-family:monospace; font-size:13px;">
+          <div style="color:#888;">Sincronizzazione telemetria host malevoli in corso...</div>
+        </div>
 
         <script>
         function startTopIPSospetti() {
             const box = document.getElementById("top-ip-list");
             if (!box) return setTimeout(startTopIPSospetti, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadTopIPs() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/top_ip.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/top_ip.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
 
-                    box.innerHTML = "";
-                    data.forEach(item => {
-                        const [ip, descr, rischio] = item;
-                        const color =
-                            rischio === "ALTO" ? "#ff3355" :
-                            rischio === "MEDIO" ? "#ffaa00" :
-                            "#00ff99";
+                    if (!Array.isArray(data) || !data.length) {
+                        box.innerHTML = "<div style='color:#888;'>Nessun host ostile intercettato di recente.</div>";
+                        return;
+                    }
 
-                        box.innerHTML += `
-                            <div style="margin-bottom:8px;">
-                                <strong>${ip}</strong> — ${descr}
-                                <span style="color:${color}; font-weight:bold;">(Rischio: ${rischio})</span>
+                    box.innerHTML = data.map(item => {
+                        const ip = esc(item[0]);
+                        const descr = esc(item[1]);
+                        const rischio = esc(item[2] || "ALTO");
+                        const link = esc(item[3] || ("https://www.abuseipdb.com/check/" + ip));
+
+                        const color = rischio === "CRITICO" ? "#ff2828" : (rischio === "ALTO" ? "#ffaa00" : "#00ff99");
+
+                        return `
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:7px 0; border-bottom:1px solid #1a0812;">
+                                <div>
+                                    <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:#ff4466; font-weight:bold; text-decoration:underline;">
+                                        ${ip} ↗
+                                    </a>
+                                    <span style="color:#cbd5e1; margin-left:8px;">— ${descr}</span>
+                                </div>
+                                <div>
+                                    <span style="color:${color}; font-weight:bold; background:rgba(0,0,0,0.3); border:1px solid ${color}44; padding:2px 7px; border-radius:3px; font-size:11px;">
+                                        ${rischio}
+                                    </span>
+                                </div>
                             </div>
                         `;
-                    });
+                    }).join("");
 
                 } catch (error) {
                     console.error("Errore Top IP:", error);
-                    box.innerHTML = "<div style='color:#888;'>Sincronizzazione dati in corso...</div>";
+                    box.innerHTML = "<div style='color:#f66;'>Sincronizzazione Top IP momentaneamente non disponibile.</div>";
                 }
             }
 
             loadTopIPs();
-            setInterval(loadTopIPs, 10000);
+            // Refresh soft ogni 60 secondi
+            setInterval(loadTopIPs, 60000);
         }
         startTopIPSospetti();
         </script>
+      </div>
       </div>
 
       <!-- VULNERABILITÀ ATTIVE CVSS (COLLEGATE A CISA KEV & NVD - INDICIZZABILI) -->
