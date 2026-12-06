@@ -155,7 +155,7 @@
   <!-- HEADER -->
   <div id="header"></div>
 
-  <div id="ticker" aria-label="Ticker informazioni"></div>
+  <div id="ticke<div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
 
   <script src="/js/ticker.js"></script>
   <script>
@@ -769,20 +769,18 @@
 
 <script>
 async function loadMalwareActivity() {
+    const box = document.getElementById("malwareActivityBox");
+    if (!box) return;
     try {
         const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php");
         const data = await res.json();
+        if (!Array.isArray(data.labels) || !Array.isArray(data.values)) return;
 
-        // data.values = [ransomware, trojan, spyware, worm, backdoor]
-        document.getElementById("mal-ransomware").textContent = data.values[0];
-        document.getElementById("mal-trojan").textContent     = data.values[1];
-        document.getElementById("mal-spyware").textContent    = data.values[2];
-        document.getElementById("mal-worm").textContent       = data.values[3];
-        document.getElementById("mal-backdoor").textContent   = data.values[4];
-
+        box.innerHTML = data.labels.map((label, i) => `
+            <li><strong>${escHtml(label)}:</strong> <span>${escHtml(data.values[i] ?? 0)}</span>%</li>
+        `).join("");
     } catch (e) {
-        document.getElementById("malwareActivityBox").innerHTML =
-            "<li>Errore caricamento dati</li>";
+        box.innerHTML = "<li>Errore caricamento dati</li>";
     }
 }
 
@@ -1696,8 +1694,8 @@ setInterval(loadTimeline, 60000);
 <div class="ti-section" style="margin-top:25px;">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
     <h4 class="ti-title" style="margin:0;">Threat Forecast (FIRST.org EPSS)</h4>
-    <span style="color:#888; font-size:11.5px; margin-top:2px;">
-  Top <strong style="color:#00ff99;">${topCritical}%</strong> per pericolosità · Rilevamento: ${date}
+    <span style="font-size:11px; color:#00ff99; border:1px solid #00ff9955; background:rgba(0,255,153,0.08); padding:2px 7px; border-radius:4px; font-family:monospace;">
+  ● FIRST.ORG LIVE
 </span>
   </div>
 
