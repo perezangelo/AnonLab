@@ -514,205 +514,557 @@
   </div>
 </div>
 
-<!-- RISORSE UTILI -->
-<div class="sidebar-box" style="padding:18px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h3 style="color:#00eaff; margin-bottom:10px; font-size:18px; letter-spacing:0.5px;">
-    ⚡ Risorse utili
-  </h3>
+<style>
+  /* === KEYPAD THEME ANONLAB === */
+  .anon-deck {
+    --deck-bg: #070b10;
+    --deck-border: #132230;
+    --key-top: #121b24;
+    --key-bottom: #090e13;
+    --key-border: #1b2f42;
+    --key-shadow: #040608;
+    --cyan-glow: #00eaff;
+    --amber-glow: #ff8800;
+    --txt-main: #d8e5ee;
+    --txt-dim: #6c7d8c;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
 
-  <p style="color:#b5d9ff; line-height:1.6; margin-bottom:14px;">
-    Una selezione rapida di strumenti, news e analisi per restare aggiornati 
-    sul panorama della <strong>cybersecurity</strong> e della tecnologia.
-  </p>
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
 
-  <ul style="list-style:none; padding-left:0; line-height:1.7; font-size:15px;">
-    <li>🔗 <a href="/news.html" style="color:#00eaff;">Ultime News interne</a></li>
-    <li>🔗 <a href="/cyber.html" style="color:#00eaff;">Cybersecurity</a></li>
-    <li>🔗 <a href="/tech.html" style="color:#00eaff;">Tecnologia</a></li>
-    <li>🔗 <a href="/dashboard.html" style="color:#00eaff;">Pannello di controllo</a></li>
-    <li>🔗 <a href="/tools.html" style="color:#00eaff;">Strumenti</a></li>
-    <li style="margin:10px 0; border-bottom:1px solid #0f2a3a;"></li>
-    <li>🌐 <a href="https://thehackernews.com" target="_blank" style="color:#00eaff;">TheHackerNews</a></li>
-    <li>🌐 <a href="https://www.bleepingcomputer.com" target="_blank" style="color:#00eaff;">BleepingComputer</a></li>
-    <li>🌐 <a href="https://www.darkreading.com" target="_blank" style="color:#00eaff;">DarkReading</a></li>
-    <li style="margin:10px 0; border-bottom:1px solid #0f2a3a;"></li>
-    <li>💡 <a href="https://developer.mozilla.org" target="_blank" style="color:#00eaff;">MDN Web Docs</a></li>
-    <li>💡 <a href="https://www.w3schools.com" target="_blank" style="color:#00eaff;">W3Schools</a></li>
-    <li>💡 <a href="https://www.html.it" target="_blank" style="color:#00eaff;">HTML.it</a></li>
-    <li style="margin:10px 0; border-bottom:1px solid #0f2a3a;"></li>
-    <li>🤖 <a href="https://openai.com" target="_blank" style="color:#00eaff;">OpenAI</a></li>
-    <li>🤖 <a href="https://www.perplexity.ai" target="_blank" style="color:#00eaff;">Perplexity AI</a></li>
-    <li>🤖 <a href="https://huggingface.co" target="_blank" style="color:#00eaff;">Hugging Face</a></li>
-    <li style="margin:10px 0; border-bottom:1px solid #0f2a3a;"></li>
-    <li>📱 <a href="https://www.androidauthority.com" target="_blank" style="color:#00eaff;">Android Authority</a></li>
-    <li>📱 <a href="https://www.androidpolice.com" target="_blank" style="color:#00eaff;">Android Police</a></li>
-    <li>📱 <a href="https://www.macrumors.com" target="_blank" style="color:#00eaff;">MacRumors</a></li>
-    <li>📱 <a href="https://9to5mac.com" target="_blank" style="color:#00eaff;">9to5Mac</a></li>
-    <li>📱 <a href="https://www.hdblog.it" target="_blank" style="color:#00eaff;">HDblog</a></li>
-  </ul>
+  /* Chassis / Case esterno */
+  .deck-chassis {
+    background: var(--deck-bg);
+    border: 1px solid var(--deck-border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.6);
+    position: relative;
+  }
+
+  /* Display superiore in stile calcolatrice / cyber deck */
+  .deck-screen {
+    background: #04070a;
+    border: 1px solid #142836;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .deck-screen-title {
+    font-family: var(--font-mono);
+    color: var(--cyan-glow);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .deck-led {
+    width: 7px;
+    height: 7px;
+    background: #00ffaa;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ffaa;
+  }
+
+  .deck-desc {
+    color: var(--txt-dim);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  /* SEPARATORI A BANCO DI TASTI */
+  .deck-section-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--cyan-glow);
+    margin: 14px 0 8px 0;
+    text-transform: uppercase;
+  }
+
+  .deck-section-bar::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #18364b, transparent);
+  }
+
+  /* GRIGLIA TASTI MACRO (BOX 1) */
+  .deck-grid-internal {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .deck-grid-macro {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  /* STILE KEYCAP SINGOLO (Effetto Meccanico 3D) */
+  .keycap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, var(--key-top) 0%, var(--key-bottom) 100%);
+    border: 1px solid var(--key-border);
+    border-bottom: 3px solid var(--key-shadow);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--txt-main);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.08s ease;
+    user-select: none;
+  }
+
+  .keycap:hover {
+    border-color: var(--cyan-glow);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  /* Pressione fisica del tasto */
+  .keycap:active {
+    transform: translateY(2px);
+    border-bottom: 1px solid var(--key-shadow);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Badge serigrafato sul tasto (es. [F1], [SEC]) */
+  .key-legend {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--cyan-glow);
+    background: rgba(0, 234, 255, 0.08);
+    padding: 2px 5px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 234, 255, 0.2);
+  }
+
+  /* TASTI ORIZZONTALI CALCOLATRICE (BOX 2) */
+  .deck-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .keycap-wide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #101720 0%, #0a0e14 100%);
+    border: 1px solid var(--key-border);
+    border-bottom: 3px solid var(--key-shadow);
+    border-radius: 6px;
+    padding: 7px 10px;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.08s ease;
+  }
+
+  .keycap-wide:hover {
+    border-color: var(--amber-glow);
+    box-shadow: 0 0 10px rgba(255, 136, 0, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .keycap-wide:active {
+    transform: translateY(2px);
+    border-bottom: 1px solid var(--key-shadow);
+  }
+
+  .keycap-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .keycap-texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .keycap-title {
+    color: var(--txt-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: color 0.1s;
+  }
+
+  .keycap-wide:hover .keycap-title {
+    color: var(--amber-glow);
+  }
+
+  .keycap-desc {
+    color: var(--txt-dim);
+    font-size: 0.69rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .key-num {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--amber-glow);
+    background: rgba(255, 136, 0, 0.08);
+    border: 1px solid rgba(255, 136, 0, 0.25);
+    border-radius: 3px;
+    padding: 2px 5px;
+    flex-shrink: 0;
+  }
+</style>
+
+<div class="anon-deck">
+
+  <!-- ======================== BLOCCO 1: RISORSE UTILI ======================== -->
+  <div class="deck-chassis">
+    <!-- Header Screen -->
+    <div class="deck-screen">
+      <div class="deck-screen-title">
+        <span>⚡ DECK // RISORSE UTILI</span>
+      </div>
+      <div class="deck-led" title="Online"></div>
+    </div>
+
+    <div class="deck-desc">
+      Pad comandi rapido per la navigazione interna, motori di ricerca e intelligence tech.
+    </div>
+
+    <!-- Tasti Navigazione Interna -->
+<div class="deck-section-bar">SYS_NAVIGATION</div>
+<div class="deck-grid-internal">
+  <a href="/news.html" class="keycap">
+    <span class="key-legend">NWS</span> Ultime News
+  </a>
+  <a href="/cyber.html" class="keycap">
+    <span class="key-legend">SEC</span> Cybersecurity
+  </a>
+  <a href="/tech.html" class="keycap">
+    <span class="key-legend">TCH</span> Tecnologia
+  </a>
+  <a href="/dashboard.html" class="keycap">
+    <span class="key-legend">DSH</span> Dashboard
+  </a>
+  <a href="/tools.html" class="keycap">
+    <span class="key-legend">TLS</span> Strumenti & Toolkit
+  </a>
+  <a href="/lab-resources.html" class="keycap">
+    <span class="key-legend">LAB</span> Toolkit Digitale
+  </a>
 </div>
 
-<!-- FONTI EDITORIALI AFFIDABILI -->
-<div class="sidebar-box" style="background:#0b0b0b;border:1px solid #222;padding:12px;border-radius:8px;">
-  <div style="color:#00eaff;font-weight:bold;font-size:1rem;margin-bottom:10px;">
-    🌐 Fonti Editoriali Affidabili
+    <!-- Tasti Threat Intelligence -->
+    <div class="deck-section-bar">CYBER_FEEDS</div>
+    <div class="deck-grid-macro">
+      <a href="https://thehackernews.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">THN</span> TheHackerNews
+      </a>
+      <a href="https://www.bleepingcomputer.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">BLP</span> BleepingComp.
+      </a>
+      <a href="https://www.darkreading.com" target="_blank" rel="noopener noreferrer" class="keycap" style="grid-column: span 2;">
+        <span class="key-legend">DRK</span> DarkReading
+      </a>
+    </div>
+
+    <!-- Tasti Docs & Web Dev -->
+    <div class="deck-section-bar">DEV_DOCUMENTATION</div>
+    <div class="deck-grid-macro">
+      <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">MDN</span> Web Docs
+      </a>
+      <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">W3S</span> W3Schools
+      </a>
+      <a href="https://www.html.it" target="_blank" rel="noopener noreferrer" class="keycap" style="grid-column: span 2;">
+        <span class="key-legend">HTM</span> HTML.it
+      </a>
+    </div>
+
+    <!-- Tasti AI Hub -->
+    <div class="deck-section-bar">AI_PLATFORMS</div>
+    <div class="deck-grid-macro">
+      <a href="https://openai.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">OAI</span> OpenAI
+      </a>
+      <a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">PRP</span> Perplexity AI
+      </a>
+      <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="keycap" style="grid-column: span 2;">
+        <span class="key-legend">HGF</span> Hugging Face
+      </a>
+    </div>
+
+    <!-- Tasti Mobile Ecosystem -->
+    <div class="deck-section-bar">MOBILE_ECOSYSTEM</div>
+    <div class="deck-grid-macro">
+      <a href="https://www.androidauthority.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">AUT</span> Android Auth.
+      </a>
+      <a href="https://www.androidpolice.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">POL</span> Android Police
+      </a>
+      <a href="https://www.macrumors.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">MAC</span> MacRumors
+      </a>
+      <a href="https://9to5mac.com" target="_blank" rel="noopener noreferrer" class="keycap">
+        <span class="key-legend">9TO5</span> 9to5Mac
+      </a>
+      <a href="https://hwupgrade.it/" target="_blank" rel="noopener noreferrer" class="keycap" style="grid-column: span 2;">
+        <span class="key-legend">hwupgrade</span> hwupgrade.it
+      </a>
+    </div>
   </div>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── CYBERSECURITY ────
-  </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://www.ilsoftware.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M8 0L1 3v4c0 4.4 2.7 8.4 7 9 4.3-.6 7-4.6 7-9V3L8 0z"/></svg> IlSoftware.it
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Sicurezza, vulnerabilità, privacy.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.cybersecurity360.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><circle cx="8" cy="8" r="7"/></svg> Cybersecurity360
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Cybersecurity, normative, attacchi informatici.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.punto-informatico.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><circle cx="8" cy="8" r="7"/></svg> Punto Informatico
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Cybersecurity, digitale, privacy.</div>
-    </li>
-  </ul>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── TECNOLOGIA ────
-  </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://www.hdblog.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M2 2h12v12H2z M5 5h6v6H5z"/></svg> HDblog
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Tecnologia, innovazione, IA.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.dday.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><rect x="3" y="3" width="10" height="10"/></svg> DDay
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Tecnologia, dispositivi, IA.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.wired.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M2 2h12v12H2z"/></svg> Wired Italia
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Innovazione, cultura digitale.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.agi.it/tecnologia/" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><rect x="2" y="2" width="12" height="12"/></svg> AGI Tech
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Tecnologia, digitale, innovazione.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.ansa.it/sito/notizie/tecnologia/" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><circle cx="8" cy="8" r="6"/></svg> ANSA Tecnologia
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Notizie tech, digitale.</div>
-    </li>
-  </ul>
+  <!-- ==================== BLOCCO 2: FONTI EDITORIALI ==================== -->
+  <div class="deck-chassis">
+    <!-- Header Screen -->
+    <div class="deck-screen">
+      <div class="deck-screen-title" style="color:var(--amber-glow);">
+        <span>🌐 NUMPAD // FONTI EDITORIALI</span>
+      </div>
+      <div class="deck-led" style="background:var(--amber-glow); box-shadow:0 0 8px var(--amber-glow);" title="Active"></div>
+    </div>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── MOBILE ────
-  </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://www.tuttoandroid.net" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><rect x="5" y="2" width="6" height="12" rx="2"/></svg> TuttoAndroid
+    <!-- CYBERSECURITY -->
+    <div class="deck-section-bar">DESK 01 // CYBERSECURITY</div>
+    <div class="deck-list">
+      <a href="https://www.ilsoftware.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">SEC.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">IlSoftware.it</span>
+            <span class="keycap-desc">Sicurezza, vulnerabilità, privacy.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">Android, smartphone, guide.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.mondomobileweb.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M8 1l7 7-7 7-7-7z"/></svg> MondoMobileWeb
+      <a href="https://www.cybersecurity360.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">SEC.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Cybersecurity360</span>
+            <span class="keycap-desc">Cybersecurity, normative, attacchi informatici.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">Reti mobili, operatori.</div>
-    </li>
-  </ul>
+      <a href="https://www.punto-informatico.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">SEC.03</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Punto Informatico</span>
+            <span class="keycap-desc">Cybersecurity, digitale, privacy.</span>
+          </div>
+        </div>
+      </a>
+    </div>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── SCIENZA ────
-  </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://www.geopop.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><circle cx="8" cy="8" r="7"/></svg> Geopop
+    <!-- TECNOLOGIA -->
+    <div class="deck-section-bar">DESK 02 // TECNOLOGIA</div>
+    <div class="deck-list">
+      <a href="https://www.hdblog.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">TEC.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">HDblog</span>
+            <span class="keycap-desc">Tecnologia, innovazione, IA.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">Geologia, fenomeni naturali.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.lescienze.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M8 0l3 8-3 8-3-8z"/></svg> Le Scienze
+      <a href="https://www.dday.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">TEC.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">DDay</span>
+            <span class="keycap-desc">Tecnologia, dispositivi, IA.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">IA, matematica, fisica.</div>
-    </li>
-  </ul>
+      <a href="https://www.wired.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">TEC.03</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Wired Italia</span>
+            <span class="keycap-desc">Innovazione, cultura digitale.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.agi.it/search/?keyword=tecnologia" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">TEC.04</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">AGI Tech</span>
+            <span class="keycap-desc">Tecnologia, digitale, innovazione.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.ansa.it/canale_tecnologia/" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">TEC.05</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">ANSA Tecnologia</span>
+            <span class="keycap-desc">Notizie tech, digitale.</span>
+          </div>
+        </div>
+      </a>
+    </div>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── INTERNAZIONALI ────
-  </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://arstechnica.com" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M8 0l3 8-3 8-3-8z"/></svg> Arstechnica
+    <!-- MOBILE -->
+    <div class="deck-section-bar">DESK 03 // MOBILE</div>
+    <div class="deck-list">
+      <a href="https://www.tuttoandroid.net" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">MOB.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">TuttoAndroid</span>
+            <span class="keycap-desc">Android, smartphone, guide.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">Hardware, software, sicurezza.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.theverge.com" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M2 2l12 0-6 12z"/></svg> The Verge
+      <a href="https://www.mondomobileweb.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">MOB.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">MondoMobileWeb</span>
+            <span class="keycap-desc">Reti mobili, operatori.</span>
+          </div>
+        </div>
       </a>
-      <div style="color:#aaa;font-size:0.8rem;">Tecnologia, cultura digitale.</div>
-    </li>
-  </ul>
+    </div>
 
-  <div style="margin:14px 0 6px 0;color:#00eaff;font-weight:bold;font-size:0.85rem;text-align:center;letter-spacing:1px;">
-    ──── NEWS ────
+    <!-- SCIENZA -->
+    <div class="deck-section-bar">DESK 04 // SCIENZA</div>
+    <div class="deck-list">
+      <a href="https://www.geopop.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">SCI.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Geopop</span>
+            <span class="keycap-desc">Geologia, fenomeni naturali.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.lescienze.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">SCI.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Le Scienze</span>
+            <span class="keycap-desc">IA, matematica, fisica.</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- INTERNAZIONALI -->
+    <div class="deck-section-bar">DESK 05 // INTERNAZIONALI</div>
+    <div class="deck-list">
+      <a href="https://arstechnica.com" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">INT.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Arstechnica</span>
+            <span class="keycap-desc">Hardware, software, sicurezza.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.theverge.com" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">INT.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">The Verge</span>
+            <span class="keycap-desc">Tecnologia, cultura digitale.</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- NEWS GENERALI -->
+    <div class="deck-section-bar">DESK 06 // GENERAL NEWS</div>
+    <div class="deck-list">
+      <a href="https://www.rainews.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.01</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">RaiNews</span>
+            <span class="keycap-desc">Attualità, tecnologia.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.virgilio.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.02</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Virgilio</span>
+            <span class="keycap-desc">Tecnologia, curiosità.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.fanpage.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.03</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Fanpage</span>
+            <span class="keycap-desc">Notizie, attualità.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.ilmessaggero.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.04</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Il Messaggero</span>
+            <span class="keycap-desc">Cronaca, politica.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.ilmattino.it" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.05</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">Il Mattino</span>
+            <span class="keycap-desc">Attualità, cultura.</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://tgposte.poste.it/" target="_blank" rel="noopener noreferrer" class="keycap-wide">
+        <div class="keycap-body">
+          <span class="key-num">NWS.06</span>
+          <div class="keycap-texts">
+            <span class="keycap-title">TG Poste</span>
+            <span class="keycap-desc">Servizi pubblici, PA.</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
   </div>
-  <ul style="list-style:none;padding:0;margin:0;">
-    <li style="margin:10px 0;">
-      <a href="https://www.rainews.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><rect x="2" y="2" width="12" height="12"/></svg> RaiNews
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Attualità, tecnologia.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.virgilio.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><circle cx="8" cy="8" r="4"/></svg> Virgilio
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Tecnologia, curiosità.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.fanpage.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M2 2h12v12H2z"/></svg> Fanpage
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Notizie, attualità.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.ilmessaggero.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M3 2h10v12H3z"/></svg> Il Messaggero
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Cronaca, politica.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.ilmattino.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><rect x="2" y="2" width="12" height="12"/></svg> Il Mattino
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Attualità, cultura.</div>
-    </li>
-    <li style="margin:10px 0;">
-      <a href="https://www.tgposte.it" target="_blank" style="color:#ff7b00;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:6px;">
-        <svg width="16" height="16" fill="#ff7b00"><path d="M8 1l7 7-7 7-7-7z"/></svg> TG Poste
-      </a>
-      <div style="color:#aaa;font-size:0.8rem;">Servizi pubblici, PA.</div>
-    </li>
-  </ul>
+
 </div>
 
 <!-- FEED DAL MONDO -->
