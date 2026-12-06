@@ -1065,8 +1065,8 @@ startNetworkTrafficMonitor();
         </script>
       </div>
 
-      <!-- AUTHENTICATION FAILURES -->
-      <div class="cyber-box" data-nosnippet style="
+      <!-- AUTHENTICATION FAILURES (FAIL2BAN & BRUTE-FORCE MONITOR) -->
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #ffaa00aa;
           padding:25px;
@@ -1074,44 +1074,79 @@ startNetworkTrafficMonitor();
           border-radius:8px;
           box-shadow:0 0 12px #ffaa00aa;
       ">
-        <h3 style="color:#ffaa00;">Authentication Failures Monitor</h3>
-        <p style="color:#ccc; margin-bottom:15px;">Tentativi di accesso falliti e attività di autenticazione sospette.</p>
-        <ul id="auth-failures-list" style="list-style:none; padding:0; color:#fff; line-height:1.8;"></ul>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="color:#ffaa00; margin:0;">Authentication Failures &amp; Brute-Force Monitor</h3>
+          <span style="font-family:monospace; font-size:11px; color:#ffaa00; border:1px solid #ffaa0055; background:rgba(255,170,0,0.08); padding:2px 7px; border-radius:4px;">
+            ● PAM &amp; FAIL2BAN LOGS
+          </span>
+        </div>
+
+        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
+          Monitoraggio continuo dei tentativi di accesso non autorizzati, attacchi a dizionario e violazioni delle credenziali perimetrali respinte dai daemon di sicurezza.
+        </p>
+
+        <div id="auth-failures-list" style="color:#fff; font-family:monospace; font-size:13px; line-height:1.6;">
+          <div style="color:#888;">Sincronizzazione log di autenticazione in corso...</div>
+        </div>
 
         <script>
         function startAuthFailuresMonitor() {
             const box = document.getElementById("auth-failures-list");
             if (!box) return setTimeout(startAuthFailuresMonitor, 200);
 
+            const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
             async function loadAuthFailures() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/auth_failures.php");
+                    const res = await fetch("https://angelonline.altervista.org/soc/auth_failures.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
-                    box.innerHTML = "";
 
-                    data.forEach(item => {
-                        const [user, attempts, ip] = item;
-                        const color =
-                            attempts >= 20 ? "#ff3355" :
-                            attempts >= 10 ? "#ffaa00" :
-                            "#00ff99";
+                    if (!Array.isArray(data) || !data.length) {
+                        box.innerHTML = "<div style='color:#888; padding:10px;'>Nessun tentativo recente di violazione credenziali.</div>";
+                        return;
+                    }
 
-                        box.innerHTML += `
-                            <li style="margin-bottom:8px;">
-                                <strong>${user}</strong> — 
-                                <span style="color:${color}; font-weight:bold;">${attempts} tentativi falliti</span>
-                                (IP: ${ip})
-                            </li>
+                    box.innerHTML = data.map(item => {
+                        const user = esc(item[0] || item.user || "unknown");
+                        const attempts = parseInt(item[1] || item.attempts || 0, 10);
+                        const ip = esc(item[2] || item.ip || "0.0.0.0");
+                        const service = esc(item[3] || item.service || "SSH (Port 22)");
+                        const link = esc(item[4] || item.link || ("https://www.abuseipdb.com/check/" + ip));
+                        const severity = esc(item[5] || (attempts >= 30 ? "CRITICO" : (attempts >= 15 ? "ALTO" : "MEDIO")));
+
+                        const color = severity === "CRITICO" ? "#ff2828" : (severity === "ALTO" ? "#ffaa00" : "#34d399");
+
+                        return `
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 0; border-bottom:1px solid #1a1408;">
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span style="background:#070a10; color:#38bdf8; border:1px solid #1e293b; padding:2px 7px; border-radius:3px; font-weight:bold;">
+                                        👤 ${user}
+                                    </span>
+                                    <span style="color:#94a3b8; font-size:12px;">su <b>${service}</b></span>
+                                    <span style="color:#cbd5e1;">— IP:</span>
+                                    <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:#ffaa00; font-weight:bold; text-decoration:underline;">
+                                        ${ip} ↗
+                                    </a>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span style="color:${color}; font-weight:bold;">${attempts} falliti</span>
+                                    <span style="color:${color}; font-size:10.5px; background:rgba(0,0,0,0.3); border:1px solid ${color}44; padding:1px 6px; border-radius:3px; font-weight:bold;">
+                                        BLOCKED
+                                    </span>
+                                </div>
+                            </div>
                         `;
-                    });
+                    }).join("");
+
                 } catch (error) {
                     console.error("Errore Authentication Failures:", error);
-                    box.innerHTML = "<li style='color:#888;'>Sincronizzazione dati in corso...</li>";
+                    box.innerHTML = "<div style='color:#f66; padding:10px;'>Sincronizzazione log autenticazione non disponibile.</div>";
                 }
             }
 
             loadAuthFailures();
-            setInterval(loadAuthFailures, 10000);
+            setInterval(loadAuthFailures, 60000);
         }
         startAuthFailuresMonitor();
         </script>
