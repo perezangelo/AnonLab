@@ -968,15 +968,24 @@ startNetworkTrafficMonitor();
         </script>
       </div>
 		  
-      <!-- PAYLOAD & MALWARE TAXONOMY -->
-      <div class="cyber-box" data-nosnippet style="background:#000814;border:1px solid #ff0044aa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #ff0044aa;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+     <!-- PAYLOAD & MALWARE TAXONOMY (RIPARTIZIONE PERCENTUALE DINAMICA) -->
+      <div class="cyber-box" style="
+          background:#000814;
+          border:1px solid #ff0044aa;
+          padding:25px;
+          margin-top:40px;
+          border-radius:8px;
+          box-shadow:0 0 12px #ff0044aa;
+      ">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <h3 style="color:#ff0044; margin:0;">Payload &amp; Malware Taxonomy Breakdown</h3>
-          <span style="font-family:monospace; font-size:11px; color:#ff0044; border:1px solid #ff004455; background:rgba(255,0,68,0.1); padding:2px 6px; border-radius:3px;">24H SHARE</span>
+          <span style="font-family:monospace; font-size:11px; color:#ff0044; border:1px solid #ff004455; background:rgba(255,0,68,0.1); padding:2px 6px; border-radius:3px;">
+            ● 24H SHARE TELEMETRY
+          </span>
         </div>
 
-        <p style="color:#ccc; margin-bottom:15px; font-size:13px;">
-          Ripartizione percentuale delle categorie di malware intercettate dal feed URLhaus.
+        <p style="color:#94a3b8; margin-bottom:15px; font-size:13px; line-height:1.5;">
+          Ripartizione percentuale delle categorie di payload e vettori malevoli intercettati nelle ultime 24 ore di telemetria globale.
         </p>
 
         <div style="width:100%; height:220px; background:#030712; border:1px solid #1e293b; border-radius:6px; padding:15px; box-sizing:border-box;">
@@ -984,80 +993,77 @@ startNetworkTrafficMonitor();
         </div>
 
         <script>
-function startMalwareMonitor() {
-    const ctx = document.getElementById("malwareChart");
-    if (!ctx || typeof Chart === "undefined") return setTimeout(startMalwareMonitor, 200);
+        function startMalwareMonitor() {
+            const ctx = document.getElementById("malwareChart");
+            if (!ctx || typeof Chart === "undefined") return setTimeout(startMalwareMonitor, 200);
 
-    async function loadMalwareData() {
-        try {
-            const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php");
-            const data = await res.json();
+            async function loadMalwareData() {
+                try {
+                    const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php?t=" + Date.now());
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    const data = await res.json();
 
-            const existingMalware = (typeof Chart.getChart === "function" ? Chart.getChart(ctx) : null) || window.malwareChartInstance;
+                    const existingMalware = (typeof Chart.getChart === "function" ? Chart.getChart(ctx) : null) || window.malwareChartInstance;
 
-            if (existingMalware) {
-                existingMalware.data.labels = data.labels;
-                existingMalware.data.datasets[0].data = data.values;
-                existingMalware.update();
-                return;
-            }
+                    if (existingMalware) {
+                        existingMalware.data.labels = data.labels;
+                        existingMalware.data.datasets[0].data = data.values;
+                        existingMalware.update();
+                        return;
+                    }
 
-            if (typeof Chart.getChart === "function") {
-                const lingering = Chart.getChart(ctx);
-                if (lingering) lingering.destroy();
-            }
+                    if (typeof Chart.getChart === "function") {
+                        const lingering = Chart.getChart(ctx);
+                        if (lingering) lingering.destroy();
+                    }
 
-            window.malwareChartInstance = new Chart(ctx, {
-                type: "doughnut",
-                data: {
-                    labels: data.labels,
-                    datasets: [{
-                        data: data.values,
-                        backgroundColor: [
-                            "#ff0044aa",
-                            "#ffaa00aa",
-                            "#00eaffaa",
-                            "#7a00ffaa",
-                            "#00ff99aa"
-                        ],
-                        borderWidth: 1,
-                        borderColor: "#030712"
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: "65%",
-                    plugins: {
-                        legend: {
-                            position: "right",
-                            labels: {
-                                color: "#fff",
-                                boxWidth: 12,
-                                padding: 10
+                    window.malwareChartInstance = new Chart(ctx, {
+                        type: "doughnut",
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                data: data.values,
+                                backgroundColor: [
+                                    "#ff0044cc",
+                                    "#ffaa00cc",
+                                    "#00eaffcc",
+                                    "#7a00ffcc",
+                                    "#00ff99cc"
+                                ],
+                                borderWidth: 1,
+                                borderColor: "#030712"
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: "65%",
+                            plugins: {
+                                legend: {
+                                    position: "right",
+                                    labels: {
+                                        color: "#cbd5e1",
+                                        font: { family: "monospace", size: 11 },
+                                        boxWidth: 12,
+                                        padding: 10
+                                    }
+                                }
                             }
                         }
-                    }
-                }
-            });
+                    });
 
-            setTimeout(() => {
-                if (window.malwareChartInstance) {
-                    window.malwareChartInstance.resize();
+                } catch (error) {
+                    console.error("Errore Malware Monitor:", error);
                 }
-            }, 150);
+            }
 
-        } catch (error) {
-            console.error("Errore Malware Monitor:", error);
+            loadMalwareData();
+            // Refresh ogni 2 minuti
+            setInterval(loadMalwareData, 120000);
         }
-    }
-
-    loadMalwareData();
-    setInterval(loadMalwareData, 15000);
-}
-startMalwareMonitor();
-</script>
-	    </div>
+        startMalwareMonitor();
+        </script>
+      </div>
 
       <!-- AUTHENTICATION FAILURES -->
       <div class="cyber-box" data-nosnippet style="
