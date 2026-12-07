@@ -2807,26 +2807,6 @@ function rotateSpotlight() {
     <!-- SIDEBAR -->
     <aside id="sidebar" class="sidebar" data-nosnippet></aside>
 
-    <script>
-    fetch("/partials/sidebar.html")
-      .then(res => {
-        if (!res.ok) throw new Error("Sidebar offline");
-        return res.text();
-      })
-      .then(data => {
-        const sb = document.getElementById("sidebar");
-        if (sb) {
-          sb.innerHTML = data;
-          if (typeof initCalculator === "function") initCalculator();
-          if (typeof initRadio === "function") initRadio();
-          if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-          if (typeof initOroscopo === "function") initOroscopo();
-          if (typeof initVisitCounter === "function") initVisitCounter();
-        }
-      })
-      .catch(e => console.error(e));
-    </script>
-
   </main>
 	
   <!-- FOOTER -->
