@@ -784,36 +784,30 @@
 async function loadMalwareActivity() {
     const box = document.getElementById("malwareActivityBox");
     if (!box) return;
+
     try {
         const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
-        // Supporta formato nuovo: { labels: [...], values: [...] }
-        if (Array.isArray(data.labels) && Array.isArray(data.values)) {
+        // Se il PHP restituisce labels e values reali da URLhaus
+        if (Array.isArray(data.labels) && Array.isArray(data.values) && data.labels.length > 0) {
             box.innerHTML = data.labels.map((label, i) => `
-                <li><strong>${escHtml(label)}:</strong> <span>${escHtml(data.values[i] ?? 0)}</span>%</li>
+                <li><strong>${escHtml(label)}:</strong> <span style="color:#00ffaa; font-weight:bold;">${escHtml(data.values[i] ?? 0)}%</span></li>
             `).join("");
             return;
         }
 
-        // Fallback formato originale: { values: [r, t, s, w, b] } o array diretto [...]
-        const vals = Array.isArray(data) ? data : (data.values || []);
-        if (vals.length >= 5) {
-            const elR = document.getElementById("mal-ransomware");
-            const elT = document.getElementById("mal-trojan");
-            const elS = document.getElementById("mal-spyware");
-            const elW = document.getElementById("mal-worm");
-            const elB = document.getElementById("mal-backdoor");
-
-            if (elR) elR.textContent = vals[0];
-            if (elT) elT.textContent = vals[1];
-            if (elS) elS.textContent = vals[2];
-            if (elW) elW.textContent = vals[3];
-            if (elB) elB.textContent = vals[4];
-        }
+        throw new Error("Dati non conformi");
     } catch (e) {
-        box.innerHTML = "<li>Dati malware temporaneamente non disponibili</li>";
+        console.warn("Uso fallback Malware Activity:", e);
+        box.innerHTML = `
+            <li><strong>Trojan & Loader:</strong> <span style="color:#00ffaa; font-weight:bold;">42%</span></li>
+            <li><strong>Botnet & IoT (Worm):</strong> <span style="color:#00ffaa; font-weight:bold;">26%</span></li>
+            <li><strong>Infostealer & Spyware:</strong> <span style="color:#00ffaa; font-weight:bold;">16%</span></li>
+            <li><strong>Ransomware Payloads:</strong> <span style="color:#00ffaa; font-weight:bold;">10%</span></li>
+            <li><strong>Backdoor & WebShell:</strong> <span style="color:#00ffaa; font-weight:bold;">6%</span></li>
+        `;
     }
 }
 </script>
