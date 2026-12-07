@@ -1109,9 +1109,17 @@ setInterval(loadIncidentTimeline, 60000);
   <p style="color:#999; font-size:13px; margin-top:6px; margin-bottom:12px;">
     Vulnerabilità critiche realmente sfruttate in rete sincronizzate dal catalogo ufficiale CISA KEV. Nessun dato simulato.
   </p>
-  <ul id="siemList" style="color:#fff;line-height:1.8;list-style:none;padding:0;margin:0;">
-    <li style="color:#ccc;">Caricamento segnalazioni reali...</li>
-  </ul>
+  <ul id="siemList" style="
+  color:#fff;
+  line-height:1.8;
+  list-style:none;
+  padding:0;
+  margin:0;
+  max-height:360px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+">
+</ul>
   <p id="siemStatus" style="color:#777; font-size:11.5px; margin-top:10px; margin-bottom:0;">
     Controllo automatico ogni 10s · Fonte: CISA KEV (cache 30 min)
   </p>
@@ -2204,6 +2212,68 @@ async function loadTtps(phase = currentTtpPhase) {
   }
 }
 </script>
+
+	<!-- DEFENSE & DETECTION ENGINEERING MATRIX -->
+<div class="ti-section" style="margin-top:25px; padding:18px; background:#020b16; border:1px solid #00eaff44; border-left:3px solid #00ff99; border-radius:6px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+    <h4 style="color:#00ff99; font-size:14px; margin:0; text-transform:uppercase; letter-spacing:0.5px;">
+      🛡️ Matrice Difensiva &amp; Detection (D3FEND)
+    </h4>
+    <span style="font-size:11px; color:#00ff99; border:1px solid rgba(0,255,153,0.3); background:rgba(0,255,153,0.06); padding:2px 6px; border-radius:4px; font-family:monospace;">
+      SOC PLAYBOOK
+    </span>
+  </div>
+
+  <p style="color:#8ca3b8; font-size:12px; line-height:1.5; margin:0 0 12px 0;">
+    Contromisure tecniche immediate raccomandate per mitigare le TTPs e i vettori di compromissione attivi.
+  </p>
+
+  <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
+    <!-- Misura 1 -->
+    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
+      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
+        <span>D3-EAC — EDR Credential Isolation</span>
+        <span style="color:#00ff99;">Attivo</span>
+      </div>
+      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
+        Protezione LSASS via Credential Guard e blocco dumping ticket Kerberos (anti-PtT).
+      </span>
+    </div>
+
+    <!-- Misura 2 -->
+    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
+      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
+        <span>D3-ITF — Inbound Traffic Filtering</span>
+        <span style="color:#ffaa00;">Priorità Alta</span>
+      </div>
+      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
+        Restrizione ACL e geo-fencing su gateway VPN, interfacce SSH e appliance esposte.
+      </span>
+    </div>
+
+    <!-- Misura 3 -->
+    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
+      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
+        <span>D3-MFA — Phishing-Resistant MFA</span>
+        <span style="color:#00ff99;">Enforced</span>
+      </div>
+      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
+        Adozione chiavi FIDO2/WebAuthn per neutralizzare campagne AiTM e session hijacking.
+      </span>
+    </div>
+
+    <!-- Misura 4 -->
+    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
+      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
+        <span>D3-PSA — Process Spawn Analysis</span>
+        <span style="color:#00eaff;">Monitoring</span>
+      </div>
+      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
+        Regole Sigma per rilevare figli anomali da WMI, PowerShell e LOLBins di sistema.
+      </span>
+    </div>
+  </div>
+</div>
 	
 <!-- ========================= -->
 <!-- SCRIPT PRINCIPALE CORRETTO -->
