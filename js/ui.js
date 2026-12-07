@@ -419,10 +419,10 @@ function waitForSidebar() {
 ============================================================ */
 // I file iniziano a scaricare subito in parallelo, prima ancora che il DOM sia pronto
 const partialsCache = {
-    header: fetch("partials/header.html").then(r => r.ok ? r.text() : "").catch(() => ""),
-    ticker: fetch("partials/ticker.html").then(r => r.ok ? r.text() : "").catch(() => ""),
-    sidebar: fetch("partials/sidebar.html").then(r => r.ok ? r.text() : "").catch(() => ""),
-    footer: fetch("partials/footer.html").then(r => r.ok ? r.text() : "").catch(() => "")
+    header: fetch("/partials/header.html").then(r => r.ok ? r.text() : "").catch(() => ""),
+    ticker: fetch("/partials/ticker.html").then(r => r.ok ? r.text() : "").catch(() => ""),
+    sidebar: fetch("/partials/sidebar.html").then(r => r.ok ? r.text() : "").catch(() => ""),
+    footer: fetch("/partials/footer.html").then(r => r.ok ? r.text() : "").catch(() => "")
 };
 
 /* ============================================================
