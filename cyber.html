@@ -155,33 +155,20 @@
   <!-- HEADER -->
   <div id="header"></div>
 
-  <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
+<div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
 
-  <script src="/js/ticker.js"></script>
-  <script>
-  window.escHtml = window.escHtml || function (str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  };
-
-  fetch("/partials/ticker.html")
-    .then(r => {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.text();
-    })
-    .then(html => {
-      const el = document.getElementById("ticker");
-      if (el) el.innerHTML = html;
-      if (typeof loadTickerNews === "function") {
-        loadTickerNews();
-      }
-    })
-    .catch(err => console.error("Errore caricamento ticker:", err));
-  </script>
+<script src="/js/ticker.js"></script>
+<script>
+// Helper globale anti-XSS per i widget della pagina
+window.escHtml = window.escHtml || function (str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+};
+</script>
 
   <main class="page">
     <section class="main-column">
