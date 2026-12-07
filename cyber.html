@@ -2796,17 +2796,38 @@ loadThreatMap();
 
  <script>
 function loadTISummary() {
-  const box = document.getElementById("tiSummaryBox");
-  fetch("https://angelonline.altervista.org/cyberops/tisummary.php", { cache: "no-store" })
-    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(data => {
-      const items = Object.entries(data).map(([key, val]) =>
-        `<li><strong>${escHtml(key)}:</strong> ${escHtml(val)}</li>`
-      ).join("");
-      box.innerHTML = items || "<li>Nessun dato disponibile</li>";
+  const box   = document.getElementById("tiSummaryBox");
+  const elLvl = document.getElementById("ti-threat-level");
+  const elZd  = document.getElementById("ti-zero-day");
+  const elExp = document.getElementById("ti-exploits");
+  const elUpd = document.getElementById("ti-last-update");
+
+  fetch("https://angelonline.altervista.org/cyberops/tisummary.php?t=" + Date.now(), { cache: "no-store" })
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
     })
-    .catch(() => {
-      box.innerHTML = "<li style='color:#f66;'>Errore caricamento dati</li>";
+    .then(data => {
+      // 1. Popola i 4 valori della seconda <ul> eliminando definitivamente i trattini "--"
+      if (data._stats) {
+        if (elLvl && data._stats.threat_level != null)    elLvl.textContent = data._stats.threat_level;
+        if (elZd  && data._stats.zero_days != null)       elZd.textContent  = data._stats.zero_days;
+        if (elExp && data._stats.public_exploits != null) elExp.textContent = data._stats.public_exploits;
+        if (elUpd && data._stats.last_update != null)     elUpd.textContent = data._stats.last_update;
+      }
+
+      // 2. Popola la prima <ul> escludendo la chiave tecnica "_stats"
+      if (box) {
+        const items = Object.entries(data)
+          .filter(([key]) => !key.startsWith("_"))
+          .map(([key, val]) => `<li><strong>${escHtml(key)}:</strong> ${escHtml(val)}</li>`)
+          .join("");
+        box.innerHTML = items || "<li>Nessun dato disponibile</li>";
+      }
+    })
+    .catch(err => {
+      console.warn("Errore caricamento TI Summary:", err);
+      if (box) box.innerHTML = "<li style='color:#f66;'>Errore sincronizzazione riepilogo TI.</li>";
     });
 }
 
