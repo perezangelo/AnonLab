@@ -382,9 +382,18 @@
       `).join("");
     })
     .catch(() => {
-      container.innerHTML = "<p style='color:#f66; font-size:12px;'>Feed Kill Chain temporaneamente non disponibile.</p>";
-    });
-})();
+  container.innerHTML = `
+    <div style="background:#030a14; border:1px solid #141c2b; border-left:3px solid #ff0044; padding:8px 12px; border-radius:4px; font-size:12px; color:#ccc;">
+      <strong>1. Reconnaissance</strong> — Raccolta info & OSINT<br>
+      <strong>2. Weaponization</strong> — Creazione payload malevolo<br>
+      <strong>3. Delivery</strong> — Phishing, exploit pubblici & supply-chain<br>
+      <strong>4. Exploitation</strong> — Esecuzione codice su target vulnerabile<br>
+      <strong>5. Installation</strong> — Persistenza malware ed evasione EDR<br>
+      <strong>6. Command & Control</strong> — Connessione ai server C2 attivi<br>
+      <strong>7. Actions on Objectives</strong> — Esfiltrazione e cifratura dati
+    </div>
+  `;
+});
 </script>
 
 <div class="cyber-box" style="background:#000814;border:1px solid #00ff99aa;padding:25px;margin-top:40px;border-radius:8px;box-shadow:0 0 12px #00ff99aa;">
@@ -776,20 +785,37 @@ async function loadMalwareActivity() {
     const box = document.getElementById("malwareActivityBox");
     if (!box) return;
     try {
-        const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php");
+        const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (!Array.isArray(data.labels) || !Array.isArray(data.values)) return;
 
-        box.innerHTML = data.labels.map((label, i) => `
-            <li><strong>${escHtml(label)}:</strong> <span>${escHtml(data.values[i] ?? 0)}</span>%</li>
-        `).join("");
+        // Supporta formato nuovo: { labels: [...], values: [...] }
+        if (Array.isArray(data.labels) && Array.isArray(data.values)) {
+            box.innerHTML = data.labels.map((label, i) => `
+                <li><strong>${escHtml(label)}:</strong> <span>${escHtml(data.values[i] ?? 0)}</span>%</li>
+            `).join("");
+            return;
+        }
+
+        // Fallback formato originale: { values: [r, t, s, w, b] } o array diretto [...]
+        const vals = Array.isArray(data) ? data : (data.values || []);
+        if (vals.length >= 5) {
+            const elR = document.getElementById("mal-ransomware");
+            const elT = document.getElementById("mal-trojan");
+            const elS = document.getElementById("mal-spyware");
+            const elW = document.getElementById("mal-worm");
+            const elB = document.getElementById("mal-backdoor");
+
+            if (elR) elR.textContent = vals[0];
+            if (elT) elT.textContent = vals[1];
+            if (elS) elS.textContent = vals[2];
+            if (elW) elW.textContent = vals[3];
+            if (elB) elB.textContent = vals[4];
+        }
     } catch (e) {
-        box.innerHTML = "<li>Errore caricamento dati</li>";
+        box.innerHTML = "<li>Dati malware temporaneamente non disponibili</li>";
     }
 }
-
-loadMalwareActivity();
-setInterval(loadMalwareActivity, 60000);
 </script>
 </div>
 	
