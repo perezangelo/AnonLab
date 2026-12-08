@@ -198,31 +198,24 @@
 
 <div id="app" class="gpu-boost">
 
-  <!-- HEADER -->
+<!-- HEADER -->
   <div id="header" aria-label="Intestazione del sito"></div>
-  <script>
-  fetch("/partials/header.html")
-    .then(r => r.ok ? r.text() : "")
-    .then(html => {
-      const el = document.getElementById("header");
-      if (el && html) el.innerHTML = html;
-    }).catch(e => console.error(e));
-  </script>
 
   <!-- TICKER INFORMAZIONI (PROTETTO DA DATA-NOSNIPPET) -->
   <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-  <script>
-  fetch("/partials/ticker.html")
-    .then(r => r.text())
-    .then(html => {
-        document.getElementById("ticker").innerHTML = html;
-        if (typeof initTicker === "function") {
-            initTicker();
-        }
-    }).catch(e => console.error(e));
-  </script>
   <script src="/js/ticker.js" defer></script>
-
+  <script>
+  // Helper globale anti-XSS per tutti i widget della pagina
+  window.escHtml = window.escHtml || function (str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+  </script>
+	
   <main class="page">
     <section class="main-column">
 
@@ -255,7 +248,7 @@
       <!-- SEZIONI STATICHE AVANZATE -->
       <section class="news-section">
         <h2 class="news-title">Trending Topics</h2>
-        <ul id="trending-list" class="news-list" data-nosnippet>
+        <ul id="trending-list" class="news-list">
           <li style="color:#64748b; font-size:13px; list-style:none;">Caricamento feed...</li>
         </ul>
       </section>
@@ -264,7 +257,7 @@
       <section class="news-section">
         <h2 class="news-title">Cyber Timeline</h2>
         <div id="cyber-timeline-container">
-            <div id="cyber-timeline" data-nosnippet></div>
+            <div id="cyber-timeline"></div>
         </div>
         <script src="https://angelonline.altervista.org/newsops/timelinescript.js?v=3"></script>
       </section>
@@ -272,7 +265,7 @@
       <section class="news-section">
         <h2 class="news-title">Vulnerability Spotlight</h2>
         <div id="vuln-spotlight-container">
-            <div id="vuln-spotlight" data-nosnippet></div>
+            <div id="vuln-spotlight"></div>
         </div>
         <script src="https://angelonline.altervista.org/newsops/vulnscript.js?v=1"></script>
       </section>
@@ -280,7 +273,7 @@
       <section class="news-section">
         <h2 class="news-title">Ransomware Tracker</h2>
         <div id="ransom-tracker-container">
-            <div id="ransom-tracker" data-nosnippet></div>
+            <div id="ransom-tracker"></div>
         </div>
         <script src="https://angelonline.altervista.org/newsops/ransomscripts2.js"></script>
       </section>
@@ -289,7 +282,7 @@
         <h2 class="news-title">Normative UE</h2>
         <div class="news-panel">
             <p class="panel-desc">Aggiornamenti normativi in tempo reale da UE e Italia.</p>
-            <div id="law-timeline" data-nosnippet></div>
+            <div id="law-timeline"></div>
         </div>
       </section>
 
@@ -324,11 +317,11 @@
               "></div>
           </div>
 
-          <p id="threat-label" data-nosnippet style="color:#ff7b00; margin-top:10px; font-weight:bold;">
+          <p id="threat-label" style="color:#ff7b00; margin-top:10px; font-weight:bold;">
               Caricamento…
           </p>
 
-          <p id="threat-meta" data-nosnippet style="color:#aaa; margin-top:6px; font-size:13px;"></p>
+          <p id="threat-meta" style="color:#aaa; margin-top:6px; font-size:13px;"></p>
 
           <a href="https://angelonline.altervista.org/newsops/threat-monitor.php" id="open-threat-monitor" style="
               display:inline-block;
@@ -360,7 +353,7 @@
           </div>
         </div>
 
-        <div class="im-stats" data-nosnippet>
+        <div class="im-stats">
           <div class="im-stat">
             <span>NODI MONITORATI</span>
             <strong id="im-node-count">--</strong>
@@ -450,7 +443,7 @@
                   aria-label="Visualizzazione animata dei nodi di telemetria">
           </canvas>
 
-          <div class="im-map-footer" data-nosnippet>
+          <div class="im-map-footer">
             <span><i class="im-key im-key-cyan"></i> MODERATE</span>
             <span><i class="im-key im-key-orange"></i> HIGH</span>
             <span><i class="im-key im-key-red"></i> CRITICAL</span>
@@ -458,7 +451,7 @@
           </div>
         </div>
 
-        <div class="im-detail" data-nosnippet>
+        <div class="im-detail">
           <div class="im-detail-icon">⌁</div>
           <div class="im-detail-text">
             <span>NODO SELEZIONATO</span>
@@ -724,7 +717,7 @@
       ">
           <h3 style="color:#ff7b00;">Cyber News Digest</h3>
 
-          <ul id="news-digest" data-nosnippet style="color:#ccc; line-height:1.6;">
+          <ul id="news-digest" style="color:#ccc; line-height:1.6;">
               <li>Caricamento notizie...</li>
           </ul>
       </div>
@@ -740,13 +733,13 @@
               Analisi ponderata e normalizzazione in tempo reale basata su flussi globali multi-fonte (CISA, ThreatFox, Advisory).
           </p>
 
-          <div id="tpDisplayBox" class="display-box" data-nosnippet>
+          <div id="tpDisplayBox" class="display-box">
               <div id="tpPercent" class="percent">--%</div>
               <div id="tpStateLabel" class="state-label">Analisi in corso</div>
           </div>
 
           <div class="matrix-grid">
-              <div class="metrics-box" data-nosnippet>
+              <div class="metrics-box">
                   <div class="metrics-title">Vettori Normalizzati (0–100):</div>
                   <div class="metric-row"><span>Exploits attivi (CISA KEV):</span> <strong id="metricExploits">--</strong></div>
                   <div class="metric-row"><span>Malware &amp; IOC recenti:</span> <strong id="metricMalware">--</strong></div>
@@ -763,20 +756,20 @@
 
           <div class="threats-section">
               <div class="threats-title">⚠️ Minacce Recenti</div>
-              <div id="threatList" class="threats-list" data-nosnippet>
+              <div id="threatList" class="threats-list">
                   <div class="loading-feed">Caricamento feed in corso...</div>
               </div>
           </div>
 
-          <div id="tpDetails" class="details-box" data-nosnippet>
+          <div id="tpDetails" class="details-box">
               Caricamento dettagli operativi...
           </div>
 
-          <div class="guidance-box" data-nosnippet>
+          <div class="guidance-box">
               <strong>💡 Guida Analista:</strong> <span id="tpGuidance">Caricamento linee guida interpretative...</span>
           </div>
 
-          <div class="footer-row" data-nosnippet>
+          <div class="footer-row">
               <span id="tpSources">Fonti: --</span>
               <span id="tpTimestamp">Ultimo aggiornamento: --</span>
           </div>
@@ -1279,7 +1272,7 @@
               Distribuzione ponderata dei vettori d'attacco globali rilevati nelle ultime 24 ore da flussi OSINT multi-fonte.
           </p>
 
-          <div class="tc-container" data-nosnippet>
+          <div class="tc-container">
               <div class="tc-row">
                   <div class="tc-info">
                       <span>🧬 Malware &amp; IOC</span>
@@ -1331,7 +1324,7 @@
               </div>
           </div>
 
-          <div class="tc-footer" data-nosnippet>
+          <div class="tc-footer">
               <span id="tcSources">Fonti: ThreatFox, OpenPhish, CISA KEV, Spamhaus</span>
               <span id="tcTimestamp">Aggiornato: --</span>
           </div>
@@ -1436,7 +1429,7 @@
               Fonti: SecurityWeek, CISA Advisories, DarkReading
           </p>
 
-          <ul id="intelNotesList" data-nosnippet style="color:#ccc; margin-top:15px; line-height:1.6; font-size:14px;">
+          <ul id="intelNotesList" style="color:#ccc; margin-top:15px; line-height:1.6; font-size:14px;">
               <li>Caricamento intelligence...</li>
           </ul>
       </div>
@@ -1461,7 +1454,7 @@
               Fonti: CISA KEV, NVD CVE High/Critical, SecurityWeek (attacchi/breach)
           </p>
 
-          <div data-nosnippet style="display:flex; align-items:center; margin-top:20px; gap:20px;">
+          <div style="display:flex; align-items:center; margin-top:20px; gap:20px;">
               <div style="width:40%; text-align:center;">
                   <div style="
                       width:120px;
@@ -1535,7 +1528,7 @@
       ">
           <h3 style="color:#00eaff;">Cyber Image Gallery</h3>
 
-          <div id="cyberGallery" data-nosnippet style="
+          <div id="cyberGallery" style="
               display:flex;
               overflow-x:auto;
               gap:20px;
@@ -1567,7 +1560,7 @@
               👉 Clicca per espandere i dettagli del case study
           </p>
 
-          <div id="caseStudyContent" data-nosnippet style="color:#ccc; line-height:1.7; margin-top:15px;">
+          <div id="caseStudyContent" style="color:#ccc; line-height:1.7; margin-top:15px;">
               <p>Caricamento del case study...</p>
           </div>
 
@@ -1597,7 +1590,7 @@
               line-height:1.7;
           ">
               <p style="color:#ff7b00; font-weight:bold;">Dettagli tecnici dell'attacco</p>
-              <div id="techContent" data-nosnippet>Caricamento dettagli tecnici...</div>
+              <div id="techContent">Caricamento dettagli tecnici...</div>
           </div>
       </div>
 
@@ -1634,7 +1627,7 @@
               flex-wrap:wrap;
           "></div>
 
-          <div id="insightsContent" data-nosnippet style="
+          <div id="insightsContent" style="
               color:#ccc;
               line-height:1.7;
               margin-top:15px;
@@ -1677,7 +1670,7 @@
               line-height:1.7;
           ">
               <p style="color:#00eaff; font-weight:bold;">Approfondimento tecnico</p>
-              <div id="insightsTech" data-nosnippet>Caricamento approfondimento...</div>
+              <div id="insightsTech">Caricamento approfondimento...</div>
           </div>
 
           <button id="insightsPDF" style="
@@ -1720,7 +1713,7 @@
               👉 Clicca per espandere le previsioni
           </p>
 
-          <div id="predContent" data-nosnippet style="
+          <div id="predContent" style="
               color:#ccc;
               line-height:1.7;
               margin-top:15px;
@@ -1763,7 +1756,7 @@
               line-height:1.7;
           ">
               <p style="color:#ff7b00; font-weight:bold;">Approfondimento tecnico</p>
-              <div id="predTech" data-nosnippet>Caricamento approfondimento...</div>
+              <div id="predTech">Caricamento approfondimento...</div>
           </div>
 	
           <button id="predPDF" style="
@@ -1873,7 +1866,7 @@
               <input type="text" id="cve-filter-input" placeholder="🔍 Filtra (es. Microsoft, Cisco, RCE)..." onkeyup="filterCveCards()" style="background: #11141a; border: 1px solid #333; color: #45f3ff; padding: 8px 12px; font-family: monospace; font-size: 0.8rem; border-radius: 4px; outline: none; min-width: 240px;" onfocus="this.style.borderColor='#45f3ff'" onblur="this.style.borderColor='#333'">
           </div>
 
-          <div id="cve-cards-container" data-nosnippet style="display: flex; flex-direction: column; gap: 12px;">
+          <div id="cve-cards-container" style="display: flex; flex-direction: column; gap: 12px;">
               <div style="text-align: center; padding: 30px; color: #45f3ff;">
                   ⚡ Caricamento ultime vulnerabilità critiche dall'API...
               </div>
@@ -1982,40 +1975,13 @@
 
     </section>
 
-    <!-- ASIDE SIDEBAR (AGGANCIATA A DESTRA E CON WIDGET OPERATIVI) -->
-    <aside id="sidebar" class="sidebar" aria-label="Barra laterale" data-nosnippet></aside>
-    <script>
-    fetch("/partials/sidebar.html")
-      .then(res => {
-        if (!res.ok) throw new Error("Sidebar offline");
-        return res.text();
-      })
-      .then(data => {
-        const sb = document.getElementById("sidebar");
-        if (sb) {
-          sb.innerHTML = data;
-          if (typeof initCalculator === "function") initCalculator();
-          if (typeof initRadio === "function") initRadio();
-          if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-          if (typeof initOroscopo === "function") initOroscopo();
-          if (typeof initVisitCounter === "function") initVisitCounter();
-        }
-      })
-      .catch(e => console.error(e));
-    </script>
+<!-- ASIDE SIDEBAR -->
+  <aside id="sidebar" class="sidebar" aria-label="Barra laterale" data-nosnippet></aside>
 
   </main>
 
   <!-- FOOTER -->
   <div id="footer" aria-label="Piè di pagina"></div>
-  <script>
-  fetch("/partials/footer.html")
-    .then(r => r.ok ? r.text() : "")
-    .then(html => {
-      const el = document.getElementById("footer");
-      if (el && html) el.innerHTML = html;
-    }).catch(e => console.error(e));
-  </script>
 
   <!-- SCRIPT GLOBALI -->
   <script src="/js/news.js" defer></script>
@@ -2507,15 +2473,15 @@ async function loadCyberNewsDigest() {
 
         data.forEach(n => {
             box.innerHTML += `
-                <li style="margin-bottom:12px;">
-                    <a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
-                        ${n.title}
-                    </a><br>
-                    <span style="color:#888; font-size:12px;">
-                        ${new Date(n.date).toLocaleString()}
-                    </span>
-                </li>
-            `;
+    <li style="margin-bottom:12px;">
+        <a href="${escHtml(n.link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
+            ${escHtml(n.title)}
+        </a><br>
+        <span style="color:#888; font-size:12px;">
+            ${escHtml(new Date(n.date).toLocaleString())}
+        </span>
+    </li>
+`;
         });
 
     } catch (e) {
@@ -2804,49 +2770,42 @@ window.addEventListener("DOMContentLoaded", function() {
             const box = document.getElementById("caseStudyContent");
             const techBox = document.getElementById("techContent");
 
-            box.innerHTML = `
-                <h4 style="color:#ff7b00;">${data.title}</h4>
+box.innerHTML = `
+    <h4 style="color:#ff7b00;">${escHtml(data.title)}</h4>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#ff7b00;">Sintesi:</strong><br>
+        ${escHtml(data.summary)}
+    </p>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#ff7b00;">Tecnica di attacco:</strong><br>
+        ${escHtml(data.attack)}
+    </p>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#ff7b00;">Impatto:</strong><br>
+        ${escHtml(data.impact)}
+    </p>
+    <p style="margin-top:10px; color:#ff7b00; font-weight:bold;">Errori commessi:</p>
+    <ul style="color:#ccc; margin-left:20px;">
+        ${(data.mistakes || []).map(m => `<li>${escHtml(m)}</li>`).join("")}
+    </ul>
+    <p style="margin-top:10px; color:#ff7b00; font-weight:bold;">Contromisure:</p>
+    <ul style="color:#ccc; margin-left:20px;">
+        ${(data.mitigation || []).map(m => `<li>${escHtml(m)}</li>`).join("")}
+    </ul>
+    <p style="margin-top:15px; color:#ff7b00; font-weight:bold;">
+        🔗 Collegamenti con altre sezioni:
+    </p>
+    <ul style="color:#ccc; margin-left:20px;">
+        <li>Threat Categories: categorie correlate → <strong>${escHtml(getThreatLink(data))}</strong></li>
+        <li>Intelligence Notes: tecniche MITRE → <strong>${escHtml(getIntelLink(data))}</strong></li>
+    </ul>
+`;
 
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#ff7b00;">Sintesi:</strong><br>
-                    ${data.summary}
-                </p>
-
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#ff7b00;">Tecnica di attacco:</strong><br>
-                    ${data.attack}
-                </p>
-
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#ff7b00;">Impatto:</strong><br>
-                    ${data.impact}
-                </p>
-
-                <p style="margin-top:10px; color:#ff7b00; font-weight:bold;">Errori commessi:</p>
-                <ul style="color:#ccc; margin-left:20px;">
-                    ${data.mistakes.map(m => `<li>${m}</li>`).join("")}
-                </ul>
-
-                <p style="margin-top:10px; color:#ff7b00; font-weight:bold;">Contromisure:</p>
-                <ul style="color:#ccc; margin-left:20px;">
-                    ${data.mitigation.map(m => `<li>${m}</li>`).join("")}
-                </ul>
-
-                <p style="margin-top:15px; color:#ff7b00; font-weight:bold;">
-                    🔗 Collegamenti con altre sezioni:
-                </p>
-                <ul style="color:#ccc; margin-left:20px;">
-                    <li>Threat Categories: categorie correlate → <strong>${getThreatLink(data)}</strong></li>
-                    <li>Intelligence Notes: tecniche MITRE → <strong>${getIntelLink(data)}</strong></li>
-                </ul>
-            `;
-
-            techBox.innerHTML = `
-                <ul style="margin-left:20px;">
-                    ${data.technical.map(t => `<li>${t}</li>`).join("")}
-                </ul>
-            `;
-
+techBox.innerHTML = `
+    <ul style="margin-left:20px;">
+        ${(data.technical || []).map(t => `<li>${escHtml(t)}</li>`).join("")}
+    </ul>
+`;
         } catch (e) {
             document.getElementById("caseStudyContent").innerHTML =
                 "<p style='color:#f66;'>Errore nel caricamento del case study.</p>";
@@ -2897,38 +2856,29 @@ window.addEventListener("DOMContentLoaded", function() {
             const techBox = document.getElementById("insightsTech");
             const badgeBox = document.getElementById("mitreBadges");
 
-            badgeBox.innerHTML = data.mitre.map(code => `
-                <span style="
-                    background:#00eaff;
-                    color:#000;
-                    padding:4px 8px;
-                    border-radius:4px;
-                    font-size:12px;
-                    font-weight:bold;
-                    box-shadow:0 0 6px #00eaffaa;
-                ">${code}</span>
-            `).join("");
+            badgeBox.innerHTML = (data.mitre || []).map(code => `
+    <span style="background:#00eaff; color:#000; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:bold; box-shadow:0 0 6px #00eaffaa;">
+        ${escHtml(code)}
+    </span>
+`).join("");
 
-            box.innerHTML = `
-                <h4 style="color:#00eaff;">${data.title}</h4>
+box.innerHTML = `
+    <h4 style="color:#00eaff;">${escHtml(data.title)}</h4>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#00eaff;">Sintesi:</strong><br>
+        ${escHtml(data.summary)}
+    </p>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#00eaff;">Trend OSINT:</strong><br>
+        ${escHtml(data.trend)}
+    </p>
+`;
 
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#00eaff;">Sintesi:</strong><br>
-                    ${data.summary}
-                </p>
-
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#00eaff;">Trend OSINT:</strong><br>
-                    ${data.trend}
-                </p>
-            `;
-
-            techBox.innerHTML = `
-                <ul style="margin-left:20px;">
-                    ${data.technical.map(t => `<li>${t}</li>`).join("")}
-                </ul>
-            `;
-
+techBox.innerHTML = `
+    <ul style="margin-left:20px;">
+        ${(data.technical || []).map(t => `<li>${escHtml(t)}</li>`).join("")}
+    </ul>
+`;
             drawTrend(data.trendData);
 
         } catch (e) {
@@ -2999,27 +2949,24 @@ window.addEventListener("DOMContentLoaded", function() {
             const techBox = document.getElementById("predTech");
 
             box.innerHTML = `
-                <h4 style="color:#ff7b00;">${data.title}</h4>
+    <h4 style="color:#ff7b00;">${escHtml(data.title)}</h4>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#ff7b00;">Trend reali OSINT:</strong><br>
+        CVE ultimi 30 giorni: ${escHtml(data.trend_real?.cve_last_30_days ?? "--")}<br>
+        Campagne OTX attive: ${escHtml(data.trend_real?.otx_active_campaigns ?? "--")}<br>
+        Nuove tecniche MITRE: ${escHtml(data.trend_real?.mitre_new_techniques ?? "--")}
+    </p>
+    <p style="margin-top:10px; color:#ccc;">
+        <strong style="color:#ff7b00;">Sintesi AI:</strong><br>
+        ${escHtml(data.summary_ai)}
+    </p>
+`;
 
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#ff7b00;">Trend reali OSINT:</strong><br>
-                    CVE ultimi 30 giorni: ${data.trend_real.cve_last_30_days}<br>
-                    Campagne OTX attive: ${data.trend_real.otx_active_campaigns}<br>
-                    Nuove tecniche MITRE: ${data.trend_real.mitre_new_techniques}
-                </p>
-
-                <p style="margin-top:10px; color:#ccc;">
-                    <strong style="color:#ff7b00;">Sintesi AI:</strong><br>
-                    ${data.summary_ai}
-                </p>
-            `;
-
-            techBox.innerHTML = `
-                <ul style="margin-left:20px;">
-                    ${data.technical_ai.map(t => `<li>${t}</li>`).join("")}
-                </ul>
-            `;
-
+techBox.innerHTML = `
+    <ul style="margin-left:20px;">
+        ${(data.technical_ai || []).map(t => `<li>${escHtml(t)}</li>`).join("")}
+    </ul>
+`;
             drawTrend(data.trendData);
 
         } catch (e) {
