@@ -2057,6 +2057,14 @@ modal.onclick = () => modal.style.display = "none";
     <img src="/img/cyber-circuit.webp" class="box-title-icon" alt="Cyber Circuit" width="46" height="46" loading="lazy" decoding="async">
     <h2>Cyber Alert Live</h2>
 
+    <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Consulta tutti i bollettini ACN CSIRT Italia (si apre in una nuova scheda)"
+       style="color:#00eaff;">
+       Avvisi ACN →
+    </a>
+
     <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" 
        target="_blank" 
        rel="noopener noreferrer" 
@@ -2117,6 +2125,7 @@ function updateThreatLevelFromAlerts(data) {
     bar = "███░░";
     desc = "Presenza di vulnerabilità da monitorare";
     colorLevel = "#ffcc00";
+    colorBar   = "#ffcc00";
     colorDesc  = "#ffe680";
     colorTime  = "#ffcc00";
   }
@@ -2142,11 +2151,33 @@ async function loadCyberAlerts() {
   if (!container) return;
   container.innerHTML = "<li style='color:#fff;'>Caricamento in corso...</li>";
 
-  try {
-    const r = await fetch("/data/cyber-alerts.json", { cache: "no-store" });
-    const data = await r.json();
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
-    if (!Array.isArray(data) || data.length === 0) {
+  const safeHref = (u, fallback = "#") => {
+    const v = String(u || "").trim();
+    return /^https?:\/\//i.test(v) ? v : fallback;
+  };
+
+  try {
+    const [ghsaRes, acnRes] = await Promise.allSettled([
+      fetch("/data/cyber-alerts.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []),
+      fetch("https://angelonline.altervista.org/api/acn-alerts.php?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : [])
+    ]);
+
+    const ghsaData = (ghsaRes.status === "fulfilled" && Array.isArray(ghsaRes.value)) ? ghsaRes.value : [];
+    const acnData  = (acnRes.status === "fulfilled" && Array.isArray(acnRes.value)) ? acnRes.value : [];
+
+    // Prende le ultime 3 CVE di ACN + le ultime 5 di cyber-alerts.json e le ordina insieme per data
+    const combined = [...acnData.slice(0, 3), ...ghsaData.slice(0, 5)].sort((a, b) => {
+      return (Date.parse(b.published || "") || 0) - (Date.parse(a.published || "") || 0);
+    });
+
+    if (combined.length === 0) {
       container.innerHTML = "<li style='color:#fff;'>Nessun advisory disponibile.</li>";
       updateThreatLevelFromAlerts([]);
       return;
@@ -2154,11 +2185,16 @@ async function loadCyberAlerts() {
 
     container.innerHTML = "";
 
-    data.slice(0, 6).forEach(alert => {
+    combined.forEach(alert => {
       const li = document.createElement("li");
       li.style.marginBottom = "15px";
 
-      const alertRef = alert.ghsa || alert.id;
+      const isAcn = Boolean(alert.link);
+      const alertRef = alert.ghsa || alert.id || "";
+      const targetHref = isAcn
+        ? safeHref(alert.link, "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini")
+        : `https://github.com/advisories/${encodeURIComponent(String(alert.ghsa || ""))}`;
+      const linkLabel = isAcn ? "Apri Bollettino ACN →" : "Apri Advisory →";
 
       li.innerHTML = `
         <div style="
@@ -2176,24 +2212,24 @@ async function loadCyberAlerts() {
             </svg>
 
             <strong style="color:#ffffff;font-size:1rem;">
-              ${alert.id}
+              ${esc(alert.id)}
             </strong>
           </div>
 
           <p style="color:#ffffff;margin:0 0 10px 0;font-size:0.95rem;">
-            ${alert.summary}
+            ${esc(alert.summary)}
           </p>
 
           <span style="color:#ff7b00;font-size:0.85rem;">
             ${new Date(alert.published).toLocaleDateString("it-IT")}
           </span><br><br>
 
-          <a href="https://github.com/advisories/${alert.ghsa}" 
+          <a href="${esc(targetHref)}" 
              target="_blank" 
              rel="noopener noreferrer"
-             aria-label="Apri Advisory ${alertRef} (si apre in una nuova scheda)"
+             aria-label="Apri Advisory ${esc(alertRef)} (si apre in una nuova scheda)"
              style="color:#ffffff;text-decoration:underline;font-size:0.9rem;">
-            Apri Advisory →
+            ${linkLabel}
           </a>
         </div>
       `;
@@ -2211,7 +2247,7 @@ async function loadCyberAlerts() {
       container.appendChild(li);
     });
 
-    updateThreatLevelFromAlerts(data);
+    updateThreatLevelFromAlerts([...acnData, ...ghsaData]);
 
   } catch (e) {
     container.innerHTML = "<li style='color:#fff;'>Impossibile caricare gli alert.</li>";
@@ -2324,10 +2360,10 @@ async function loadCyberAlerts() {
         Approfondisci su BBC Technology →
       </a>
 
-      <a href="https://www.bleepingcomputer.com" target="_blank" style="color:#ff7b00; display:flex; align-items:center; gap:6px;">
-        Approfondisci su BleepingComputer →
+      <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; display:flex; align-items:center; gap:6px;">
+        Approfondisci su ACN (CSIRT Italia) →
       </a>
-
+		
      <a href="https://krebsonsecurity.com" target="_blank" style="color:#ff7b00; display:flex; align-items:center; gap:6px;">
         Approfondisci su KrebsOnSecurity →
       </a>
