@@ -1931,21 +1931,36 @@ async function loadCVE() {
 function renderList(list) {
   let index = 0;
 
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
   function render() {
     const cve = list[index];
 
     const id = cve.id || "CVE sconosciuta";
     const desc = cve.description || "Nessuna descrizione disponibile.";
-    const link = `https://nvd.nist.gov/vuln/detail/${id}`;
+    const link = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}`;
+    const acnLink = (cve.acn_url && /^https?:\/\//i.test(cve.acn_url))
+      ? cve.acn_url
+      : "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini";
 
     document.getElementById("cve-today").innerHTML = `
       <div style="opacity:0; transition:opacity 0.4s;" id="cve-fade">
-        <p><strong>${id}</strong></p>
-        <p>${desc}</p>
+        <p><strong>${esc(id)}</strong></p>
+        <p>${esc(desc)}</p>
 
-        <a href="${link}" target="_blank" style="color:#ff7b00; font-weight:bold;">
-          Vai alla scheda NVD →
-        </a>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:6px;">
+          <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
+            Vai alla scheda NVD →
+          </a>
+          <a href="${esc(acnLink)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-weight:bold;">
+            Avvisi ACN (CSIRT Italia) →
+          </a>
+        </div>
 
         <div style="margin-top:12px;">
           <button onclick="nextCVE()" style="
@@ -2007,7 +2022,6 @@ function renderList(list) {
   }
 })();
 </script>
-
 <script>
 const slider = document.getElementById("anonSlider");
 const slides = document.querySelectorAll(".anon-slide");
