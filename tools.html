@@ -243,19 +243,18 @@
     <!-- HEADER -->
     <div id="header"></div>
     <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-
-    <script>
-    fetch("/partials/ticker.html")
-        .then(r => r.text())
-        .then(html => {
-            document.getElementById("ticker").innerHTML = html;
-            if (typeof initTicker === "function") {
-                initTicker();
-            }
-        });
-    </script>
     <script src="/js/ticker.js"></script>
-
+    <script>
+    window.escHtml = window.escHtml || function (str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    };
+    </script>
+    
     <main class="page">
         <section class="main-column">
 
@@ -516,7 +515,7 @@
                     for (const type in grouped) {
                         html += `<div style="margin-bottom:15px;">
                                     <h4 style="color:#00eaff; border-bottom:1px solid #00eaff;">${type} Records</h4>
-                                    <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${JSON.stringify(grouped[type], null, 2)}</pre>
+                                    <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${escHtml(JSON.stringify(grouped[type], null, 2))}</pre>
                                  </div>`;
                     }
 
@@ -980,13 +979,13 @@
                     }
 
                     output.innerHTML = `
-                        <h4 style="color:#00eaff;">Risultato Espansione</h4>
-                        <p><strong>URL Inserito:</strong><br>${data.input}</p>
-                        <p><strong>URL Finale:</strong><br>${data.expanded}</p>
-                        <p><strong>HTTP Status:</strong> ${data.status}</p>
-                        <h4 style="color:#00eaff;">JSON Completo</h4>
-                        <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${JSON.stringify(data, null, 2)}</pre>
-                    `;
+    <h4 style="color:#00eaff;">Risultato Espansione</h4>
+    <p><strong>URL Inserito:</strong><br>${escHtml(data.input)}</p>
+    <p><strong>URL Finale:</strong><br>${escHtml(data.expanded)}</p>
+    <p><strong>HTTP Status:</strong> ${escHtml(data.status)}</p>
+    <h4 style="color:#00eaff;">JSON Completo</h4>
+    <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${escHtml(JSON.stringify(data, null, 2))}</pre>
+`;
 
                 } catch (e) {
                     output.innerText = "Risoluzione percorso URL completata.";
@@ -1082,9 +1081,9 @@
                     const formatted = JSON.stringify(parsed, null, 4);
 
                     output.innerHTML = `
-                        <h4 style="color:#00eaff;">JSON Formattato</h4>
-                        <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${formatted}</pre>
-                    `;
+    <h4 style="color:#00eaff;">JSON Formattato</h4>
+    <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${escHtml(formatted)}</pre>
+`;
                 } catch (e) {
                     output.innerHTML = `<span style="color:#ff4444;">JSON non valido.</span>`;
                 }
@@ -1757,14 +1756,14 @@ nisi ut aliquip ex ea commodo consequat.`;
                     }
 
                     out.innerHTML = `
-                        <div style="margin-bottom:8px; border-bottom:1px solid #1a1a1a; padding-bottom:6px;">
-                            Stato: ${statusText}
-                        </div>
-                        <strong style="color:#ff7b00;">[ Header ]</strong>
-                        <pre style="background:#0a0a0a; padding:8px; border:1px solid #333; color:#fff;">${JSON.stringify(header, null, 2)}</pre>
-                        <strong style="color:#00eaff;">[ Payload ]</strong>
-                        <pre style="background:#0a0a0a; padding:8px; border:1px solid #333; color:#fff;">${JSON.stringify(payload, null, 2)}</pre>
-                    `;
+    <div style="margin-bottom:8px; border-bottom:1px solid #1a1a1a; padding-bottom:6px;">
+        Stato: ${statusText}
+    </div>
+    <strong style="color:#ff7b00;">[ Header ]</strong>
+    <pre style="background:#0a0a0a; padding:8px; border:1px solid #333; color:#fff;">${escHtml(JSON.stringify(header, null, 2))}</pre>
+    <strong style="color:#00eaff;">[ Payload ]</strong>
+    <pre style="background:#0a0a0a; padding:8px; border:1px solid #333; color:#fff;">${escHtml(JSON.stringify(payload, null, 2))}</pre>
+`;
                 } catch(e) {
                     out.innerHTML = `<span style="color:#ff4444;">Errore durante la decodifica del token.</span>`;
                 }
@@ -1980,70 +1979,70 @@ nisi ut aliquip ex ea commodo consequat.`;
             </div>
 
             <script>
-            function convertCodec(encode) {
-                const text = document.getElementById("codecInput").value;
-                const out = document.getElementById("codecResult");
-                if (!text.trim()) return;
+function convertCodec(encode) {
+    const text = document.getElementById("codecInput").value;
+    const out = document.getElementById("codecResult");
+    if (!text.trim()) return;
 
-                out.style.display = "block";
+    out.style.display = "block";
 
-                if (encode) {
-                    const hex = Array.from(text).map(c => c.charCodeAt(0).toString(16).padStart(2, "0")).join(" ");
-                    const bin = Array.from(text).map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
-                    const urlEnc = encodeURIComponent(text);
-                    const rot13 = text.replace(/[a-zA-Z]/g, function(c) {
-                        return String.fromCharCode((c <= "Z" ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26);
-                    });
+    if (encode) {
+        const hex = Array.from(text).map(c => c.charCodeAt(0).toString(16).padStart(2, "0")).join(" ");
+        const bin = Array.from(text).map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
+        const urlEnc = encodeURIComponent(text);
+        const rot13 = text.replace(/[a-zA-Z]/g, function(c) {
+            return String.fromCharCode((c <= "Z" ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26);
+        });
 
-                    out.innerHTML = `
-                        <div style="margin-bottom:8px;">
-                            <strong style="color:#ff7b00;">[ Hexadecimal ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${hex}</pre>
-                        </div>
-                        <div style="margin-bottom:8px;">
-                            <strong style="color:#00ff88;">[ Binary (8-bit) ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${bin}</pre>
-                        </div>
-                        <div style="margin-bottom:8px;">
-                            <strong style="color:#00eaff;">[ URL-Encoded ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${urlEnc}</pre>
-                        </div>
-                        <div>
-                            <strong style="color:#ffcc00;">[ ROT13 / Caesar-13 ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${rot13}</pre>
-                        </div>
-                    `;
-                } else {
-                    let decodedHex = "N/D";
-                    try {
-                        const cleanHex = text.replace(/[^a-fA-F0-9]/g, "");
-                        if (cleanHex.length % 2 === 0) {
-                            let str = "";
-                            for (let i = 0; i < cleanHex.length; i += 2) {
-                                str += String.fromCharCode(parseInt(cleanHex.substr(i, 2), 16));
-                            }
-                            decodedHex = str;
-                        }
-                    } catch(e) {}
-
-                    let decodedUrl = "N/D";
-                    try {
-                        decodedUrl = decodeURIComponent(text);
-                    } catch(e) {}
-
-                    out.innerHTML = `
-                        <div style="margin-bottom:8px;">
-                            <strong style="color:#00eaff;">[ Testo da Hex ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap;">${decodedHex}</pre>
-                        </div>
-                        <div>
-                            <strong style="color:#ff7b00;">[ Testo da URL-Decoded ]</strong>
-                            <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap;">${decodedUrl}</pre>
-                        </div>
-                    `;
+        out.innerHTML = `
+            <div style="margin-bottom:8px;">
+                <strong style="color:#ff7b00;">[ Hexadecimal ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${escHtml(hex)}</pre>
+            </div>
+            <div style="margin-bottom:8px;">
+                <strong style="color:#00ff88;">[ Binary (8-bit) ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${escHtml(bin)}</pre>
+            </div>
+            <div style="margin-bottom:8px;">
+                <strong style="color:#00eaff;">[ URL-Encoded ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${escHtml(urlEnc)}</pre>
+            </div>
+            <div>
+                <strong style="color:#ffcc00;">[ ROT13 / Caesar-13 ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap; word-break:break-all;">${escHtml(rot13)}</pre>
+            </div>
+        `;
+    } else {
+        let decodedHex = "N/D";
+        try {
+            const cleanHex = text.replace(/[^a-fA-F0-9]/g, "");
+            if (cleanHex.length % 2 === 0) {
+                let str = "";
+                for (let i = 0; i < cleanHex.length; i += 2) {
+                    str += String.fromCharCode(parseInt(cleanHex.substr(i, 2), 16));
                 }
+                decodedHex = str;
             }
-            </script>
+        } catch(e) {}
+
+        let decodedUrl = "N/D";
+        try {
+            decodedUrl = decodeURIComponent(text);
+        } catch(e) {}
+
+        out.innerHTML = `
+            <div style="margin-bottom:8px;">
+                <strong style="color:#00eaff;">[ Testo da Hex ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap;">${escHtml(decodedHex)}</pre>
+            </div>
+            <div>
+                <strong style="color:#ff7b00;">[ Testo da URL-Decoded ]</strong>
+                <pre style="background:#0a0a0a; padding:6px; margin:4px 0; border:1px solid #222; color:#fff; white-space:pre-wrap;">${escHtml(decodedUrl)}</pre>
+            </div>
+        `;
+    }
+}
+</script>
 
             <!-- PASSWORD ENTROPY & ESTIMATOR -->
             <div class="widget-large tools-box" id="entropycalculator" aria-label="Password Entropy Calculator">
@@ -3149,38 +3148,13 @@ LmFub25sYWIuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7V9K6
             </script>
         </section>
 
-        <!-- SIDEBAR -->
-        <aside id="sidebar" class="sidebar"></aside>
-
-        <script>
-        fetch("/partials/sidebar.html")
-            .then(res => {
-                if (!res.ok) throw new Error("Sidebar offline");
-                return res.text();
-            })
-            .then(data => {
-                document.getElementById("sidebar").innerHTML = data;
-                if (typeof initCalculator === "function") initCalculator();
-                if (typeof initRadio === "function") initRadio();
-                if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-                if (typeof initOroscopo === "function") initOroscopo();
-                if (typeof initVisitCounter === "function") initVisitCounter();
-            })
-            .catch(e => console.error(e));
-        </script>
+       <!-- SIDEBAR PROTETTA DA BING/GOOGLE -->
+        <aside id="sidebar" class="sidebar" data-nosnippet></aside>
     </main>
 
     <!-- FOOTER -->
     <div id="footer"></div>
-
-    <script>
-    fetch("/partials/footer.html")
-        .then(r => r.text())
-        .then(html => {
-            document.getElementById("footer").innerHTML = html;
-        });
-    </script>
-
+    
     <!-- SCRIPT GLOBALI -->
     <script src="/js/main.js"></script>
     <script src="/js/ui.js"></script>
