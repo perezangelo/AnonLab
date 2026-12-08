@@ -1231,13 +1231,14 @@ html, body {
     overflow-x: clip !important;
 }
 
-/* ⭐ METEO: 7 giorni su 1 riga + taglio perfetto della fascia Roma */
+/* ⭐ METEO: proporzionato su tutte le pagine e bloccato in larghezza su tablet */
 #bmeteo-container {
     position: relative !important;
     display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
-    height: 350px !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+    height: 380px;
     min-height: 0 !important;
     overflow: hidden !important;
 }
@@ -1248,7 +1249,7 @@ html, body {
     left: 0 !important;
     width: calc(100% / 0.72) !important;
     max-width: none !important;
-    height: 560px !important;
+    height: 700px !important;
     min-height: 0 !important;
     border: 0 !important;
     transform: scale(0.72) !important;
@@ -1293,11 +1294,11 @@ html, body {
     }
 
    #bmeteo-container {
-        height: 425px !important;  /* Abbassato da 415px a 388px per tagliare la riga "Sereno" */
+        height: 460px;
     }
 
     #bmeteo-container iframe {
-        height: 610px !important; 
+        height: 700px !important;
     }
 
    /* ⭐ ANONBOT COMPATTO ORIZZONTALE SU MOBILE */
