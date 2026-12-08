@@ -2051,29 +2051,26 @@ modal.onclick = () => modal.style.display = "none";
 </script>
   </section>
 
-<!-- CYBER ALERT LIVE (ACN CSIRT ITALIA + CISA/GHSA INTEGRATI) -->
+<!-- CYBER ALERT LIVE -->
 <section class="widget-large">
-  <div class="box-title-row" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">
-    <div style="display:flex; align-items:center; gap:12px;">
-      <img src="/img/cyber-circuit.webp" class="box-title-icon" alt="Cyber Circuit" width="46" height="46" loading="lazy" decoding="async">
-      <h2>Cyber Alert Live</h2>
-    </div>
+  <div class="box-title-row">
+    <img src="/img/cyber-circuit.webp" class="box-title-icon" alt="Cyber Circuit" width="46" height="46" loading="lazy" decoding="async">
+    <h2>Cyber Alert Live</h2>
 
-    <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.9rem;">
-      <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini"
-         target="_blank"
-         rel="noopener noreferrer"
-         style="color:#00eaff; font-weight:600; text-decoration:none;">
-         🇮🇹 Avvisi ACN →
-      </a>
-      <a href="https://www.cisa.gov/news-events/cybersecurity-advisories"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Consulta tutti gli Advisory CISA (si apre in una nuova scheda)"
-         style="color:#ff7b00; font-weight:600; text-decoration:none;">
-         🌐 Advisory CISA →
-      </a>
-    </div>
+    <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#00eaff;">
+       Avvisi ACN →
+    </a>
+
+    <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Consulta tutti gli Advisory CISA (si apre in una nuova scheda)"
+       style="color:#ff7b00;">
+       Advisory CISA →
+    </a>
   </div>
 
   <ul class="alert-list" id="alert-live" style="list-style:none; padding:0; margin:0;"></ul>
@@ -2151,7 +2148,7 @@ function updateThreatLevelFromAlerts(data) {
 async function loadCyberAlerts() {
   const container = document.getElementById("alert-live");
   if (!container) return;
-  container.innerHTML = "<li style='color:#fff;'>Caricamento allerte ACN &amp; CISA in corso...</li>";
+  container.innerHTML = "<li style='color:#fff;'>Caricamento in corso...</li>";
 
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -2171,10 +2168,10 @@ async function loadCyberAlerts() {
       fetch("https://angelonline.altervista.org/api/acn-alerts.php?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : [])
     ]);
 
-    const ghsaData = (ghsaRes.status === "fulfilled" && Array.isArray(ghsaRes.value)) ? ghsaRes.value : [];
-    const acnData  = (acnRes.status === "fulfilled" && Array.isArray(acnRes.value)) ? acnRes.value : [];
+    const data    = (ghsaRes.status === "fulfilled" && Array.isArray(ghsaRes.value)) ? ghsaRes.value : [];
+    const acnData = (acnRes.status === "fulfilled" && Array.isArray(acnRes.value)) ? acnRes.value : [];
 
-    if (ghsaData.length === 0 && acnData.length === 0) {
+    if (data.length === 0 && acnData.length === 0) {
       container.innerHTML = "<li style='color:#fff;'>Nessun advisory disponibile.</li>";
       updateThreatLevelFromAlerts([]);
       return;
@@ -2182,7 +2179,7 @@ async function loadCyberAlerts() {
 
     container.innerHTML = "";
 
-    // 1. Bollettini ufficiali ACN / CSIRT Italia (con immagine)
+    // 1. Bollettini ACN (CSIRT Italia) con immagine
     acnData.slice(0, 3).forEach(item => {
       const li = document.createElement("li");
       li.style.marginBottom = "15px";
@@ -2194,35 +2191,51 @@ async function loadCyberAlerts() {
 
       li.innerHTML = `
         <div style="
-          display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;
-          background:#0d0d0d; border:1px solid #1a1a1a; border-left:4px solid ${borderCol};
-          border-radius:10px; padding:15px; box-shadow:0 0 12px rgba(0,234,255,0.1);
+          background:#0d0d0d;
+          border:1px solid #1a1a1a;
+          border-left:4px solid ${borderCol};
+          border-radius:10px;
+          padding:15px;
+          box-shadow:0 0 12px rgba(0,255,255,0.08);
           transition:transform .2s ease, box-shadow .2s ease;
+          display:flex;
+          gap:14px;
+          align-items:flex-start;
+          flex-wrap:wrap;
         ">
-          <img src="${thumb}" alt="${esc(item.title)}" width="110" height="72"
-               loading="lazy" decoding="async" referrerpolicy="no-referrer"
+          <img src="${thumb}"
+               alt="${esc(item.title)}"
+               width="110"
+               height="72"
+               loading="lazy"
+               decoding="async"
+               referrerpolicy="no-referrer"
                onerror="this.onerror=null;this.src='/img/cyber-shield.webp';"
-               style="width:110px; height:72px; object-fit:cover; border-radius:6px; border:1px solid #00eaff33; flex-shrink:0;">
+               style="width:110px;height:72px;object-fit:cover;border-radius:6px;border:1px solid #00eaff33;flex-shrink:0;">
 
-          <div style="flex:1; min-width:200px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-              <span style="color:${borderCol}; font-size:0.75rem; font-weight:800; background:rgba(0,234,255,0.08); border:1px solid ${borderCol}55; padding:2px 7px; border-radius:4px;">
-                🇮🇹 ACN CSIRT • ${esc(sev)}
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+              <strong style="color:#ffffff;font-size:1rem;">
+                🇮🇹 ACN • ${esc(sev)}
+              </strong>
+              <span style="color:#ff7b00;font-size:0.85rem;">
+                ${esc(item.date)}
               </span>
-              <span style="color:#ff7b00; font-size:0.82rem;">${esc(item.date)}</span>
             </div>
 
-            <strong style="color:#ffffff; font-size:0.98rem; display:block; margin-bottom:6px; line-height:1.35;">
+            <strong style="color:#00eaff;display:block;margin-bottom:6px;font-size:0.98rem;">
               ${esc(item.title)}
             </strong>
 
-            <p style="color:#d4d4d4; margin:0 0 10px 0; font-size:0.88rem; line-height:1.45;">
+            <p style="color:#ffffff;margin:0 0 10px 0;font-size:0.95rem;">
               ${esc(item.summary)}
             </p>
 
-            <a href="${linkUrl}" target="_blank" rel="noopener noreferrer"
-               style="color:#00eaff; text-decoration:underline; font-size:0.86rem; font-weight:600;">
-              Leggi bollettino ufficiale ACN →
+            <a href="${linkUrl}"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color:#ffffff;text-decoration:underline;font-size:0.9rem;">
+              Apri Bollettino ACN →
             </a>
           </div>
         </div>
@@ -2230,58 +2243,9 @@ async function loadCyberAlerts() {
 
       li.onmouseenter = () => {
         li.firstElementChild.style.transform = "translateY(-4px)";
-        li.firstElementChild.style.boxShadow = "0 0 18px rgba(0,234,255,0.18)";
-      };
-      li.onmouseleave = () => {
-        li.firstElementChild.style.transform = "translateY(0)";
-        li.firstElementChild.style.boxShadow = "0 0 12px rgba(0,234,255,0.1)";
-      };
-
-      container.appendChild(li);
-    });
-
-    // 2. Advisory globali (/data/cyber-alerts.json)
-    ghsaData.slice(0, 3).forEach(alert => {
-      const li = document.createElement("li");
-      li.style.marginBottom = "15px";
-
-      const alertRef = alert.ghsa || alert.id || "";
-      const pubDate = alert.published ? new Date(alert.published).toLocaleDateString("it-IT") : "";
-
-      li.innerHTML = `
-        <div style="
-          background:#0d0d0d; border:1px solid #1a1a1a; border-left:4px solid #ff7b00;
-          border-radius:10px; padding:15px; box-shadow:0 0 12px rgba(0,255,255,0.08);
-          transition:transform .2s ease, box-shadow .2s ease;
-        ">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <svg width="20" height="20" fill="#00eaff" aria-hidden="true" focusable="false">
-                <circle cx="10" cy="10" r="8"/>
-              </svg>
-              <strong style="color:#ffffff;font-size:0.98rem;">${esc(alert.id)}</strong>
-            </div>
-            <span style="color:#ff7b00;font-size:0.82rem;">${esc(pubDate)}</span>
-          </div>
-
-          <p style="color:#e5e5e5;margin:0 0 10px 0;font-size:0.9rem;line-height:1.45;">
-            ${esc(alert.summary)}
-          </p>
-
-          <a href="https://github.com/advisories/${encodeURIComponent(String(alert.ghsa || ""))}"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Apri Advisory ${esc(alertRef)} (si apre in una nuova scheda)"
-             style="color:#ff7b00;text-decoration:underline;font-size:0.86rem;font-weight:600;">
-            Apri Advisory Globale →
-          </a>
-        </div>
-      `;
-
-      li.onmouseenter = () => {
-        li.firstElementChild.style.transform = "translateY(-4px)";
         li.firstElementChild.style.boxShadow = "0 0 18px rgba(0,255,255,0.15)";
       };
+
       li.onmouseleave = () => {
         li.firstElementChild.style.transform = "translateY(0)";
         li.firstElementChild.style.boxShadow = "0 0 12px rgba(0,255,255,0.08)";
@@ -2290,7 +2254,65 @@ async function loadCyberAlerts() {
       container.appendChild(li);
     });
 
-    updateThreatLevelFromAlerts([...acnData, ...ghsaData]);
+    // 2. Advisory globali (/data/cyber-alerts.json)
+    data.slice(0, 6).forEach(alert => {
+      const li = document.createElement("li");
+      li.style.marginBottom = "15px";
+
+      const alertRef = alert.ghsa || alert.id;
+
+      li.innerHTML = `
+        <div style="
+          background:#0d0d0d;
+          border:1px solid #1a1a1a;
+          border-left:4px solid #ff7b00;
+          border-radius:10px;
+          padding:15px;
+          box-shadow:0 0 12px rgba(0,255,255,0.08);
+          transition:transform .2s ease, box-shadow .2s ease;
+        ">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <svg width="22" height="22" fill="#00eaff" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="9"/>
+            </svg>
+
+            <strong style="color:#ffffff;font-size:1rem;">
+              ${esc(alert.id)}
+            </strong>
+          </div>
+
+          <p style="color:#ffffff;margin:0 0 10px 0;font-size:0.95rem;">
+            ${esc(alert.summary)}
+          </p>
+
+          <span style="color:#ff7b00;font-size:0.85rem;">
+            ${new Date(alert.published).toLocaleDateString("it-IT")}
+          </span><br><br>
+
+          <a href="https://github.com/advisories/${encodeURIComponent(String(alert.ghsa || ""))}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             aria-label="Apri Advisory ${esc(alertRef)} (si apre in una nuova scheda)"
+             style="color:#ffffff;text-decoration:underline;font-size:0.9rem;">
+            Apri Advisory →
+          </a>
+        </div>
+      `;
+
+      li.onmouseenter = () => {
+        li.firstElementChild.style.transform = "translateY(-4px)";
+        li.firstElementChild.style.boxShadow = "0 0 18px rgba(0,255,255,0.15)";
+      };
+
+      li.onmouseleave = () => {
+        li.firstElementChild.style.transform = "translateY(0)";
+        li.firstElementChild.style.boxShadow = "0 0 12px rgba(0,255,255,0.08)";
+      };
+
+      container.appendChild(li);
+    });
+
+    updateThreatLevelFromAlerts([...acnData, ...data]);
 
   } catch (e) {
     container.innerHTML = "<li style='color:#fff;'>Impossibile caricare gli alert.</li>";
@@ -2403,8 +2425,8 @@ async function loadCyberAlerts() {
         Approfondisci su BBC Technology →
       </a>
 
-      <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini" target="_blank" rel="noopener noreferrer" style="color:#00eaff; display:flex; align-items:center; gap:6px; font-weight:600;">
-        🇮🇹 Approfondisci su ACN (CSIRT Italia) →
+      <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; display:flex; align-items:center; gap:6px;">
+        Approfondisci su ACN (CSIRT Italia) →
       </a>
 
      <a href="https://krebsonsecurity.com" target="_blank" style="color:#ff7b00; display:flex; align-items:center; gap:6px;">
