@@ -1953,12 +1953,13 @@ function renderList(list) {
         <p><strong>${esc(id)}</strong></p>
         <p>${esc(desc)}</p>
 
-        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
             Vai alla scheda NVD →
           </a>
-          <a href="${esc(acnLink)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff; font-weight:bold;">
-            Avvisi ACN (CSIRT Italia) →
+
+          <a href="${esc(acnLink)}" target="_blank" rel="noopener noreferrer" style="color:#c77dff; font-weight:bold;">
+            🇮🇹 Avvisi ACN (CSIRT Italia) →
           </a>
         </div>
 
@@ -2022,6 +2023,7 @@ function renderList(list) {
   }
 })();
 </script>
+	
 <script>
 const slider = document.getElementById("anonSlider");
 const slides = document.querySelectorAll(".anon-slide");
