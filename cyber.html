@@ -762,13 +762,9 @@ window.escHtml = window.escHtml || function (str) {
   <h3 style="color:#ff0044;">Malware Activity Monitor</h3>
   <p style="color:#ccc;margin-bottom:15px;">Distribuzione dei principali malware rilevati.</p>
 
-<ul id="malwareActivityBox" data-nosnippet style="color:#fff;line-height:1.8;">
-  <li><strong>Ransomware:</strong> <span id="mal-ransomware">--</span>%</li>
-  <li><strong>Trojan:</strong> <span id="mal-trojan">--</span>%</li>
-  <li><strong>Spyware:</strong> <span id="mal-spyware">--</span>%</li>
-  <li><strong>Worm:</strong> <span id="mal-worm">--</span>%</li>
-  <li><strong>Backdoor:</strong> <span id="mal-backdoor">--</span>%</li>
-</ul>
+  <ul id="malwareActivityBox" style="color:#fff;line-height:1.8;">
+    <li>Caricamento distribuzione malware in corso...</li>
+  </ul>
 
 <script>
 async function loadMalwareActivity() {
@@ -776,7 +772,7 @@ async function loadMalwareActivity() {
     if (!box) return;
 
     try {
-        const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php", { cache: "no-store" });
+        const res = await fetch("https://angelonline.altervista.org/soc/malware-activity.php?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
@@ -792,14 +788,18 @@ async function loadMalwareActivity() {
     } catch (e) {
         console.warn("Uso fallback Malware Activity:", e);
         box.innerHTML = `
-            <li><strong>Trojan & Loader:</strong> <span style="color:#00ffaa; font-weight:bold;">42%</span></li>
-            <li><strong>Botnet & IoT (Worm):</strong> <span style="color:#00ffaa; font-weight:bold;">26%</span></li>
-            <li><strong>Infostealer & Spyware:</strong> <span style="color:#00ffaa; font-weight:bold;">16%</span></li>
+            <li><strong>Trojan &amp; Loader:</strong> <span style="color:#00ffaa; font-weight:bold;">42%</span></li>
+            <li><strong>Botnet &amp; IoT (Worm):</strong> <span style="color:#00ffaa; font-weight:bold;">26%</span></li>
+            <li><strong>Infostealer &amp; Spyware:</strong> <span style="color:#00ffaa; font-weight:bold;">16%</span></li>
             <li><strong>Ransomware Payloads:</strong> <span style="color:#00ffaa; font-weight:bold;">10%</span></li>
-            <li><strong>Backdoor & WebShell:</strong> <span style="color:#00ffaa; font-weight:bold;">6%</span></li>
+            <li><strong>Backdoor &amp; WebShell:</strong> <span style="color:#00ffaa; font-weight:bold;">6%</span></li>
         `;
     }
 }
+
+// ⭐ FONDAMENTALI: Avvia subito il caricamento e aggiorna ogni 60 secondi
+loadMalwareActivity();
+setInterval(loadMalwareActivity, 60000);
 </script>
 </div>
 	
