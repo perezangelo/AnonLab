@@ -271,25 +271,9 @@ a { color:#00eaff; }
 
   <div id="header"></div>
 
-  <div id="ticker" aria-label="Ticker informazioni"></div>
-  <script src="/js/ticker.js"></script>
-  <script>
-    fetch("/partials/ticker.html")
-      .then(response => {
-        if (!response.ok) throw new Error("Ticker non caricato");
-        return response.text();
-      })
-      .then(html => {
-        document.getElementById("ticker").innerHTML = html;
-        if (typeof loadTickerNews === "function") {
-          loadTickerNews();
-        }
-      })
-      .catch(error => {
-        console.error("Errore caricamento ticker:", error);
-      });
-  </script>
-
+<div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
+<script src="/js/ticker.js" defer></script>
+	
   <main class="page">
     <section class="main-column">
 
@@ -325,7 +309,7 @@ Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT
 <!-- ============================================================
      ⭐ NUOVO WIDGET CLIENT-SIDE: ANONLAB OSINT QUICK-INVESTIGATOR
      ============================================================ -->
-<div class="osint-toolkit-widget" data-nosnippet>
+<div class="osint-toolkit-widget">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
     <h3 style="margin: 0; color: #00eaff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">
       🛠️ AnonLab OSINT Quick-Utility (Client-Side)
@@ -776,35 +760,13 @@ exiftool target_immagine.jpg       # Legge tutti i campi EXIF
     </section>
 
     <!-- SIDEBAR -->
-    <div id="sidebar" class="sidebar"></div>
-    <script>
-    fetch("/partials/sidebar.html")
-      .then(response => {
-          if (!response.ok) throw new Error("Errore sidebar: " + response.status);
-          return response.text();
-      })
-      .then(data => {
-          document.getElementById("sidebar").innerHTML = data;
-          if (typeof initCalculator === "function") initCalculator();
-          if (typeof initRadio === "function") initRadio();
-          if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-          if (typeof initOroscopo === "function") initOroscopo();
-          if (typeof initVisitCounter === "function") initVisitCounter();
-      })
-      .catch(error => console.error("Errore sidebar:", error));
-    </script>
-  </main>
+  <aside id="sidebar" class="sidebar" data-nosnippet></aside>
 
-  <!-- ⭐ FOOTER (UNIFICATO) -->
-  <div id="footer"></div>
-  <script>
-  fetch("/partials/footer.html")
-    .then(r => r.text())
-    .then(html => {
-        document.getElementById("footer").innerHTML = html;
-    });
-  </script>
+</main>
 
+<!-- ⭐ FOOTER (UNIFICATO) -->
+<div id="footer"></div>
+	
   <!-- ⭐ BACK TO TOP (UNIFICATO E OTTIMIZZATO) -->
   <button id="backToTop" aria-label="Torna in cima">↑</button>
   <script>
