@@ -452,10 +452,16 @@ document.addEventListener("DOMContentLoaded", async () => {
        const bmeteoBox = document.getElementById("bmeteo-container");
 if (bmeteoBox) {
     let bmeteoLoaded = false;
+    const syncBmeteoHeight = () => {
+        const w = bmeteoBox.clientWidth || 284;
+        bmeteoBox.style.setProperty("height", Math.round(w * 1.05 + 82) + "px", "important");
+    };
     const load3BMeteo = () => {
         if (bmeteoLoaded) return;
         bmeteoLoaded = true;
-        bmeteoBox.innerHTML = '<iframe src="https://www.3bmeteo.com/moduli_esterni/italia_7_giorni/ffffff/1461a1/5e5e5e" sandbox="allow-scripts allow-same-origin allow-popups" width="100%" height="415" frameborder="0" scrolling="no" style="display:block;border:0;" title="Previsioni meteo 7 giorni"></iframe>';
+        syncBmeteoHeight();
+        bmeteoBox.innerHTML = '<iframe src="https://www.3bmeteo.com/moduli_esterni/italia_7_giorni/ffffff/1461a1/5e5e5e" sandbox="allow-scripts allow-same-origin allow-popups" width="100%" height="700" frameborder="0" scrolling="no" style="display:block;border:0;" title="Previsioni meteo 7 giorni"></iframe>';
+        window.addEventListener("resize", syncBmeteoHeight, { passive: true });
     };
     ["wheel", "touchstart", "mousemove", "keydown"].forEach(ev => {
         window.addEventListener(ev, load3BMeteo, { once: true, passive: true });
