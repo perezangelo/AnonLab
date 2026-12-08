@@ -106,16 +106,6 @@
   <div id="header"></div>
 
   <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-  <script>
-  fetch("/partials/ticker.html")
-    .then(r => r.text())
-    .then(html => {
-        document.getElementById("ticker").innerHTML = html;
-        if (typeof initTicker === "function") {
-            initTicker();
-        }
-    });
-  </script>
   <script src="/js/ticker.js"></script>
 
   <main class="page">
@@ -239,7 +229,7 @@
   }
 </style>
 
-<div class="soc-workspace" data-nosnippet>
+<div class="soc-workspace">
 
   <!-- 1. BLOCCO UNIFICATO: THREAT LEVEL & THREAT ACTIVITY -->
   <div class="soc-card" style="border-top: 3px solid #00eaff;">
@@ -482,7 +472,7 @@
 </div>
 
 <!-- EXECUTIVE SECURITY POSTURE & KPI TILES -->
-<div class="soc-card" data-nosnippet style="
+<div class="soc-card" style="
   background: #090e17;
   border: 1px solid #1e293b;
   border-top: 3px solid #00eaff;
@@ -657,7 +647,7 @@
       </div>
 		
       <!-- NETWORK TRAFFIC MONITOR -->
-      <div class="cyber-box" data-nosnippet style="
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -1582,7 +1572,7 @@
       </script>
 
       <!-- REAL-TIME THREAT SURFACE MONITOR -->
-		  <div class="cyber-box" data-nosnippet style="
+		  <div class="cyber-box" style="
           background:#000814;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -1625,7 +1615,7 @@
 	    </script>
 
 		  <!-- IOC INTELLIGENCE FEED -->
-      <div class="cyber-box" data-nosnippet style="
+      <div class="cyber-box" style="
           background:#000814;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -1727,7 +1717,7 @@
       </script>
 
 		  <!-- IOC SEARCH -->
-      <div class="cyber-box" data-nosnippet style="
+      <div class="cyber-box" style="
           background:#00101a;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -1915,7 +1905,7 @@
       </script>
 		
       <!-- IOC REPUTATION -->
-      <div class="cyber-box" data-nosnippet style="
+      <div class="cyber-box" style="
           background:#001a00;
           border:1px solid #00eaffaa;
           padding:25px;
@@ -2127,7 +2117,7 @@
       </script>
 
 		<!-- GITHUB REPO PULSE & TELEMETRY -->
-<div class="dashboard-widget github-pulse-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #66fcf1; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+<div class="dashboard-widget github-pulse-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #66fcf1; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.3rem;">🐙</span>
@@ -2409,7 +2399,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 		
 		<!-- SOC DIAGNOSTICS TERMINAL -->
-<div class="dashboard-widget soc-terminal-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #66fcf1; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+<div class="dashboard-widget soc-terminal-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #66fcf1; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.2rem;">💻</span>
@@ -2503,7 +2493,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 		<!-- LIVE NETWORK DAEMONS & PORT STATUS MONITOR -->
-<div class="dashboard-widget daemons-status-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+<div class="dashboard-widget daemons-status-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.2rem;">⚡</span>
@@ -2575,8 +2565,7 @@ function renderDaemons(daemons) {
 </script>
 
 		<!-- COMPREHENSIVE SECURITY TELEMETRY & AUDIT LOG LEDGER -->
-<!-- SCHERMATO CON DATA-NOSNIPPET PER RIMUOVERE TRATTINI E ERRORI DA GOOGLE -->
-<div class="dashboard-widget audit-ledger-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #45f3ff; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+<div class="dashboard-widget audit-ledger-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #45f3ff; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.3rem;">📋</span>
@@ -2700,7 +2689,7 @@ function renderAuditLogs(logs) {
 </script>
 
 		<!-- REAL-TIME GLOBAL THREAT MAP & MULTI-VECTOR TELEMETRY MATRIX -->
-<div class="dashboard-widget global-matrix-widget" data-nosnippet style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 22px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
+<div class="dashboard-widget global-matrix-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 22px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.4rem;">🌐</span>
