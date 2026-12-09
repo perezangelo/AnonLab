@@ -452,10 +452,15 @@
     .google-wrapper button { padding: 10px 14px !important; }
   }
 
-  /* Allungamento Box Google & Newsletter verso sinistra (Solo Desktop) */
+  /* Allungamento Reale Box Google & Newsletter (Solo Desktop) */
   @media (min-width: 769px) {
     .grid-search form {
-      max-width: 750px !important;
+      width: 480px !important;       /* FORZA la larghezza reale a 480px, non solo il tetto massimo */
+      max-width: 100% !important;
+    }
+    .grid-search input {
+      width: 100% !important;
+      min-width: 260px !important;   /* Impedisce all'input di schiacciarsi e tagliare il testo */
     }
   }
 </style>
