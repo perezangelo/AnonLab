@@ -446,12 +446,19 @@
         gap: 10px !important;
     }
 	  
-  @media (max-width: 480px) {
+ @media (max-width: 480px) {
     .google-wrapper { max-width: 260px !important; }
     .google-wrapper input { padding: 10px !important; font-size: 0.95rem !important; }
     .google-wrapper button { padding: 10px 14px !important; }
   }
-  </style>
+
+  /* Allungamento Box Google & Newsletter verso sinistra (Solo Desktop) */
+  @media (min-width: 769px) {
+    .grid-search form {
+      max-width: 480px !important;
+    }
+  }
+</style>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"></noscript>
