@@ -580,11 +580,14 @@
      SEZIONE UNIFICATA: NEWS + ADMIN + AI-SOC + CERCA
      (Su Desktop: 2 righe classiche | Su Mobile: AI-SOC e Admin AFFIANCATI)
      ============================================================ -->
+<style>
   .cyber-grid-container {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 25px;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     margin-top: 25px;
     margin-bottom: 35px;
   }
@@ -592,6 +595,7 @@
     grid-column: 1;
     grid-row: 1;
     max-width: 650px;
+    min-width: 0;
   }
   .grid-admin {
     grid-column: 2;
@@ -604,6 +608,7 @@
   .grid-aisoc {
     grid-column: 1;
     grid-row: 2;
+    min-width: 0;
   }
   .grid-search {
     grid-column: 2;
@@ -612,23 +617,60 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 16px;
-    min-width: 280px;
+    min-width: 0;
   }
 
-  /* ========================================================
-     SOLO SU MOBILE (<= 768px): Affianca AI-SOC e ADMIN/HERO4
-     ======================================================== */
+  /* Risolve la sovrapposizione su Schermi medi e Sito Desktop su Mobile */
+  @media (min-width: 769px) and (max-width: 1080px) {
+    .cyber-grid-container {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .grid-news {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: 100%;
+    }
+    .grid-aisoc {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      justify-content: center;
+    }
+    .grid-admin {
+      grid-column: 1;
+      grid-row: 3;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    .grid-search {
+      grid-column: 1;
+      grid-row: 4;
+      align-items: center;
+      width: 100%;
+    }
+    .grid-search > div {
+      justify-content: center !important;
+    }
+    .grid-search form {
+      max-width: 100% !important;
+    }
+  }
+
+  /* Gestione Mobile standard (<= 768px): AI-SOC e Admin affiancati */
   @media (max-width: 768px) {
     .cyber-grid-container {
-      grid-template-columns: 1fr 1fr; /* Crea 2 colonne per affiancarli */
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .grid-news {
-      grid-column: 1 / -1;            /* Le news rimangono in cima a tutta larghezza */
+      grid-column: 1 / -1;
       grid-row: 1;
     }
     .grid-aisoc {
-      grid-column: 1;                 /* AI-SOC a SINISTRA */
+      grid-column: 1;
       grid-row: 2;
       display: flex;
       align-items: center;
@@ -640,7 +682,7 @@
       height: auto !important;
     }
     .grid-admin {
-      grid-column: 2;                 /* ADMIN + HERO4 a DESTRA, AFFIANCATI AD AI-SOC */
+      grid-column: 2;
       grid-row: 2;
       align-items: center;
       justify-content: center;
@@ -652,10 +694,11 @@
       height: auto !important;
     }
     .grid-search {
-      grid-column: 1 / -1;            /* Ricerca Google in basso a tutta larghezza */
+      grid-column: 1 / -1;
       grid-row: 3;
       align-items: center;
       margin-top: 10px;
+      min-width: 0;
     }
     .grid-search form {
       max-width: 100% !important;
