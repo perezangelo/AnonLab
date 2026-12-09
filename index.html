@@ -216,12 +216,32 @@
   .hero-big .hero-button:hover { transform: scale(1.05) !important; box-shadow: 0 0 18px rgba(0, 200, 255, 0.7) !important; }
   .hero-big::before, .hero-big::after, .hero-big .scanlines { display: none !important; }
 
-@media (max-width: 992px) { 
-    .hero-big h1 { font-size: 3.2rem; } 
-    .hero-favicon { width: 32%; max-width: 220px; } 
+  /* MEDIA QUERIES AGGIORNATE (SPECIFICHE PER IPAD MINI E TABLET) */
+  @media (max-width: 992px) { 
+    .hero-big h1 { font-size: 2.8rem !important; } 
+    .hero-favicon { width: 36% !important; max-width: 260px !important; } 
   }
 
-  @media (max-width: 768px) { 
+  /* IPAD MINI E TABLET (da 601px a 820px): OCCHI GRANDI E PROPORZIONATI */
+  @media (min-width: 601px) and (max-width: 820px) {
+    .hero-big {
+      min-height: 320px !important;
+    }
+    .hero-big h1 {
+      font-size: 2.2rem !important;
+    }
+    .hero-favicon {
+      width: 38% !important;
+      max-width: 250px !important; /* Risolve il problema: su iPad Mini non è più bloccato a 140px */
+      top: 37% !important;
+    }
+    .hero-big .hero-sub {
+      margin-top: 200px !important;
+    }
+  }
+
+  /* SOLO SMARTPHONE (fino a 600px) */
+  @media (max-width: 600px) { 
     html, body { font-size: 14px !important; }
     .hero-big {
       min-height: 260px !important;
@@ -238,14 +258,18 @@
       font-size: 0.95rem !important;
       padding: 5px 10px !important;
     }
-    .hero-favicon { width: 32%; max-width: 140px; top: 38%; } 
+    .hero-favicon { 
+      width: 32% !important; 
+      max-width: 140px !important; 
+      top: 38% !important; 
+    } 
   }
 
   @media (max-width: 480px) { 
     .hero-big h1 { font-size: 1.5rem !important; } 
-    .hero-favicon { width: 32%; max-width: 120px; top: 38%; } 
+    .hero-favicon { width: 32% !important; max-width: 120px !important; top: 38% !important; } 
   }
-
+	  
   /* DROPDOWN */
   .dropdown-news { position: relative !important; display: inline-block !important; z-index: 9999 !important; }
   .dropdown-toggle { cursor: pointer !important; }
@@ -580,6 +604,9 @@
      SEZIONE UNIFICATA: NEWS + ADMIN + AI-SOC + CERCA
      (Su Desktop: 2 righe classiche | Su Mobile: AI-SOC e Admin AFFIANCATI)
      ============================================================ -->
+<!-- ============================================================
+     SEZIONE UNIFICATA: NEWS + ADMIN + AI-SOC + CERCA
+     ============================================================ -->
 <style>
   .cyber-grid-container {
     display: grid;
@@ -620,36 +647,53 @@
     min-width: 0;
   }
 
-  /* Risolve la sovrapposizione su Schermi medi e Sito Desktop su Mobile */
+  /* ========================================================
+     SITO DESKTOP SU MOBILE & TABLET (769px - 1080px):
+     News in alto, AI-SOC a SINISTRA, ADMIN a DESTRA (AFFIANCATI),
+     Cerca & Newsletter sotto a tutta larghezza.
+     ======================================================== */
   @media (min-width: 769px) and (max-width: 1080px) {
     .cyber-grid-container {
-      grid-template-columns: 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr 1fr; /* 2 Colonne affiancate */
+      gap: 12px;
     }
     .grid-news {
-      grid-column: 1;
+      grid-column: 1 / -1; /* News in cima */
       grid-row: 1;
       max-width: 100%;
     }
     .grid-aisoc {
-      grid-column: 1;
+      grid-column: 1;     /* AI-SOC A SINISTRA */
       grid-row: 2;
       display: flex;
+      align-items: center;
       justify-content: center;
+    }
+    .grid-aisoc img {
+      width: 100% !important;
+      max-width: 220px !important;
+      height: auto !important;
     }
     .grid-admin {
-      grid-column: 1;
-      grid-row: 3;
-      flex-direction: row;
+      grid-column: 2;     /* ADMIN A DESTRA */
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 15px;
+      gap: 8px;
+    }
+    .grid-admin img {
+      width: 100% !important;
+      max-width: 135px !important;
+      height: auto !important;
     }
     .grid-search {
-      grid-column: 1;
-      grid-row: 4;
+      grid-column: 1 / -1; /* Cerca e newsletter sotto */
+      grid-row: 3;
       align-items: center;
       width: 100%;
+      margin-top: 10px;
     }
     .grid-search > div {
       justify-content: center !important;
@@ -659,7 +703,9 @@
     }
   }
 
-  /* Gestione Mobile standard (<= 768px): AI-SOC e Admin affiancati */
+  /* ========================================================
+     MOBILE NORMALE (<= 768px): Affiancati
+     ======================================================== */
   @media (max-width: 768px) {
     .cyber-grid-container {
       grid-template-columns: 1fr 1fr;
@@ -670,7 +716,7 @@
       grid-row: 1;
     }
     .grid-aisoc {
-      grid-column: 1;
+      grid-column: 1; /* AI-SOC A SINISTRA */
       grid-row: 2;
       display: flex;
       align-items: center;
@@ -682,7 +728,7 @@
       height: auto !important;
     }
     .grid-admin {
-      grid-column: 2;
+      grid-column: 2; /* ADMIN A DESTRA */
       grid-row: 2;
       align-items: center;
       justify-content: center;
@@ -705,7 +751,7 @@
     }
   }
 </style>
-
+		
 <div class="cyber-grid-container">
 
   <!-- 1. DOCK NEWS -->
