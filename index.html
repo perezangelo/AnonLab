@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AnonLab: Cybersecurity & Monitoraggio Attacchi Live</title>
 
-  <!-- Preload responsive perfetto per Lighthouse -->
-  <link rel="preload" as="image" href="/img/hero-bg-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="/img/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high">
+  <!-- Preload responsive nativo: sincronizzato perfettamente con l'attributo srcset dell'IMG -->
+  <link rel="preload" as="image" href="/img/hero-bg.webp"
+        imagesrcset="/img/hero-bg-mobile.webp 768w, /img/hero-bg.webp 1200w"
+        imagesizes="(max-width: 768px) 100vw, 1200px"
+        fetchpriority="high">
 	
   <!-- ⭐ META SEO -->
   <meta name="description" content="AnonLab: osservatorio di cybersecurity e threat intelligence con monitoraggio attacchi in tempo reale, analisi CVE e assistente AI.">
