@@ -874,43 +874,47 @@
          ">
   </div>
 
-  <!-- 4. MULTI SEARCH + NEWSLETTER -->
-<div class="grid-search">
+<!-- 4. MULTI SEARCH + NEWSLETTER -->
+  <div class="grid-search">
 
-    <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
-    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
-        <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
-             style="flex-shrink: 0; filter: drop-shadow(0 0 10px #00eaff);">
-        <form onsubmit="return execMultiSearch(event)" role="search" aria-label="Cerca sul Web"
-              style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
-            
-            <select id="searchEngineSelect" onchange="updateSearchPlaceholder()" aria-label="Seleziona motore di ricerca"
-                    style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
-                <option value="google" selected>Google</option>
-                <option value="yandex">Yandex</option>
-                <option value="baidu">Baidu</option>
-                <option value="yahoo">Yahoo</option>
-                <option value="duckduckgo">DuckDuckGo</option>
-                <option value="bing">Bing</option>
-            </select>
+      <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
+          <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
+               style="flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 0 10px #00eaff);">
+          <form onsubmit="return execMultiSearch(event)" role="search" aria-label="Cerca sul Web"
+                style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
+              
+              <select id="searchEngineSelect" onchange="updateSearchPlaceholder()" aria-label="Seleziona motore di ricerca"
+                      style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
+                  <option value="google" selected>Google</option>
+                  <option value="yandex">Yandex</option>
+                  <option value="baidu">Baidu</option>
+                  <option value="yahoo">Yahoo</option>
+                  <option value="duckduckgo">DuckDuckGo</option>
+                  <option value="bing">Bing</option>
+              </select>
 
-            <input type="text" id="multiSearchInput" placeholder="Cerca su Google..." autocomplete="off" required
-                   style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+              <input type="text" id="multiSearchInput" placeholder="Cerca su Google..." autocomplete="off" required
+                     style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
 
-            <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
-        </form>
-    </div>
+              <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
+          </form>
+      </div>
 
       <!-- NEWSLETTER -->
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
-          <img src="/img/newsletter.webp" alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
+          <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0;">
+              <img src="/img/newsletter.webp" alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async"
+                   style="filter: drop-shadow(0 0 10px #00eaff);">
+          </span>
           <form onsubmit="return sendNewsletter(event)" aria-label="Iscrizione alla newsletter"
                 style="display: flex; gap: 8px; width: 100%; max-width: 320px; justify-content: flex-end;">
               <input type="email" id="newsletterEmail" name="email" placeholder="La tua email...per ricevere le newsletter" autocomplete="email" required
                      style="width: 100%; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
-              <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap;">Iscriviti gratis</button>
+              <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap;">Iscriviti gratis</button>
           </form>
       </div>
+
   </div>
 
 </div>
