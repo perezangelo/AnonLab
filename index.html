@@ -874,18 +874,31 @@
          ">
   </div>
 
-  <!-- 4. GOOGLE SEARCH + NEWSLETTER -->
-  <div class="grid-search">
-      <!-- GOOGLE SEARCH -->
-      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
-          <img src="/img/gears.webp" alt="" aria-hidden="true" width="32" height="32" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
-          <form action="https://www.google.com/search" method="GET" role="search" aria-label="Cerca su Google"
-                style="display: flex; gap: 8px; width: 100%; max-width: 320px; justify-content: flex-end;">
-              <input type="text" name="q" placeholder="Cerca su Google..." autocomplete="off"
-                     style="width: 100%; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
-              <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
-          </form>
-      </div>
+  <!-- 4. MULTI SEARCH + NEWSLETTER -->
+<div class="grid-search">
+
+    <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
+    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
+        <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
+        <form onsubmit="return execMultiSearch(event)" role="search" aria-label="Cerca sul Web"
+              style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
+            
+            <select id="searchEngineSelect" onchange="updateSearchPlaceholder()" aria-label="Seleziona motore di ricerca"
+                    style="padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
+                <option value="google" selected>Google</option>
+                <option value="yandex">Yandex</option>
+                <option value="baidu">Baidu</option>
+                <option value="yahoo">Yahoo</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="bing">Bing</option>
+            </select>
+
+            <input type="text" id="multiSearchInput" placeholder="Cerca su Google..." autocomplete="off" required
+                   style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+
+            <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
+        </form>
+    </div>
 
       <!-- NEWSLETTER -->
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
@@ -3353,6 +3366,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }, 80);
 });
+</script>
+
+	<script>
+function updateSearchPlaceholder() {
+    const engine = document.getElementById('searchEngineSelect');
+    const input = document.getElementById('multiSearchInput');
+    const engineName = engine.options[engine.selectedIndex].text;
+    input.placeholder = 'Cerca su ' + engineName + '...';
+}
+
+function execMultiSearch(e) {
+    e.preventDefault();
+    const query = encodeURIComponent(document.getElementById('multiSearchInput').value.trim());
+    if (!query) return false;
+
+    const engine = document.getElementById('searchEngineSelect').value;
+    let targetUrl = '';
+
+    switch(engine) {
+        case 'yandex':
+            targetUrl = 'https://yandex.com/search/?text=' + query;
+            break;
+        case 'baidu':
+            targetUrl = 'https://www.baidu.com/s?wd=' + query;
+            break;
+        case 'yahoo':
+            targetUrl = 'https://search.yahoo.com/search?p=' + query;
+            break;
+        case 'duckduckgo':
+            targetUrl = 'https://duckduckgo.com/?q=' + query;
+            break;
+        case 'bing':
+            targetUrl = 'https://www.bing.com/search?q=' + query;
+            break;
+        case 'google':
+        default:
+            targetUrl = 'https://www.google.com/search?q=' + query;
+            break;
+    }
+
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    return false;
+}
 </script>
 
 <!-- POPUP PROMO BLOG + FORUM (SINCRONIZZATO CON I TEMPI DELL'UPDATE NOTIFICATION) -->
