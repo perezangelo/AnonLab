@@ -877,30 +877,34 @@
 <!-- 4. MULTI SEARCH + NEWSLETTER -->
   <div class="grid-search">
 
-      <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
+      <!-- 4. OSINT & CVE LOOKUP + NEWSLETTER -->
+  <div class="grid-search">
+
+      <!-- OSINT & CVE QUICK LOOKUP -->
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
           <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
                style="flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 0 10px #00eaff);">
-          <form onsubmit="return execMultiSearch(event)" role="search" aria-label="Cerca sul Web"
+          <form onsubmit="return execOsintLookup(event)" role="search" aria-label="OSINT e CVE Quick Lookup"
                 style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
               
-              <select id="searchEngineSelect" onchange="updateSearchPlaceholder()" aria-label="Seleziona motore di ricerca"
+              <select id="osintToolSelect" onchange="updateOsintPlaceholder()" aria-label="Seleziona database OSINT o CVE"
                       style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
-                  <option value="google" selected>Google</option>
-                  <option value="yandex">Yandex</option>
-                  <option value="baidu">Baidu</option>
-                  <option value="yahoo">Yahoo</option>
-                  <option value="duckduckgo">DuckDuckGo</option>
-                  <option value="bing">Bing</option>
+                  <option value="cve" selected>CVE / NVD</option>
+                  <option value="virustotal">VirusTotal</option>
+                  <option value="shodan">Shodan</option>
+                  <option value="abuseipdb">AbuseIPDB</option>
+                  <option value="crtsh">crt.sh (SSL)</option>
+                  <option value="urlscan">URLScan</option>
+                  <option value="whois">Whois</option>
               </select>
 
-              <input type="text" id="multiSearchInput" placeholder="Cerca su Google..." autocomplete="off" required
+              <input type="text" id="osintQueryInput" placeholder="CVE-2026-xxxx o prodotto..." autocomplete="off" required
                      style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
 
-              <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
+              <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Check</button>
           </form>
       </div>
-
+	  
       <!-- NEWSLETTER -->
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
           <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0;">
@@ -3374,44 +3378,70 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 	<script>
-function updateSearchPlaceholder() {
-    const engine = document.getElementById('searchEngineSelect');
-    const input = document.getElementById('multiSearchInput');
-    const engineName = engine.options[engine.selectedIndex].text;
-    input.placeholder = 'Cerca su ' + engineName + '...';
+function updateOsintPlaceholder() {
+    const tool = document.getElementById('osintToolSelect').value;
+    const input = document.getElementById('osintQueryInput');
+    const placeholders = {
+        cve: 'CVE-2026-xxxx o prodotto...',
+        virustotal: 'IP, dominio, URL o hash...',
+        shodan: 'IP, porta o servizio...',
+        abuseipdb: 'IP o dominio sospetto...',
+        crtsh: 'Dominio (es. anonlab.it)...',
+        urlscan: 'Dominio o IP su URLScan...',
+        whois: 'Dominio o indirizzo IP...'
+    };
+    input.placeholder = placeholders[tool] || 'Inserisci indicatore...';
 }
 
-function execMultiSearch(e) {
+function execOsintLookup(e) {
     e.preventDefault();
-    const query = encodeURIComponent(document.getElementById('multiSearchInput').value.trim());
-    if (!query) return false;
+    const raw = document.getElementById('osintQueryInput').value.trim();
+    if (!raw) return false;
 
-    const engine = document.getElementById('searchEngineSelect').value;
+    const tool = document.getElementById('osintToolSelect').value;
+    const cleanHost = /^https?:\/\//i.test(raw)
+        ? raw.replace(/^https?:\/\//i, '').split('/')[0].trim()
+        : raw;
+
     let targetUrl = '';
 
-    switch(engine) {
-        case 'yandex':
-            targetUrl = 'https://yandex.com/search/?text=' + query;
+    switch (tool) {
+        case 'cve': {
+            const cveMatch = raw.match(/^(?:CVE-)?(\d{4}-\d{4,})$/i);
+            if (cveMatch) {
+                targetUrl = 'https://nvd.nist.gov/vuln/detail/CVE-' + encodeURIComponent(cveMatch[1].toUpperCase());
+            } else {
+                targetUrl = 'https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=' + encodeURIComponent(raw);
+            }
             break;
-        case 'baidu':
-            targetUrl = 'https://www.baidu.com/s?wd=' + query;
+        }
+        case 'virustotal':
+            targetUrl = 'https://www.virustotal.com/gui/search/' + encodeURIComponent(raw);
             break;
-        case 'yahoo':
-            targetUrl = 'https://search.yahoo.com/search?p=' + query;
+        case 'shodan':
+            targetUrl = 'https://www.shodan.io/search?query=' + encodeURIComponent(raw);
             break;
-        case 'duckduckgo':
-            targetUrl = 'https://duckduckgo.com/?q=' + query;
+        case 'abuseipdb':
+            targetUrl = 'https://www.abuseipdb.com/check/' + encodeURIComponent(cleanHost);
             break;
-        case 'bing':
-            targetUrl = 'https://www.bing.com/search?q=' + query;
+        case 'crtsh':
+            targetUrl = 'https://crt.sh/?q=' + encodeURIComponent(cleanHost);
             break;
-        case 'google':
-        default:
-            targetUrl = 'https://www.google.com/search?q=' + query;
+        case 'urlscan':
+            targetUrl = 'https://urlscan.io/search/#' + encodeURIComponent(raw);
             break;
+        case 'whois': {
+            const isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(cleanHost);
+            targetUrl = isIp
+                ? 'https://who.is/whois-ip/ip-address/' + encodeURIComponent(cleanHost)
+                : 'https://who.is/whois/' + encodeURIComponent(cleanHost);
+            break;
+        }
     }
 
-    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    if (targetUrl) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
     return false;
 }
 </script>
