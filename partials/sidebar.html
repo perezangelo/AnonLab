@@ -92,6 +92,274 @@
   </div>
 </div>
 
+<!-- ============================================================
+     ANONLAB · MULTI SEARCH SIDEBAR (CYBER / MATRIX EDITION)
+     ============================================================ -->
+<style>
+  #anon-sb-multisearch {
+    background:
+      linear-gradient(rgba(0, 255, 153, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 153, 0.03) 1px, transparent 1px),
+      #060b10 !important;
+    background-size: 14px 14px, 14px 14px, auto !important;
+    border: 1px solid rgba(0, 234, 255, 0.4) !important;
+    box-shadow: 0 0 16px rgba(0, 234, 255, 0.16), inset 0 0 22px rgba(0, 255, 153, 0.05) !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    box-sizing: border-box !important;
+  }
+
+  #anon-sb-multisearch .sb-ms-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 9px;
+    margin-bottom: 11px;
+    border-bottom: 1px dashed rgba(0, 255, 153, 0.25);
+  }
+
+  #anon-sb-multisearch .sb-ms-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #00eaff;
+    text-shadow: 0 0 8px rgba(0, 234, 255, 0.55);
+  }
+
+  #anon-sb-multisearch .sb-ms-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00ff99;
+    box-shadow: 0 0 8px #00ff99;
+    flex-shrink: 0;
+  }
+
+  #anon-sb-multisearch .sb-ms-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #00ff99;
+    background: rgba(0, 255, 153, 0.1);
+    border: 1px solid rgba(0, 255, 153, 0.35);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  #anon-sb-multisearch .sb-ms-engines {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  #anon-sb-multisearch .sb-eng-btn {
+    appearance: none;
+    background: linear-gradient(180deg, #0f1720 0%, #080d13 100%);
+    color: #94a3b8;
+    border: 1px solid #1b2d3e;
+    border-bottom: 2px solid #04070a;
+    border-radius: 6px;
+    padding: 6px 4px;
+    min-height: 32px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #anon-sb-multisearch .sb-eng-btn:hover {
+    color: #e2f8ff;
+    border-color: rgba(0, 234, 255, 0.55);
+  }
+
+  #anon-sb-multisearch .sb-eng-btn.is-active {
+    color: #00ff99;
+    background: rgba(0, 255, 153, 0.1);
+    border-color: #00ff99;
+    box-shadow: 0 0 10px rgba(0, 255, 153, 0.25), inset 0 0 8px rgba(0, 255, 153, 0.1);
+  }
+
+  #anon-sb-multisearch form.sb-ms-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 !important;
+    width: 100%;
+  }
+
+  #anon-sb-multisearch .sb-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  #anon-sb-multisearch .sb-prompt {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00ff99;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    text-shadow: 0 0 6px rgba(0, 255, 153, 0.6);
+  }
+
+  #anon-sb-multisearch form.sb-ms-form input[type="text"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 10px 0 28px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    color: #e6fff9 !important;
+    background: #03070b !important;
+    border: 1px solid rgba(0, 234, 255, 0.45) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 10px rgba(0, 234, 255, 0.1) !important;
+    box-sizing: border-box !important;
+  }
+
+  #anon-sb-multisearch form.sb-ms-form input[type="text"]:focus {
+    outline: none !important;
+    border-color: #00ff99 !important;
+    box-shadow: 0 0 10px rgba(0, 255, 153, 0.28), inset 0 0 8px rgba(0, 255, 153, 0.12) !important;
+  }
+
+  #anon-sb-multisearch form.sb-ms-form button.sb-submit-btn {
+    width: auto !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    flex-shrink: 0 !important;
+    background: linear-gradient(135deg, #00eaff 0%, #00ff99 100%) !important;
+    color: #001018 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.35) !important;
+    transition: transform 0.12s ease, box-shadow 0.15s ease !important;
+  }
+
+  #anon-sb-multisearch form.sb-ms-form button.sb-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 14px rgba(0, 255, 153, 0.55) !important;
+  }
+
+  #anon-sb-multisearch form.sb-ms-form button.sb-submit-btn:active {
+    transform: translateY(1px);
+  }
+</style>
+
+<div class="sidebar-box" id="anon-sb-multisearch" data-nosnippet aria-label="Multi Search Web">
+  <!-- Header HUD -->
+  <div class="sb-ms-head">
+    <div class="sb-ms-title">
+      <span class="sb-ms-dot" aria-hidden="true"></span>
+      <span>MULTI_SEARCH</span>
+    </div>
+    <span id="sb-ms-badge" class="sb-ms-badge">GOOGLE</span>
+  </div>
+
+  <!-- Griglia motori 3x2 -->
+  <div class="sb-ms-engines" role="radiogroup" aria-label="Motore di ricerca">
+    <button type="button" class="sb-eng-btn is-active" data-engine="google" data-label="Google" aria-pressed="true">Google</button>
+    <button type="button" class="sb-eng-btn" data-engine="duckduckgo" data-label="DuckDuckGo" aria-pressed="false">DuckDuckGo</button>
+    <button type="button" class="sb-eng-btn" data-engine="bing" data-label="Bing" aria-pressed="false">Bing</button>
+    <button type="button" class="sb-eng-btn" data-engine="yandex" data-label="Yandex" aria-pressed="false">Yandex</button>
+    <button type="button" class="sb-eng-btn" data-engine="yahoo" data-label="Yahoo" aria-pressed="false">Yahoo</button>
+    <button type="button" class="sb-eng-btn" data-engine="baidu" data-label="Baidu" aria-pressed="false">Baidu</button>
+  </div>
+
+  <!-- Barra comando + Invio -->
+  <form id="sb-ms-form" class="sb-ms-form" role="search" aria-label="Cerca sul Web dalla sidebar">
+    <div class="sb-input-wrap">
+      <span class="sb-prompt" aria-hidden="true">&gt;_</span>
+      <input type="text" id="sb-ms-input" placeholder="Cerca su Google..." autocomplete="off" required>
+    </div>
+    <button type="submit" class="sb-submit-btn">CERCA</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('anon-sb-multisearch');
+  if (!root) return;
+
+  const urls = {
+    google: 'https://www.google.com/search?q=',
+    duckduckgo: 'https://duckduckgo.com/?q=',
+    bing: 'https://www.bing.com/search?q=',
+    yandex: 'https://yandex.com/search/?text=',
+    yahoo: 'https://search.yahoo.com/search?p=',
+    baidu: 'https://www.baidu.com/s?wd='
+  };
+
+  const buttons = root.querySelectorAll('.sb-eng-btn');
+  const badge = document.getElementById('sb-ms-badge');
+  const input = document.getElementById('sb-ms-input');
+  const form = document.getElementById('sb-ms-form');
+
+  let currentEngine = 'google';
+  try {
+    const saved = localStorage.getItem('anonlab_sb_engine');
+    if (saved && urls[saved]) currentEngine = saved;
+  } catch (e) {}
+
+  function setEngine(engine, focusInput) {
+    if (!urls[engine]) engine = 'google';
+    currentEngine = engine;
+    try { localStorage.setItem('anonlab_sb_engine', engine); } catch (e) {}
+
+    buttons.forEach(btn => {
+      const active = btn.getAttribute('data-engine') === engine;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) {
+        const label = btn.getAttribute('data-label') || engine;
+        badge.textContent = label.toUpperCase();
+        input.placeholder = 'Cerca su ' + label + '...';
+      }
+    });
+
+    if (focusInput) input.focus();
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setEngine(btn.getAttribute('data-engine'), true);
+    });
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = encodeURIComponent(input.value.trim());
+    if (!q) return;
+    window.open(urls[currentEngine] + q, '_blank', 'noopener,noreferrer');
+  });
+
+  setEngine(currentEngine, false);
+})();
+</script>
+
 <!-- WIDGET TELEMETRIA VARESE (SENZA TEMPERATURA DUPLICATA) -->
 <div id="anon-cockpit-widget" data-nosnippet style="background:#0a0f14; border:1px solid #00eaff55; box-shadow:0 0 12px #00eaff33, 0 0 20px #00eaff1a inset; border-radius:8px; padding:16px; margin-bottom:20px; font-family:monospace; color:#e2e8f0; box-sizing:border-box;">
 
