@@ -880,29 +880,69 @@
       <!-- 4. OSINT & CVE LOOKUP + NEWSLETTER -->
   <div class="grid-search">
 
-      <!-- OSINT & CVE QUICK LOOKUP -->
-      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
-          <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
-               style="flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 0 10px #00eaff);">
-          <form onsubmit="return execOsintLookup(event)" role="search" aria-label="OSINT e CVE Quick Lookup"
-                style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
-              
-              <select id="osintToolSelect" onchange="updateOsintPlaceholder()" aria-label="Seleziona database OSINT o CVE"
-                      style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
-                  <option value="cve" selected>CVE / NVD</option>
-                  <option value="virustotal">VirusTotal</option>
-                  <option value="shodan">Shodan</option>
-                  <option value="abuseipdb">AbuseIPDB</option>
-                  <option value="crtsh">crt.sh (SSL)</option>
-                  <option value="urlscan">URLScan</option>
-                  <option value="whois">Whois</option>
-              </select>
+      <!-- BLOCCO OSINT & CVE QUICK LOOKUP CON GUIDA A COMPARSA -->
+      <div style="display: flex; flex-direction: column; align-items: flex-end; width: 100%;">
+          
+          <!-- Intestazione esplicativa compatta (allineata sopra al form) -->
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; max-width: 420px; margin-bottom: 6px;">
+              <span style="font-size: 0.78rem; color: #00eaff; font-weight: 600; line-height: 1.2;">
+                  🔍 OSINT &amp; CVE Lookup
+                  <span style="color: #9fb3c8; font-weight: 400;">— IP, domini, hash, CVE</span>
+              </span>
+              <button type="button" id="osintHelpBtn" onclick="toggleOsintHelp()" aria-expanded="false" aria-controls="osintHelpBox"
+                      style="flex-shrink: 0; background: rgba(0, 234, 255, 0.1); color: #00eaff; border: 1px solid rgba(0, 234, 255, 0.45); border-radius: 5px; padding: 3px 8px; font-size: 0.72rem; font-weight: 600; cursor: pointer;">
+                  ? Come si usa
+              </button>
+          </div>
 
-              <input type="text" id="osintQueryInput" placeholder="CVE-2026-xxxx o prodotto..." autocomplete="off" required
-                     style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+          <!-- Barra di ricerca OSINT -->
+          <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
+              <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
+                   style="flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 0 10px #00eaff);">
+              <form onsubmit="return execOsintLookup(event)" role="search" aria-label="OSINT e CVE Quick Lookup"
+                    style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
+                  
+                  <select id="osintToolSelect" onchange="updateOsintPlaceholder()" aria-label="Seleziona database OSINT o CVE"
+                          style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
+                      <option value="cve" selected>CVE / NVD</option>
+                      <option value="virustotal">VirusTotal</option>
+                      <option value="shodan">Shodan</option>
+                      <option value="abuseipdb">AbuseIPDB</option>
+                      <option value="crtsh">crt.sh (SSL)</option>
+                      <option value="urlscan">URLScan</option>
+                      <option value="whois">Whois</option>
+                  </select>
 
-              <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Check</button>
-          </form>
+                  <input type="text" id="osintQueryInput" placeholder="CVE-2026-xxxx o prodotto..." autocomplete="off" required
+                         style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
+
+                  <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Check</button>
+              </form>
+          </div>
+
+          <!-- Mini guida a comparsa (nascosta di default) -->
+          <div id="osintHelpBox" style="display: none; width: 100%; max-width: 420px; margin-top: 8px; padding: 12px 14px; background: #030a14; border: 1px solid rgba(0, 234, 255, 0.45); border-radius: 8px; box-shadow: 0 0 14px rgba(0, 234, 255, 0.18); font-size: 0.78rem; line-height: 1.45; color: #d8eef8; text-align: left; box-sizing: border-box;">
+              <div style="color: #00eaff; font-weight: 700; margin-bottom: 6px;">
+                  A cosa serve &amp; come funziona:
+              </div>
+              <p style="margin: 0 0 8px 0; color: #b8d0e0;">
+                  Permette di verificare in 1 click se un <strong>IP, dominio, file (hash), sito o software</strong> è sicuro oppure presenta vulnerabilità o segnalazioni, aprendo il risultato su database ufficiali in una nuova scheda.
+              </p>
+              <div style="margin-bottom: 8px; padding: 6px 8px; background: rgba(0, 234, 255, 0.06); border-radius: 6px; color: #e6fbff;">
+                  <strong>1.</strong> Scegli il servizio dal menu &nbsp;•&nbsp;
+                  <strong>2.</strong> Scrivi un dato (es. <code style="color:#00ff99;">8.8.8.8</code>, <code style="color:#00ff99;">anonlab.it</code>, <code style="color:#00ff99;">CVE-2024-3094</code>) &nbsp;•&nbsp;
+                  <strong>3.</strong> Premi <strong>Check</strong>.
+              </div>
+              <ul style="margin: 0; padding-left: 16px; color: #9fb8cc; display: flex; flex-direction: column; gap: 3px;">
+                  <li><strong style="color:#00eaff;">CVE / NVD:</strong> cerca falle di sicurezza per codice CVE o nome programma.</li>
+                  <li><strong style="color:#00eaff;">VirusTotal:</strong> analizza link, domini, IP o hash di file sospetti.</li>
+                  <li><strong style="color:#00eaff;">Shodan:</strong> mostra porte aperte e servizi esposti su un IP.</li>
+                  <li><strong style="color:#00eaff;">AbuseIPDB:</strong> verifica se un IP è segnalato per attacchi o spam.</li>
+                  <li><strong style="color:#00eaff;">crt.sh (SSL):</strong> trova i certificati SSL e i sottodomini di un sito.</li>
+                  <li><strong style="color:#00eaff;">URLScan / Whois:</strong> scansiona un sito web o mostra i dati di registrazione del dominio/IP.</li>
+              </ul>
+          </div>
+
       </div>
 	  
       <!-- NEWSLETTER -->
@@ -3378,6 +3418,15 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 	<script>
+function toggleOsintHelp() {
+    const box = document.getElementById('osintHelpBox');
+    const btn = document.getElementById('osintHelpBtn');
+    const isOpen = box.style.display === 'block';
+    box.style.display = isOpen ? 'none' : 'block';
+    btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    btn.textContent = isOpen ? '? Come si usa' : '✕ Chiudi guida';
+}
+
 function updateOsintPlaceholder() {
     const tool = document.getElementById('osintToolSelect').value;
     const input = document.getElementById('osintQueryInput');
