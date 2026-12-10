@@ -455,12 +455,12 @@
   /* Allungamento Reale Box Google & Newsletter (Solo Desktop) */
   @media (min-width: 769px) {
     .grid-search form {
-      width: 420px !important;
+      width: 420px !important;       /* FORZA la larghezza reale a 480px, non solo il tetto massimo */
       max-width: 100% !important;
     }
     .grid-search input {
       width: 100% !important;
-      min-width: 0 !important;
+      min-width: 260px !important;   /* Impedisce all'input di schiacciarsi e tagliare il testo */
     }
   }
 </style>
@@ -874,15 +874,17 @@
          ">
   </div>
 
-  <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
+  <!-- 4. MULTI SEARCH + NEWSLETTER -->
+<div class="grid-search">
+
+    <!-- MULTI SEARCH (Google, Yandex, Baidu, Yahoo, DDG, Bing) -->
     <div style="display: flex; justify-content: flex-end; align-items: center; gap: 15px; width: 100%;">
-        <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async"
-             style="flex-shrink: 0; filter: drop-shadow(0 0 10px #00eaff);">
+        <img src="/img/gears.webp" alt="" aria-hidden="true" width="40" height="40" loading="lazy" decoding="async" style="filter:drop-shadow(0 0 10px #00eaff);">
         <form onsubmit="return execMultiSearch(event)" role="search" aria-label="Cerca sul Web"
               style="display: flex; gap: 6px; width: 100%; max-width: 420px; justify-content: flex-end; align-items: center;">
             
             <select id="searchEngineSelect" onchange="updateSearchPlaceholder()" aria-label="Seleziona motore di ricerca"
-                    style="flex-shrink: 0; padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
+                    style="padding: 10px 6px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #00eaff; cursor: pointer; outline: none; box-shadow: 0 0 8px #00eaff44;">
                 <option value="google" selected>Google</option>
                 <option value="yandex">Yandex</option>
                 <option value="baidu">Baidu</option>
@@ -894,7 +896,7 @@
             <input type="text" id="multiSearchInput" placeholder="Cerca su Google..." autocomplete="off" required
                    style="width: 100%; min-width: 0; padding: 10px 12px; font-size: 0.95rem; border-radius: 8px; border: 1px solid #00eaff; background: #000814; color: #e0faff; box-shadow: 0 0 10px #00eaff55;">
 
-            <button type="submit" style="flex-shrink: 0; padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
+            <button type="submit" style="padding: 10px 14px; background: #00eaff; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap;">Cerca</button>
         </form>
     </div>
 
