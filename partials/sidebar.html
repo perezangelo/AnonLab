@@ -289,11 +289,12 @@
     <button type="button" class="sb-eng-btn" data-engine="baidu" data-label="Baidu" aria-pressed="false">Baidu</button>
   </div>
 
-  <!-- Barra comando + Invio -->
-  <form id="sb-ms-form" class="sb-ms-form" role="search" aria-label="Cerca sul Web dalla sidebar">
+  <!-- Barra comando nativa con target="_blank" -->
+  <form id="sb-ms-form" class="sb-ms-form" role="search" method="GET" target="_blank" action="https://www.google.com/search">
     <div class="sb-input-wrap">
       <span class="sb-prompt" aria-hidden="true">&gt;_</span>
-      <input type="text" id="sb-ms-input" placeholder="Cerca su Google..." autocomplete="off" required>
+      <!-- Aggiunto name="q" per consentire l'invio nativo HTTP -->
+      <input type="text" id="sb-ms-input" name="q" placeholder="Cerca su Google..." autocomplete="off" required>
     </div>
     <button type="submit" class="sb-submit-btn">CERCA</button>
   </form>
@@ -304,56 +305,64 @@
   const root = document.getElementById('anon-sb-multisearch');
   if (!root) return;
 
-  const urls = {
-    google: 'https://www.google.com/search?q=',
-    duckduckgo: 'https://duckduckgo.com/?q=',
-    bing: 'https://www.bing.com/search?q=',
-    yandex: 'https://yandex.com/search/?text=',
-    yahoo: 'https://search.yahoo.com/search?p=',
-    baidu: 'https://www.baidu.com/s?wd='
+  // Mappa delle configurazioni con action URL e nome del parametro query
+  const engines = {
+    google:     { action: 'https://www.google.com/search', param: 'q', label: 'Google' },
+    duckduckgo: { action: 'https://duckduckgo.com/', param: 'q', label: 'DuckDuckGo' },
+    bing:       { action: 'https://www.bing.com/search', param: 'q', label: 'Bing' },
+    yandex:     { action: 'https://yandex.com/search/', param: 'text', label: 'Yandex' },
+    yahoo:      { action: 'https://search.yahoo.com/search', param: 'p', label: 'Yahoo' },
+    baidu:      { action: 'https://www.baidu.com/s', param: 'wd', label: 'Baidu' }
   };
 
   const buttons = root.querySelectorAll('.sb-eng-btn');
-  const badge = document.getElementById('sb-ms-badge');
-  const input = document.getElementById('sb-ms-input');
-  const form = document.getElementById('sb-ms-form');
+  const badge   = document.getElementById('sb-ms-badge');
+  const input   = document.getElementById('sb-ms-input');
+  const form    = document.getElementById('sb-ms-form');
 
   let currentEngine = 'google';
   try {
     const saved = localStorage.getItem('anonlab_sb_engine');
-    if (saved && urls[saved]) currentEngine = saved;
+    if (saved && engines[saved]) currentEngine = saved;
   } catch (e) {}
 
-  function setEngine(engine, focusInput) {
-    if (!urls[engine]) engine = 'google';
-    currentEngine = engine;
-    try { localStorage.setItem('anonlab_sb_engine', engine); } catch (e) {}
+  function setEngine(engineKey, focusInput) {
+    if (!engines[engineKey]) engineKey = 'google';
+    currentEngine = engineKey;
 
+    try { localStorage.setItem('anonlab_sb_engine', engineKey); } catch (e) {}
+
+    const conf = engines[engineKey];
+
+    // Aggiorna action del form e nome del parametro input per il submit nativo
+    form.action = conf.action;
+    input.name = conf.param;
+    badge.textContent = conf.label.toUpperCase();
+    input.placeholder = 'Cerca su ' + conf.label + '...';
+
+    // Aggiorna stato visivo bottoni
     buttons.forEach(btn => {
-      const active = btn.getAttribute('data-engine') === engine;
+      const active = btn.getAttribute('data-engine') === engineKey;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      if (active) {
-        const label = btn.getAttribute('data-label') || engine;
-        badge.textContent = label.toUpperCase();
-        input.placeholder = 'Cerca su ' + label + '...';
-      }
     });
 
     if (focusInput) input.focus();
   }
 
+  // Click bottoni motori
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       setEngine(btn.getAttribute('data-engine'), true);
     });
   });
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const q = encodeURIComponent(input.value.trim());
-    if (!q) return;
-    window.open(urls[currentEngine] + q, '_blank', 'noopener,noreferrer');
+  // Validazione prima dell'invio (non blocca con window.open, usa il target="_blank" nativo)
+  form.addEventListener('submit', function (e) {
+    if (!input.value.trim()) {
+      e.preventDefault();
+      input.focus();
+    }
   });
 
   setEngine(currentEngine, false);
