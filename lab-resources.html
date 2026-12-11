@@ -28,7 +28,7 @@
     <meta name="twitter:description" content="Raccolta completa di utility, software per penetration testing, digital forensics, script e documentazione tecnica.">
     <meta name="twitter:image" content="https://anonlab.it/img/lab-resources-og.jpg">
 
-    <!-- DATI STRUTTURATI SCHEMA.ORG -->
+    <!-- DATI STRUTTURATI SCHEMA.ORG AGGIORNATI -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,41 +38,33 @@
           "@id": "https://anonlab.it/lab-resources.html#webpage",
           "url": "https://anonlab.it/lab-resources.html",
           "name": "AnonLab Technical Lab Resources & Tool Library",
-          "description": "Hub di download e risorse tecniche: utility Windows/Sysinternals, penetration testing, memory forensics, modelli AI, OSINT e guide perimetrali.",
-          "breadcrumb": { "@id": "https://anonlab.it/lab-resources.html#breadcrumb" },
-          "inLanguage": "it"
+          "description": "Hub di risorse tecniche e download: utility Windows/Sysinternals, penetration testing, memory forensics, modelli AI, OSINT e guide VPN.",
+          "inLanguage": "it",
+          "about": [
+            {"@type": "Thing", "name": "Cybersecurity"},
+            {"@type": "Thing", "name": "Digital Forensics"},
+            {"@type": "Thing", "name": "OSINT"},
+            {"@type": "Thing", "name": "Penetration Testing"}
+          ]
         },
         {
           "@type": "ItemList",
           "@id": "https://anonlab.it/lab-resources.html#itemlist",
-          "name": "Categorie Risorse AnonLab",
+          "name": "Toolkit e Risorse AnonLab",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Windows Tools & Sysinternals", "url": "https://anonlab.it/lab-resources.html#windows" },
-            { "@type": "ListItem", "position": 2, "name": "Linux & Network Scanning Tools", "url": "https://anonlab.it/lab-resources.html#linux" },
-            { "@type": "ListItem", "position": 3, "name": "VPN & Privacy Software", "url": "https://anonlab.it/lab-resources.html#vpn" },
-            { "@type": "ListItem", "position": 4, "name": "Web Pentesting Tools", "url": "https://anonlab.it/lab-resources.html#cyber" },
-            { "@type": "ListItem", "position": 5, "name": "Digital Forensics & Memory Analysis", "url": "https://anonlab.it/lab-resources.html#forensics" },
-            { "@type": "ListItem", "position": 6, "name": "AI Models & Frameworks", "url": "https://anonlab.it/lab-resources.html#ai" },
-            { "@type": "ListItem", "position": 7, "name": "OSINT Investigation Tools", "url": "https://anonlab.it/lab-resources.html#osint" },
-            { "@type": "ListItem", "position": 8, "name": "Cyber Graphics & Infographics Library", "url": "https://anonlab.it/lab-resources.html#docs" }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://anonlab.it/lab-resources.html#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://anonlab.it/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Lab Resources",
-              "item": "https://anonlab.it/lab-resources.html"
-            }
+            { "@type": "ListItem", "position": 1, "name": "Windows & Sysinternals", "url": "https://anonlab.it/lab-resources.html#sec-windows" },
+            { "@type": "ListItem", "position": 2, "name": "Linux & Network Scanning", "url": "https://anonlab.it/lab-resources.html#sec-linux" },
+            { "@type": "ListItem", "position": 3, "name": "Mac Tools", "url": "https://anonlab.it/lab-resources.html#sec-mac" },
+            { "@type": "ListItem", "position": 4, "name": "Browser Privacy", "url": "https://anonlab.it/lab-resources.html#sec-browser" },
+            { "@type": "ListItem", "position": 5, "name": "VPN & Privacy Software", "url": "https://anonlab.it/lab-resources.html#sec-vpn" },
+            { "@type": "ListItem", "position": 6, "name": "Web & Cyber Security", "url": "https://anonlab.it/lab-resources.html#sec-cyber" },
+            { "@type": "ListItem", "position": 7, "name": "Pentesting Tools", "url": "https://anonlab.it/lab-resources.html#sec-pentesting" },
+            { "@type": "ListItem", "position": 8, "name": "Digital Forensics", "url": "https://anonlab.it/lab-resources.html#sec-forensics" },
+            { "@type": "ListItem", "position": 9, "name": "Cloud Security", "url": "https://anonlab.it/lab-resources.html#sec-cloud" },
+            { "@type": "ListItem", "position": 10, "name": "AI Models & Frameworks", "url": "https://anonlab.it/lab-resources.html#sec-ai" },
+            { "@type": "ListItem", "position": 11, "name": "Developer Utilities", "url": "https://anonlab.it/lab-resources.html#sec-developer" },
+            { "@type": "ListItem", "position": 12, "name": "OSINT Investigation Tools", "url": "https://anonlab.it/lab-resources.html#sec-osint" },
+            { "@type": "ListItem", "position": 13, "name": "Documentazione & PDF", "url": "https://anonlab.it/lab-resources.html#sec-docs" }
           ]
         }
       ]
@@ -82,6 +74,46 @@
     <!-- CSS -->
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/custom.css">
+
+	<!-- CSS PER SCHEDE & RICERCA COMPATTA (PAREGGIO ALTEZZA SIDEBAR) -->
+    <style>
+        .category-tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 25px 0;
+        }
+        .category-tab-btn {
+            padding: 8px 14px;
+            background: #080808;
+            border: 1px solid #222;
+            color: #888;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .category-tab-btn:hover {
+            border-color: #00eaff;
+            color: #00eaff;
+        }
+        .category-tab-btn.active {
+            background: #001018;
+            border-color: #00eaff;
+            color: #00eaff;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.35);
+        }
+        /* Gestione sezioni: chiuse di default, aperta solo quella attiva */
+        .lab-section-block {
+            display: none;
+            margin: 20px 0 !important;
+        }
+        .lab-section-block.tab-active {
+            display: block;
+        }
+    </style>
 
     <!-- IUBENDA -->
     <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
@@ -204,56 +236,53 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Forensics, Cloud, AI Tools, Developer, OSINT, ISO OS, Utility, Documentazione.
 -->
 
-<section class="widget-large" id="advanced-toolbox-index">
-<h2 style="color:#00eaff;">Advanced Toolbox — Dashboard</h2>
-    <!--
-    GRIGLIA DI CATEGORIE
-    Ogni link punta a una sezione interna della pagina.
-  -->
+<!-- TOOLBAR DI RICERCA + SELETTORE SCHEDE (COMPATTO) -->
+            <section class="widget-large" style="margin-bottom: 20px;">
+                <!-- Barra Ricerca Istantanea -->
+                <div style="position: relative; margin-bottom: 12px;">
+                    <input 
+                        type="text" 
+                        id="labSearchInput" 
+                        placeholder="⚡ Cerca tra tutte le risorse (es: Nmap, Volatility, WireGuard, Ollama...)" 
+                        autocomplete="off"
+                        style="width: 100%; box-sizing: border-box; padding: 12px 18px; background: #080808; border: 1px solid #00eaff; border-radius: 8px; color: #00eaff; font-size: 14px; outline: none; box-shadow: 0 0 10px rgba(0,234,255,0.2); font-family: inherit;">
+                    <button id="clearSearch" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:16px;">✕</button>
+                </div>
 
-<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+                <!-- Bottoni Schede Categorie -->
+                <div class="category-tab-nav" id="categoryTabs">
+                    <button class="category-tab-btn active" data-target="windows">🧩 Windows</button>
+                    <button class="category-tab-btn" data-target="linux">🐧 Linux</button>
+                    <button class="category-tab-btn" data-target="mac">🍎 Mac</button>
+                    <button class="category-tab-btn" data-target="browser">🌐 Browser</button>
+                    <button class="category-tab-btn" data-target="vpn">🔐 VPN</button>
+                    <button class="category-tab-btn" data-target="cyber">🛡️ Cyber Security</button>
+                    <button class="category-tab-btn" data-target="pentesting">🔥 Pentesting</button>
+                    <button class="category-tab-btn" data-target="forensics">🧬 Forensics</button>
+                    <button class="category-tab-btn" data-target="cloud">☁️ Cloud</button>
+                    <button class="category-tab-btn" data-target="ai">🤖 AI Tools</button>
+                    <button class="category-tab-btn" data-target="developer">💻 Developer</button>
+                    <button class="category-tab-btn" data-target="osint">🕵️ OSINT</button>
+                    <button class="category-tab-btn" data-target="iso">💿 ISO OS</button>
+                    <button class="category-tab-btn" data-target="utility">🛠️ Utility</button>
+                    <button class="category-tab-btn" data-target="docs">📚 Documentazione</button>
+                    <button class="category-tab-btn" data-target="graphics">🖼️ Infografiche</button>
+                    <button class="category-tab-btn" data-target="pdf">📄 PDF</button>
+                    <button class="category-tab-btn" data-target="scripts">⚙️ Script</button>
+                    <button class="category-tab-btn" data-target="external">🌐 Fonti Esterne</button>
+                    <button class="category-tab-btn" data-target="internal">🏠 Interne</button>
+                </div>
 
-<a href="#windows" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Windows</a>
-
-<a href="#mac" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Mac</a>
-
-<a href="#linux" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Linux</a>
-
-<a href="#android" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Android</a>
-
-<a href="#browser" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Browser</a>
-
-<a href="#vpn" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">
-    VPN
-</a>
-<a href="#cyber" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Cyber Security</a>
-
-<a href="#pentesting" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Pentesting</a>
-
-<a href="#forensics" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Forensics</a>
-
-<a href="#cloud" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Cloud</a>
-
-<a href="#ai" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">AI Tools</a>
-
-<a href="#developer" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Developer</a>
-
-<a href="#osint" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">OSINT</a>
-
-<a href="#iso" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">ISO OS</a>
-
-<a href="#utility" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Utility</a>
-
-<a href="#docs" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Documentazione</a>
-
-</div>
-</section>
+                <div id="noResultsMsg" style="display:none; padding:20px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:8px; margin-top:10px;">
+                    Nessun tool corrisponde alla ricerca.
+                </div>
+            </section>
 
 <!-- ========================= -->
 <!-- MEGA-BLOCCO MAX — PARTE 1 -->
 <!-- ========================= -->
 
-<section class="widget-large" id="advanced-tools">
+<section class="widget-large lab-section-block tab-active" id="sec-windows">
 <div style="margin:50px 0; padding:35px; border-radius:16px;
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
@@ -377,7 +406,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Risorse e strumenti per macOS: sicurezza, sviluppo, utility e diagnostica.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-mac" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a001a,#3b003b);
             border:1px solid #cc00ff; box-shadow:0 0 25px #cc00ff55;">
 
@@ -421,7 +450,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Materiale per distribuzioni Linux: pentesting, OSINT, sicurezza, tool CLI.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-linux" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001a00,#003f00);
             border:1px solid #00ff66; box-shadow:0 0 25px #00ff6655;">
 
@@ -453,7 +482,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Strumenti mobile, APK utili, sicurezza mobile, analisi app e debugging.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-android" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0a00,#4a1f00);
             border:1px solid #ff8800; box-shadow:0 0 25px #ff880055;">
 
@@ -489,7 +518,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Estensioni, tool web, risorse per analisi HTTP, sicurezza browser e privacy.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-browser" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -566,7 +595,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
 <!-- VPN — GUIDE & SOFTWARE (MODERNO) -->
 <!-- ========================= -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-vpn" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -695,7 +724,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Strumenti per difesa, threat intelligence, analisi malware, sicurezza digitale.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-cyber" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0010,#30001f);
             border:1px solid #ff0066; box-shadow:0 0 25px #ff006655;">
 
@@ -758,7 +787,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Tool per penetration testing, exploit, scanner, auditing e ethical hacking.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-pentesting" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0000,#4a0000);
             border:1px solid #ff0033; box-shadow:0 0 25px #ff003355;">
 
@@ -869,7 +898,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Risorse per digital forensics, analisi dispositivi, acquisizione e investigazione.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-forensics" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a001a,#3b003b);
             border:1px solid #cc00ff; box-shadow:0 0 25px #cc00ff55;">
 
@@ -954,7 +983,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Strumenti per AWS, Azure, GCP, container, orchestrazione e sicurezza cloud.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-cloud" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -1053,7 +1082,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   API e risorse dedicate all'Intelligenza Artificiale.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-ai" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0a00,#4a1f00);
             border:1px solid #ff8800; box-shadow:0 0 25px #ff880055;">
 
@@ -1198,7 +1227,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Script, template, librerie, utility per sviluppo web, backend e automazioni.
 -->
     
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-developer" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -1283,7 +1312,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Strumenti per Open Source Intelligence, investigazioni, raccolta dati e analisi.
 -->
     
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-osint" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a001a,#3b003b);
             border:1px solid #cc00ff; box-shadow:0 0 25px #cc00ff55;">
 
@@ -1355,7 +1384,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Raccolta di immagini ISO per sistemi operativi, distribuzioni e ambienti tecnici.
 -->
     
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-iso" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0000,#4a0000);
             border:1px solid #ff0033; box-shadow:0 0 25px #ff003355;">
 
@@ -1427,7 +1456,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Strumenti generici: conversioni, formattazioni, generatori, diagnostica.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-utility" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001a1a,#004040);
             border:1px solid #00fff2; box-shadow:0 0 25px #00fff255;">
 
@@ -1524,7 +1553,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Manuali, guide, PDF, documenti tecnici, normative e materiale formativo.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-docs" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -1610,7 +1639,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
 </div>
             
            <!-- ⭐ Cyber Graphics Resource Library -->
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-graphics" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#001018,#003b4a);
             border:1px solid #00eaff; box-shadow:0 0 25px #00eaff55;">
 
@@ -1755,7 +1784,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Include risorse tecniche da usare per analisi, sviluppo e attività cybersecurity.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-scripts" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a001a,#3b003b);
             border:1px solid #cc00ff; box-shadow:0 0 25px #cc00ff55;">
 
@@ -1867,7 +1896,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Include risorse consultabili e scaricabili per attività di studio e cybersecurity.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-pdf" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0000,#4a0000);
             border:1px solid #ff0033; box-shadow:0 0 25px #ff003355;">
 
@@ -1960,7 +1989,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Include portali, blog, database e strumenti riconosciuti a livello professionale.
 -->
 
-<div style="margin:50px 0; padding:35px; border-radius:16px;
+<div class="lab-section-block" id="sec-external" style="margin:50px 0; padding:35px; ...">
             background:linear-gradient(135deg,#1a0a00,#4a1f00);
             border:1px solid #ff7b00; box-shadow:0 0 25px #ff7b0055;">
 
@@ -2113,7 +2142,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
 
 <section class="widget-large">
 
-    <div style="margin:50px 0; padding:35px; border-radius:16px;
+    <section class="widget-large lab-section-block" id="sec-internal">
                 background:linear-gradient(135deg,#1a0a00,#4a1f00);
                 border:1px solid #ff7b00; box-shadow:0 0 25px #ff7b0055;">
 
@@ -2259,7 +2288,93 @@ fetch("/partials/footer.html")
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "y46cg93s3m");
 </script>              
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>    
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
+		<!-- SCRIPT RICERCA E CONTROLLO SCHEDE (ZERO-CLS COMPATIBILE) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.category-tab-btn');
+    const sections = document.querySelectorAll('.lab-section-block');
+    const searchInput = document.getElementById('labSearchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    const noResults = document.getElementById('noResultsMsg');
+
+    let currentActiveTab = 'windows';
+
+    // 1. Cambio Scheda al Click
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            noResults.style.display = 'none';
+
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            currentActiveTab = tab.getAttribute('data-target');
+            showSingleTab(currentActiveTab);
+        });
+    });
+
+    function showSingleTab(targetId) {
+        sections.forEach(sec => {
+            if (sec.id === `sec-${targetId}`) {
+                sec.classList.add('tab-active');
+                // Riattiva tutte le card interne alla scheda
+                sec.querySelectorAll('div[style*="background:#0a0a0a"]').forEach(c => c.style.display = '');
+            } else {
+                sec.classList.remove('tab-active');
+            }
+        });
+    }
+
+    // 2. Ricerca Globale Istantanea
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+        if (query === '') {
+            noResults.style.display = 'none';
+            showSingleTab(currentActiveTab);
+            return;
+        }
+
+        let totalFound = 0;
+
+        sections.forEach(sec => {
+            const cards = sec.querySelectorAll('div[style*="background:#0a0a0a"]');
+            let foundInSec = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = '';
+                    foundInSec++;
+                    totalFound++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (foundInSec > 0) {
+                sec.classList.add('tab-active');
+            } else {
+                sec.classList.remove('tab-active');
+            }
+        });
+
+        noResults.style.display = (totalFound === 0) ? 'block' : 'none';
+    });
+
+    // 3. Reset Tasto X
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        noResults.style.display = 'none';
+        showSingleTab(currentActiveTab);
+        searchInput.focus();
+    });
+});
+</script>
 
 </body>
 </html>
