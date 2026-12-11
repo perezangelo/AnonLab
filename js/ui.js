@@ -455,7 +455,7 @@ if (bmeteoBox) {
     const syncBmeteoHeight = () => {
         const w = bmeteoBox.clientWidth || 284;
         bmeteoBox.style.setProperty("overflow", "hidden", "important");
-        bmeteoBox.style.setProperty("height", Math.round(w * 0.98 + 75) + "px", "important");
+        bmeteoBox.style.setProperty("height", Math.round(w * 0.98 + 70) + "px", "important");
     };
     const load3BMeteo = () => {
         if (bmeteoLoaded) return;
