@@ -79,7 +79,7 @@
     <link rel="stylesheet" href="/css/custom.css">
 
 	<style>
-/* STILE UNIFICATO CARD ANONLAB (ZERO-CLS COMPATIBILE) */
+/* 1. STILE UNIFICATO CARD DEI TOOL */
 .tool-card {
     padding: 24px;
     background: #080808;
@@ -116,6 +116,38 @@
 }
 .tool-btn:hover {
     filter: brightness(1.2);
+}
+
+/* 2. STILE INDICE RAPIDO 4x4 (4 RIGHE DA 4 TOOL) */
+.index-grid-4x4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colonne perfette su Desktop */
+    gap: 12px;
+}
+.index-btn {
+    display: block;
+    padding: 12px 8px;
+    background: #0a0a0a;
+    border: 1px solid;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.index-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.25);
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.2);
+}
+
+/* Su smartphone: scala a 2 colonne (8 righe da 2) sempre ordinato */
+@media (max-width: 680px) {
+    .index-grid-4x4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
 }
 </style>
 
@@ -241,7 +273,7 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
 -->
 
 <!-- ============================================== -->
-<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE RAPIDO   -->
+<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE 4x4       -->
 <!-- ============================================== -->
 <section class="widget-large" style="margin-bottom: 25px;">
     <!-- Input Ricerca Globale -->
@@ -255,29 +287,36 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
         <button id="clearSearch" style="display:none; position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:18px;">✕</button>
     </div>
 
-    <!-- Avviso Nessun Risultato (visibile solo se la ricerca non trova nulla) -->
+    <!-- Avviso Nessun Risultato -->
     <div id="noResultsMsg" style="display:none; padding:20px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:8px; margin-bottom: 20px;">
         Nessun tool o risorsa corrisponde al termine cercato.
     </div>
 
-    <!-- Indice visuale a griglia per navigare rapidamente -->
-    <div id="quickIndexGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
-        <a href="#windows" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Windows</a>
-        <a href="#linux" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00ff6655; text-align:center; color:#00ff66; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Linux</a>
-        <a href="#mac" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Mac</a>
-        <a href="#android" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff880055; text-align:center; color:#ff8800; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Android</a>
-        <a href="#browser" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Browser</a>
-        <a href="#vpn" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">VPN</a>
-        <a href="#cyber" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff006655; text-align:center; color:#ff0066; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Cyber Sec</a>
-        <a href="#pentesting" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff003355; text-align:center; color:#ff0033; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Pentesting</a>
-        <a href="#forensics" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Forensics</a>
-        <a href="#cloud" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Cloud</a>
-        <a href="#ai" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff880055; text-align:center; color:#ff8800; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">AI Tools</a>
-        <a href="#developer" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Developer</a>
-        <a href="#osint" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">OSINT</a>
-        <a href="#iso" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff003355; text-align:center; color:#ff0033; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">ISO OS</a>
-        <a href="#utility" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00fff255; text-align:center; color:#00fff2; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Utility</a>
-        <a href="#docs" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Docs</a>
+    <!-- INDICE PERFETTO 4x4 (4 RIGHE DA 4 TOOL) -->
+    <div id="quickIndexGrid" class="index-grid-4x4">
+        <!-- RIGA 1 -->
+        <a href="#windows" class="index-btn" style="border-color:#00eaff55; color:#00eaff;">Windows</a>
+        <a href="#linux" class="index-btn" style="border-color:#00ff6655; color:#00ff66;">Linux</a>
+        <a href="#mac" class="index-btn" style="border-color:#cc00ff55; color:#cc00ff;">Mac</a>
+        <a href="#android" class="index-btn" style="border-color:#ff880055; color:#ff8800;">Android</a>
+
+        <!-- RIGA 2 -->
+        <a href="#browser" class="index-btn" style="border-color:#00c8ff55; color:#00c8ff;">Browser</a>
+        <a href="#vpn" class="index-btn" style="border-color:#00e5ff55; color:#00e5ff;">VPN</a>
+        <a href="#cyber" class="index-btn" style="border-color:#ff006655; color:#ff0066;">Cyber Sec</a>
+        <a href="#pentesting" class="index-btn" style="border-color:#ff003355; color:#ff0033;">Pentesting</a>
+
+        <!-- RIGA 3 -->
+        <a href="#forensics" class="index-btn" style="border-color:#b5179e55; color:#b5179e;">Forensics</a>
+        <a href="#cloud" class="index-btn" style="border-color:#38bdf855; color:#38bdf8;">Cloud</a>
+        <a href="#ai" class="index-btn" style="border-color:#ff6b0055; color:#ff6b00;">AI Tools</a>
+        <a href="#developer" class="index-btn" style="border-color:#00f5a055; color:#00f5a0;">Developer</a>
+
+        <!-- RIGA 4 -->
+        <a href="#osint" class="index-btn" style="border-color:#d500f955; color:#d500f9;">OSINT</a>
+        <a href="#iso" class="index-btn" style="border-color:#ff2a5555; color:#ff2a55;">ISO OS</a>
+        <a href="#utility" class="index-btn" style="border-color:#00fff255; color:#00fff2;">Utility</a>
+        <a href="#docs" class="index-btn" style="border-color:#3b82f655; color:#3b82f6;">Docs</a>
     </div>
 </section>
 
