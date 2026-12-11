@@ -301,7 +301,7 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   const engines = {
     google:     { action: 'https://www.google.com/search', param: 'q', label: 'Google' },
     duckduckgo: { action: 'https://duckduckgo.com/', param: 'q', label: 'DuckDuckGo' },
@@ -311,55 +311,73 @@ document.addEventListener('DOMContentLoaded', function () {
     baidu:      { action: 'https://www.baidu.com/s', param: 'wd', label: 'Baidu' }
   };
 
-  const buttons = document.querySelectorAll('.sb-eng-btn');
-  const badge   = document.querySelector('.sb-ms-badge, #sb-ms-badge');
-  const input   = document.querySelector('.sb-ms-input, #sb-ms-input');
-  const form    = document.querySelector('.sb-ms-form, #sb-ms-form');
+  function initMultiSearch() {
+    const root = document.getElementById('anon-sb-multisearch');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
 
-  if (!form || !input) return;
+    const buttons = root.querySelectorAll('.sb-eng-btn');
+    const badge   = document.getElementById('sb-ms-badge');
+    const input   = document.getElementById('sb-ms-input');
+    const form    = document.getElementById('sb-ms-form');
 
-  // Carica motore salvato (se presente)
-  let currentEngine = 'google';
-  try {
-    const saved = localStorage.getItem('anonlab_sb_engine');
-    if (saved && engines[saved]) currentEngine = saved;
-  } catch (e) {}
+    if (!form || !input) return;
 
-  function setEngine(eng) {
-    if (!engines[eng]) return;
-    currentEngine = eng;
-    try { localStorage.setItem('anonlab_sb_engine', eng); } catch (e) {}
+    let currentEngine = 'google';
+    try {
+      const saved = localStorage.getItem('anonlab_sb_engine');
+      if (saved && engines[saved]) currentEngine = saved;
+    } catch (e) {}
 
-    const conf = engines[eng];
-    form.action = conf.action;
-    input.name = conf.param;
-    if (badge) badge.textContent = conf.label.toUpperCase();
-    input.placeholder = 'Cerca su ' + conf.label + '...';
+    window.setAnonEngine = function (eng) {
+      if (!engines[eng]) return;
+      currentEngine = eng;
+      try { localStorage.setItem('anonlab_sb_engine', eng); } catch (e) {}
 
+      const conf = engines[eng];
+      form.action = conf.action;
+      input.name = conf.param;
+      if (badge) badge.textContent = conf.label.toUpperCase();
+      input.placeholder = 'Cerca su ' + conf.label + '...';
+
+      buttons.forEach(btn => {
+        const active = btn.getAttribute('data-engine') === eng;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+
+    // Click sui pulsanti
     buttons.forEach(btn => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-engine') === eng);
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const eng = this.getAttribute('data-engine');
+        if (eng) {
+          window.setAnonEngine(eng);
+          input.focus();
+        }
+      });
     });
+
+    // Validazione input invio
+    form.addEventListener('submit', function (e) {
+      if (!input.value.trim()) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+
+    // Avvio con il motore predefinito o salvato
+    window.setAnonEngine(currentEngine);
   }
 
-  // Click sui bottoni
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      setEngine(btn.getAttribute('data-engine'));
-      input.focus();
-    });
-  });
-
-  // Validazione all'invio
-  form.addEventListener('submit', function (e) {
-    if (!input.value.trim()) {
-      e.preventDefault();
-      input.focus();
-    }
-  });
-
-  // Imposta il motore attivo iniziale
-  setEngine(currentEngine);
-});
+  // Se il DOM sta ancora caricando aspetta, altrimenti parte IMMEDIATAMENTE
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMultiSearch);
+  } else {
+    initMultiSearch();
+  }
+})();
 </script>
 
 <!-- WIDGET TELEMETRIA VARESE (SENZA TEMPERATURA DUPLICATA) -->
