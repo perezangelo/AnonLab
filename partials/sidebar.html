@@ -301,11 +301,7 @@
 </div>
 
 <script>
-(function () {
-  const root = document.getElementById('anon-sb-multisearch');
-  if (!root) return;
-
-  // Mappa delle configurazioni con action URL e nome del parametro query
+document.addEventListener('DOMContentLoaded', function () {
   const engines = {
     google:     { action: 'https://www.google.com/search', param: 'q', label: 'Google' },
     duckduckgo: { action: 'https://duckduckgo.com/', param: 'q', label: 'DuckDuckGo' },
@@ -315,49 +311,45 @@
     baidu:      { action: 'https://www.baidu.com/s', param: 'wd', label: 'Baidu' }
   };
 
-  const buttons = root.querySelectorAll('.sb-eng-btn');
-  const badge   = document.getElementById('sb-ms-badge');
-  const input   = document.getElementById('sb-ms-input');
-  const form    = document.getElementById('sb-ms-form');
+  const buttons = document.querySelectorAll('.sb-eng-btn');
+  const badge   = document.querySelector('.sb-ms-badge, #sb-ms-badge');
+  const input   = document.querySelector('.sb-ms-input, #sb-ms-input');
+  const form    = document.querySelector('.sb-ms-form, #sb-ms-form');
 
+  if (!form || !input) return;
+
+  // Carica motore salvato (se presente)
   let currentEngine = 'google';
   try {
     const saved = localStorage.getItem('anonlab_sb_engine');
     if (saved && engines[saved]) currentEngine = saved;
   } catch (e) {}
 
-  function setEngine(engineKey, focusInput) {
-    if (!engines[engineKey]) engineKey = 'google';
-    currentEngine = engineKey;
+  function setEngine(eng) {
+    if (!engines[eng]) return;
+    currentEngine = eng;
+    try { localStorage.setItem('anonlab_sb_engine', eng); } catch (e) {}
 
-    try { localStorage.setItem('anonlab_sb_engine', engineKey); } catch (e) {}
-
-    const conf = engines[engineKey];
-
-    // Aggiorna action del form e nome del parametro input per il submit nativo
+    const conf = engines[eng];
     form.action = conf.action;
     input.name = conf.param;
-    badge.textContent = conf.label.toUpperCase();
+    if (badge) badge.textContent = conf.label.toUpperCase();
     input.placeholder = 'Cerca su ' + conf.label + '...';
 
-    // Aggiorna stato visivo bottoni
     buttons.forEach(btn => {
-      const active = btn.getAttribute('data-engine') === engineKey;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('is-active', btn.getAttribute('data-engine') === eng);
     });
-
-    if (focusInput) input.focus();
   }
 
-  // Click bottoni motori
+  // Click sui bottoni
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      setEngine(btn.getAttribute('data-engine'), true);
+      setEngine(btn.getAttribute('data-engine'));
+      input.focus();
     });
   });
 
-  // Validazione prima dell'invio (non blocca con window.open, usa il target="_blank" nativo)
+  // Validazione all'invio
   form.addEventListener('submit', function (e) {
     if (!input.value.trim()) {
       e.preventDefault();
@@ -365,8 +357,9 @@
     }
   });
 
-  setEngine(currentEngine, false);
-})();
+  // Imposta il motore attivo iniziale
+  setEngine(currentEngine);
+});
 </script>
 
 <!-- WIDGET TELEMETRIA VARESE (SENZA TEMPERATURA DUPLICATA) -->
