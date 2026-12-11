@@ -38,7 +38,7 @@
           "@id": "https://anonlab.it/lab-resources.html#webpage",
           "url": "https://anonlab.it/lab-resources.html",
           "name": "AnonLab Technical Lab Resources & Tool Library",
-          "description": "Hub di risorse tecniche e download: utility Windows/Sysinternals, penetration testing, memory forensics, modelli AI, OSINT e guide VPN.",
+          "description": "Archivio di risorse tecniche e download: utility Windows/Sysinternals, penetration testing, memory forensics, modelli AI, OSINT e guide VPN.",
           "inLanguage": "it",
           "about": [
             {"@type": "Thing", "name": "Cybersecurity"},
@@ -52,25 +52,28 @@
           "@id": "https://anonlab.it/lab-resources.html#itemlist",
           "name": "Toolkit e Risorse AnonLab",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Windows & Sysinternals", "url": "https://anonlab.it/lab-resources.html#sec-windows" },
-            { "@type": "ListItem", "position": 2, "name": "Linux & Network Scanning", "url": "https://anonlab.it/lab-resources.html#sec-linux" },
-            { "@type": "ListItem", "position": 3, "name": "Mac Tools", "url": "https://anonlab.it/lab-resources.html#sec-mac" },
-            { "@type": "ListItem", "position": 4, "name": "Browser Privacy", "url": "https://anonlab.it/lab-resources.html#sec-browser" },
-            { "@type": "ListItem", "position": 5, "name": "VPN & Privacy Software", "url": "https://anonlab.it/lab-resources.html#sec-vpn" },
-            { "@type": "ListItem", "position": 6, "name": "Web & Cyber Security", "url": "https://anonlab.it/lab-resources.html#sec-cyber" },
-            { "@type": "ListItem", "position": 7, "name": "Pentesting Tools", "url": "https://anonlab.it/lab-resources.html#sec-pentesting" },
-            { "@type": "ListItem", "position": 8, "name": "Digital Forensics", "url": "https://anonlab.it/lab-resources.html#sec-forensics" },
-            { "@type": "ListItem", "position": 9, "name": "Cloud Security", "url": "https://anonlab.it/lab-resources.html#sec-cloud" },
-            { "@type": "ListItem", "position": 10, "name": "AI Models & Frameworks", "url": "https://anonlab.it/lab-resources.html#sec-ai" },
-            { "@type": "ListItem", "position": 11, "name": "Developer Utilities", "url": "https://anonlab.it/lab-resources.html#sec-developer" },
-            { "@type": "ListItem", "position": 12, "name": "OSINT Investigation Tools", "url": "https://anonlab.it/lab-resources.html#sec-osint" },
-            { "@type": "ListItem", "position": 13, "name": "Documentazione & PDF", "url": "https://anonlab.it/lab-resources.html#sec-docs" }
+            { "@type": "ListItem", "position": 1, "name": "Windows & Sysinternals", "url": "https://anonlab.it/lab-resources.html#windows" },
+            { "@type": "ListItem", "position": 2, "name": "Linux Tools", "url": "https://anonlab.it/lab-resources.html#linux" },
+            { "@type": "ListItem", "position": 3, "name": "Mac Tools", "url": "https://anonlab.it/lab-resources.html#mac" },
+            { "@type": "ListItem", "position": 4, "name": "Android Tools", "url": "https://anonlab.it/lab-resources.html#android" },
+            { "@type": "ListItem", "position": 5, "name": "Browser Privacy", "url": "https://anonlab.it/lab-resources.html#browser" },
+            { "@type": "ListItem", "position": 6, "name": "VPN & Privacy Software", "url": "https://anonlab.it/lab-resources.html#vpn" },
+            { "@type": "ListItem", "position": 7, "name": "Cyber Security Tools", "url": "https://anonlab.it/lab-resources.html#cyber" },
+            { "@type": "ListItem", "position": 8, "name": "Pentesting Tools", "url": "https://anonlab.it/lab-resources.html#pentesting" },
+            { "@type": "ListItem", "position": 9, "name": "Digital Forensics", "url": "https://anonlab.it/lab-resources.html#forensics" },
+            { "@type": "ListItem", "position": 10, "name": "Cloud Tools", "url": "https://anonlab.it/lab-resources.html#cloud" },
+            { "@type": "ListItem", "position": 11, "name": "AI Tools & Framework", "url": "https://anonlab.it/lab-resources.html#ai" },
+            { "@type": "ListItem", "position": 12, "name": "Developer Tools", "url": "https://anonlab.it/lab-resources.html#developer" },
+            { "@type": "ListItem", "position": 13, "name": "OSINT Investigation Tools", "url": "https://anonlab.it/lab-resources.html#osint" },
+            { "@type": "ListItem", "position": 14, "name": "ISO Operating Systems", "url": "https://anonlab.it/lab-resources.html#iso" },
+            { "@type": "ListItem", "position": 15, "name": "Utility & System Tools", "url": "https://anonlab.it/lab-resources.html#utility" },
+            { "@type": "ListItem", "position": 16, "name": "Documentazione Tecnica", "url": "https://anonlab.it/lab-resources.html#docs" }
           ]
         }
       ]
     }
     </script>
-
+	
     <!-- CSS -->
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/custom.css">
@@ -196,49 +199,45 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Forensics, Cloud, AI Tools, Developer, OSINT, ISO OS, Utility, Documentazione.
 -->
 
-<section class="widget-large" id="advanced-toolbox-index">
-<h2 style="color:#00eaff;">Advanced Toolbox — Dashboard</h2>
-    <!--
-    GRIGLIA DI CATEGORIE
-    Ogni link punta a una sezione interna della pagina.
-  -->
+<!-- ============================================== -->
+<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE RAPIDO   -->
+<!-- ============================================== -->
+<section class="widget-large" style="margin-bottom: 25px;">
+    <!-- Input Ricerca Globale -->
+    <div style="position: relative; margin-bottom: 20px;">
+        <input 
+            type="text" 
+            id="labSearchInput" 
+            placeholder="⚡ Cerca tra tutti i tool del portale (es: Nmap, Volatility, WireGuard, Ollama, Burp...)" 
+            autocomplete="off"
+            style="width: 100%; box-sizing: border-box; padding: 14px 18px; background: #080808; border: 1px solid #00eaff; border-radius: 8px; color: #00eaff; font-size: 15px; outline: none; box-shadow: 0 0 12px rgba(0,234,255,0.25); font-family: inherit;">
+        <button id="clearSearch" style="display:none; position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:18px;">✕</button>
+    </div>
 
-<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <!-- Avviso Nessun Risultato (visibile solo se la ricerca non trova nulla) -->
+    <div id="noResultsMsg" style="display:none; padding:20px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:8px; margin-bottom: 20px;">
+        Nessun tool o risorsa corrisponde al termine cercato.
+    </div>
 
-<a href="#windows" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Windows</a>
-
-<a href="#mac" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Mac</a>
-
-<a href="#linux" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Linux</a>
-
-<a href="#android" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Android</a>
-
-<a href="#browser" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Browser</a>
-
-<a href="#vpn" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">
-    VPN
-</a>
-<a href="#cyber" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Cyber Security</a>
-
-<a href="#pentesting" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Pentesting</a>
-
-<a href="#forensics" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Forensics</a>
-
-<a href="#cloud" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Cloud</a>
-
-<a href="#ai" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">AI Tools</a>
-
-<a href="#developer" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Developer</a>
-
-<a href="#osint" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">OSINT</a>
-
-<a href="#iso" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">ISO OS</a>
-
-<a href="#utility" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Utility</a>
-
-<a href="#docs" style="display:block; padding:20px; background:#0a0a0a; border:1px solid #00eaff; text-align:center; color:#00eaff; font-weight:600; text-shadow:0 0 10px #00eaff; border-radius:8px;">Documentazione</a>
-
-</div>
+    <!-- Indice visuale a griglia per navigare rapidamente -->
+    <div id="quickIndexGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
+        <a href="#windows" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Windows</a>
+        <a href="#linux" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00ff6655; text-align:center; color:#00ff66; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Linux</a>
+        <a href="#mac" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Mac</a>
+        <a href="#android" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff880055; text-align:center; color:#ff8800; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Android</a>
+        <a href="#browser" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Browser</a>
+        <a href="#vpn" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">VPN</a>
+        <a href="#cyber" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff006655; text-align:center; color:#ff0066; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Cyber Sec</a>
+        <a href="#pentesting" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff003355; text-align:center; color:#ff0033; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Pentesting</a>
+        <a href="#forensics" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Forensics</a>
+        <a href="#cloud" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Cloud</a>
+        <a href="#ai" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff880055; text-align:center; color:#ff8800; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">AI Tools</a>
+        <a href="#developer" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Developer</a>
+        <a href="#osint" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #cc00ff55; text-align:center; color:#cc00ff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">OSINT</a>
+        <a href="#iso" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #ff003355; text-align:center; color:#ff0033; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">ISO OS</a>
+        <a href="#utility" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00fff255; text-align:center; color:#00fff2; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Utility</a>
+        <a href="#docs" style="display:block; padding:10px; background:#0a0a0a; border:1px solid #00eaff55; text-align:center; color:#00eaff; font-size:13px; font-weight:600; border-radius:6px; text-decoration:none;">Docs</a>
+    </div>
 </section>
 
 <!-- ========================= -->
@@ -2242,6 +2241,75 @@ fetch("/partials/footer.html")
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+</script>
+
+		<!-- SCRIPT RICERCA GLOBALE DEI TOOL (ZERO-CLS COMPATIBILE) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('labSearchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    const noResults = document.getElementById('noResultsMsg');
+    const quickIndex = document.getElementById('quickIndexGrid');
+
+    // Seleziona tutte le card dei tool esistenti e le macro-sezioni contenitore
+    const cards = Array.from(document.querySelectorAll('.main-column div[style*="background:#0a0a0a"]'));
+    const sections = Array.from(document.querySelectorAll('.main-column > div[style*="linear-gradient"], .main-column > section'));
+
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase().trim();
+        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+        if (query === '') {
+            // Se la barra è vuota, ripristina la visualizzazione naturale di tutto
+            cards.forEach(card => card.style.display = '');
+            sections.forEach(sec => sec.style.display = '');
+            if (quickIndex) quickIndex.style.display = 'grid';
+            noResults.style.display = 'none';
+            return;
+        }
+
+        // Se l'utente sta cercando, nascondiamo l'indice rapido in alto per focalizzare sui risultati
+        if (quickIndex) quickIndex.style.display = 'none';
+
+        let totalMatches = 0;
+
+        sections.forEach(sec => {
+            const secCards = Array.from(sec.querySelectorAll('div[style*="background:#0a0a0a"]'));
+            if (secCards.length === 0) return;
+
+            let matchesInSec = 0;
+
+            secCards.forEach(card => {
+                const title = (card.querySelector('h3, strong')?.textContent || '').toLowerCase();
+                const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
+
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = '';
+                    matchesInSec++;
+                    totalMatches++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Se la sezione contiene almeno un tool combaciante, la lascia visibile, altrimenti la nasconde
+            sec.style.display = matchesInSec > 0 ? '' : 'none';
+        });
+
+        noResults.style.display = totalMatches === 0 ? 'block' : 'none';
+    });
+
+    // Reset con il tasto ✕
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        cards.forEach(card => card.style.display = '');
+        sections.forEach(sec => sec.style.display = '');
+        if (quickIndex) quickIndex.style.display = 'grid';
+        noResults.style.display = 'none';
+        searchInput.focus();
+    });
+});
 </script>
 
 <script type="text/javascript">
