@@ -80,38 +80,43 @@
         .category-tab-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
             margin: 18px 0 25px 0;
         }
-        .category-tab-btn {
-            padding: 8px 14px;
+        .macro-tab-btn {
+            padding: 10px 18px;
             background: #080808;
             border: 1px solid #222;
-            color: #888;
-            border-radius: 6px;
-            font-size: 13px;
+            color: #aaa;
+            border-radius: 8px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
             font-family: inherit;
         }
-        .category-tab-btn:hover {
+        .macro-tab-btn:hover {
             border-color: #00eaff;
             color: #00eaff;
         }
-        .category-tab-btn.active {
+        .macro-tab-btn.active {
             background: #001018;
             border-color: #00eaff;
             color: #00eaff;
-            box-shadow: 0 0 10px rgba(0, 234, 255, 0.35);
+            box-shadow: 0 0 12px rgba(0, 234, 255, 0.4);
         }
         /* Gestione sezioni: chiuse di default, aperta solo quella attiva */
         .lab-section-block {
             display: none;
-            margin: 20px 0 !important;
+            margin: 35px 0 !important;
         }
         .lab-section-block.tab-active {
             display: block;
+            animation: fadeInTab 0.25s ease-in-out;
+        }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 
@@ -236,45 +241,29 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
   Forensics, Cloud, AI Tools, Developer, OSINT, ISO OS, Utility, Documentazione.
 -->
 
-<!-- TOOLBAR DI RICERCA + SELETTORE SCHEDE (COMPATTO) -->
-            <section class="widget-large" style="margin-bottom: 20px;">
+<!-- TOOLBAR DI RICERCA + SELETTORE MACRO-AREE (BILANCIAMENTO SIDEBAR) -->
+            <section class="widget-large" style="margin-bottom: 25px;">
                 <!-- Barra Ricerca Istantanea -->
-                <div style="position: relative; margin-bottom: 12px;">
+                <div style="position: relative; margin-bottom: 14px;">
                     <input 
                         type="text" 
                         id="labSearchInput" 
-                        placeholder="⚡ Cerca tra tutte le risorse (es: Nmap, Volatility, WireGuard, Ollama...)" 
+                        placeholder="⚡ Cerca tra tutti i tool (es: Nmap, Volatility, WireGuard, Ollama...)" 
                         autocomplete="off"
-                        style="width: 100%; box-sizing: border-box; padding: 12px 18px; background: #080808; border: 1px solid #00eaff; border-radius: 8px; color: #00eaff; font-size: 14px; outline: none; box-shadow: 0 0 10px rgba(0,234,255,0.2); font-family: inherit;">
+                        style="width: 100%; box-sizing: border-box; padding: 13px 18px; background: #080808; border: 1px solid #00eaff; border-radius: 8px; color: #00eaff; font-size: 14px; outline: none; box-shadow: 0 0 10px rgba(0,234,255,0.25); font-family: inherit;">
                     <button id="clearSearch" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:16px;">✕</button>
                 </div>
 
-                <!-- Bottoni Schede Categorie -->
-                <div class="category-tab-nav" id="categoryTabs">
-                    <button class="category-tab-btn active" data-target="windows">🧩 Windows</button>
-                    <button class="category-tab-btn" data-target="linux">🐧 Linux</button>
-                    <button class="category-tab-btn" data-target="mac">🍎 Mac</button>
-                    <button class="category-tab-btn" data-target="browser">🌐 Browser</button>
-                    <button class="category-tab-btn" data-target="vpn">🔐 VPN</button>
-                    <button class="category-tab-btn" data-target="cyber">🛡️ Cyber Security</button>
-                    <button class="category-tab-btn" data-target="pentesting">🔥 Pentesting</button>
-                    <button class="category-tab-btn" data-target="forensics">🧬 Forensics</button>
-                    <button class="category-tab-btn" data-target="cloud">☁️ Cloud</button>
-                    <button class="category-tab-btn" data-target="ai">🤖 AI Tools</button>
-                    <button class="category-tab-btn" data-target="developer">💻 Developer</button>
-                    <button class="category-tab-btn" data-target="osint">🕵️ OSINT</button>
-                    <button class="category-tab-btn" data-target="iso">💿 ISO OS</button>
-                    <button class="category-tab-btn" data-target="utility">🛠️ Utility</button>
-                    <button class="category-tab-btn" data-target="docs">📚 Documentazione</button>
-                    <button class="category-tab-btn" data-target="graphics">🖼️ Infografiche</button>
-                    <button class="category-tab-btn" data-target="pdf">📄 PDF</button>
-                    <button class="category-tab-btn" data-target="scripts">⚙️ Script</button>
-                    <button class="category-tab-btn" data-target="external">🌐 Fonti Esterne</button>
-                    <button class="category-tab-btn" data-target="internal">🏠 Interne</button>
+                <!-- Bottoni Macro-Aree -->
+                <div class="category-tab-nav" id="macroTabs">
+                    <button class="macro-tab-btn active" data-group="cyber">🛡️ Cyber Security & Offensive Lab (10 Sezioni)</button>
+                    <button class="macro-tab-btn" data-group="systems">💻 Sistemi, Dev & Utility</button>
+                    <button class="macro-tab-btn" data-group="docs">📚 Documentazione, Grafica & Fonti</button>
+                    <button class="macro-tab-btn" data-group="all">⚡ Mostra Tutto</button>
                 </div>
 
                 <div id="noResultsMsg" style="display:none; padding:20px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:8px; margin-top:10px;">
-                    Nessun tool corrisponde alla ricerca.
+                    Nessun tool corrisponde alla ricerca inserita.
                 </div>
             </section>
 
@@ -2249,37 +2238,38 @@ fetch("/partials/footer.html")
 })(window, document, "clarity", "script", "y46cg93s3m");
 </script>              
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
-		<!-- SCRIPT RICERCA E CONTROLLO SCHEDE (ZERO-CLS COMPATIBILE) -->
+		
+		<!-- SCRIPT MACRO-AREE E RICERCA ISTANTANEA GLOBALE -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const tabs = document.querySelectorAll('.category-tab-btn');
+    const macroButtons = document.querySelectorAll('.macro-tab-btn');
     const sections = document.querySelectorAll('.lab-section-block');
     const searchInput = document.getElementById('labSearchInput');
     const clearBtn = document.getElementById('clearSearch');
     const noResults = document.getElementById('noResultsMsg');
 
-    let currentActiveTab = 'windows';
+    let currentGroup = 'cyber';
 
-    // 1. Cambio Scheda al Click
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
+    // 1. Cambio Macro-Gruppo al Click
+    macroButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
             searchInput.value = '';
             clearBtn.style.display = 'none';
             noResults.style.display = 'none';
 
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
+            macroButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
 
-            currentActiveTab = tab.getAttribute('data-target');
-            showSingleTab(currentActiveTab);
+            currentGroup = btn.getAttribute('data-group');
+            showGroup(currentGroup);
         });
     });
 
-    function showSingleTab(targetId) {
+    function showGroup(groupName) {
         sections.forEach(sec => {
-            if (sec.id === `sec-${targetId}`) {
+            const secGroup = sec.getAttribute('data-group');
+            if (groupName === 'all' || secGroup === groupName) {
                 sec.classList.add('tab-active');
-                // Riattiva tutte le card interne alla scheda
                 sec.querySelectorAll('div[style*="background:#0a0a0a"]').forEach(c => c.style.display = '');
             } else {
                 sec.classList.remove('tab-active');
@@ -2287,14 +2277,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Ricerca Globale Istantanea
+    // 2. Ricerca Globale su Tutti i Tool
     searchInput.addEventListener('input', () => {
         const query = searchInput.value.toLowerCase().trim();
         clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
         if (query === '') {
             noResults.style.display = 'none';
-            showSingleTab(currentActiveTab);
+            showGroup(currentGroup);
             return;
         }
 
@@ -2325,12 +2315,12 @@ document.addEventListener('DOMContentLoaded', () => {
         noResults.style.display = (totalFound === 0) ? 'block' : 'none';
     });
 
-    // 3. Reset Tasto X
+    // 3. Reset Tasto Clear (X)
     clearBtn.addEventListener('click', () => {
         searchInput.value = '';
         clearBtn.style.display = 'none';
         noResults.style.display = 'none';
-        showSingleTab(currentActiveTab);
+        showGroup(currentGroup);
         searchInput.focus();
     });
 });
