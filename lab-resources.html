@@ -291,46 +291,58 @@ Benvenuto in Lab Resources di <strong>AnonLab</strong>.
 -->
 
 <!-- ============================================== -->
-<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE 4x4       -->
+<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE COMPLETO  -->
 <!-- ============================================== -->
-<section class="widget-large" id="advanced-toolbox-index" data-nosnippet>
-<h2 style="color:#00eaff;">Advanced Toolbox — Dashboard</h2>
-    <!--
-    GRIGLIA DI CATEGORIE (21 voci = 7 righe da 3 su desktop)
-    Ogni link punta a una sezione interna della pagina.
-  -->
+<section class="widget-large" id="advanced-toolbox-index">
+    <h2 style="color:#00eaff; margin-bottom:18px;">Advanced Toolbox — Dashboard</h2>
 
-<div class="toolbox-grid">
+    <!-- Input Ricerca Globale -->
+    <div style="position: relative; margin-bottom: 20px;">
+        <input 
+            type="text" 
+            id="labSearchInput" 
+            aria-label="Cerca tra tutti i tool e le categorie del portale"
+            placeholder="⚡ Cerca tra tutti i tool del portale (es: Nmap, Volatility, WireGuard, Ollama, Burp...)" 
+            autocomplete="off"
+            style="width: 100%; box-sizing: border-box; padding: 14px 40px 14px 18px; background: #080808; border: 1px solid #00eaff; border-radius: 8px; color: #00eaff; font-size: 15px; outline: none; box-shadow: 0 0 12px rgba(0,234,255,0.25); font-family: inherit;">
+        <button id="clearSearch" type="button" aria-label="Cancella ricerca" style="display:none; position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:18px;">✕</button>
+    </div>
 
-<a href="#windows" class="toolbox-btn">Windows</a>
-<a href="#mac" class="toolbox-btn">Mac</a>
-<a href="#linux" class="toolbox-btn">Linux</a>
+    <!-- Avviso Nessun Risultato -->
+    <div id="noResultsMsg" data-nosnippet style="display:none; padding:20px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:8px; margin-bottom: 20px;">
+        Nessun tool o risorsa corrisponde al termine cercato.
+    </div>
 
-<a href="#android" class="toolbox-btn">Android</a>
-<a href="#browser" class="toolbox-btn">Browser</a>
-<a href="#vpn" class="toolbox-btn">VPN</a>
+    <!-- GRIGLIA DI CATEGORIE (21 voci = 7 righe da 3 su desktop) -->
+    <div id="quickIndexGrid" class="toolbox-grid" data-nosnippet>
+        <a href="#windows" class="toolbox-btn">Windows</a>
+        <a href="#mac" class="toolbox-btn">Mac</a>
+        <a href="#linux" class="toolbox-btn">Linux</a>
 
-<a href="#cyber" class="toolbox-btn">Cyber Security</a>
-<a href="#pentesting" class="toolbox-btn">Pentesting</a>
-<a href="#forensics" class="toolbox-btn">Forensics</a>
+        <a href="#android" class="toolbox-btn">Android</a>
+        <a href="#browser" class="toolbox-btn">Browser</a>
+        <a href="#vpn" class="toolbox-btn">VPN</a>
 
-<a href="#cloud" class="toolbox-btn">Cloud</a>
-<a href="#ai" class="toolbox-btn">AI Tools</a>
-<a href="#developer" class="toolbox-btn">Developer</a>
+        <a href="#cyber" class="toolbox-btn">Cyber Security</a>
+        <a href="#pentesting" class="toolbox-btn">Pentesting</a>
+        <a href="#forensics" class="toolbox-btn">Forensics</a>
 
-<a href="#osint" class="toolbox-btn">OSINT</a>
-<a href="#iso" class="toolbox-btn">ISO OS</a>
-<a href="#utility" class="toolbox-btn">Utility</a>
+        <a href="#cloud" class="toolbox-btn">Cloud</a>
+        <a href="#ai" class="toolbox-btn">AI Tools</a>
+        <a href="#developer" class="toolbox-btn">Developer</a>
 
-<a href="#docs" class="toolbox-btn">Documentazione</a>
-<a href="#graphics" class="toolbox-btn">Cyber Graphics</a>
-<a href="#scripts" class="toolbox-btn">Script &amp; Tools</a>
+        <a href="#osint" class="toolbox-btn">OSINT</a>
+        <a href="#iso" class="toolbox-btn">ISO OS</a>
+        <a href="#utility" class="toolbox-btn">Utility</a>
 
-<a href="#pdf" class="toolbox-btn">Documenti PDF</a>
-<a href="#external" class="toolbox-btn">Risorse Esterne</a>
-<a href="#internal" class="toolbox-btn toolbox-btn-last">Risorse Interne</a>
+        <a href="#docs" class="toolbox-btn">Documentazione</a>
+        <a href="#graphics" class="toolbox-btn">Cyber Graphics</a>
+        <a href="#scripts" class="toolbox-btn">Script &amp; Tools</a>
 
-</div>
+        <a href="#pdf" class="toolbox-btn">Documenti PDF</a>
+        <a href="#external" class="toolbox-btn">Risorse Esterne</a>
+        <a href="#internal" class="toolbox-btn toolbox-btn-last">Risorse Interne</a>
+    </div>
 </section>
 
 <!-- ============================================== -->
@@ -1396,28 +1408,29 @@ fetch("/partials/footer.html")
   });
 </script>
 
-		<!-- SCRIPT RICERCA GLOBALE DEI TOOL (ZERO-CLS COMPATIBILE) -->
+	<!-- SCRIPT RICERCA GLOBALE DEI TOOL -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('labSearchInput');
     const clearBtn = document.getElementById('clearSearch');
     const noResults = document.getElementById('noResultsMsg');
     const quickIndex = document.getElementById('quickIndexGrid');
+    if (!searchInput) return;
 
-    // Seleziona solo i contenitori delle categorie (id="sec-...") e le vere .tool-card
     const sections = Array.from(document.querySelectorAll('.main-column [id^="sec-"]'));
-    const cards = Array.from(document.querySelectorAll('.main-column .tool-card'));
+    const cardSelector = 'div[style*="background:#0a0a0a"], div[style*="background: #0a0a0a"], .tool-card';
+    const cards = Array.from(document.querySelectorAll('.main-column [id^="sec-"]')).flatMap(sec => Array.from(sec.querySelectorAll(cardSelector)));
 
     function resetSearch() {
         cards.forEach(card => card.style.display = '');
         sections.forEach(sec => sec.style.display = '');
         if (quickIndex) quickIndex.style.display = 'grid';
-        noResults.style.display = 'none';
+        if (noResults) noResults.style.display = 'none';
     }
 
     searchInput.addEventListener('input', () => {
         const query = searchInput.value.toLowerCase().trim();
-        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+        if (clearBtn) clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
         if (query === '') {
             resetSearch();
@@ -1429,12 +1442,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         sections.forEach(sec => {
             const secTitle = (sec.querySelector('h2')?.textContent || '').toLowerCase();
-            const secCards = Array.from(sec.querySelectorAll('.tool-card'));
+            const secCards = Array.from(sec.querySelectorAll(cardSelector));
             const categoryMatch = secTitle.includes(query);
             let matchesInSec = 0;
 
             secCards.forEach(card => {
-                const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+                const title = (card.querySelector('h3, strong')?.textContent || '').toLowerCase();
                 const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
 
                 if (categoryMatch || title.includes(query) || desc.includes(query)) {
@@ -1449,19 +1462,22 @@ document.addEventListener('DOMContentLoaded', () => {
             sec.style.display = matchesInSec > 0 ? '' : 'none';
         });
 
-        noResults.style.display = totalMatches === 0 ? 'block' : 'none';
+        if (noResults) noResults.style.display = totalMatches === 0 ? 'block' : 'none';
     });
 
-    clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        clearBtn.style.display = 'none';
-        resetSearch();
-        searchInput.focus();
-    });
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            resetSearch();
+            searchInput.focus();
+        });
+    }
 
     searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && searchInput.value !== '') {
-            clearBtn.click();
+            if (clearBtn) clearBtn.click();
+            else { searchInput.value = ''; resetSearch(); }
         }
     });
 });
