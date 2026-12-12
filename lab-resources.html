@@ -1391,39 +1391,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const noResults = document.getElementById('noResultsMsg');
     const quickIndex = document.getElementById('quickIndexGrid');
 
-    // Seleziona tutte le card dei tool esistenti e le macro-sezioni contenitore
-    const cards = Array.from(document.querySelectorAll('.main-column div[style*="background:#0a0a0a"]'));
-    const sections = Array.from(document.querySelectorAll('.main-column > div[style*="linear-gradient"], .main-column > section'));
+    // Seleziona solo i contenitori delle categorie (id="sec-...") e le vere .tool-card
+    const sections = Array.from(document.querySelectorAll('.main-column [id^="sec-"]'));
+    const cards = Array.from(document.querySelectorAll('.main-column .tool-card'));
+
+    function resetSearch() {
+        cards.forEach(card => card.style.display = '');
+        sections.forEach(sec => sec.style.display = '');
+        if (quickIndex) quickIndex.style.display = 'grid';
+        noResults.style.display = 'none';
+    }
 
     searchInput.addEventListener('input', () => {
         const query = searchInput.value.toLowerCase().trim();
         clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
         if (query === '') {
-            // Se la barra è vuota, ripristina la visualizzazione naturale di tutto
-            cards.forEach(card => card.style.display = '');
-            sections.forEach(sec => sec.style.display = '');
-            if (quickIndex) quickIndex.style.display = 'grid';
-            noResults.style.display = 'none';
+            resetSearch();
             return;
         }
 
-        // Se l'utente sta cercando, nascondiamo l'indice rapido in alto per focalizzare sui risultati
         if (quickIndex) quickIndex.style.display = 'none';
-
         let totalMatches = 0;
 
         sections.forEach(sec => {
-            const secCards = Array.from(sec.querySelectorAll('div[style*="background:#0a0a0a"]'));
-            if (secCards.length === 0) return;
-
+            const secTitle = (sec.querySelector('h2')?.textContent || '').toLowerCase();
+            const secCards = Array.from(sec.querySelectorAll('.tool-card'));
+            const categoryMatch = secTitle.includes(query);
             let matchesInSec = 0;
 
             secCards.forEach(card => {
-                const title = (card.querySelector('h3, strong')?.textContent || '').toLowerCase();
+                const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
                 const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
 
-                if (title.includes(query) || desc.includes(query)) {
+                if (categoryMatch || title.includes(query) || desc.includes(query)) {
                     card.style.display = '';
                     matchesInSec++;
                     totalMatches++;
@@ -1432,22 +1433,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Se la sezione contiene almeno un tool combaciante, la lascia visibile, altrimenti la nasconde
             sec.style.display = matchesInSec > 0 ? '' : 'none';
         });
 
         noResults.style.display = totalMatches === 0 ? 'block' : 'none';
     });
 
-    // Reset con il tasto ✕
     clearBtn.addEventListener('click', () => {
         searchInput.value = '';
         clearBtn.style.display = 'none';
-        cards.forEach(card => card.style.display = '');
-        sections.forEach(sec => sec.style.display = '');
-        if (quickIndex) quickIndex.style.display = 'grid';
-        noResults.style.display = 'none';
+        resetSearch();
         searchInput.focus();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchInput.value !== '') {
+            clearBtn.click();
+        }
     });
 });
 </script>
