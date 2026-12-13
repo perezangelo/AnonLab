@@ -131,29 +131,11 @@
 	
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER (gestito da ui.js) -->
     <div id="header" aria-label="Intestazione del sito"></div>
-    <script>
-    fetch("/partials/header.html")
-        .then(r => r.ok ? r.text() : "")
-        .then(html => {
-            const el = document.getElementById("header");
-            if (el && html) el.innerHTML = html;
-        }).catch(e => console.error(e));
-    </script>
 
-    <!-- TICKER INFORMAZIONI (PROTETTO DA DATA-NOSNIPPET) -->
+    <!-- TICKER (gestito da ui.js) -->
     <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-    <script>
-    fetch("/partials/ticker.html")
-      .then(r => r.text())
-      .then(html => {
-          document.getElementById("ticker").innerHTML = html;
-          if (typeof initTicker === "function") {
-              initTicker();
-          }
-      }).catch(e => console.error(e));
-    </script>
     <script src="/js/ticker.js"></script>
 
     <main class="page">
@@ -293,45 +275,17 @@
 
         </section>
 
-        <!-- ASIDE SIDEBAR (PERFETTAMENTE AGGANCIATA A DESTRA) -->
+        <!-- ASIDE SIDEBAR (gestita da ui.js) -->
         <aside id="sidebar" class="sidebar" aria-label="Barra laterale" data-nosnippet></aside>
-
-        <script>
-        fetch("/partials/sidebar.html")
-          .then(res => {
-            if (!res.ok) throw new Error("Sidebar offline");
-            return res.text();
-          })
-          .then(data => {
-            const sb = document.getElementById("sidebar");
-            if (sb) {
-              sb.innerHTML = data;
-              if (typeof initCalculator === "function") initCalculator();
-              if (typeof initRadio === "function") initRadio();
-              if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-              if (typeof initOroscopo === "function") initOroscopo();
-              if (typeof initVisitCounter === "function") initVisitCounter();
-            }
-          })
-          .catch(e => console.error(e));
-        </script>
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (gestito da ui.js) -->
     <div id="footer" aria-label="Piè di pagina"></div>
-    <script>
-    fetch("/partials/footer.html")
-      .then(r => r.ok ? r.text() : "")
-      .then(html => {
-        const el = document.getElementById("footer");
-        if (el && html) el.innerHTML = html;
-      }).catch(e => console.error(e));
-    </script>
 
-    <!-- SCRIPT GLOBALI -->
-    <script src="/js/main.js"></script>
+    <!-- SCRIPT GLOBALI (ui.js prima di main.js) -->
     <script src="/js/ui.js"></script>
+    <script src="/js/main.js"></script>
 
     <!-- BACK TO TOP BUTTON -->
     <button id="backToTop" aria-label="Torna in cima" style="display:none;">↑</button>
