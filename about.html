@@ -134,9 +134,8 @@
     <!-- HEADER (gestito da ui.js) -->
     <div id="header" aria-label="Intestazione del sito"></div>
 
-    <!-- TICKER (gestito da ui.js) -->
+    <!-- TICKER (gestito da ui.js e animato da main.js) -->
     <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-    <script src="/js/ticker.js"></script>
 
     <main class="page">
 
@@ -280,12 +279,12 @@
 
     </main>
 
-    <!-- FOOTER (gestito da ui.js) -->
-    <div id="footer" aria-label="Piè di pagina"></div>
+    <!-- FOOTER (gestito da ui.js, protetto da data-nosnippet) -->
+    <div id="footer" aria-label="Piè di pagina" data-nosnippet></div>
 
-    <!-- SCRIPT GLOBALI (ui.js prima di main.js) -->
-    <script src="/js/ui.js"></script>
-    <script src="/js/main.js"></script>
+    <!-- SCRIPT GLOBALI (ui.js prima di main.js con defer) -->
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/main.js"></script>
 
     <!-- BACK TO TOP BUTTON -->
     <button id="backToTop" aria-label="Torna in cima" style="display:none;">↑</button>
@@ -297,7 +296,7 @@
 
         window.addEventListener('scroll', function () {
           backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
-        });
+        }, { passive: true });
 
         backToTop.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -305,7 +304,7 @@
       });
     </script>
 
-    <!-- TRACKING CLARITY & ADSENSE -->
+    <!-- TRACKING CLARITY & ADSENSE (Consentito qui: pagina ricca di contenuti originali) -->
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
