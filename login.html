@@ -6,188 +6,214 @@
   <meta name="description" content="Accedi alla dashboard cyber di AnonLab per monitorare minacce, rete e strumenti di sicurezza in tempo reale.">
   <title>Accesso Utente | Pannello di Controllo Cyber AnonLab</title>
 
+  <!-- CSS GLOBALI DEL SITO -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/custom.css">
+
 <style>
-* {
+body {
+  background: #050510;
+  color: #0ff;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
   box-sizing: border-box;
 }
 
-body {
-  background:#050510;
-  color:#0ff;
-  font-family:Consolas, monospace;
-  padding:20px;
-  margin:0;
-}
-
 .box {
-  max-width:420px;
-  margin:60px auto;
-  padding:30px;
-  border:1px solid #0ff4;
-  border-radius:10px;
-  background:#0a0a20;
-  box-shadow:0 0 18px #0ff3;
-  width:100%;
+  max-width: 420px;
+  width: 100%;
+  padding: 30px;
+  border: 1px solid #0ff4;
+  border-radius: 10px;
+  background: #0a0a20;
+  box-shadow: 0 0 18px #0ff3;
+  box-sizing: border-box;
+  font-family: Consolas, monospace;
 }
 
 .box h1 {
-  text-align:center;
-  color:#0ff;
-  text-shadow:0 0 12px #0ff;
-  margin-bottom:10px;
-  font-size:1.4rem;
+  text-align: center;
+  color: #0ff;
+  text-shadow: 0 0 12px #0ff;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
 }
 
 .box h2 {
-  text-align:center;
-  margin-bottom:15px;
-  color:#7dfcff;
-  font-size:1.2rem;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #7dfcff;
+  font-size: 1.2rem;
 }
 
 .box p {
-  color:#c8f7ff;
-  font-size:13px;
-  line-height:1.5;
-  text-align:center;
+  color: #c8f7ff;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
 }
 
-input {
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  background:#02020a;
-  border:1px solid #0ff4;
-  color:#0ff;
-  border-radius:4px;
-  font-size:15px;
+.box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #02020a;
+  border: 1px solid #0ff4;
+  color: #0ff;
+  border-radius: 4px;
+  font-size: 15px;
+  box-sizing: border-box;
 }
 
-input:focus {
-  outline:none;
-  border-color:#00eaff;
-  box-shadow:0 0 10px #00eaff55;
+.box input:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 10px #00eaff55;
 }
 
-button {
-  width:100%;
-  padding:12px;
-  background:#0ff;
-  border:none;
-  border-radius:4px;
-  cursor:pointer;
-  font-weight:bold;
-  color:#000;
-  font-size:15px;
-  margin-top:10px;
-  transition:0.2s;
+.box button {
+  width: 100%;
+  padding: 12px;
+  background: #0ff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: 0.2s;
+  box-sizing: border-box;
 }
 
-button:hover {
-  opacity:0.85;
-  box-shadow:0 0 12px #00eaff;
+.box button:hover {
+  opacity: 0.85;
+  box-shadow: 0 0 12px #00eaff;
 }
 
 .links {
-  margin-top:20px;
-  text-align:center;
+  margin-top: 20px;
+  text-align: center;
 }
 
 .links a {
-  color:#7dfcff;
-  text-decoration:none;
-  font-size:14px;
-  display:block;
-  margin:8px 0;
+  color: #7dfcff;
+  text-decoration: none;
+  font-size: 14px;
+  display: block;
+  margin: 8px 0;
 }
 
 .links a:hover {
-  text-shadow:0 0 8px #0ff;
+  text-shadow: 0 0 8px #0ff;
 }
 </style>
 
-<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
-<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
-<script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
-<script>
-(_iub=self._iub||[]).csConfiguration={
-    cookiePolicyId: 12413505,
-    siteId: 4661380,
-    localConsentDomain: 'anonlab.it',
-    timeoutLoadConfiguration: 30000,
-    lang: 'it',
-    enableTcf: true,
-    perPurposeConsent: true,
-    tcfVersion: 2,
-    tcfPurposes: {
-         "2": "consent_only",
-         "3": "consent_only",
-         "4": "consent_only",
-         "5": "consent_only",
-         "6": "consent_only",
-         "7": "consent_only",
-         "8": "consent_only",
-         "9": "consent_only",
-        "10": "consent_only"
-    },
-    invalidateConsentWithoutLog: true,
-    googleAdditionalConsentMode: true,
-    consentOnContinuedBrowsing: false,
-    banner: {
-        position: "bottom",
-        acceptButtonDisplay: true,
-        customizeButtonDisplay: true,
-        closeButtonDisplay: true,
-        closeButtonRejects: true,
-        fontSizeBody: "14px"
-    }
-}
-</script>
-<script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
+  <!-- SCRIPT GLOBALI (ui.js carica menu, timer e footer) -->
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/main.js"></script>
+
+  <!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
+  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
+  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
+  <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
+  <script>
+  (_iub=self._iub||[]).csConfiguration={
+      cookiePolicyId: 12413505,
+      siteId: 4661380,
+      localConsentDomain: 'anonlab.it',
+      timeoutLoadConfiguration: 30000,
+      lang: 'it',
+      enableTcf: true,
+      perPurposeConsent: true,
+      tcfVersion: 2,
+      tcfPurposes: {
+           "2": "consent_only",
+           "3": "consent_only",
+           "4": "consent_only",
+           "5": "consent_only",
+           "6": "consent_only",
+           "7": "consent_only",
+           "8": "consent_only",
+           "9": "consent_only",
+          "10": "consent_only"
+      },
+      invalidateConsentWithoutLog: true,
+      googleAdditionalConsentMode: true,
+      consentOnContinuedBrowsing: false,
+      banner: {
+          position: "bottom",
+          acceptButtonDisplay: true,
+          customizeButtonDisplay: true,
+          closeButtonDisplay: true,
+          closeButtonRejects: true,
+          fontSizeBody: "14px"
+      }
+  }
+  </script>
+  <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
 </head>
 <body>
 
-<div class="box">
+  <!-- HEADER (Inietta menu e avvia automaticamente il timer di sessione via ui.js) -->
+  <div id="header" aria-label="Intestazione del sito"></div>
 
-  <h1>Accesso Area Riservata AnonLab</h1>
-  <h2>Login</h2>
+  <!-- CORPO CENTRALE LOGIN -->
+  <main class="auth-wrapper">
+    <div class="box">
 
-  <p>Accedi alla tua area riservata per monitorare la dashboard SOC, gli strumenti cyber e le funzioni dedicate alla sicurezza informatica.</p>
+      <h1>Accesso Area Riservata AnonLab</h1>
+      <h2>Login</h2>
 
-  <form action="https://angelonline.altervista.org/backend/login.php" method="POST">
+      <p>Accedi alla tua area riservata per monitorare la dashboard SOC, gli strumenti cyber e le funzioni dedicate alla sicurezza informatica.</p>
 
-      <input type="text" 
-             name="username" 
-             placeholder="Username o Email" 
-             required 
-             autocomplete="username"
-             autofocus
-             inputmode="text"
-             aria-label="Inserisci il tuo username o email">
+      <form action="https://angelonline.altervista.org/backend/login.php" method="POST">
 
-      <input type="password" 
-             name="password" 
-             placeholder="Password" 
-             required 
-             autocomplete="current-password"
-             inputmode="text"
-             aria-label="Inserisci la tua password">
+          <input type="text" 
+                 name="username" 
+                 placeholder="Username o Email" 
+                 required 
+                 autocomplete="username"
+                 autofocus
+                 inputmode="text"
+                 aria-label="Inserisci il tuo username o email">
 
-      <button type="submit">Accedi</button>
-  </form>
+          <input type="password" 
+                 name="password" 
+                 placeholder="Password" 
+                 required 
+                 autocomplete="current-password"
+                 inputmode="text"
+                 aria-label="Inserisci la tua password">
 
-  <div class="links">
-    <a href="/recupera.html?mode=username">Username dimenticato?</a>
-    <a href="/recupera.html?mode=password">Password dimenticata?</a>
-    <a href="/recupera.html?mode=entrambi">Dimenticato entrambi?</a>
-    <a href="/register.html">Registrati</a>
-    <a href="/index.html">Torna alla Home</a>
-  </div>
+          <button type="submit">Accedi</button>
+      </form>
 
-</div>
+      <div class="links">
+        <a href="/recupera.html?mode=username">Username dimenticato?</a>
+        <a href="/recupera.html?mode=password">Password dimenticata?</a>
+        <a href="/recupera.html?mode=entrambi">Dimenticato entrambi?</a>
+        <a href="/register.html">Registrati</a>
+        <a href="/index.html">Torna alla Home</a>
+      </div>
 
-<script defer src="/js/ui.js"></script>
-<script defer src="/js/main.js"></script>
+    </div>
+  </main>
+
+  <!-- FOOTER (Iniettato automaticamente da ui.js) -->
+  <div id="footer" aria-label="Piè di pagina"></div>
 
 </body>
 </html>
