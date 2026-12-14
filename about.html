@@ -107,6 +107,7 @@
         timeoutLoadConfiguration: 30000,
         lang: 'it',
         enableTcf: true,
+        perPurposeConsent: true,
         tcfVersion: 2,
         tcfPurposes: {
              "2": "consent_only", "3": "consent_only", "4": "consent_only",
@@ -304,14 +305,19 @@
       });
     </script>
 
-    <!-- TRACKING CLARITY & ADSENSE (Consentito qui: pagina ricca di contenuti originali) -->
-    <script type="text/javascript">
+    <!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+    <script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y46cg93s3m");
-    </script>                 
+
+    window.clarity("consentv2", {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+    </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
 
 </body>
