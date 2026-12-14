@@ -36,6 +36,50 @@ a { color:#00eaff; }
 pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff33; overflow:auto; }
 </style>
 
+<!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
+<!-- DATI STRUTTURATI SCHEMA.ORG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://anonlab.it/osint-investigation-case-study.html#article",
+      "headline": "OSINT Investigation Case Study — AnonLab",
+      "description": "Caso di studio OSINT: analisi investigativa completa, raccolta dati, correlazione, verifica e reporting.",
+      "url": "https://anonlab.it/osint-investigation-case-study.html",
+      "inLanguage": "it-IT",
+      "image": "https://anonlab.it/img/eyes.png",
+      "author": {
+        "@type": "Organization",
+        "name": "AnonLab",
+        "url": "https://anonlab.it/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AnonLab",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://anonlab.it/img/eyes.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://anonlab.it/osint-investigation-case-study.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://anonlab.it/" },
+        { "@type": "ListItem", "position": 2, "name": "OSINT Investigation Case Study", "item": "https://anonlab.it/osint-investigation-case-study.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -78,392 +122,322 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
 
 <body>
 
-	<div id="header"></div>
+  <div id="header"></div>
 
+  <!-- TICKER (popolato automaticamente da ui.js) -->
   <div id="ticker" aria-label="Ticker informazioni"></div>
 
-  <!-- Il file deve essere caricato prima dell'inizializzazione -->
-  <script src="/js/ticker.js"></script>
-
-  <script>
-    fetch("/partials/ticker.html")
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("Ticker non caricato");
-        }
-        return response.text();
-      })
-      .then(html => {
-        document.getElementById("ticker").innerHTML = html;
-
-        /*
-         * ticker.js attualmente non contiene initTicker().
-         * La funzione disponibile è loadTickerNews().
-         */
-        if (typeof loadTickerNews === "function") {
-          loadTickerNews();
-        }
-      })
-      .catch(error => {
-        console.error("Errore caricamento ticker:", error);
-      });
-  </script>
-
-	<main class="page">
+  <main class="page">
     <section class="main-column">
 
-<h1>OSINT Investigation Case Study — AnonLab</h1>
+      <h1>OSINT Investigation Case Study — AnonLab</h1>
 
-<div class="section">
-<p>
-Questo caso di studio OSINT mostra come raccogliere, analizzare, verificare e correlare informazioni pubbliche per ricostruire attività sospette.  
-L’indagine è completamente legale e basata su fonti pubbliche.
-</p>
+      <div class="section">
+        <p>
+        Questo caso di studio OSINT mostra come raccogliere, analizzare, verificare e correlare informazioni pubbliche per ricostruire attività sospette.  
+        L’indagine è completamente legale e basata su fonti pubbliche.
+        </p>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT investigative</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🔍 <a href="https://www.bellingcat.com/category/investigations/" target="_blank" rel="noopener">Bellingcat Investigations</a></li>
-    <li>🔍 <a href="https://www.graphika.com/reports/" target="_blank" rel="noopener">Graphika Network Analysis</a></li>
-    <li>🔍 <a href="https://www.circl.lu/services/passive-dns/" target="_blank" rel="noopener">CIRCL Passive DNS</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT investigative</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>🔍 <a href="https://www.bellingcat.com/category/investigations/" target="_blank" rel="noopener">Bellingcat Investigations</a></li>
+            <li>🔍 <a href="https://www.graphika.com/reports/" target="_blank" rel="noopener">Graphika Network Analysis</a></li>
+            <li>🔍 <a href="https://www.circl.lu/services/passive-dns/" target="_blank" rel="noopener">CIRCL Passive DNS</a></li>
+          </ul>
+        </div>
+      </div>
 
-<!-- AdSense -->
-<ins class="adsbygoogle" style="display:block; margin:25px 0;" data-ad-client="ca-pub-1655066977213725" data-ad-slot="1122334455" data-ad-format="auto"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <!-- AdSense -->
+      <ins class="adsbygoogle" style="display:block; margin:25px 0;" data-ad-client="ca-pub-1655066977213725" data-ad-slot="1122334455" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Scenario</h2>
-<p>
-Un dominio sospetto viene segnalato da un feed di threat intelligence.  
-Obiettivo: determinare se il dominio è parte di un’infrastruttura malevola.
-</p>
+      <div class="section">
+        <h2>Scenario</h2>
+        <p>
+        Un dominio sospetto viene segnalato da un feed di threat intelligence.  
+        Obiettivo: determinare se il dominio è parte di un’infrastruttura malevola.
+        </p>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti per analisi domini</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🌐 <a href="https://dnstwister.report" target="_blank" rel="noopener">DNSTwister — Domain Variants</a></li>
-    <li>🌐 <a href="https://urlscan.io" target="_blank" rel="noopener">URLScan.io — Domain Scanning</a></li>
-    <li>🌐 <a href="https://crt.sh" target="_blank" rel="noopener">crt.sh — Certificate Transparency</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti per analisi domini</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>🌐 <a href="https://dnstwister.report" target="_blank" rel="noopener">DNSTwister — Domain Variants</a></li>
+            <li>🌐 <a href="https://urlscan.io" target="_blank" rel="noopener">URLScan.io — Domain Scanning</a></li>
+            <li>🌐 <a href="https://crt.sh" target="_blank" rel="noopener">crt.sh — Certificate Transparency</a></li>
+          </ul>
+        </div>
+      </div>
 
-<div class="section">
-<h2>Fase 1 — Raccolta</h2>
-<p>Strumenti utilizzati:</p>
+      <div class="section">
+        <h2>Fase 1 — Raccolta</h2>
+        <p>Strumenti utilizzati:</p>
 
-<ul>
-<li>WHOIS</li>
-<li>DNSDumpster</li>
-<li>SecurityTrails</li>
-<li>Google Dorking</li>
-<li>Shodan</li>
-</ul>
+        <ul>
+        <li>WHOIS</li>
+        <li>DNSDumpster</li>
+        <li>SecurityTrails</li>
+        <li>Google Dorking</li>
+        <li>Shodan</li>
+        </ul>
 
-<p>Risultati:</p>
+        <p>Risultati:</p>
 
-<ul>
-<li>registrazione recente</li>
-<li>IP condiviso con altri domini sospetti</li>
-<li>server con porte aperte non standard</li>
-</ul>
+        <ul>
+        <li>registrazione recente</li>
+        <li>IP condiviso con altri domini sospetti</li>
+        <li>server con porte aperte non standard</li>
+        </ul>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT tecniche</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🛠️ <a href="https://viz.greynoise.io" target="_blank" rel="noopener">GreyNoise Visualizer</a></li>
-    <li>🛠️ <a href="https://www.onyphe.io" target="_blank" rel="noopener">Onyphe Cyber Defense Search</a></li>
-    <li>🛠️ <a href="https://www.netlas.io" target="_blank" rel="noopener">Netlas — Internet Scanning</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT tecniche</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>🛠️ <a href="https://viz.greynoise.io" target="_blank" rel="noopener">GreyNoise Visualizer</a></li>
+            <li>🛠️ <a href="https://www.onyphe.io" target="_blank" rel="noopener">Onyphe Cyber Defense Search</a></li>
+            <li>🛠️ <a href="https://www.netlas.io" target="_blank" rel="noopener">Netlas — Internet Scanning</a></li>
+          </ul>
+        </div>
+      </div>
 
-		<div class="section">
-<h2>Video: Tecniche di Raccolta Informazioni OSINT</h2>
- 
-<iframe
-src="https://www.youtube-nocookie.com/embed/2fbVvyMqV2Y"
-title="OSINT Collection Techniques"
-width="100%"
-height="450"
-loading="lazy"
-allowfullscreen>
-</iframe>
- 
-<p>
-La fase di raccolta rappresenta il punto di partenza di ogni attività OSINT.
-Strumenti come WHOIS, DNSDumpster, SecurityTrails e Shodan consentono di ottenere
-informazioni preliminari su domini, infrastrutture e asset esposti.
-</p>
-</div>
+      <div class="section">
+        <h2>Video: Tecniche di Raccolta Informazioni OSINT</h2>
+         
+        <iframe
+        src="https://www.youtube-nocookie.com/embed/2fbVvyMqV2Y"
+        title="OSINT Collection Techniques"
+        width="100%"
+        height="450"
+        loading="lazy"
+        allowfullscreen>
+        </iframe>
+         
+        <p>
+        La fase di raccolta rappresenta il punto di partenza di ogni attività OSINT.
+        Strumenti come WHOIS, DNSDumpster, SecurityTrails e Shodan consentono di ottenere
+        informazioni preliminari su domini, infrastrutture e asset esposti.
+        </p>
+      </div>
 
-<div class="section">
-<h2>Fase 2 — Analisi</h2>
-<p>Correlazione dei dati:</p>
+      <div class="section">
+        <h2>Fase 2 — Analisi</h2>
+        <p>Correlazione dei dati:</p>
 
-<ul>
-<li>IP utilizzato in precedenti campagne phishing</li>
-<li>certificato SSL self‑signed</li>
-<li>hosting su VPS low‑cost</li>
-</ul>
+        <ul>
+        <li>IP utilizzato in precedenti campagne phishing</li>
+        <li>certificato SSL self‑signed</li>
+        <li>hosting su VPS low‑cost</li>
+        </ul>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti di correlazione</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>📡 <a href="https://www.abuseipdb.com" target="_blank" rel="noopener">AbuseIPDB — IP Reputation</a></li>
-    <li>📡 <a href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">VirusTotal — Domain/IP Analysis</a></li>
-    <li>📡 <a href="https://www.threatminer.org" target="_blank" rel="noopener">ThreatMiner — IOC Correlation</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti di correlazione</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>📡 <a href="https://www.abuseipdb.com" target="_blank" rel="noopener">AbuseIPDB — IP Reputation</a></li>
+            <li>📡 <a href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">VirusTotal — Domain/IP Analysis</a></li>
+            <li>📡 <a href="https://www.threatminer.org" target="_blank" rel="noopener">ThreatMiner — IOC Correlation</a></li>
+          </ul>
+        </div>
+      </div>
 
-		<div class="section">
-<h2>Video: Correlazione degli Indicatori di Compromissione</h2>
+      <div class="section">
+        <h2>Video: Correlazione degli Indicatori di Compromissione</h2>
 
-<iframe
-src="https://www.youtube-nocookie.com/embed/jSI4Tu10Szg"
-title="Threat Intelligence Analysis"
-width="100%"
-height="450"
-loading="lazy"
-allowfullscreen>
-</iframe>
+        <iframe
+        src="https://www.youtube-nocookie.com/embed/jSI4Tu10Szg"
+        title="Threat Intelligence Analysis"
+        width="100%"
+        height="450"
+        loading="lazy"
+        allowfullscreen>
+        </iframe>
 
-<p>
-In questa fase vengono correlati indirizzi IP, certificati SSL,
-domini associati e indicatori di compromissione provenienti da differenti fonti per tracciare il profilo dell'infrastruttura ostile.
-</p>
-</div>
+        <p>
+        In questa fase vengono correlati indirizzi IP, certificati SSL,
+        domini associati e indicatori di compromissione provenienti da differenti fonti per tracciare il profilo dell'infrastruttura ostile.
+        </p>
+      </div>
 
-<div class="section">
-<h2>Fase 3 — Verifica</h2>
-<p>Verifica tramite fonti indipendenti:</p>
+      <div class="section">
+        <h2>Fase 3 — Verifica</h2>
+        <p>Verifica tramite fonti indipendenti:</p>
 
-<ul>
-<li>feed OSINT pubblici</li>
-<li>report di sicurezza</li>
-<li>analisi passive DNS</li>
-</ul>
+        <ul>
+        <li>feed OSINT pubblici</li>
+        <li>report di sicurezza</li>
+        <li>analisi passive DNS</li>
+        </ul>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti di verifica</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🔎 <a href="https://www.phishtank.com" target="_blank" rel="noopener">PhishTank — Phishing Verification</a></li>
-    <li>🔎 <a href="https://checkphish.ai" target="_blank" rel="noopener">CheckPhish — URL Risk Analysis</a></li>
-    <li>🔎 <a href="https://www.openintel.nl" target="_blank" rel="noopener">OpenINTEL — DNS Intelligence</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti di verifica</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>🔎 <a href="https://www.phishtank.com" target="_blank" rel="noopener">PhishTank — Phishing Verification</a></li>
+            <li>🔎 <a href="https://checkphish.ai" target="_blank" rel="noopener">CheckPhish — URL Risk Analysis</a></li>
+            <li>🔎 <a href="https://www.openintel.nl" target="_blank" rel="noopener">OpenINTEL — DNS Intelligence</a></li>
+          </ul>
+        </div>
+      </div>
 
-			<div class="section">
-<h2>Video: OSINT Investigation Workflow</h2>
+      <div class="section">
+        <h2>Video: OSINT Investigation Workflow</h2>
 
-<iframe
-src="https://www.youtube-nocookie.com/embed/ISHjfsr07Tg"
-title="OSINT Investigation Workflow"
-width="100%"
-height="450"
-loading="lazy"
-allowfullscreen>
-</iframe>
+        <iframe
+        src="https://www.youtube-nocookie.com/embed/ISHjfsr07Tg"
+        title="OSINT Investigation Workflow"
+        width="100%"
+        height="450"
+        loading="lazy"
+        allowfullscreen>
+        </iframe>
 
-<p>
-Le informazioni raccolte e correlate devono sempre essere validate mediante
-fonti indipendenti. Questo approccio riduce i falsi positivi e aumenta
-l'affidabilità del reporting finale. La verifica incrociata delle evidenze
-rappresenta una delle fasi più importanti di qualsiasi investigazione OSINT.
-</p>
- 
-</div>
+        <p>
+        Le informazioni raccolte e correlate devono sempre essere validate mediante
+        fonti indipendenti. Questo approccio riduce i falsi positivi e aumenta
+        l'affidabilità del reporting finale. La verifica incrociata delle evidenze
+        rappresenta una delle fasi più importanti di qualsiasi investigazione OSINT.
+        </p>
+      </div>
 
-<div class="section">
-<h2>Fase 4 — Reporting</h2>
-<p>Il dominio viene classificato come:</p>
+      <div class="section">
+        <h2>Fase 4 — Reporting</h2>
+        <p>Il dominio viene classificato come:</p>
 
-<ul>
-<li><strong>High Risk</strong></li>
-<li>probabile infrastruttura phishing</li>
-<li>correlato a campagne precedenti</li>
-</ul>
+        <ul>
+        <li><strong>High Risk</strong></li>
+        <li>probabile infrastruttura phishing</li>
+        <li>correlato a campagne precedenti</li>
+        </ul>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti per reporting</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>📝 <a href="https://www.mitre.org/publications" target="_blank" rel="noopener">MITRE Publications</a></li>
-    <li>📝 <a href="https://www.enisa.europa.eu/publications" target="_blank" rel="noopener">ENISA Cybersecurity Reports</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Fonti per reporting</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>📝 <a href="https://www.mitre.org/publications" target="_blank" rel="noopener">MITRE Publications</a></li>
+            <li>📝 <a href="https://www.enisa.europa.eu/publications" target="_blank" rel="noopener">ENISA Cybersecurity Reports</a></li>
+          </ul>
+        </div>
+      </div>
 
-				<div class="section">
-<h2>Best Practices per le Investigazioni OSINT</h2>
+      <div class="section">
+        <h2>Best Practices per le Investigazioni OSINT</h2>
 
-<ul>
-<li>Verificare sempre le informazioni con fonti indipendenti</li>
-<li>Documentare ogni passaggio dell'indagine</li>
-<li>Conservare evidenze e screenshot</li>
-<li>Correlare indicatori provenienti da fonti differenti</li>
-<li>Monitorare eventuali cambiamenti nel tempo</li>
-<li>Utilizzare strumenti aggiornati e riconosciuti</li>
-</ul>
+        <ul>
+        <li>Verificare sempre le informazioni con fonti indipendenti</li>
+        <li>Documentare ogni passaggio dell'indagine</li>
+        <li>Conservare evidenze e screenshot</li>
+        <li>Correlare indicatori provenienti da fonti differenti</li>
+        <li>Monitorare eventuali cambiamenti nel tempo</li>
+        <li>Utilizzare strumenti aggiornati e riconosciuti</li>
+        </ul>
 
-<p>
-Un'indagine OSINT efficace non si basa su una singola fonte ma sulla
-correlazione di più elementi verificabili e documentati.
-</p>
-</div>
+        <p>
+        Un'indagine OSINT efficace non si basa su una singola fonte ma sulla
+        correlazione di più elementi verificabili e documentati.
+        </p>
+      </div>
 
-<!-- LINK INTERNI -->
-<nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px;">
-  <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
-    Esplora altre sezioni AnonLab
-  </h4>
-  <ul style="list-style: none; padding-left: 0; margin: 0; line-height: 1.8;">
-    <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Cybersecurity Basics</a>
-    </li>
-    <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Tools Explained</a>
-    </li>
-    <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Case Study</a>
-    </li>
-	 <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/soc-dashboard.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">AnonLab SOC Dashboard</a>
-    </li>
-    <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
-    </li>
-	 <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità & CVE Analysis</a>
-    </li>
-  </ul>
-</nav>
+      <!-- LINK INTERNI -->
+      <nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px;">
+        <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
+          Esplora altre sezioni AnonLab
+        </h4>
+        <ul style="list-style: none; padding-left: 0; margin: 0; line-height: 1.8;">
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Cybersecurity Basics</a>
+          </li>
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Tools Explained</a>
+          </li>
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Case Study</a>
+          </li>
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/soc-dashboard.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">AnonLab SOC Dashboard</a>
+          </li>
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
+          </li>
+          <li style="margin-bottom: 8px;">
+            <span role="img" aria-label="Libro">📘</span> 
+            <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità &amp; CVE Analysis</a>
+          </li>
+        </ul>
+      </nav>
 
-<div class="section">
-<h2>Conclusione</h2>
-<p>
-Questo caso di studio mostra come l’OSINT possa identificare infrastrutture malevole senza violare alcun sistema.  
-AnonLab integra tecniche OSINT nella dashboard SOC per migliorare la threat intelligence.
-</p>
+      <div class="section">
+        <h2>Conclusione</h2>
+        <p>
+        Questo caso di studio mostra come l’OSINT possa identificare infrastrutture malevole senza violare alcun sistema.  
+        AnonLab integra tecniche OSINT nella dashboard SOC per migliorare la threat intelligence.
+        </p>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Approfondimenti finali</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>📚 <a href="https://www.secjuice.com/tag/osint/" target="_blank" rel="noopener">SecJuice — OSINT Case Studies</a></li>
-    <li>📚 <a href="https://www.digitalinvestigator.com" target="_blank" rel="noopener">Digital Investigator — OSINT Techniques</a></li>
-  </ul>
-</div>
-</div>
+        <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
+          <h4 style="color:#00eaff; margin-bottom:8px;">Approfondimenti finali</h4>
+          <ul style="list-style:none; padding-left:0; line-height:1.7;">
+            <li>📚 <a href="https://www.secjuice.com/tag/osint/" target="_blank" rel="noopener">SecJuice — OSINT Case Studies</a></li>
+            <li>📚 <a href="https://www.digitalinvestigator.com" target="_blank" rel="noopener">Digital Investigator — OSINT Techniques</a></li>
+          </ul>
+        </div>
+      </div>
 
-	</section>
+    </section> <!-- /main-column -->
 
-	  <div id="sidebar" class="sidebar"></div>
+    <!-- SIDEBAR (iniettata e inizializzata da ui.js) -->
+    <div id="sidebar" class="sidebar"></div>
 
-    <script>
-fetch("/partials/sidebar.html")
-  .then(response => {
-      if (!response.ok) {
-          throw new Error("Errore caricamento sidebar: " + response.status);
+  </main> <!-- /page -->
+
+  <!-- FOOTER (iniettato da ui.js) -->
+  <div id="footer"></div>
+
+  <!-- ⭐ BACK TO TOP -->
+  <button id="backToTop" type="button" aria-label="Torna in alto">↑</button>
+
+  <!-- SCRIPT BACK TO TOP -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const backToTop = document.getElementById("backToTop");
+    if (!backToTop) return;
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      backToTop.style.display = scrollTop > 50 ? "block" : "none";
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
+      document.body.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function adjustBackToTopPosition() {
+      const iubendaLogo = document.querySelector(".iubenda-cs-preferences-link");
+      if (iubendaLogo) {
+        const rect = iubendaLogo.getBoundingClientRect();
+        const offset = window.innerHeight - rect.top + 10;
+        backToTop.style.bottom = offset + "px";
+        return true;
+      } else {
+        backToTop.style.bottom = "80px";
+        return false;
       }
-      return response.text();
-  })
-  .then(data => {
-      document.getElementById("sidebar").innerHTML = data;
-
-      if (typeof initCalculator === "function") {
-          initCalculator();
-      }
-
-      if (typeof initRadio === "function") {
-          initRadio();
-      }
-
-      if (typeof initYouTubePlayer === "function") {
-          initYouTubePlayer();
-      }
-
-      if (typeof initOroscopo === "function") {
-          initOroscopo();
-      }
-
-      if (typeof initVisitCounter === "function") {
-          initVisitCounter();
-      }
-  })
-  .catch(error => {
-      console.error("Errore sidebar:", error);
-  });
-</script>
-	  
-    <!-- /main-column -->
-
-		<!-- ⭐ FOOTER -->
-<div id="footer"></div>
-
-<script>
-fetch("/partials/footer.html")
-  .then(r => r.text())
-  .then(html => {
-      document.getElementById("footer").innerHTML = html;
-  });
-</script>
-
-		<script defer src="/js/ui.js"></script>
-<script defer src="/js/main.js"></script>
-		
-	<!-- ⭐ BACK TO TOP -->
-<button id="backToTop">↑</button>
-
-<!-- SCRIPT BACK TO TOP -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const backToTop = document.getElementById("backToTop");
-  if (!backToTop) return;
-
-  // Mostra / nasconde il pulsante
-  window.addEventListener("scroll", () => {
-    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-    backToTop.style.display = scrollTop > 50 ? "block" : "none";
-  });
-
-  // Scrolla davvero la pagina
-  backToTop.addEventListener("click", () => {
-    document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
-    document.body.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  // ⭐ Posiziona il pulsante sopra il badge Iubenda
-  function adjustBackToTopPosition() {
-    const iubendaLogo = document.querySelector(".iubenda-cs-preferences-link");
-
-    if (iubendaLogo) {
-      const rect = iubendaLogo.getBoundingClientRect();
-      const offset = window.innerHeight - rect.top + 10; // 10px sopra il logo
-      backToTop.style.bottom = offset + "px";
-    } else {
-      backToTop.style.bottom = "80px"; // fallback sicuro
     }
-  }
 
-  // Controllo iniziale
-  adjustBackToTopPosition();
+    if (!adjustBackToTopPosition()) {
+      let attempts = 0;
+      const iubTimer = setInterval(() => {
+        attempts++;
+        if (adjustBackToTopPosition() || attempts >= 15) {
+          clearInterval(iubTimer);
+        }
+      }, 800);
+    }
+  });
+  </script>
 
-  // Il CMP appare dopo → serve un controllo ripetuto
-  setInterval(adjustBackToTopPosition, 800);
-});
-</script>
-
-		<script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
+  <!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+  <script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -474,9 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ad_Storage: "denied",
         analytics_Storage: "granted"
     });
-</script> 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725"
-     crossorigin="anonymous"></script>
+  </script>
 
 </body>
 </html>
