@@ -5,93 +5,125 @@
 <title>Registrazione - AnonLab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- CSS GLOBALI DEL SITO -->
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/custom.css">
+
 <style>
-* {
+body {
+  background: #050510;
+  color: #0ff;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
   box-sizing: border-box;
 }
 
-body {
-  background:#050510;
-  color:#0ff;
-  font-family:Consolas, monospace;
-  padding:20px;
-  margin:0;
-}
-
 .box {
-  max-width:420px;
-  margin:60px auto;
-  padding:30px;
-  border:1px solid #0ff4;
-  border-radius:10px;
-  background:#0a0a20;
-  box-shadow:0 0 18px #0ff3;
-  width:100%;
+  max-width: 420px;
+  width: 100%;
+  padding: 30px;
+  border: 1px solid #0ff4;
+  border-radius: 10px;
+  background: #0a0a20;
+  box-shadow: 0 0 18px #0ff3;
+  box-sizing: border-box;
+  font-family: Consolas, monospace;
 }
 
 .box h2 {
-  text-align:center;
-  color:#0ff;
-  text-shadow:0 0 12px #0ff;
-  margin-bottom:10px;
+  text-align: center;
+  color: #0ff;
+  text-shadow: 0 0 12px #0ff;
+  margin-top: 0;
+  margin-bottom: 10px;
 }
 
 .box p {
-  text-align:center;
-  color:#7dfcff;
-  margin-bottom:15px;
+  text-align: center;
+  color: #7dfcff;
+  margin-bottom: 15px;
 }
 
-input {
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  background:#02020a;
-  border:1px solid #0ff4;
-  color:#0ff;
-  border-radius:4px;
-  font-size:15px;
+.box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #02020a;
+  border: 1px solid #0ff4;
+  color: #0ff;
+  border-radius: 4px;
+  font-size: 15px;
+  box-sizing: border-box;
 }
 
-button {
-  width:100%;
-  padding:12px;
-  background:#0ff;
-  border:none;
-  border-radius:4px;
-  cursor:pointer;
-  font-weight:bold;
-  color:#000;
-  font-size:15px;
-  margin-top:10px;
+.box input:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 10px #00eaff55;
 }
 
-button:hover {
-  opacity:0.85;
+.box button {
+  width: 100%;
+  padding: 12px;
+  background: #0ff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.box button:hover {
+  opacity: 0.85;
+  box-shadow: 0 0 12px #00eaff;
 }
 
 #userCheck, #emailCheck {
-  font-size:12px;
-  color:#f55;
-  display:none;
-  margin-top:-5px;
+  font-size: 12px;
+  color: #f55;
+  display: none;
+  margin-top: -5px;
 }
 
 #confirmBox {
-  display:none;
-  max-width:420px;
-  margin:15px auto 0 auto;
-  padding:15px;
-  border:1px solid #0ff4;
-  background:#0a0a20;
-  color:#0ff;
-  border-radius:6px;
-  box-shadow:0 0 12px #0ff6;
-  text-align:center;
-  font-size:14px;
+  display: none;
+  max-width: 420px;
+  width: 100%;
+  margin: 15px auto 0 auto;
+  padding: 15px;
+  border: 1px solid #0ff4;
+  background: #0a0a20;
+  color: #0ff;
+  border-radius: 6px;
+  box-shadow: 0 0 12px #0ff6;
+  text-align: center;
+  font-size: 14px;
+  font-family: Consolas, monospace;
+  box-sizing: border-box;
 }
 </style>
 
+<!-- SCRIPT GLOBALI (ui.js carica menu, timer e footer) -->
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
+<!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -133,89 +165,106 @@ button:hover {
 </head>
 <body>
 
-<div class="box">
-  <h2>Registrazione</h2>
-  <p>Riceverai una password temporanea via email.</p>
+  <!-- HEADER (Inietta menu e avvia automaticamente il timer di sessione via ui.js) -->
+  <div id="header" aria-label="Intestazione del sito"></div>
 
-  <form action="https://angelonline.altervista.org/backend/register.php" method="POST">
+  <!-- CORPO CENTRALE REGISTRAZIONE -->
+  <main class="auth-wrapper">
+    <div class="box">
+      <h2>Registrazione</h2>
+      <p>Riceverai una password temporanea via email.</p>
 
-      <input type="text"
-             name="username"
-             placeholder="Username"
-             required
-             autocomplete="username"
-             inputmode="text"
-             aria-label="Inserisci il tuo username">
+      <form action="https://angelonline.altervista.org/backend/register.php" method="POST">
 
-      <p id="userCheck"></p>
+          <input type="text"
+                 name="username"
+                 placeholder="Username"
+                 required
+                 autocomplete="username"
+                 inputmode="text"
+                 aria-label="Inserisci il tuo username">
 
-      <input type="email"
-             name="email"
-             placeholder="Email"
-             required
-             autocomplete="email"
-             inputmode="email"
-             aria-label="Inserisci la tua email">
+          <p id="userCheck"></p>
 
-      <p id="emailCheck"></p>
+          <input type="email"
+                 name="email"
+                 placeholder="Email"
+                 required
+                 autocomplete="email"
+                 inputmode="email"
+                 aria-label="Inserisci la tua email">
 
-      <button type="submit">Registrati</button>
-  </form>
-</div>
+          <p id="emailCheck"></p>
 
-<div id="confirmBox">
-    Registrazione completata! Controlla la tua email per la password temporanea.
-</div>
+          <button type="submit">Registrati</button>
+      </form>
+    </div>
+
+    <div id="confirmBox">
+        Registrazione completata! Controlla la tua email per la password temporanea.
+    </div>
+  </main>
+
+  <!-- FOOTER (Iniettato automaticamente da ui.js) -->
+  <div id="footer" aria-label="Piè di pagina"></div>
 
 <script>
-const userField = document.querySelector("input[name='username']");
-const emailField = document.querySelector("input[name='email']");
+const userField = document.querySelector(".box input[name='username']");
+const emailField = document.querySelector(".box input[name='email']");
 const userCheck = document.getElementById("userCheck");
 const emailCheck = document.getElementById("emailCheck");
 
+let userTimer, emailTimer;
+
 userField.addEventListener("input", () => {
+    clearTimeout(userTimer);
     const val = userField.value.trim();
     if (!val) {
         userCheck.style.display = "none";
         return;
     }
-    fetch("https://angelonline.altervista.org/backend/check_user.php?username=" + encodeURIComponent(val))
-    .then(r => r.text())
-    .then(res => {
-        if (res.trim() === "exists") {
-            userCheck.style.display = "block";
-            userCheck.textContent = "⚠️ Username già in uso";
-        } else {
+    userTimer = setTimeout(() => {
+        fetch("https://angelonline.altervista.org/backend/check_user.php?username=" + encodeURIComponent(val))
+        .then(r => r.text())
+        .then(res => {
+            if (res.trim() === "exists") {
+                userCheck.style.display = "block";
+                userCheck.textContent = "⚠️ Username già in uso";
+            } else {
+                userCheck.style.display = "none";
+            }
+        })
+        .catch(() => {
             userCheck.style.display = "none";
-        }
-    })
-    .catch(() => {
-        userCheck.style.display = "none";
-    });
+        });
+    }, 300);
 });
 
 emailField.addEventListener("input", () => {
+    clearTimeout(emailTimer);
     const val = emailField.value.trim();
     if (!val) {
         emailCheck.style.display = "none";
         return;
     }
-    fetch("https://angelonline.altervista.org/backend/check_user.php?email=" + encodeURIComponent(val))
-    .then(r => r.text())
-    .then(res => {
-        if (res.trim() === "exists") {
-            emailCheck.style.display = "block";
-            emailCheck.textContent = "⚠️ Email già registrata";
-        } else {
+    emailTimer = setTimeout(() => {
+        fetch("https://angelonline.altervista.org/backend/check_user.php?email=" + encodeURIComponent(val))
+        .then(r => r.text())
+        .then(res => {
+            if (res.trim() === "exists") {
+                emailCheck.style.display = "block";
+                emailCheck.textContent = "⚠️ Email già registrata";
+            } else {
+                emailCheck.style.display = "none";
+            }
+        })
+        .catch(() => {
             emailCheck.style.display = "none";
-        }
-    })
-    .catch(() => {
-        emailCheck.style.display = "none";
-    });
+        });
+    }, 300);
 });
 
-document.querySelector("form").addEventListener("submit", function(e) {
+document.querySelector(".box form").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const form = this;
@@ -238,9 +287,6 @@ document.querySelector("form").addEventListener("submit", function(e) {
     });
 });
 </script>
-
-<script defer src="/js/ui.js"></script>
-<script defer src="/js/main.js"></script>
 
 </body>
 </html>
