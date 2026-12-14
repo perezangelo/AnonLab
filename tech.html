@@ -182,6 +182,16 @@
 </div>
 
 <script>
+// Utility di sanitizzazione anti-XSS
+window.escHtml = window.escHtml || function(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+};
+
 // Sincronizza altezza con sidebar (con salvaguardia se la sidebar è ancora a 0)
 function syncColumnHeight() {
     const sidebar = document.querySelector(".sidebar");
@@ -229,20 +239,18 @@ document.getElementById("tech-search").addEventListener("input", function() {
     }
 });
 
-// Caricatore Feed
+// Caricatore Feed (Protetto da XSS e con rendering a singola passata)
 function loadFeed(endpoint, target) {
     const box = document.getElementById(target);
     if (!box) return;
 
-    fetch("https://angelonline.altervista.org/newsops/tech/" + endpoint + "?t=" + Date.now())
+    fetch("https://angelonline.altervista.org/newsops/tech/" + encodeURIComponent(endpoint) + "?t=" + Date.now())
         .then(r => {
             if (!r.ok) throw new Error("HTTP error " + r.status);
             return r.json();
         })
         .then(data => {
             if (!Array.isArray(data)) data = [];
-
-            box.innerHTML = "";
 
             if (data.length === 0) {
                 box.innerHTML = `
@@ -253,11 +261,13 @@ function loadFeed(endpoint, target) {
                 return;
             }
 
+            // Buffer unico: zero reflow ciclici del browser
+            let htmlBuffer = "";
             data.forEach(item => {
                 const title = item.title || "Titolo non disponibile";
                 const desc  = item.description || item.desc || "";
 
-                box.innerHTML += `
+                htmlBuffer += `
                     <li style="list-style:none; margin-bottom:20px;">
                         <span style="
                             display:block;
@@ -267,7 +277,7 @@ function loadFeed(endpoint, target) {
                             margin-bottom:5px;
                             text-shadow:0 0 6px rgba(0,234,255,0.5);
                         ">
-                            ▣ ${title}
+                            ▣ ${escHtml(title)}
                         </span>
                         <span style="
                             display:block;
@@ -275,7 +285,7 @@ function loadFeed(endpoint, target) {
                             font-size:0.92rem;
                             line-height:1.45;
                         ">
-                            ${desc}
+                            ${escHtml(desc)}
                         </span>
                         <div style="
                             width:100%;
@@ -291,12 +301,14 @@ function loadFeed(endpoint, target) {
                     </li>
                 `;
             });
+
+            box.innerHTML = htmlBuffer;
         })
         .catch(err => {
             console.error("Errore feed:", endpoint, err);
             box.innerHTML = `
                 <li style="color:#ff6b6b; list-style:none; padding:10px 0;">
-                    Errore nel caricamento del feed (${endpoint}).
+                    Errore nel caricamento del feed (${escHtml(endpoint)}).
                 </li>
             `;
         });
