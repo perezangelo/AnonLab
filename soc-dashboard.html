@@ -52,9 +52,6 @@ a { color:#00eaff; }
 }
 </style>
 
-<!-- CARICAMENTO JAVASCRIPT DEL SITO -->
-<script src="/js/main.js"></script>
-
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -65,8 +62,9 @@ a { color:#00eaff; }
 	localConsentDomain: 'anonlab.it',
 	timeoutLoadConfiguration: 30000,
 	lang: 'it',
-	enableTcf: true,
-	tcfVersion: 2,
+enableTcf: true,
+perPurposeConsent: true,
+tcfVersion: 2,
 	tcfPurposes: {
 		 "2": "consent_only",
 		 "3": "consent_only",
@@ -152,9 +150,6 @@ a { color:#00eaff; }
 
   <!-- TICKER (iniettato e popolato automaticamente da ui.js) -->
   <div id="ticker" aria-label="Ticker informazioni"></div>
-
-  <!-- SCRIPT TICKER (caricato in modo asincrono senza bloccare la pagina) -->
-  <script src="/js/ticker.js" defer></script>
 
   <main class="page">
     <section class="main-column">
@@ -695,8 +690,9 @@ Questa pagina fornisce una panoramica dettagliata della struttura e delle funzio
   <!-- FOOTER (iniettato automaticamente da ui.js) -->
   <div id="footer"></div>
 
-  <!-- JS PRINCIPALE: carica header, ticker, sidebar, footer e tutti i widget -->
-  <script src="/js/ui.js" defer></script>
+  <!-- SCRIPT GLOBALI -->
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
 
   <!-- ⭐ PULSANTE BACK TO TOP -->
   <button id="backToTop" type="button" aria-label="Torna in alto">↑</button>
@@ -734,15 +730,19 @@ Questa pagina fornisce una panoramica dettagliata della struttura e delle funzio
   });
   </script>
 
-  <!-- MICROSOFT CLARITY -->
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y46cg93s3m");
-  </script> 
+ <!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+<script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "y46cg93s3m");
 
+  window.clarity("consentv2", {
+      ad_Storage: "denied",
+      analytics_Storage: "granted"
+  });
+</script>
   <!-- GOOGLE ADSENSE -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
 
