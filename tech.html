@@ -24,77 +24,64 @@
   <!-- CSS -->
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/custom.css">
-             
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725"
-     crossorigin="anonymous"></script>
 
-<!-- CARICAMENTO JAVASCRIPT DEL SITO -->
-<script src="/js/main.js" defer></script>
+  <!-- GOOGLE ADSENSE (unico loader globale per la pagina) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
 
+  <!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/main.js"></script>
+
+  <!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
   <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
-<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
-<script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
-<script>
-(_iub=self._iub||[]).csConfiguration={
-	cookiePolicyId: 12413505,
-	siteId: 4661380,
-	localConsentDomain: 'anonlab.it',
-	timeoutLoadConfiguration: 30000,
-	lang: 'it',
-	enableTcf: true,
-	tcfVersion: 2,
-	tcfPurposes: {
-		 "2": "consent_only",
-		 "3": "consent_only",
-		 "4": "consent_only",
-		 "5": "consent_only",
-		 "6": "consent_only",
-		 "7": "consent_only",
-		 "8": "consent_only",
-		 "9": "consent_only",
-		"10": "consent_only"
-	},
-	invalidateConsentWithoutLog: true,
-	googleAdditionalConsentMode: true,
-	consentOnContinuedBrowsing: false,
-	banner: {
-		position: "bottom",
-		acceptButtonDisplay: true,
-		customizeButtonDisplay: true,
-		closeButtonDisplay: true,
-		closeButtonRejects: true,
-		fontSizeBody: "14px",
-	},
-}
-</script>
-<script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
-
+  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
+  <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
+  <script>
+  (_iub=self._iub||[]).csConfiguration={
+    cookiePolicyId: 12413505,
+    siteId: 4661380,
+    localConsentDomain: 'anonlab.it',
+    timeoutLoadConfiguration: 30000,
+    lang: 'it',
+    enableTcf: true,
+    perPurposeConsent: true,
+    tcfVersion: 2,
+    tcfPurposes: {
+       "2": "consent_only",
+       "3": "consent_only",
+       "4": "consent_only",
+       "5": "consent_only",
+       "6": "consent_only",
+       "7": "consent_only",
+       "8": "consent_only",
+       "9": "consent_only",
+      "10": "consent_only"
+    },
+    invalidateConsentWithoutLog: true,
+    googleAdditionalConsentMode: true,
+    consentOnContinuedBrowsing: false,
+    banner: {
+      position: "bottom",
+      acceptButtonDisplay: true,
+      customizeButtonDisplay: true,
+      closeButtonDisplay: true,
+      closeButtonRejects: true,
+      fontSizeBody: "14px",
+    },
+  }
+  </script>
+  <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
 </head>
-
+	
 <body class="dark-mode">
 
 <div id="app" class="gpu-boost">
 
-  <!-- HEADER -->
+<!-- HEADER -->
   <div id="header"></div>
 
- <div id="ticker" aria-label="Ticker informazioni"></div>
-<!-- CARICAMENTO TICKER -->
-<script>
-fetch("/partials/ticker.html")
-  .then(r => r.text())
-  .then(html => {
-      document.getElementById("ticker").innerHTML = html;
-
-      // ⭐ Inizializza il ticker SOLO dopo che il partial è stato caricato
-      if (typeof initTicker === "function") {
-          initTicker();
-      }
-  });
-</script>
-
-<!-- SCRIPT TICKER -->
-<script src="/js/ticker.js"></script>
+  <!-- TICKER (popolato in automatico da ui.js) -->
+  <div id="ticker" aria-label="Ticker informazioni"></div>
   
   <main class="page">
     <section class="main-column">
@@ -1796,47 +1783,48 @@ function generateReverseShell() {
   <!-- FOOTER -->
   <div id="footer"></div>
 
-  <!-- SCRIPT -->
-  <script src="/js/ui.js"></script>
-	
   <!-- BACK TO TOP BUTTON -->
-<button id="backToTop">↑</button>
+  <button id="backToTop" type="button" aria-label="Torna in alto">↑</button>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const backToTop = document.getElementById('backToTop');
-    if (!backToTop) return;
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const backToTop = document.getElementById('backToTop');
+      if (!backToTop) return;
 
-    backToTop.style.display = 'none';
+      backToTop.style.display = 'none';
 
-    window.addEventListener('scroll', function () {
-      if (window.scrollY > 400) {
-        backToTop.style.display = 'block';
-      } else {
-        backToTop.style.display = 'none';
-      }
-    });
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 400) {
+          backToTop.style.display = 'block';
+        } else {
+          backToTop.style.display = 'none';
+        }
+      }, { passive: true });
 
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
       });
     });
+  </script>
+
+</div> <!-- /#app -->
+
+<!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+<script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "y46cg93s3m");
+
+  window.clarity("consentv2", {
+      ad_Storage: "denied",
+      analytics_Storage: "granted"
   });
 </script>
-
-</div>
-
-	<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y46cg93s3m");
-</script> 
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725"
-     crossorigin="anonymous"></script>
 
 </body>
 </html>
