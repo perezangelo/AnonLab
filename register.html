@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <title>Registrazione - AnonLab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   background:#050510;
   color:#0ff;
   font-family:Consolas, monospace;
   padding:20px;
+  margin:0;
 }
 
 .box {
@@ -20,6 +26,7 @@ body {
   border-radius:10px;
   background:#0a0a20;
   box-shadow:0 0 18px #0ff3;
+  width:100%;
 }
 
 .box h2 {
@@ -69,9 +76,23 @@ button:hover {
   display:none;
   margin-top:-5px;
 }
+
+#confirmBox {
+  display:none;
+  max-width:420px;
+  margin:15px auto 0 auto;
+  padding:15px;
+  border:1px solid #0ff4;
+  background:#0a0a20;
+  color:#0ff;
+  border-radius:6px;
+  box-shadow:0 0 12px #0ff6;
+  text-align:center;
+  font-size:14px;
+}
 </style>
 
-  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
+<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
 <script>
@@ -142,18 +163,7 @@ button:hover {
   </form>
 </div>
 
-<div id="confirmBox" style="
-    display:none;
-    margin-top:15px;
-    padding:15px;
-    border:1px solid #0ff4;
-    background:#0a0a20;
-    color:#0ff;
-    border-radius:6px;
-    box-shadow:0 0 12px #0ff6;
-    text-align:center;
-    font-size:14px;
-">
+<div id="confirmBox">
     Registrazione completata! Controlla la tua email per la password temporanea.
 </div>
 
@@ -164,28 +174,44 @@ const userCheck = document.getElementById("userCheck");
 const emailCheck = document.getElementById("emailCheck");
 
 userField.addEventListener("input", () => {
-    fetch("https://angelonline.altervista.org/backend/check_user.php?username=" + userField.value)
+    const val = userField.value.trim();
+    if (!val) {
+        userCheck.style.display = "none";
+        return;
+    }
+    fetch("https://angelonline.altervista.org/backend/check_user.php?username=" + encodeURIComponent(val))
     .then(r => r.text())
     .then(res => {
-        if (res === "exists") {
+        if (res.trim() === "exists") {
             userCheck.style.display = "block";
-            userCheck.innerHTML = "⚠️ Username già in uso";
+            userCheck.textContent = "⚠️ Username già in uso";
         } else {
             userCheck.style.display = "none";
         }
+    })
+    .catch(() => {
+        userCheck.style.display = "none";
     });
 });
 
 emailField.addEventListener("input", () => {
-    fetch("https://angelonline.altervista.org/backend/check_user.php?email=" + emailField.value)
+    const val = emailField.value.trim();
+    if (!val) {
+        emailCheck.style.display = "none";
+        return;
+    }
+    fetch("https://angelonline.altervista.org/backend/check_user.php?email=" + encodeURIComponent(val))
     .then(r => r.text())
     .then(res => {
-        if (res === "exists") {
+        if (res.trim() === "exists") {
             emailCheck.style.display = "block";
-            emailCheck.innerHTML = "⚠️ Email già registrata";
+            emailCheck.textContent = "⚠️ Email già registrata";
         } else {
             emailCheck.style.display = "none";
         }
+    })
+    .catch(() => {
+        emailCheck.style.display = "none";
     });
 });
 
@@ -202,19 +228,15 @@ document.querySelector("form").addEventListener("submit", function(e) {
     .then(r => r.text())
     .then(res => {
         box.style.display = "block";
-        box.innerHTML = res.includes("Registrazione completata")
+        box.textContent = res.includes("Registrazione completata")
             ? "Registrazione completata! Controlla la tua email."
             : res;
+    })
+    .catch(() => {
+        box.style.display = "block";
+        box.textContent = "Si è verificato un errore durante l'invio. Riprova più tardi.";
     });
 });
-</script>
-
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y46cg93s3m");
 </script>
 
 <script defer src="/js/ui.js"></script>
