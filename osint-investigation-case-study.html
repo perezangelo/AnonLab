@@ -36,9 +36,6 @@ a { color:#00eaff; }
 pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff33; overflow:auto; }
 </style>
 
-<!-- CARICAMENTO JAVASCRIPT DEL SITO -->
-<script src="/js/main.js" defer></script>
-
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -50,6 +47,7 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
 	timeoutLoadConfiguration: 30000,
 	lang: 'it',
 	enableTcf: true,
+	perPurposeConsent: true,
 	tcfVersion: 2,
 	tcfPurposes: {
 		 "2": "consent_only",
@@ -369,8 +367,6 @@ AnonLab integra tecniche OSINT nella dashboard SOC per migliorare la threat inte
 
 	</section>
 
-<script src="/js/ui.js"></script>
-
 	  <div id="sidebar" class="sidebar"></div>
 
     <script>
@@ -421,6 +417,10 @@ fetch("/partials/footer.html")
       document.getElementById("footer").innerHTML = html;
   });
 </script>
+
+		<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+		
 	<!-- ⭐ BACK TO TOP -->
 <button id="backToTop">↑</button>
 
@@ -463,13 +463,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-		<script type="text/javascript">
+		<script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y46cg93s3m");
-</script>             
+
+    window.clarity("consentv2", {
+        ad_Storage: "denied",
+        analytics_Storage: "granted"
+    });
+</script> 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725"
      crossorigin="anonymous"></script>
 
