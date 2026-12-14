@@ -4,7 +4,108 @@
 <meta charset="UTF-8">
 <title>Reimposta Password — AnonLab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 
+<!-- CSS GLOBALI DEL SITO -->
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+<style>
+body {
+  background: #050510;
+  color: #0ff;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.auth-wrapper .sidebar-box {
+  max-width: 420px;
+  width: 100%;
+  margin: 0;
+  padding: 30px;
+  border: 1px solid #0ff4;
+  border-radius: 10px;
+  background: #0a0a20;
+  box-shadow: 0 0 18px #0ff3;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: Consolas, monospace;
+}
+
+.auth-wrapper .sidebar-box h3 {
+  color: #0ff;
+  text-shadow: 0 0 12px #0ff;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.auth-wrapper .sidebar-icon {
+  width: 64px;
+  margin-bottom: 15px;
+}
+
+.auth-wrapper .sidebar-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #02020a;
+  border: 1px solid #0ff4;
+  color: #0ff;
+  border-radius: 4px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.auth-wrapper .sidebar-box input:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 10px #00eaff55;
+}
+
+.auth-wrapper .sidebar-box button {
+  width: 100%;
+  padding: 12px;
+  background: #0ff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.auth-wrapper .sidebar-box button:hover {
+  opacity: 0.85;
+  box-shadow: 0 0 12px #00eaff;
+}
+
+#reset-status {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #7dfcff;
+}
+</style>
+
+<!-- SCRIPT GLOBALI (ui.js carica menu, timer e footer) -->
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
+<!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
 <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -43,130 +144,46 @@
 }
 </script>
 <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
-
-<style>
-body {
-  background:#050510;
-  color:#0ff;
-  font-family:Consolas, monospace;
-  padding:20px;
-}
-
-.sidebar-box {
-  max-width:420px;
-  margin:60px auto;
-  padding:30px;
-  border:1px solid #0ff4;
-  border-radius:10px;
-  background:#0a0a20;
-  box-shadow:0 0 18px #0ff3;
-  text-align:center;
-}
-
-.sidebar-box h3 {
-  color:#0ff;
-  text-shadow:0 0 12px #0ff;
-  margin-bottom:15px;
-}
-
-.sidebar-icon {
-  width:64px;
-  margin-bottom:15px;
-}
-
-input {
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  background:#02020a;
-  border:1px solid #0ff4;
-  color:#0ff;
-  border-radius:4px;
-  font-size:15px;
-  box-sizing:border-box;
-}
-
-button {
-  width:100%;
-  padding:12px;
-  background:#0ff;
-  border:none;
-  border-radius:4px;
-  cursor:pointer;
-  font-weight:bold;
-  color:#000;
-  font-size:15px;
-  margin-top:10px;
-}
-
-button:hover {
-  opacity:0.85;
-}
-
-#reset-status {
-  margin-top:15px;
-  font-size:14px;
-  color:#7dfcff;
-}
-
-    * {
-  box-sizing: border-box;
-}
-
-body {
-  background:#050510;
-  color:#0ff;
-  font-family:Consolas, monospace;
-  padding:20px;
-  margin:0;
-}
-
-.sidebar-box {
-  max-width:420px;
-  width:100%;
-  margin:60px auto;
-  padding:30px;
-  border:1px solid #0ff4;
-  border-radius:10px;
-  background:#0a0a20;
-  box-shadow:0 0 18px #0ff3;
-  text-align:center;
-}
-</style>
 </head>
 <body>
 
-<div class="sidebar-box" aria-label="Reset password">
-  <img src="/img/support.png" class="sidebar-icon" alt="Icona reset password">
-  <h3>Reimposta Password</h3>
+  <!-- HEADER (Inietta menu e avvia automaticamente il timer di sessione via ui.js) -->
+  <div id="header" aria-label="Intestazione del sito"></div>
 
-  <form id="reset-password-form">
-    <input type="password"
-           id="new-password"
-           placeholder="Nuova password"
-           required
-           autocomplete="new-password"
-           inputmode="text"
-           aria-label="Inserisci la nuova password">
+  <!-- CORPO CENTRALE RESET PASSWORD -->
+  <main class="auth-wrapper">
+    <div class="sidebar-box" aria-label="Reset password">
+      <img src="/img/support.png" class="sidebar-icon" alt="Icona reset password">
+      <h3>Reimposta Password</h3>
 
-    <input type="password"
-           id="confirm-password"
-           placeholder="Conferma password"
-           required
-           autocomplete="new-password"
-           inputmode="text"
-           aria-label="Conferma la nuova password">
+      <form id="reset-password-form">
+        <input type="password"
+               id="new-password"
+               placeholder="Nuova password"
+               required
+               autocomplete="new-password"
+               inputmode="text"
+               aria-label="Inserisci la nuova password">
 
-    <button type="submit">Aggiorna Password</button>
-  </form>
+        <input type="password"
+               id="confirm-password"
+               placeholder="Conferma password"
+               required
+               autocomplete="new-password"
+               inputmode="text"
+               aria-label="Conferma la nuova password">
 
-  <p id="reset-status"></p>
-</div>
+        <button type="submit">Aggiorna Password</button>
+      </form>
 
-<script src="/js/reset.js"></script>
+      <p id="reset-status"></p>
+    </div>
+  </main>
 
-<script defer src="/js/ui.js"></script>
-<script defer src="/js/main.js"></script>
+  <!-- FOOTER (Iniettato automaticamente da ui.js) -->
+  <div id="footer" aria-label="Piè di pagina"></div>
+
+  <script src="/js/reset.js"></script>
 
 </body>
 </html>
