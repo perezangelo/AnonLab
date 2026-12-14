@@ -2,15 +2,21 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Accedi alla dashboard cyber di AnonLab per monitorare minacce, rete e strumenti di sicurezza in tempo reale.">
   <title>Accesso Utente | Pannello di Controllo Cyber AnonLab</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   background:#050510;
   color:#0ff;
   font-family:Consolas, monospace;
   padding:20px;
+  margin:0;
 }
 
 .box {
@@ -21,6 +27,7 @@ body {
   border-radius:10px;
   background:#0a0a20;
   box-shadow:0 0 18px #0ff3;
+  width:100%;
 }
 
 .box h1 {
@@ -28,12 +35,21 @@ body {
   color:#0ff;
   text-shadow:0 0 12px #0ff;
   margin-bottom:10px;
+  font-size:1.4rem;
 }
 
 .box h2 {
   text-align:center;
   margin-bottom:15px;
   color:#7dfcff;
+  font-size:1.2rem;
+}
+
+.box p {
+  color:#c8f7ff;
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
 }
 
 input {
@@ -47,6 +63,12 @@ input {
   font-size:15px;
 }
 
+input:focus {
+  outline:none;
+  border-color:#00eaff;
+  box-shadow:0 0 10px #00eaff55;
+}
+
 button {
   width:100%;
   padding:12px;
@@ -58,10 +80,12 @@ button {
   color:#000;
   font-size:15px;
   margin-top:10px;
+  transition:0.2s;
 }
 
 button:hover {
   opacity:0.85;
+  box-shadow:0 0 12px #00eaff;
 }
 
 .links {
@@ -74,7 +98,7 @@ button:hover {
   text-decoration:none;
   font-size:14px;
   display:block;
-  margin:6px 0;
+  margin:8px 0;
 }
 
 .links a:hover {
@@ -153,22 +177,17 @@ button:hover {
   </form>
 
   <div class="links">
-    <a href="/recupera.html">Username dimenticato?</a>
-    <a href="/recupera.html">Password dimenticata?</a>
-    <a href="/recupera.html">Dimenticato entrambi?</a>
+    <a href="/recupera.html?mode=username">Username dimenticato?</a>
+    <a href="/recupera.html?mode=password">Password dimenticata?</a>
+    <a href="/recupera.html?mode=entrambi">Dimenticato entrambi?</a>
     <a href="/register.html">Registrati</a>
     <a href="/index.html">Torna alla Home</a>
   </div>
 
 </div>
 
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y46cg93s3m");
-</script>
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
 
 </body>
 </html>
