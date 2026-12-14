@@ -8,115 +8,145 @@
 <!-- SEO -->
 <meta name="robots" content="noindex, follow">
 
+<!-- CSS GLOBALI DEL SITO -->
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/custom.css">
+
 <style>
 body {
-    background:#000814;
-    color:#00eaff;
-    font-family:"Courier New", monospace;
-    margin:0;
-    padding:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+    background: #000814;
+    color: #00eaff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Wrapper centrale che spinge il footer in basso e centra l'errore */
+.error-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    box-sizing: border-box;
 }
 
 .error-container {
-    max-width:480px;
-    background:#00111f;
-    border:1px solid #00eaff55;
-    border-radius:10px;
-    padding:40px;
-    text-align:center;
-    box-shadow:0 0 22px #00eaff55;
+    width: 100%;
+    max-width: 480px;
+    background: #00111f;
+    border: 1px solid #00eaff55;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 22px #00eaff55;
+    box-sizing: border-box;
 }
 
 .error-container h1 {
-    color:#00eaff;
-    font-size:2rem;
-    text-shadow:0 0 12px #00eaff;
-    margin-bottom:20px;
+    color: #00eaff;
+    font-size: 2rem;
+    text-shadow: 0 0 12px #00eaff;
+    margin-top: 0;
+    margin-bottom: 20px;
 }
 
 .error-container p {
-    color:#c8f7ff;
-    font-size:1.1rem;
-    line-height:1.6;
+    color: #c8f7ff;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
 .error-links {
-    margin-top:30px;
+    margin-top: 30px;
 }
 
 .error-links a {
-    display:block;
-    margin:10px 0;
-    padding:12px;
-    border:1px solid #00eaff55;
-    border-radius:8px;
-    color:#00eaff;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.2s;
+    display: block;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #00eaff55;
+    border-radius: 8px;
+    color: #00eaff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
 .error-links a:hover {
-    background:#00eaff22;
-    box-shadow:0 0 12px #00eaff;
+    background: #00eaff22;
+    box-shadow: 0 0 12px #00eaff;
 }
 </style>
 
-  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
-  <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
-  <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
-  <script>
-  (_iub=self._iub||[]).csConfiguration={
-      cookiePolicyId: 12413505,
-      siteId: 4661380,
-      localConsentDomain: 'anonlab.it',
-      timeoutLoadConfiguration: 30000,
-      lang: 'it',
-      enableTcf: true,
-      tcfVersion: 2,
-      tcfPurposes: {
-           "2": "consent_only",
-           "3": "consent_only",
-           "4": "consent_only",
-           "5": "consent_only",
-           "6": "consent_only",
-           "7": "consent_only",
-           "8": "consent_only",
-           "9": "consent_only",
-          "10": "consent_only"
-      },
-      invalidateConsentWithoutLog: true,
-      googleAdditionalConsentMode: true,
-      consentOnContinuedBrowsing: false,
-      banner: {
-          position: "bottom",
-          acceptButtonDisplay: true,
-          customizeButtonDisplay: true,
-          closeButtonDisplay: true,
-          closeButtonRejects: true,
-          fontSizeBody: "14px",
-      },
-  }
-  </script>
-  <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
+<!-- SCRIPT GLOBALI (ui.js carica menu, timer e footer) -->
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
+<!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
+<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
+<link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
+<script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
+<script>
+(_iub=self._iub||[]).csConfiguration={
+    cookiePolicyId: 12413505,
+    siteId: 4661380,
+    localConsentDomain: 'anonlab.it',
+    timeoutLoadConfiguration: 30000,
+    lang: 'it',
+    enableTcf: true,
+    perPurposeConsent: true,
+    tcfVersion: 2,
+    tcfPurposes: {
+         "2": "consent_only",
+         "3": "consent_only",
+         "4": "consent_only",
+         "5": "consent_only",
+         "6": "consent_only",
+         "7": "consent_only",
+         "8": "consent_only",
+         "9": "consent_only",
+        "10": "consent_only"
+    },
+    invalidateConsentWithoutLog: true,
+    googleAdditionalConsentMode: true,
+    consentOnContinuedBrowsing: false,
+    banner: {
+        position: "bottom",
+        acceptButtonDisplay: true,
+        customizeButtonDisplay: true,
+        closeButtonDisplay: true,
+        closeButtonRejects: true,
+        fontSizeBody: "14px",
+    },
+}
+</script>
+<script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
 </head>
 
 <body>
 
-<div class="error-container">
-    <h1>Errore</h1>
-    <p>Si è verificato un errore imprevisto.<br>
-       Riprova tra qualche istante.</p>
+  <!-- HEADER (Inietta menu e avvia automaticamente il timer di sessione via ui.js) -->
+  <div id="header" aria-label="Intestazione del sito"></div>
 
-    <div class="error-links">
-        <a href="/login.html">Torna al Login</a>
-        <a href="/index.html">Torna alla Home</a>
+  <!-- AREA CENTRALE CON BOX ERRORE -->
+  <main class="error-wrapper">
+    <div class="error-container">
+        <h1>Errore</h1>
+        <p>Si è verificato un errore imprevisto.<br>
+           Riprova tra qualche istante.</p>
+
+        <div class="error-links">
+            <a href="/login.html">Torna al Login</a>
+            <a href="/index.html">Torna alla Home</a>
+        </div>
     </div>
-</div>
+  </main>
+
+  <!-- FOOTER (Iniettato automaticamente da ui.js) -->
+  <div id="footer" aria-label="Piè di pagina"></div>
 
 </body>
 </html>
