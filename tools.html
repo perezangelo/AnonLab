@@ -200,6 +200,11 @@
         html { scroll-behavior: smooth; }
     </style>
 
+    <!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+    <script defer src="/js/ui.js"></script>
+    <script defer src="/js/main.js"></script>
+
+    <!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
     <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
     <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
     <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
@@ -211,6 +216,7 @@
         timeoutLoadConfiguration: 30000,
         lang: 'it',
         enableTcf: true,
+        perPurposeConsent: true,
         tcfVersion: 2,
         tcfPurposes: {
              "2": "consent_only",
@@ -243,7 +249,7 @@
     <!-- HEADER -->
     <div id="header"></div>
     <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
-    <script src="/js/ticker.js"></script>
+
     <script>
     window.escHtml = window.escHtml || function (str) {
       return String(str ?? "")
@@ -3154,10 +3160,6 @@ LmFub25sYWIuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7V9K6
 
     <!-- FOOTER -->
     <div id="footer"></div>
-    
-    <!-- SCRIPT GLOBALI -->
-    <script src="/js/main.js"></script>
-    <script src="/js/ui.js"></script>
 
     <!-- BACK TO TOP BUTTON -->
     <button id="backToTop" aria-label="Torna in cima">↑</button>
@@ -3196,15 +3198,21 @@ LmFub25sYWIuaXQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7V9K6
     });
     </script>
 
-    <!-- TRACKING CLARITY & ADSENSE -->
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "y46cg93s3m");
+    <!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+    <script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y46cg93s3m");
+
+      window.clarity("consentv2", {
+          ad_Storage: "denied",
+          analytics_Storage: "granted"
+      });
     </script>
 
+    <!-- GOOGLE ADSENSE -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725"
             crossorigin="anonymous"></script>
 
