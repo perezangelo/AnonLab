@@ -376,6 +376,154 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </p>
       </div>
 
+		<!-- ============================================================
+     TOOL 1: IOC EXTRACTOR & DEFANGER (100% CLIENT-SIDE)
+     ============================================================ -->
+<div class="section" id="tool-ioc-extractor" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🧪 IoC Extractor &amp; Defanger (Client-Side)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      100% LOCALE • PRIVACY SAFE
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Incolla un report grezzo, un log o un bollettino APT: lo strumento estrae IPv4, domini, URL, hash (MD5/SHA-1/SHA-256) e CVE direttamente nel browser, neutralizzandoli (<em>defang</em>) per la condivisione sicura.
+  </p>
+
+  <textarea id="ioc-input" rows="6" placeholder="Incolla qui testo grezzo, log o report (riconosce anche indicatori già defangati es. hxxp://evil[.]com)..."
+    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.83rem;"></textarea>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 16px;">
+    <button type="button" id="ioc-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Estrai IoC</button>
+    <label style="font-size:0.82rem; color:#cbd5e1; cursor:pointer; display:flex; align-items:center; gap:5px;">
+      <input type="checkbox" id="ioc-defang-chk" checked> Applica Defang (hxxp / [.])
+    </label>
+    <button type="button" id="ioc-btn-copy" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Copia Tutto</button>
+    <button type="button" id="ioc-btn-json" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica JSON</button>
+    <button type="button" id="ioc-btn-csv" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica CSV</button>
+  </div>
+
+  <div id="ioc-results" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
+</div>
+
+<script>
+(() => {
+  // Opzionale: inserisci qui la URL della tua pagina con il widget OSINT/CVE (es. "/dashboard.html").
+  // Se lasciato vuoto "", "Analizza" aprirà automaticamente NVD (per CVE), AbuseIPDB (per IP) o VirusTotal.
+  const OSINT_WIDGET_URL = "";
+
+  let lastData = null;
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const refang = t => t.replace(/hxxps?:\/\//gi, m => m.toLowerCase().startsWith("hxxps") ? "https://" : "http://").replace(/\[\.\]/g,".").replace(/\(\.\)/g,".").replace(/\[@\]/g,"@");
+  const defang = (v, t) => (t === "cve" || t === "hash") ? v : v.replace(/^https:\/\//i,"hxxps://").replace(/^http:\/\//i,"hxxp://").replace(/\./g,"[.]").replace(/@/g,"[@]");
+
+  function analyzeIoC(val, type) {
+    if (typeof window.runOsintLookup === "function") return window.runOsintLookup(val, type);
+    if (OSINT_WIDGET_URL) {
+      window.open(`${OSINT_WIDGET_URL}?ioc=${encodeURIComponent(val)}&type=${encodeURIComponent(type)}`, "_blank", "noopener");
+      return;
+    }
+    const url = type === "cve"
+      ? `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(val)}`
+      : type === "ip"
+      ? `https://www.abuseipdb.com/check/${encodeURIComponent(val)}`
+      : `https://www.virustotal.com/gui/search/${encodeURIComponent(val)}`;
+    window.open(url, "_blank", "noopener noreferrer");
+  }
+
+  function extract(raw) {
+    const clean = refang(raw);
+    const fileExts = new Set(["exe","dll","bat","cmd","ps1","vbs","js","ts","py","sh","php","asp","aspx","html","htm","css","json","xml","yml","yaml","txt","log","csv","pdf","doc","docx","xls","xlsx","zip","rar","7z","gz","png","jpg","jpeg","gif","svg","eml","msg"]);
+    const urls = [...new Set(clean.match(/https?:\/\/[^\s"'<>\]\)]+/gi) || [])];
+    const ipv4 = [...new Set((clean.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
+    const sha256 = [...new Set(clean.match(/\b[a-fA-F0-9]{64}\b/g) || [])];
+    const sha1   = [...new Set(clean.match(/\b[a-fA-F0-9]{40}\b/g) || [])];
+    const md5    = [...new Set(clean.match(/\b[a-fA-F0-9]{32}\b/g) || [])];
+    const cve    = [...new Set((clean.match(/\bCVE-\d{4}-\d{4,7}\b/gi) || []).map(c => c.toUpperCase()))];
+    const domains = [...new Set((clean.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}\b/gi) || [])
+      .map(d => d.toLowerCase()).filter(d => !fileExts.has(d.split(".").pop())))];
+    return { ipv4, domains, urls, sha256, sha1, md5, cve };
+  }
+
+  function render() {
+    const raw = document.getElementById("ioc-input").value;
+    const useDef = document.getElementById("ioc-defang-chk").checked;
+    const box = document.getElementById("ioc-results");
+    if (!raw.trim()) { box.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla del testo e clicca "Estrai IoC".</div>`; lastData = null; return; }
+
+    lastData = extract(raw);
+    const cats = [
+      ["ipv4","IPv4","ip"], ["domains","Domini","domain"], ["urls","URL","url"],
+      ["sha256","SHA-256","hash"], ["sha1","SHA-1","hash"], ["md5","MD5","hash"], ["cve","CVE","cve"]
+    ];
+    box.innerHTML = "";
+    let count = 0;
+
+    cats.forEach(([k, label, t]) => {
+      const arr = lastData[k];
+      if (!arr.length) return;
+      count += arr.length;
+      const card = document.createElement("div");
+      card.style.cssText = "background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;";
+      card.innerHTML = `
+        <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;font-family:ui-monospace,monospace;">${label} (${arr.length})</div>
+        ${arr.map(v => {
+          const shown = useDef ? defang(v, t) : v;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
+            <span>${esc(shown)}</span>
+            <span style="display:flex;gap:4px;flex-shrink:0;">
+              <button type="button" class="ioc-cp" data-v="${esc(shown)}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
+              <button type="button" class="ioc-an" data-v="${esc(v)}" data-t="${t}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Analizza</button>
+            </span>
+          </div>`;
+        }).join("")}`;
+      box.appendChild(card);
+    });
+
+    if (!count) box.innerHTML = `<div style="color:#94a3b8;font-size:0.82rem;">Nessun IoC riconosciuto nel testo.</div>`;
+    box.querySelectorAll(".ioc-cp").forEach(b => b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.v);
+      const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
+    }));
+    box.querySelectorAll(".ioc-an").forEach(b => b.addEventListener("click", () => analyzeIoC(b.dataset.v, b.dataset.t)));
+  }
+
+  const dl = (name, content, mime) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  document.getElementById("ioc-btn-run").addEventListener("click", render);
+  document.getElementById("ioc-defang-chk").addEventListener("change", () => { if (document.getElementById("ioc-input").value.trim()) render(); });
+  document.getElementById("ioc-btn-copy").addEventListener("click", async (e) => {
+    if (!lastData) return;
+    const useDef = document.getElementById("ioc-defang-chk").checked;
+    const lines = [];
+    Object.entries(lastData).forEach(([k, arr]) => {
+      if (!arr.length) return;
+      const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
+      lines.push(`[${k.toUpperCase()}]`, ...arr.map(v => useDef ? defang(v, t) : v), "");
+    });
+    await navigator.clipboard.writeText(lines.join("\n"));
+    const old = e.target.textContent; e.target.textContent = "Copiato!"; setTimeout(() => e.target.textContent = old, 1200);
+  });
+  document.getElementById("ioc-btn-json").addEventListener("click", () => lastData && dl("iocs_anonlab.json", JSON.stringify(lastData, null, 2), "application/json"));
+  document.getElementById("ioc-btn-csv").addEventListener("click", () => {
+    if (!lastData) return;
+    const rows = ["type,raw,defanged"];
+    Object.entries(lastData).forEach(([k, arr]) => arr.forEach(v => {
+      const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
+      rows.push(`"${k}","${v.replace(/"/g,'""')}","${defang(v,t).replace(/"/g,'""')}"`);
+    }));
+    dl("iocs_anonlab.csv", rows.join("\n"), "text/csv;charset=utf-8");
+  });
+})();
+</script>
+
       <div class="section">
         <h2>Come una SOC Dashboard utilizza la Threat Intelligence</h2>
 
