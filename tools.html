@@ -481,6 +481,12 @@
                     <img src="/img/whois.png" alt="Icona WHOIS Lookup" width="46" height="46" class="box-title-icon">
                     <h3>WHOIS Lookup</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: PROTOCOLLO WHOIS &amp; REGISTRAZIONE DOMINI</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Il protocollo WHOIS (RFC 3912) interroga i database dei Registry ufficiali (es. NIC.it, Verisign, EURid) per identificare l'intestatario, il Registrar commerciale, i server di nomi (Name Servers) e le date di creazione e scadenza di un dominio internet.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci solo il nome a dominio senza <code>https://</code> né <code>www</code> (es. <em>anonlab.it</em> o <em>github.com</em>) e clicca su "Cerca WHOIS".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; OSINT:</strong> Fondamentale nel triage anti-phishing. Un dominio registrato da poche ore o giorni con Registrar a basso costo o anonimizzato è un forte indicatore di campagna malevola attiva (Newly Registered Domain - NRD).</p>
+</div>
 
                 <input id="whoisInput" type="text" placeholder="es: anonlab.it"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -545,6 +551,12 @@
                     <img src="/img/dns.png" alt="Icona DNS Lookup" width="46" height="46" class="box-title-icon">
                     <h3>DNS Lookup</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: RISOLUZIONE RECORD DNS</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Esegue una query completa sui server autorevoli per mappare l'infrastruttura logica di un host: <strong>Record A</strong> (IPv4), <strong>AAAA</strong> (IPv6), <strong>MX</strong> (Mail eXchange per la posta), <strong>TXT</strong> (validazioni SPF/DKIM), <strong>CNAME</strong> (alias canonici) e <strong>SOA</strong> (autorità della zona).</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Digita il dominio di secondo o terzo livello (es: <em>google.com</em> o <em>mail.azienda.it</em>) e premi "Cerca".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; OSINT:</strong> Permette di individuare servizi cloud terzi agganciati al dominio, server email non protetti e possibili configurazioni vulnerabili a <em>Subdomain Takeover</em> (tramite record CNAME pendenti).</p>
+</div>
 
                 <input id="dnsInput" type="text" placeholder="es: google.com"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -630,6 +642,12 @@
                     <img src="/img/ip.png" alt="Icona IP Information" width="46" height="46" class="box-title-icon">
                     <h3>IP Information</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: GEO-IP &amp; AUTONOMOUS SYSTEM ROUTING</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Interroga i registri regionali RIR (RIPE, ARIN, APNIC) per ricavare la posizione geografica stimata, il fornitore di connettività (ISP) e il numero di sistema autonomo (ASN) associato a un indirizzo IPv4 o IPv6.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla l'indirizzo IP target (es. <em>8.8.8.8</em> o <em>1.1.1.1</em>) e avvia la ricerca per consultare coordinate, fuso orario e mappa integrata.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; OSINT:</strong> Indispensabile per distinguere accessi da connessioni residenziali legittime rispetto a nodi ospitati su server farm cloud (es. AWS, DigitalOcean, OVH), spesso impiegati come proxy o server di comando C2.</p>
+</div>
 
                 <input id="ipInput" type="text" placeholder="es: 8.8.8.8"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -730,6 +748,12 @@
                     <img src="/img/hash.png" alt="Icona Hash Generator" width="46" height="46" class="box-title-icon">
                     <h3>Hash Generator</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: FUNZIONI CRITTOGRAFICHE DI HASHING</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Una funzione di hash crittografico è una funzione unidirezionale e deterministica che converte una stringa di testo di lunghezza arbitraria in un digest esadecimale a dimensione fissa (es: MD5 = 128 bit, SHA-256 = 256 bit).</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Digita la stringa nel box di testo, seleziona l'algoritmo desiderato dal menu a tendina e clicca "Genera Hash". L'elaborazione sfrutta la Web Crypto API nativa direttamente nel tuo browser.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; Forense:</strong> Verifica dell'integrità dei dati (Checksum), archiviazione sicura delle credenziali e fingerprinting univoco di file binari o payload malevoli durante le indagini forensi.</p>
+</div>
 
                 <textarea id="hashInput" placeholder="Inserisci testo da convertire in hash..."
                     style="width:100%; box-sizing:border-box; height:100px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;"></textarea>
@@ -902,6 +926,12 @@
                     <img src="/img/port.png" alt="Icona Port Scanner" width="46" height="46" class="box-title-icon">
                     <h3>Port Scanner</h3>
                 </div>
+                <div style="background:rgba(255, 123, 0, 0.03); border:1px solid rgba(255, 123, 0, 0.18); border-left:3px solid #ff7b00; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#ff7b00; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: AUDIT PORTE TCP &amp; NETWORK DISCOVERY</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Verifica lo stato di apertura dei socket di rete su porte TCP standard (es: 80 HTTP, 443 HTTPS, 22 SSH, 8080 Web Proxy), testando la risposta di connessione dall'ambiente browser.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Specifica l'host o IP target e indica le porte separate da virgola (es. <em>80,443,8080</em>). Il timeout predefinito interrompe la richiesta se la porta è filtrata o bloccata da firewall.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; Hardening:</strong> Identificazione di porte amministrative aperte per errore verso Internet e validazione delle regole di filtraggio del firewall perimetrale.</p>
+</div>
 
                 <input id="scanHost" type="text" placeholder="es: 8.8.8.8"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -986,6 +1016,12 @@
                     <img src="/img/http.png" alt="Icona HTTP Headers" width="46" height="46" class="box-title-icon">
                     <h3>Live Headers &amp; SSL Inspector</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: ISPEZIONE HEADERS HTTP &amp; VALIDITÀ CERTIFICATI SSL</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Interroga il target ed estrae le intestazioni HTTP di risposta inviate dal server web, verificando simultaneamente la data di scadenza del certificato crittografico SSL/TLS.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il dominio o URL completo (es: <em>anonlab.it</em>) e clicca "Analizza Target in Tempo Reale".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; Hardening:</strong> Verifica la presenza delle protezioni OWASP raccomandate: <em>Strict-Transport-Security (HSTS)</em>, <em>Content-Security-Policy (CSP)</em>, <em>X-Frame-Options</em> (anti Clickjacking) e rileva eventuali header informativi che espongono la versione esatta del web server.</p>
+</div>
 
                 <input id="headerUrlInput" type="text" placeholder="es: anonlab.it"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1039,6 +1075,12 @@
                     <img src="/img/url.png" alt="Icona URL Expander" width="46" height="46" class="box-title-icon">
                     <h3>URL Expander</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: DE-SHORTENING LINK &amp; TRACCIAMENTO REDIRECT</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Risolve la catena completa dei reindirizzamenti HTTP (codici 301, 302, 307) generati dai servizi di short-URL (es. Bitly, TinyURL, t.co), rivelando l'URL di destinazione finale senza che l'utente debba aprirlo nel browser.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla il link abbreviato sospetto ricevuto via email o SMS (smishing) e clicca "Espandi URL".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber &amp; Anti-Phishing:</strong> Permette di ispezionare link malevoli in totale sicurezza, verificando domini mascherati, parametri di tracking e redirect a catena verso kit di phishing o download drive-by.</p>
+</div>
 
                 <input id="expandInput" type="text" placeholder="es: https://bit.ly/3xyz"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1096,6 +1138,12 @@
                     <img src="/img/qr.png" alt="Icona QR Code" width="46" height="46" class="box-title-icon">
                     <h3>QR Code Generator</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: CODICI MATRIX 2D (QR) &amp; VALUTAZIONE RISCHI</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Codifica stringhe alfanumeriche o URL in una matrice bidimensionale a barre ad alta tolleranza d'errore (Reed-Solomon Error Correction).</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il testo o l'indirizzo web e genera istantaneamente l'immagine renderizzata pronta per il salvataggio o la scansione.</p>
+    <p style="margin:0;"><strong>🛡️ Focus Sicurezza (Quishing Defense):</strong> Nella cyber security i codici QR sono spesso impiegati per aggirare i filtri antispam perimetrali nelle email (attacchi di <em>Quishing</em>). Generare e validare in anteprima i payload permette di condurre test di simulazione e awareness controllati.</p>
+</div>
 
                 <input id="qrInput" type="text" placeholder="Inserisci testo o URL"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1148,6 +1196,12 @@
                     <img src="/img/json.png" alt="Icona JSON Formatter" width="46" height="46" class="box-title-icon">
                     <h3>JSON Formatter</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: VALIDAZIONE &amp; PARSING STRUTTURE JSON</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Valida la sintassi formale secondo lo standard ECMA-404 e applica indentazione strutturata (Pretty-Print a 4 spazi) a log grezzi, dump di telemetria SIEM o risposte API compresse.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla il testo JSON minificato nel riquadro e clicca "Format JSON". Se sono presenti errori di sintassi (es. virgole pendenti o apici errati), riceverai una segnalazione immediata.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Analitica:</strong> Ottimizza l'ispezione visiva di log applicativi, eventi JSON generati da EDR (es. CrowdStrike, Defender) e feed di Threat Intelligence esportati in formato MISP/STIX.</p>
+</div>
 
                 <textarea id="jsonInput" placeholder="Incolla JSON qui..."
                     style="width:100%; box-sizing:border-box; height:150px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;"></textarea>
@@ -1193,6 +1247,12 @@
                     <img src="/img/regex.png" alt="Icona Regex Tester" width="46" height="46" class="box-title-icon">
                     <h3>Regex Tester</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: ESPRESSIONI REGOLARI (REGEX) PER LOG PARSING</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Motore di corrispondenza pattern per stringhe e testi (compatibile standard ECMAScript). Permette di estrarre e filtrare selettivamente porzioni di testo basandosi su regole sintattiche.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il pattern (es: <code>\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b</code> per estrarre indirizzi IPv4), imposta i flag (come <code>gi</code> per ricerca globale e case-insensitive) e incolla il testo da scansionare.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità SOC:</strong> Essenziale per ingegnerizzare regole di parsing personalizzate su SIEM/Logstash, isolare artefatti da dump di memoria ed estrarre credenziali o token da file non strutturati.</p>
+</div>
 
                 <input id="regexPattern" type="text" placeholder="Regex (es: ^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$)"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1254,6 +1314,12 @@
                     <img src="/img/uuid.png" alt="Icona UUID Generator" width="46" height="46" class="box-title-icon">
                     <h3>UUID Generator</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: IDENTIFICATORI UNIVOCI UNIVERSALI (UUID v4)</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Genera un codice a 128 bit conforme a RFC 4122 (Versione 4), basato su numeri pseudo-casuali crittograficamente sicuri (CSPRNG) con probabilità di collisione statisticamente nulla.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Clicca su "Genera UUID" per ottenere una stringa esadecimale standard a 36 caratteri (es. <em>c9a646d3-9c61-4cc9-bc8d-9b0d7d132361</em>).</p>
+    <p style="margin:0;"><strong>🛡️ Utilità di Sviluppo &amp; SecOps:</strong> Indispensabile per creare ID di sessione resistenti a predizione, correlare transazioni sicure nelle API e associare ticket univoci durante la gestione di incidenti informatici.</p>
+</div>
 
                 <button onclick="genUUID()" style="
                     width:100%; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; cursor:pointer; margin-bottom:10px;">
@@ -1306,6 +1372,12 @@ nisi ut aliquip ex ea commodo consequat.`;
                     <img src="/img/timestamp.png" alt="Icona Timestamp Converter" width="46" height="46" class="box-title-icon">
                     <h3>Timestamp Converter</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: UNIX EPOCH TIME &amp; TIMELINE FORENSE</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> L'Unix Timestamp esprime il tempo trascorso in secondi a partire dalla mezzanotte UTC del 1° gennaio 1970 (Epoch time), standard universale adottato dai sistemi operativi POSIX e dai database.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci un valore numerico (es. <em>1717920000</em>) per ottenere la data formattata in ora locale, ISO 8601 e UTC, oppure inserisci una data testuale per calcolare il relativo timestamp.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Forense:</strong> Nella Digital Forensics &amp; Incident Response (DFIR) la sincronizzazione temporale è critica: permette di allineare log di firewall, eventi syslog Linux e registri Windows per ricostruire la timeline cronologica esatta di un attacco.</p>
+</div>
 
                 <input id="tsInput" type="text" placeholder="Inserisci timestamp UNIX (es: 1717920000)"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1378,6 +1450,12 @@ nisi ut aliquip ex ea commodo consequat.`;
                     <img src="/img/diff.png" alt="Icona Text Diff per confronto testi" width="46" height="46" class="box-title-icon">
                     <h3>Text Diff</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: CONFRONTO DIFFERENZIALE DI TESTO (DIFF)</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Algoritmo di analisi riga per riga che evidenzia aggiunte, modifiche e rimozioni tra due testi distinti.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla il testo originale nel riquadro A e la nuova versione nel riquadro B, quindi clicca "Confronta". Le differenze verranno contrassegnate con prefissi <code>+</code> e <code>-</code>.</p>
+    <p style="margin:0;"><strong>🛡️ Utilità di Sicurezza:</strong> Revisione istantanea delle modifiche a file di configurazione critici (es: <em>nginx.conf</em>, regole di firewalling <em>iptables</em>), verifica di alterazioni su script PowerShell o PHP e analisi comparativa tra campioni di codice sorgente.</p>
+</div>
 
                 <textarea id="diffA" placeholder="Testo A"
                     style="width:100%; box-sizing:border-box; height:100px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;"></textarea>
@@ -1468,6 +1546,12 @@ nisi ut aliquip ex ea commodo consequat.`;
                     <img src="/img/dns.png" alt="Icona Multi DNS" width="46" height="46" class="box-title-icon">
                     <h3>Global DNS Resolver Status</h3>
                 </div>
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: PROPAGAZIONE DNS &amp; MONITORAGGIO ANYCAST</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Interroga contemporaneamente molteplici resolver DNS pubblici globali (Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9 9.9.9.9, OpenDNS) per verificare lo stato di propagazione e la coerenza della risposta di un dominio in diverse parti del mondo.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il dominio target (es: <em>anonlab.it</em>) e premi "Verifica Risoluzione DNS".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Cyber:</strong> Permette di individuare discrepanze di propagazione post-migrazione, anomalie dovute a DNS poisoning/spoofing geografico o blocchi perimetrali applicati da provider specifici.</p>
+</div>
 
                 <input id="multiDnsInput" type="text" placeholder="es: anonlab.it"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
@@ -1518,6 +1602,12 @@ nisi ut aliquip ex ea commodo consequat.`;
                     <img src="/img/ip.png" alt="Icona Tor Detector" width="46" height="46" class="box-title-icon">
                     <h3>Tor Exit Node Detector</h3>
                 </div>
+                <div style="background:rgba(255, 75, 110, 0.05); border:1px solid rgba(255, 75, 110, 0.25); border-left:3px solid #ff4b6e; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#cbd5e1;">
+    <strong style="color:#ff4b6e; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: RILEVAMENTO NODI D'USCITA ONION ROUTING (TOR)</strong>
+    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Confronta un indirizzo IP con la lista ufficiale dei nodi d'uscita (Exit Nodes) sincronizzata dal registro pubblico del Tor Project.</p>
+    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci l'indirizzo IP rilevato nei log del server o nel form di login e clicca su "Analizza Rete Tor".</p>
+    <p style="margin:0;"><strong>🛡️ Utilità Antifrode &amp; SOC:</strong> Il traffico proveniente da nodi d'uscita Tor maschera l'identità dell'utente finale ed è frequentemente associato a tentativi automatizzati di credential stuffing, scansioni perimetrali o acquisti fraudolenti su piattaforme e-commerce.</p>
+</div>
 
                 <input id="torIpInput" type="text" placeholder="es: 185.220.101.5"
                        style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
