@@ -229,6 +229,63 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
 </p>
 </div>
 
+<!-- ============================================================
+     VIDEO CORRELATI // SECURITY OPERATIONS CENTER (SPOSTATO IN ALTO COME INTRO)
+     ============================================================ -->
+<div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f2a3a; padding-bottom:8px; margin-bottom:20px;">
+        <h3 style="color:#00eaff; margin:0; font-size:1.1rem; text-transform:uppercase; letter-spacing:0.04em;">
+            Video Correlati // Ultime Uscite Canali Ufficiali
+        </h3>
+        <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; padding:3px 8px; border-radius:4px; border:1px solid #1e293b;">
+            ● AUTO-UPDATING FEED
+        </span>
+    </div>
+
+    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
+
+        <!-- VIDEO: SICURANEXT // INTRODUZIONE AL SOC -->
+        <li>
+            <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
+                        SicuraNext // Introduzione al Security Operation Center (SOC) &amp; XDR
+                    </h4>
+                    <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
+                </div>
+
+                <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/1m_zYs32Mvw?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
+                        title="SicuraNext - Introduzione al Security Operation Center (Sottotitoli in italiano)"
+                        loading="lazy"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
+                    Panoramica divulgativa e tecnica a cura di SicuraNext sul ruolo del Security Operations Center (SOC): come orchestrare tecnologie XDR, intelligenza artificiale e team di analisti specializzati per prevenire attacchi informatici in tempo reale, gestire gli incidenti e ridurre i tempi di remediation aziendale.
+                </p>
+
+                <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
+                    <span style="color:#64748b;">Canale ufficiale:</span>
+                    <a href="https://www.youtube.com/@sicuranext" target="_blank" rel="noopener noreferrer"
+                        style="color:#38bdf8; text-decoration:none; font-weight:600; margin-left:6px;">
+                        Visita canale su YouTube ↗
+                    </a>
+                </div>
+
+            </div>
+        </li>
+
+    </ul>
+
+</div>
+
 <!-- Annuncio AdSense -->
 <ins class="adsbygoogle"
      style="display:block; margin:25px 0;"
@@ -348,7 +405,7 @@ Permette di visualizzare log tecnici provenienti dal backend, utili per analisi 
 </p>
 </div>
 
-		<!-- ============================================================
+<!-- ============================================================
      TOOL 2: DETECTION RULE STUDIO (SIGMA / YARA / SPL / KQL)
      ============================================================ -->
 <div class="section" id="tool-rule-studio" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
@@ -390,8 +447,8 @@ Permette di visualizzare log tecnici provenienti dal backend, utili per analisi 
 
 <script>
 (() => {
-  // ⚠️ Inserisci qui l'endpoint PHP di AnonBot già presente sul tuo AlterVista:
-  const ANONBOT_API_URL = ""; // es. "https://angelonline.altervista.org/newsops/anonbot.php"
+  // ⚠️ INCOLLA QUI L'URL ESATTO DEL TUO FILE anonbot.php SU ALTERVISTA:
+  const ANONBOT_API_URL = "https://angelonline.altervista.org/cyber-assistant/api/assistant.php";
 
   let rawCode = "";
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -419,32 +476,34 @@ CommandLine: powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3A
     const out = document.getElementById("rs-output");
     if (!input) { out.textContent = "// Inserisci prima un log o una query."; return; }
 
-    const prompts = {
-      sigma: "Sei un Detection Engineer. Restituisci esclusivamente una regola Sigma YAML valida e commentata senza testo conversazionale.",
-      yara:  "Sei un Malware Analyst. Restituisci esclusivamente una regola YARA valida e commentata senza testo conversazionale.",
-      spl:   "Sei un ingegnere Splunk. Restituisci esclusivamente una query Splunk SPL commentata senza testo conversazionale.",
-      kql:   "Sei un analista Microsoft Sentinel. Restituisci esclusivamente una query KQL commentata (`//`) senza testo conversazionale."
-    };
-
-    if (!ANONBOT_API_URL) {
-      rawCode = `# [Configurazione richiesta] Imposta ANONBOT_API_URL in #tool-rule-studio\n# Target: ${target.toUpperCase()}\ntitle: Office Spawned Encoded PowerShell\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\WINWORD.EXE'\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains: '-EncodedCommand'\n  condition: selection\nlevel: high`;
-      out.innerHTML = highlight(rawCode);
-      return;
-    }
-
-    out.textContent = "// Generazione in corso tramite AnonBot...";
+    out.textContent = "// Generazione regola in corso tramite AnonBot...";
     try {
       const res = await fetch(ANONBOT_API_URL, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: prompts[target], prompt: input, mode: target })
+        body: JSON.stringify({ query: input, studio_mode: target })
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      rawCode = String(data.reply || data.response || data.answer || "").replace(/^```[a-z]*\n?|```$/gi, "").trim();
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.status === 401) {
+        const msg = esc(data.result || "Sessione non attiva o scaduta.");
+        const loginLink = data.login_url
+          ? `<br><br><a href="${esc(data.login_url)}" style="color:#00eaff;font-weight:bold;text-decoration:underline;">→ Accedi ad AnonLab per sbloccare Detection Rule Studio</a>`
+          : "";
+        out.innerHTML = `<span style="color:#fbbf24;">🔒 ${msg}</span>${loginLink}`;
+        return;
+      }
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.result || ("HTTP " + res.status));
+      }
+
+      rawCode = String(data.result || "").replace(/^```[a-z]*\n?|```$/gi, "").trim();
       out.innerHTML = highlight(rawCode || "// Risposta vuota dal backend.");
     } catch (e) {
-      out.textContent = "// Errore connessione AnonBot: " + e.message;
+      out.innerHTML = `<span style="color:#f87171;">// Errore AnonBot: ${esc(e.message)}</span>`;
     }
   });
 
@@ -464,63 +523,6 @@ CommandLine: powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3A
   });
 })();
 </script>
-
-		<!-- ============================================================
-     VIDEO CORRELATI // THREAT INTELLIGENCE & SOC (OFFICIAL YOUTUBE)
-     ============================================================ -->
-<div class="soc-videos-container" style="margin-top: 35px;">
-
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f2a3a; padding-bottom:8px; margin-bottom:20px;">
-        <h3 style="color:#00eaff; margin:0; font-size:1.1rem; text-transform:uppercase; letter-spacing:0.04em;">
-            Video Correlati // Ultime Uscite Canali Ufficiali
-        </h3>
-        <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; padding:3px 8px; border-radius:4px; border:1px solid #1e293b;">
-            ● AUTO-UPDATING FEED
-        </span>
-    </div>
-
-    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-
-        <!-- VIDEO: CYBERTECH / CYBERSECURITY ITALIA -->
-        <li>
-            <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
-                        Cybertech (Gruppo Engineering) // AI-Driven SOC &amp; Threat Intelligence
-                    </h4>
-                    <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
-                </div>
-
-                <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/XsU6xD0kzmo?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-                        title="Cybertech - AI Driven SOC e Threat Intelligence (Sottotitoli in italiano)"
-                        loading="lazy"
-                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
-                    Analisi a cura di Cybertech (Gruppo Engineering): come integrare Threat Intelligence, correlazione SIEM/XDR e automazione SOAR per ridurre la finestra di esposizione, mitigare le minacce avanzate e governare la risposta agli incidenti.
-                </p>
-
-                <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
-                    <span style="color:#64748b;">Canale ufficiale:</span>
-                    <a href="https://www.youtube.com/@CybersecurityItalia" target="_blank" rel="noopener noreferrer"
-                        style="color:#38bdf8; text-decoration:none; font-weight:600; margin-left:6px;">
-                        Visita canale su YouTube ↗
-                    </a>
-                </div>
-
-            </div>
-        </li>
-
-    </ul>
-
-</div>
 
 <!-- Annuncio AdSense -->
 <ins class="adsbygoogle"
@@ -576,6 +578,63 @@ Questo stile non è solo estetico: migliora la leggibilità e rende la dashboard
 </p>
 </div>
 
+<!-- ============================================================
+     VIDEO CORRELATI // THREAT INTELLIGENCE & SOC (STACCATO DAL TOOL)
+     ============================================================ -->
+<div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f2a3a; padding-bottom:8px; margin-bottom:20px;">
+        <h3 style="color:#00eaff; margin:0; font-size:1.1rem; text-transform:uppercase; letter-spacing:0.04em;">
+            Video Correlati // Ultime Uscite Canali Ufficiali
+        </h3>
+        <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; padding:3px 8px; border-radius:4px; border:1px solid #1e293b;">
+            ● AUTO-UPDATING FEED
+        </span>
+    </div>
+
+    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
+
+        <!-- VIDEO: CYBERTECH / CYBERSECURITY ITALIA -->
+        <li>
+            <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
+                        Cybertech (Gruppo Engineering) // AI-Driven SOC &amp; Threat Intelligence
+                    </h4>
+                    <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
+                </div>
+
+                <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/XsU6xD0kzmo?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
+                        title="Cybertech - AI Driven SOC e Threat Intelligence (Sottotitoli in italiano)"
+                        loading="lazy"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
+                    Analisi a cura di Cybertech (Gruppo Engineering): come integrare Threat Intelligence, correlazione SIEM/XDR e automazione SOAR per ridurre la finestra di esposizione, mitigare le minacce avanzate e governare la risposta agli incidenti.
+                </p>
+
+                <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
+                    <span style="color:#64748b;">Canale ufficiale:</span>
+                    <a href="https://www.youtube.com/@CybersecurityItalia" target="_blank" rel="noopener noreferrer"
+                        style="color:#38bdf8; text-decoration:none; font-weight:600; margin-left:6px;">
+                        Visita canale su YouTube ↗
+                    </a>
+                </div>
+
+            </div>
+        </li>
+
+    </ul>
+
+</div>
+
 <div class="section">
 <h2>Funzioni avanzate</h2>
 
@@ -600,7 +659,7 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 </p>
 </div>
 
-		<!-- ============================================================
+<!-- ============================================================
      TOOL: ATTACK PATH VISUALIZER (CYTOSCAPE.JS RED/BLUE TEAM)
      ============================================================ -->
 <div class="section" id="tool-attack-path" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
@@ -865,10 +924,33 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 })();
 </script>
 
-		<!-- ============================================================
-     VIDEO CORRELATI // SIEM & SECURITY MONITORING (OFFICIAL YOUTUBE)
+<div class="section">
+<h2>Vantaggi della SOC Dashboard</h2>
+
+<p>
+L'utilizzo della AnonLab SOC Dashboard offre numerosi benefici operativi per attività di monitoraggio e cybersecurity.
+</p>
+
+<ul>
+<li>Monitoraggio centralizzato dei sistemi</li>
+<li>Visualizzazione immediata dello stato delle risorse</li>
+<li>Threat Intelligence integrata</li>
+<li>Analisi visuale tramite radar delle minacce</li>
+<li>Aggiornamenti in tempo reale tramite API</li>
+<li>Accesso rapido a strumenti OSINT</li>
+<li>Supporto alle attività di incident response</li>
+<li>Architettura modulare e facilmente scalabile</li>
+</ul>
+
+<p>
+La combinazione di dashboard interattiva, backend dedicato e servizi API consente di gestire in modo efficace eventi, vulnerabilità e informazioni di sicurezza.
+</p>
+</div>
+
+<!-- ============================================================
+     VIDEO CORRELATI // SIEM & SECURITY MONITORING (SPOSTATO IN BASSO)
      ============================================================ -->
-<div class="soc-videos-container" style="margin-top: 35px;">
+<div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
 
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f2a3a; padding-bottom:8px; margin-bottom:20px;">
         <h3 style="color:#00eaff; margin:0; font-size:1.1rem; text-transform:uppercase; letter-spacing:0.04em;">
@@ -922,86 +1004,6 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 
 </div>
 
-		<div class="section">
-<h2>Vantaggi della SOC Dashboard</h2>
- 
-<p>
-L'utilizzo della AnonLab SOC Dashboard offre numerosi benefici operativi per attività di monitoraggio e cybersecurity.
-</p>
- 
-<ul>
-<li>Monitoraggio centralizzato dei sistemi</li>
-<li>Visualizzazione immediata dello stato delle risorse</li>
-<li>Threat Intelligence integrata</li>
-<li>Analisi visuale tramite radar delle minacce</li>
-<li>Aggiornamenti in tempo reale tramite API</li>
-<li>Accesso rapido a strumenti OSINT</li>
-<li>Supporto alle attività di incident response</li>
-<li>Architettura modulare e facilmente scalabile</li>
-</ul>
- 
-<p>
-La combinazione di dashboard interattiva, backend dedicato e servizi API consente di gestire in modo efficace eventi, vulnerabilità e informazioni di sicurezza.
-</p>
-</div>
-
-		<!-- ============================================================
-     VIDEO CORRELATI // SECURITY OPERATIONS CENTER (OFFICIAL YOUTUBE)
-     ============================================================ -->
-<div class="soc-videos-container" style="margin-top: 35px;">
-
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #0f2a3a; padding-bottom:8px; margin-bottom:20px;">
-        <h3 style="color:#00eaff; margin:0; font-size:1.1rem; text-transform:uppercase; letter-spacing:0.04em;">
-            Video Correlati // Ultime Uscite Canali Ufficiali
-        </h3>
-        <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; padding:3px 8px; border-radius:4px; border:1px solid #1e293b;">
-            ● AUTO-UPDATING FEED
-        </span>
-    </div>
-
-    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-
-        <!-- VIDEO: SICURANEXT // INTRODUZIONE AL SOC -->
-        <li>
-            <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
-                        SicuraNext // Introduzione al Security Operation Center (SOC) &amp; XDR
-                    </h4>
-                    <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
-                </div>
-
-                <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/1m_zYs32Mvw?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-                        title="SicuraNext - Introduzione al Security Operation Center (Sottotitoli in italiano)"
-                        loading="lazy"
-                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
-                    Panoramica divulgativa e tecnica a cura di SicuraNext sul ruolo del Security Operations Center (SOC): come orchestrare tecnologie XDR, intelligenza artificiale e team di analisti specializzati per prevenire attacchi informatici in tempo reale, gestire gli incidenti e ridurre i tempi di remediation aziendale.
-                </p>
-
-                <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
-                    <span style="color:#64748b;">Canale ufficiale:</span>
-                    <a href="https://www.youtube.com/@sicuranext" target="_blank" rel="noopener noreferrer"
-                        style="color:#38bdf8; text-decoration:none; font-weight:600; margin-left:6px;">
-                        Visita canale su YouTube ↗
-                    </a>
-                </div>
-
-            </div>
-        </li>
-
-    </ul>
-
-</div>
-
 		<!-- FAQ SEMANTICHE PER GOOGLE E BING -->
 <div class="section">
   <h2>Domande Frequenti sul Monitoraggio Cyber Live</h2>
@@ -1017,7 +1019,7 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
   </p>
 </div>
 		
-<!-- LINK INTERNI -->
+<!-- LINK INTERNI (AUTO-LINK RIMOSSO) -->
 <nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px;">
   <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
     Esplora altre sezioni AnonLab
@@ -1035,17 +1037,13 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
       <span role="img" aria-label="Libro">📘</span> 
       <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Case Study</a>
     </li>
-	  <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/soc-dashboard.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">AnonLab SOC Dashboard</a>
-    </li>
     <li style="margin-bottom: 8px;">
       <span role="img" aria-label="Libro">📘</span> 
       <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
     </li>
-	  <li style="margin-bottom: 8px;">
+    <li style="margin-bottom: 8px;">
       <span role="img" aria-label="Libro">📘</span> 
-      <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità & CVE Analysis</a>
+      <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità &amp; CVE Analysis</a>
     </li>
   </ul>
 </nav>
