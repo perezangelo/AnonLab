@@ -371,6 +371,201 @@ osservare trend di attacco e fornire insight tecnici utili a SOC e analisti.
 </div>
 </div>
 
+    <!-- ============================================================
+     TOOL 1: WEBSITE SECURITY POSTURE, TLS GRADER & HIBP CHECKER
+     ============================================================ -->
+<div class="section" id="tool-security-grader" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🛡️ Website Security Posture &amp; Password Hygiene
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      LIVE TLS &amp; HTTP AUDIT + HIBP
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Valuta la postura di sicurezza di un dominio (certificato TLS, giorni alla scadenza, configurazione degli HTTP Security Headers) e verifica in locale l'entropia di una password contro il database di breach <strong>Have I Been Pwned</strong> (modello crittografico a <em>k-Anonimato</em>).
+  </p>
+
+  <!-- MICRO-WORKFLOW VISIVO -->
+  <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">1.</strong> Inserisci Dominio
+    </span>
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">2.</strong> Scansiona TLS &amp; Header
+    </span>
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">3.</strong> Correggi le Falle
+    </span>
+  </div>
+
+  <!-- SEZIONE 1: POSTURE AUDIT -->
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:14px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.85rem; margin-bottom:8px;">1. Scansione Postura Web &amp; Security Headers</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <input type="text" id="sec-audit-host" placeholder="Inserisci dominio (es. anonlab.it o google.com)"
+        style="flex:1; min-width:210px; background:#0a0f14; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+      <button type="button" id="sec-audit-btn" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Esegui Audit</button>
+    </div>
+    <div id="sec-audit-results" style="margin-top:12px; font-size:0.82rem; color:#94a3b8;"></div>
+  </div>
+
+  <!-- SEZIONE 2: HIBP PASSWORD K-ANONYMITY -->
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.85rem; margin-bottom:8px;">2. Verifica Password: Entropia &amp; Data Breach (Zero-Leak)</div>
+    <p style="font-size:0.78rem; color:#94a3b8; margin:0 0 10px 0;">
+      La password non lascia mai il browser: viene calcolato l'hash SHA-1 in locale e solo i primi 5 caratteri (prefisso) vengono confrontati con l'API HIBP.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <input type="password" id="hibp-pwd" placeholder="Digita una password da testare..."
+        style="flex:1; min-width:210px; background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+      <button type="button" id="hibp-btn" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:8px 14px; border-radius:5px; cursor:pointer; font-size:0.82rem;">Controlla Breach</button>
+    </div>
+    <div id="hibp-results" style="margin-top:10px; font-family:ui-monospace, monospace; font-size:0.8rem;"></div>
+  </div>
+
+  <!-- GUIDA OPERATIVA & INTERPRETAZIONE OUTPUT (SEO & DWELL TIME) -->
+  <div class="tool-guide-steps" style="margin-top:16px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:16px;">
+    <h3 style="color:#00eaff; margin:0 0 10px 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em;">
+      📖 Guida Operativa: Come interpretare il report di sicurezza
+    </h3>
+    
+    <ol style="margin:0; padding-left:18px; line-height:1.75; font-size:0.82rem; color:#cbd5e1;">
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Inserimento del bersaglio:</strong> Digita il dominio pulito (es. <code>tuosito.it</code>) senza aggiungere <code>http://</code> o percorsi interni. Il sistema eseguirà una chiamata crittografica remota tramite socket TLS.
+      </li>
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Verifica del Certificato SSL/TLS:</strong> Controlla i <em>giorni rimanenti</em> alla scadenza. Certificati prossimi alla scadenza (&lt; 15 giorni) o emessi da Certification Authority non riconosciute possono bloccare l'accesso degli utenti con warning di sicurezza nel browser.
+      </li>
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Valutazione del Grado (da A+ a F):</strong>
+        <ul style="list-style:none; padding-left:0; margin-top:4px;">
+          <li>🟢 <strong style="color:#10b981;">Grado A / A+:</strong> Postura eccellente. HSTS e CSP attivi, mitigazione completa contro attacchi XSS e Clickjacking.</li>
+          <li>🟡 <strong style="color:#f59e0b;">Grado B / C:</strong> Protezione media. Mancano header importanti come <code>Permissions-Policy</code> o <code>Referrer-Policy</code>.</li>
+          <li>🔴 <strong style="color:#ef4444;">Grado D / F:</strong> Rischio elevato. Assenza di HSTS o connessione non cifrata. Il sito è vulnerabile a intercettazioni Man-in-the-Middle (SSL Stripping).</li>
+        </ul>
+      </li>
+      <li>
+        <strong style="color:#fff;">Test Password con k-Anonimato:</strong> Nella sezione inferiore, testa la robustezza di una password. Grazie al protocollo matematico a <em>k-anonimato</em>, solo le prime 5 cifre dell'hash SHA-1 vengono inviate all'API pubblica, garantendo che la password reale non venga mai trasmessa in rete.
+      </li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Configura l'endpoint del file PHP su AlterVista:
+  const PHP_ENDPOINT = "https://angelonline.altervista.org/newsops/security_audit.php";
+
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  /* === AUDIT POSTURA & TLS === */
+  async function runAudit() {
+    const raw = document.getElementById("sec-audit-host").value.trim();
+    const out = document.getElementById("sec-audit-results");
+    if (!raw) { out.innerHTML = `<span style="color:#f87171;">Inserisci un dominio valido.</span>`; return; }
+
+    out.innerHTML = `<span style="color:#38bdf8;">Connessione e ispezione TLS/Header per ${esc(raw)} in corso...</span>`;
+    try {
+      const res = await fetch(`${PHP_ENDPOINT}?target=${encodeURIComponent(raw)}`);
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || "Errore HTTP " + res.status);
+
+      const daysColor = (data.ssl.days_left !== null && data.ssl.days_left < 20) ? "#ef4444" : "#10b981";
+
+      out.innerHTML = `
+        <div style="background:#0a0f14; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:1.1rem; color:#fff; font-weight:bold;">${esc(data.host)} <span style="font-size:0.8rem; color:#94a3b8;">(${esc(data.ip)})</span></div>
+            <div style="color:#94a3b8; font-size:0.75rem; margin-top:2px;">Scansionato: ${esc(data.scanned_at)} • HTTP Status: ${esc(data.http_code)}</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="display:inline-block; font-size:1.8rem; font-weight:bold; color:${data.grade_color}; padding:4px 16px; border:2px solid ${data.grade_color}; border-radius:8px; background:#030712;">${esc(data.grade)}</span>
+            <div style="font-size:0.75rem; color:#94a3b8; margin-top:3px;">Score: ${data.score}/100</div>
+          </div>
+        </div>
+
+        <div style="background:#0a0f14; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
+          <div style="color:#00eaff; font-weight:bold; margin-bottom:6px;">🔒 Certificato SSL/TLS (${esc(data.ssl.protocol)})</div>
+          <div><strong style="color:#38bdf8;">Emittente (CA):</strong> ${esc(data.ssl.issuer)}</div>
+          <div><strong style="color:#38bdf8;">Scadenza:</strong> ${esc(data.ssl.valid_to)} (<span style="color:${daysColor}; font-weight:bold;">${data.ssl.days_left !== null ? data.ssl.days_left + " giorni rimanenti" : "N/D"}</span>)</div>
+          ${data.ssl.san.length ? `<div><strong style="color:#38bdf8;">SAN:</strong> ${esc(data.ssl.san.slice(0, 5).join(", "))}</div>` : ""}
+        </div>
+
+        <div style="background:#0a0f14; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+          <div style="color:#00eaff; font-weight:bold; margin-bottom:8px;">🛡️ HTTP Security Headers Audit</div>
+          ${data.headers.map(h => `
+            <div style="padding:8px 0; border-bottom:1px dashed #1e293b;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:bold; color:#e2e8f0;">${esc(h.name)}</span>
+                <span style="font-weight:bold; color:${h.present ? "#10b981" : "#ef4444"};">${h.present ? "✔ PRESENTE" : "✘ ASSENTE"}</span>
+              </div>
+              <div style="color:#94a3b8; font-size:0.74rem; margin-top:3px;">${esc(h.threat)}</div>
+              ${!h.present ? `<div style="color:#fbbf24; font-size:0.73rem; margin-top:2px;">Fix: <code>${esc(h.remedy)}</code></div>` : ""}
+            </div>
+          `).join("")}
+        </div>`;
+    } catch (err) {
+      out.innerHTML = `<span style="color:#f87171;">Errore audit: ${esc(err.message)}</span>`;
+    }
+  }
+
+  document.getElementById("sec-audit-btn").addEventListener("click", runAudit);
+
+  /* === VERIFICA HIBP PASSWORD K-ANONYMITY === */
+  function calcEntropy(pwd) {
+    let pool = 0;
+    if (/[a-z]/.test(pwd)) pool += 26;
+    if (/[A-Z]/.test(pwd)) pool += 26;
+    if (/[0-9]/.test(pwd)) pool += 10;
+    if (/[^a-zA-Z0-9]/.test(pwd)) pool += 32;
+    return pool === 0 ? 0 : Math.round(pwd.length * Math.log2(pool));
+  }
+
+  async function checkHibp() {
+    const pwd = document.getElementById("hibp-pwd").value;
+    const out = document.getElementById("hibp-results");
+    if (!pwd) { out.innerHTML = `<span style="color:#f87171;">Inserisci una password.</span>`; return; }
+
+    const ent = calcEntropy(pwd);
+    out.innerHTML = `<span style="color:#38bdf8;">Calcolo hash e verifica anonima HIBP in corso...</span>`;
+
+    // SHA-1 in locale via WebCrypto API
+    const buf = new TextEncoder().encode(pwd);
+    const hashBuf = await crypto.subtle.digest("SHA-1", buf);
+    const sha1 = [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const prefix = sha1.slice(0, 5);
+    const suffix = sha1.slice(5);
+
+    try {
+      const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+      if (!res.ok) throw new Error("API HIBP non raggiungibile");
+      const text = await res.text();
+      const lines = text.split("\r\n");
+      let count = 0;
+      for (const line of lines) {
+        const [hSuffix, occ] = line.split(":");
+        if (hSuffix === suffix) { count = parseInt(occ, 10); break; }
+      }
+
+      const pwnedColor = count > 0 ? "#ef4444" : "#10b981";
+      out.innerHTML = `
+        <div style="line-height:1.7;">
+          <div><strong style="color:#00eaff;">Entropia stimata:</strong> ${ent} bit (${ent > 60 ? "Ottima" : ent > 40 ? "Media" : "Debole"})</div>
+          <div><strong style="color:#00eaff;">Verifica Data Breach:</strong> <span style="color:${pwnedColor}; font-weight:bold;">${count > 0 ? `COMPROMESSA (${count.toLocaleString()} occorrenze in database pubblici)` : "NON TROVATA nei data breach noti"}</span></div>
+          <div style="font-size:0.72rem; color:#64748b; margin-top:4px;">Prefisso k-Anonimato inviato: ${prefix}*** (la password reale non ha lasciato il computer).</div>
+        </div>`;
+    } catch (err) {
+      out.innerHTML = `<span style="color:#f87171;">Errore verifica HIBP: ${esc(err.message)}</span>`;
+    }
+  }
+
+  document.getElementById("hibp-btn").addEventListener("click", checkHibp);
+})();
+</script>
+
 <div class="section" id="soc-role">
 <h2>Il ruolo del SOC (Security Operations Center)</h2>
 
