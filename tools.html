@@ -414,67 +414,113 @@
     </div>
 </section>
 
-            <!-- QUICK JUMP BAR PER NAVIGAZIONE RAPIDA -->
-            <nav class="tools-quicknav" aria-label="Navigazione rapida strumenti">
-                <span style="color:#00ff88; font-size:0.75rem; font-weight:bold; letter-spacing:0.05em; text-transform:uppercase;">
-                    ⚡ INDICE RAPIDO UTILITY:
-                </span>
-                <div class="tools-nav-pills">
-                    <a href="#whoislookup">WHOIS</a>
-                    <a href="#dnslookup">DNS Resolver</a>
-                    <a href="#ipintelligence">IP Intelligence</a>
-                    <a href="#portscanner">Port Scanner</a>
-                    <a href="#headerinspector">SSL &amp; Headers</a>
-                    <a href="#subnetcalc">CIDR Subnet</a>
-                    <a href="#iocdefang">IoC Defanger</a>
-                    <a href="#jwtinspector">JWT Inspector</a>
-                    <a href="#emailsecurity">SPF &amp; DMARC</a>
-                    <a href="#hashanalyzer">Hash Generator</a>
-                    <a href="#entropycalculator">Password Entropy</a>
-                    <a href="#defensiverecon">Passive Recon</a>
-                    <a href="#tordetector">Tor Detector</a>
-                    <a href="#maclookup">MAC Vendor</a>
-                    <a href="#multicodec">Multi-Codec</a>
+            <!-- =========================================================
+                 1. INDICE RAPIDO COMPLETO: TUTTI I 34 STRUMENTI CATEGORIZZATI
+                 ========================================================= -->
+            <nav class="tools-quicknav" aria-label="Navigazione rapida strumenti" style="background:#06090e; border:1px solid #1e293b; border-radius:8px; padding:16px; margin-bottom:25px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(0,234,255,0.2); padding-bottom:8px;">
+                    <span style="color:#00eaff; font-size:0.85rem; font-weight:bold; letter-spacing:0.05em; text-transform:uppercase;">
+                        ⚡ CONSOLE STRUMENTI ANONLAB (34 UTILITY ATTIVE)
+                    </span>
+                    <span style="color:#8fa3b5; font-size:0.75rem;">Navigazione Rapida ad Ancora</span>
+                </div>
+
+                <!-- Categoria 1: Network, DNS & Perimetro -->
+                <div style="margin-bottom:10px;">
+                    <span style="color:#00eaff; font-size:0.72rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:5px;">
+                        🌐 Network &amp; Perimetro DNS
+                    </span>
+                    <div class="tools-nav-pills" style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <a href="#whoislookup">WHOIS</a>
+                        <a href="#dnslookup">DNS Resolver</a>
+                        <a href="#iplookup">IP Info</a>
+                        <a href="#multidns">Multi-DNS Global</a>
+                        <a href="#portscanner">Port Scanner</a>
+                        <a href="#headerinspector">Headers &amp; SSL</a>
+                        <a href="#subnetcalc">CIDR Subnet</a>
+                        <a href="#tordetector">Tor Exit Node</a>
+                    </div>
+                </div>
+
+                <!-- Categoria 2: Threat Intelligence, SOC & OSINT -->
+                <div style="margin-bottom:10px;">
+                    <span style="color:#ff7b00; font-size:0.72rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:5px;">
+                        🛡️ Threat Intel, SOC &amp; OSINT
+                    </span>
+                    <div class="tools-nav-pills" style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <a href="#cvechecker" style="border-color:rgba(255,75,110,0.4); color:#ff7b7b;">🔥 CISA KEV</a>
+                        <a href="#detectionbuilder" style="border-color:rgba(0,255,136,0.4); color:#00ff88;">🛡️ Detection Builder (KQL/SPL)</a>
+                        <a href="#defensiverecon">Passive Recon Hub</a>
+                        <a href="#ipintelligence">OSINT Geo IP</a>
+                        <a href="#iocdefang">IoC Defanger</a>
+                        <a href="#emailsecurity">SPF &amp; DMARC</a>
+                        <a href="#webrtcleak">WebRTC Leak Test</a>
+                        <a href="#cybervideo">Threat Briefing</a>
+                    </div>
+                </div>
+
+                <!-- Categoria 3: Crittografia, Token & Analisi Payload -->
+                <div style="margin-bottom:10px;">
+                    <span style="color:#c084fc; font-size:0.72rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:5px;">
+                        🔐 Crittografia, Token &amp; Malware Reversing
+                    </span>
+                    <div class="tools-nav-pills" style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <a href="#passwordgen">Password Gen</a>
+                        <a href="#entropycalculator">Password Entropy</a>
+                        <a href="#hashanalyzer">Hash Generator</a>
+                        <a href="#hashidentifier">Hash ID &amp; Analyzer</a>
+                        <a href="#jwtinspector">JWT Inspector</a>
+                        <a href="#multicodec">Multi-Codec</a>
+                        <a href="#psdeobfuscator">PowerShell Deobf</a>
+                        <a href="#certdecoder">Cert X.509 Decoder</a>
+                        <a href="#base64">Base64 Codec</a>
+                    </div>
+                </div>
+
+                <!-- Categoria 4: Developer & Diagnostic Utility -->
+                <div>
+                    <span style="color:#00ff88; font-size:0.72rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:5px;">
+                        ⚙️ Developer &amp; Diagnostic Utility
+                    </span>
+                    <div class="tools-nav-pills" style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <a href="#jsonformatter">JSON Formatter</a>
+                        <a href="#regextester">Regex Tester</a>
+                        <a href="#uuidgen">UUID Generator</a>
+                        <a href="#urlexpander">URL Expander</a>
+                        <a href="#qrcodegen">QR Code Gen</a>
+                        <a href="#timestampconverter">Timestamp Unix</a>
+                        <a href="#textdiff">Text Diff</a>
+                        <a href="#maclookup">MAC Vendor OUI</a>
+                        <a href="#loremgen">Lorem Ipsum</a>
+                    </div>
                 </div>
             </nav>
 
-           <!-- INDICE NAVIGAZIONE RAPIDA E STRUMENTI -->
+            <!-- =========================================================
+                 2. PORTALI & SEZIONI DI RICERCA (10 HUB COMPLETI DEL SITO)
+                 ========================================================= -->
             <div class="tools-box">
                 <div style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.6;">
-                    <p style="color: #94a3b8; margin-bottom: 14px; font-size: 0.9rem;">
-                        Questa sezione raccoglie strumenti operativi per analisi di rete, diagnostica e attività OSINT. Per approfondimenti tecnici e dashboard in tempo reale, esplora le sezioni correlate o salta direttamente agli strumenti avanzati:
-                    </p>
-
-                    <!-- Sezione 1: Pagine di Contenuto e Dashboard -->
-                    <div style="font-weight: bold; color: #00eaff; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid rgba(0,234,255,0.2); padding-bottom: 4px;">
-                        📂 Portali &amp; Sezioni di Ricerca
-                    </div>
-                    <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem;">
-                        <div><a href="/dashboard.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Dashboard Operativa Live</a> — mappa globale degli attacchi cyber e telemetria in tempo reale.</div>
-                        <div><a href="/soc-dashboard.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">SOC Dashboard</a> — monitoraggio avanzato, threat level, log eventi e attività sospette.</div>
-                        <div><a href="/osint-tools-explained.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Guida Strumenti OSINT</a> — approfondimento sulle tecniche di investigazione open source.</div>
-                        <div><a href="/lab-resources.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Lab Resources</a> — raccolta completa di risorse tecniche, software e guide.</div>
-                        <div><a href="/cyber.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Cybersecurity</a> — articoli tecnici e analisi delle minacce informatiche.</div>
-                        <div><a href="/vulnerabilities-cve-analysis.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">CVE Analysis</a> — analisi tecnica delle vulnerabilità più rilevanti.</div>
-                        <div><a href="/threat-intelligence-report.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Threat Intelligence</a> — report sulle minacce emergenti e indicatori di compromissione.</div>
-                        <div><a href="/osint-investigation-case-study.html" style="color: #00eaff; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Case Study OSINT</a> — indagine forense reale basata su metodologie OSINT.</div>
+                    <div style="font-weight: bold; color: #00eaff; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid rgba(0,234,255,0.2); padding-bottom: 6px; display:flex; justify-content:space-between;">
+                        <span>📂 Portali &amp; Sezioni di Ricerca AnonLab</span>
+                        <span style="color:#8fa3b5; font-size:0.75rem; text-transform:none;">Guide, telemetrie e dashboard collegate</span>
                     </div>
 
-                    <!-- Sezione 2: Collegamenti Rapidi ai Nuovi Tool Interattivi (Tutto su una riga) -->
-                    <div style="font-weight: bold; color: #00ff88; font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid rgba(0,255,136,0.2); padding-bottom: 4px;">
-                        ⚡ Accesso Rapido Console Tool
-                    </div>
-                    <div style="display: flex; flex-wrap: nowrap; gap: 4px; width: 100%; justify-content: space-between;">
-                        <a href="#cvechecker" style="background: rgba(255,75,110,0.1); color: #ff7b7b; border: 1px solid rgba(255,75,110,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; font-weight: bold; white-space: nowrap; text-align: center; flex: 1;">🔥 KEV</a>
-                        <a href="#hashidentifier" style="background: rgba(0,234,255,0.08); color: #00eaff; border: 1px solid rgba(0,234,255,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; white-space: nowrap; text-align: center; flex: 1;">Hash</a>
-                        <a href="#psdeobfuscator" style="background: rgba(0,234,255,0.08); color: #00eaff; border: 1px solid rgba(0,234,255,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; white-space: nowrap; text-align: center; flex: 1;">Deobf</a>
-                        <a href="#detectionbuilder" style="background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; font-weight: bold; white-space: nowrap; text-align: center; flex: 1;">🛡️ Detect</a>
-                        <a href="#webrtcleak" style="background: rgba(0,234,255,0.08); color: #00eaff; border: 1px solid rgba(0,234,255,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; white-space: nowrap; text-align: center; flex: 1;">WebRTC</a>
-                        <a href="#certdecoder" style="background: rgba(0,234,255,0.08); color: #00eaff; border: 1px solid rgba(0,234,255,0.3); padding: 4px 5px; border-radius: 3px; font-size: 0.65rem; text-decoration: none; white-space: nowrap; text-align: center; flex: 1;">Cert</a>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; font-size: 0.88rem;">
+                        <div><a href="/dashboard.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Dashboard Operativa Live</a> — telemetria e mappa globale degli attacchi in tempo reale.</div>
+                        <div><a href="/soc-dashboard.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">SOC Dashboard</a> — monitoraggio eventi, threat level e log attività sospette.</div>
+                        <div><a href="/cybersecurity-basics.html" style="color: #00ff88; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Cybersecurity Basics</a> — manuale introduttivo su difesa perimetrale, cifratura e protocolli.</div>
+                        <div><a href="/news.html" style="color: #00ff88; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Cyber Alerts &amp; News</a> — feed costante sulle campagne malware e minacce emergenti.</div>
+                        <div><a href="/osint-tools-explained.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Guida Strumenti OSINT</a> — approfondimento metodologico sulla ricognizione open-source.</div>
+                        <div><a href="/osint-investigation-case-study.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Case Study OSINT</a> — indagine forense reale documentata passo-passo.</div>
+                        <div><a href="/vulnerabilities-cve-analysis.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">CVE Analysis</a> — archivio e analisi tecnica delle vulnerabilità più critiche.</div>
+                        <div><a href="/threat-intelligence-report.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Threat Intelligence</a> — report operativi sui gruppi ransomware e indicatori IoC.</div>
+                        <div><a href="/cyber.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Articoli Cybersecurity</a> — analisi di approfondimento sulle tecniche di attacco e difesa.</div>
+                        <div><a href="/lab-resources.html" style="color: #00eaff; text-decoration: none; font-weight:bold;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Lab Resources</a> — libreria di software, checklist di hardening e repository difensivi.</div>
                     </div>
                 </div>
             </div>
-
+            
             <!-- WHOIS Lookup -->
             <div class="widget-large tools-box" id="whoislookup" aria-label="WHOIS Lookup">
                 <div class="box-title-row">
