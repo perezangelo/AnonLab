@@ -349,6 +349,123 @@ Permette di visualizzare log tecnici provenienti dal backend, utili per analisi 
 </div>
 
 		<!-- ============================================================
+     TOOL 2: DETECTION RULE STUDIO (SIGMA / YARA / SPL / KQL)
+     ============================================================ -->
+<div class="section" id="tool-rule-studio" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      ⚙️ Detection Rule Studio (Sigma / YARA / SIEM)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      POWERED BY ANONBOT AI
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Incolla un log grezzo (Sysmon, Apache, Firewall) o una query SIEM esistente per generare regole di rilevamento commentate pronte per il SOC.
+  </p>
+
+  <div style="margin-bottom:10px;">
+    <label for="rs-target" style="display:block; font-size:0.8rem; color:#00eaff; margin-bottom:5px; font-family:ui-monospace,monospace;">OBIETTIVO DI GENERAZIONE:</label>
+    <select id="rs-target" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:9px; font-family:ui-monospace, monospace; font-size:0.84rem;">
+      <option value="sigma">Genera Regola Sigma (YAML)</option>
+      <option value="yara">Genera Regola YARA</option>
+      <option value="spl">Genera / Converti in Splunk SPL</option>
+      <option value="kql">Genera / Converti in Microsoft KQL</option>
+    </select>
+  </div>
+
+  <textarea id="rs-input" rows="7" placeholder="Incolla qui evento Sysmon, log sospetto o query da convertire..."
+    style="width:100%; box-sizing:border-box; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
+    <button type="button" id="rs-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Genera Regola / Query</button>
+    <button type="button" id="rs-btn-sample" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Carica Esempio Sysmon</button>
+    <button type="button" id="rs-btn-copy" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem; margin-left:auto;">Copia Codice</button>
+    <button type="button" id="rs-btn-dl" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica File</button>
+  </div>
+
+  <pre id="rs-output" style="background:#020617; border:1px solid #1e293b; border-radius:6px; padding:14px; min-height:180px; max-height:420px; overflow:auto; font-family:ui-monospace, monospace; font-size:0.8rem; line-height:1.55; color:#e2e8f0; white-space:pre-wrap; word-break:break-word; margin:0;">// Il codice generato apparirà qui...</pre>
+</div>
+
+<script>
+(() => {
+  // ⚠️ Inserisci qui l'endpoint PHP di AnonBot già presente sul tuo AlterVista:
+  const ANONBOT_API_URL = ""; // es. "https://angelonline.altervista.org/newsops/anonbot.php"
+
+  let rawCode = "";
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  function highlight(code) {
+    return esc(code)
+      .replace(/(^|\n)(\s*(?:#|\/\/).*)/g, '$1<span style="color:#6a9955;">$2</span>')
+      .replace(/(&quot;[^&\n]*?&quot;)/g, '<span style="color:#ce9178;">$1</span>')
+      .replace(/(^|\n)(\s*[a-zA-Z0-9_-]+)(:)/g, '$1<span style="color:#00eaff;font-weight:bold;">$2</span>$3')
+      .replace(/\b(rule|meta|strings|condition|nocase|ascii|wide|where|summarize|project|extend|search|index|sourcetype|stats|eval|and|or|not|contains|startswith)\b/gi,
+        '<span style="color:#c586c0;font-weight:bold;">$1</span>');
+  }
+
+  document.getElementById("rs-btn-sample").addEventListener("click", () => {
+    document.getElementById("rs-input").value =
+`EventID: 1 (Sysmon Process Create)
+ParentImage: C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE
+Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe
+CommandLine: powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA`;
+  });
+
+  document.getElementById("rs-btn-run").addEventListener("click", async () => {
+    const input = document.getElementById("rs-input").value.trim();
+    const target = document.getElementById("rs-target").value;
+    const out = document.getElementById("rs-output");
+    if (!input) { out.textContent = "// Inserisci prima un log o una query."; return; }
+
+    const prompts = {
+      sigma: "Sei un Detection Engineer. Restituisci esclusivamente una regola Sigma YAML valida e commentata senza testo conversazionale.",
+      yara:  "Sei un Malware Analyst. Restituisci esclusivamente una regola YARA valida e commentata senza testo conversazionale.",
+      spl:   "Sei un ingegnere Splunk. Restituisci esclusivamente una query Splunk SPL commentata senza testo conversazionale.",
+      kql:   "Sei un analista Microsoft Sentinel. Restituisci esclusivamente una query KQL commentata (`//`) senza testo conversazionale."
+    };
+
+    if (!ANONBOT_API_URL) {
+      rawCode = `# [Configurazione richiesta] Imposta ANONBOT_API_URL in #tool-rule-studio\n# Target: ${target.toUpperCase()}\ntitle: Office Spawned Encoded PowerShell\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\WINWORD.EXE'\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains: '-EncodedCommand'\n  condition: selection\nlevel: high`;
+      out.innerHTML = highlight(rawCode);
+      return;
+    }
+
+    out.textContent = "// Generazione in corso tramite AnonBot...";
+    try {
+      const res = await fetch(ANONBOT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: prompts[target], prompt: input, mode: target })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      rawCode = String(data.reply || data.response || data.answer || "").replace(/^```[a-z]*\n?|```$/gi, "").trim();
+      out.innerHTML = highlight(rawCode || "// Risposta vuota dal backend.");
+    } catch (e) {
+      out.textContent = "// Errore connessione AnonBot: " + e.message;
+    }
+  });
+
+  document.getElementById("rs-btn-copy").addEventListener("click", async (e) => {
+    if (!rawCode) return;
+    await navigator.clipboard.writeText(rawCode);
+    const old = e.target.textContent; e.target.textContent = "Copiato!"; setTimeout(() => e.target.textContent = old, 1200);
+  });
+
+  document.getElementById("rs-btn-dl").addEventListener("click", () => {
+    if (!rawCode) return;
+    const t = document.getElementById("rs-target").value;
+    const ext = t === "sigma" ? "yml" : t === "yara" ? "yar" : "txt";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rawCode], { type: "text/plain;charset=utf-8" }));
+    a.download = `anonlab_rule.${ext}`; a.click(); URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
+
+		<!-- ============================================================
      VIDEO CORRELATI // THREAT INTELLIGENCE & SOC (OFFICIAL YOUTUBE)
      ============================================================ -->
 <div class="soc-videos-container" style="margin-top: 35px;">
