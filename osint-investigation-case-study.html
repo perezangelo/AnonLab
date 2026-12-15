@@ -199,6 +199,129 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
         </div>
       </div>
 
+		<!-- ============================================================
+     TOOL 3: PHISHING INFRASTRUCTURE & SAFE REDIRECT CORRELATOR
+     ============================================================ -->
+<div class="section" id="tool-phish-correlator" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🎣 Phishing Infrastructure &amp; Safe Redirect Correlator
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      SAFE SANDBOX • ZERO EXPOSURE
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Ispeziona un URL o dominio sospetto senza aprirlo dal tuo browser: il backend traccia in sicurezza l'intera <strong>catena di redirect HTTP</strong>, identifica l'IP di destinazione e l'età del certificato SSL, calcolando il punteggio euristico di rischio.
+  </p>
+
+  <!-- MICRO-WORKFLOW VISIVO -->
+  <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">Fase 1:</strong> Incolla Link Sospetto
+    </span>
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">Fase 2:</strong> Traccia Hop HTTP
+    </span>
+    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+      <strong style="color:#00eaff;">Fase 3:</strong> Isola l'Infrastruttura
+    </span>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+    <input type="text" id="phish-input" placeholder="Es. http://login-secure-account-verification.xyz o bit.ly/..."
+      style="flex:1; min-width:240px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+    <button type="button" id="phish-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Infrastruttura</button>
+  </div>
+
+  <div id="phish-results"></div>
+
+  <!-- GUIDA PASSO-PASSO AL PHISHING TRIAGE (SEO & DWELL TIME) -->
+  <div class="tool-guide-steps" style="margin-top:16px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:16px;">
+    <h3 style="color:#00eaff; margin:0 0 10px 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em;">
+      📖 Guida di Triage: Come investigare un'infrastruttura di phishing
+    </h3>
+    
+    <ol style="margin:0; padding-left:18px; line-height:1.75; font-size:0.82rem; color:#cbd5e1;">
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Protezione dell'analista (Zero Exposure):</strong> Non aprire mai link sospetti ricevuti via email, SMS o chat direttamente nel browser principale. Il tool esegue una serie di richieste <code>HEAD</code> server-side senza eseguire JavaScript malevolo, prevenendo attacchi Drive-by Download o fingerprinting del tuo dispositivo.
+      </li>
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Decostruzione della catena di Redirect:</strong> Molti attacchi sfruttano URL shortener (es. bit.ly, tinyurl) o redirect intermedi (HTTP <code>301 Moved Permanently</code> / <code>302 Found</code>) per aggirare i filtri antispam aziendali. Lo strumento srotola tutti i passaggi fino a rivelare la landing page reale.
+      </li>
+      <li style="margin-bottom:8px;">
+        <strong style="color:#fff;">Analisi euristica del Certificato SSL:</strong> I criminali informatici attivano quasi sempre certificati gratuiti automatizzati (es. Let's Encrypt o ZeroSSL) poche ore prima di lanciare la campagna fraudolenta. Un certificato emesso da meno di 14 giorni combinato con parole chiave come <em>login</em>, <em>verify</em> o <em>security</em> è indice quasi certo di attività malevola.
+      </li>
+      <li>
+        <strong style="color:#fff;">Pivoting finale:</strong> Una volta individuato l'IP di atterraggio finale, correlalo con il database di <strong>AbuseIPDB</strong> per controllare se la subnet o l'hosting provider sono già stati segnalati per botnet o distribuzione ransomware.
+      </li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Configura l'endpoint del file PHP su AlterVista:
+  const PHP_ENDPOINT = "https://angelonline.altervista.org/newsops/phish_triage.php";
+
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  async function runTriage() {
+    const raw = document.getElementById("phish-input").value.trim();
+    const out = document.getElementById("phish-results");
+    if (!raw) { out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Inserisci un URL o hostname.</span>`; return; }
+
+    out.innerHTML = `<span style="color:#38bdf8;font-size:0.82rem;">Tracciamento sicuro della catena di redirect in corso per ${esc(raw)}...</span>`;
+    try {
+      const res = await fetch(`${PHP_ENDPOINT}?url=${encodeURIComponent(raw)}`);
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || "Errore HTTP " + res.status);
+
+      const verdictCol = data.verdict === "HIGH RISK" ? "#ef4444" : (data.verdict === "SUSPICIOUS" ? "#f59e0b" : "#10b981");
+
+      out.innerHTML = `
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="color:#fff; font-weight:bold; font-size:0.95rem;">Target: ${esc(data.target_host)}</div>
+            <div style="color:#94a3b8; font-size:0.75rem;">Landing Finale IP: <code>${esc(data.final_ip)}</code></div>
+          </div>
+          <div style="text-align:right;">
+            <span style="background:${verdictCol}; color:#fff; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:0.82rem;">${esc(data.verdict)} (${data.risk_score}/100)</span>
+          </div>
+        </div>
+
+        <!-- CATENA REDIRECT -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+          <div style="color:#00eaff; font-weight:bold; margin-bottom:8px;">🔁 Catena Redirect Tracciata (${data.redirects.length} step)</div>
+          ${data.redirects.map(r => `
+            <div style="padding:5px 0; border-bottom:1px dashed #1e293b; word-break:break-all;">
+              <span style="color:#38bdf8;">Hop ${r.hop} [HTTP ${r.http_code}]:</span> ${esc(r.url)}
+              <span style="color:#64748b;">(IP: ${esc(r.ip)})</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <!-- CERTIFICATO & SEGNALI EURISTICI -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
+          <div style="color:#00eaff; font-weight:bold; margin-bottom:6px;">🔒 Certificato SSL Destinazione Finale</div>
+          <div><strong style="color:#38bdf8;">Emittente (CA):</strong> ${esc(data.certificate.issuer)}</div>
+          <div><strong style="color:#38bdf8;">Data Emissione:</strong> ${esc(data.certificate.issued_date)} ${data.certificate.days_old !== null ? `(${data.certificate.days_old} giorni fa)` : ""}</div>
+          ${data.reasons.length ? `
+            <div style="margin-top:8px; border-top:1px dashed #1e293b; padding-top:6px;">
+              <strong style="color:#f87171;">Indicatori di Rischio:</strong>
+              ${data.reasons.map(m => `<div style="color:#fbbf24;">⚠ ${esc(m)}</div>`).join("")}
+            </div>` : ""}
+        </div>`;
+    } catch (err) {
+      out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Errore analisi redirect: ${esc(err.message)}</span>`;
+    }
+  }
+
+  document.getElementById("phish-btn-run").addEventListener("click", runTriage);
+})();
+</script>
+
       <div class="section">
         <h2>Video: Tecniche di Raccolta Informazioni OSINT</h2>
          
