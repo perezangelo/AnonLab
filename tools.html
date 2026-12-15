@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Strumenti operativi per analisi di rete, diagnostica, test crittografici e ricognizione OSINT.">
     <meta name="twitter:image" content="https://anonlab.it/img/eyes.png">
 
-    <!-- Dati Strutturati Schema.org: WebApplication + ItemList + Breadcrumb -->
+    <!-- Dati Strutturati Schema.org: WebApplication + ItemList + Breadcrumb + FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -72,55 +72,55 @@
               "item": "https://anonlab.it/tools.html"
             }
           ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://anonlab.it/tools.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Come funziona la sanitizzazione degli Indicatori di Compromissione (IoC Defanging)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Il defanging modifica la sintassi di domini, indirizzi IP e URL pericolosi (ad esempio trasformando http in hxxp e i punti in [.]). Questa procedura impedisce a client di posta o browser di convertire accidentalmente le stringhe malevole in link cliccabili durante la redazione di report SOC o la condivisione di threat intelligence."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual è la differenza tra record SPF e policy DMARC nella sicurezza email?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Il record SPF (Sender Policy Framework) elenca gli indirizzi IP autorizzati a spedire email a nome di un dominio. Il protocollo DMARC (Domain-based Message Authentication) definisce invece come i server di destinazione devono trattare i messaggi che falliscono i controlli SPF o DKIM (es. p=none per monitorare, p=quarantine per spostare in spam, p=reject per bloccare categoricamente lo spoofing)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Cosa indica l'inclusione di una CVE nel catalogo CISA KEV?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Il catalogo CISA KEV (Known Exploited Vulnerabilities) elenca le vulnerabilità software per le quali è confermato lo sfruttamento attivo in natura da parte di criminali informatici o gruppi APT, spesso correlate ad attacchi ransomware. A differenza del semplice punteggio CVSS, l'inclusione nel KEV impone una priorità assoluta di patching."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Perché calcolare l'entropia di Shannon per una password?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "L'entropia di Shannon calcola in bit l'imprevedibilità di una password basandosi sulla sua lunghezza e sulla dimensione del set di caratteri utilizzati. Un valore pari o superiore a 60-80 bit indica una forte resistenza matematica ad attacchi brute-force condotti con cluster GPU moderni."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "I tool di analisi inviano dati a server esterni?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La maggior parte delle utility (generazione hash, calcolo entropia, regex, deoffuscamento PowerShell, decodifica token JWT e certificati PEM) opera interamente lato client nel browser dell'utente, garantendo che stringhe riservate e chiavi non vengano trasmesse sulla rete."
+              }
+            }
+          ]
         }
       ]
     }
-{
-  "@type": "FAQPage",
-  "@id": "https://anonlab.it/tools.html#faq",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Come funziona la sanitizzazione degli Indicatori di Compromissione (IoC Defanging)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Il defanging modifica la sintassi di domini, indirizzi IP e URL pericolosi (ad esempio trasformando http in hxxp e i punti in [.]). Questa procedura impedisce a client di posta o browser di convertire accidentalmente le stringhe malevole in link cliccabili durante la redazione di report SOC o la condivisione di threat intelligence."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Qual è la differenza tra record SPF e policy DMARC nella sicurezza email?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Il record SPF (Sender Policy Framework) elenca gli indirizzi IP autorizzati a spedire email a nome di un dominio. Il protocollo DMARC (Domain-based Message Authentication) definisce invece come i server di destinazione devono trattare i messaggi che falliscono i controlli SPF o DKIM (es. p=none per monitorare, p=quarantine per spostare in spam, p=reject per bloccare categoricamente lo spoofing)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Cosa indica l'inclusione di una CVE nel catalogo CISA KEV?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Il catalogo CISA KEV (Known Exploited Vulnerabilities) elenca le vulnerabilità software per le quali è confermato lo sfruttamento attivo in natura da parte di criminali informatici o gruppi APT, spesso correlate ad attacchi ransomware. A differenza del semplice punteggio CVSS, l'inclusione nel KEV impone una priorità assoluta di patching."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Perché calcolare l'entropia di Shannon per una password?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "L'entropia di Shannon calcola in bit l'imprevedibilità di una password basandosi sulla sua lunghezza e sulla dimensione del set di caratteri utilizzati. Un valore pari o superiore a 60-80 bit indica una forte resistenza matematica ad attacchi brute-force condotti con cluster GPU moderni."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "I tool di analisi inviano dati a server esterni?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "La maggior parte delle utility (generazione hash, calcolo entropia, regex, deoffuscamento PowerShell, decodifica token JWT e certificati PEM) opera interamente lato client nel browser dell'utente, garantendo che stringhe riservate e chiavi non vengano trasmesse sulla rete."
-      }
-    }
-  ]
-}
     </script>
 
     <!-- CSS -->
