@@ -564,6 +564,295 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 <p><a href="https://osintframework.com" target="_blank" rel="noopener noreferrer">https://osintframework.com</a></p>
 </div>
 
+		<!-- ============================================================
+     TOOL: OSINT DEEP INSPECTOR (DNS LIVE DoH + EXIF/GEOINT)
+     ============================================================ -->
+<div class="section" id="tool-osint-deep" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🛰️ OSINT Deep Inspector (DNS Live DoH &amp; EXIF/GEOINT)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      100% CLIENT-SIDE
+    </span>
+  </div>
+
+  <!-- Tab dedicate (separate dal widget superiore) -->
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+    <button type="button" class="deep-tab-btn" data-deep="deep-dns"
+      style="background:#00eaff; color:#000; border:1px solid #00eaff; padding:7px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-family:ui-monospace,monospace; font-size:0.8rem;">
+      🌐 DNS Live (DoH) &amp; OSINT Pivot
+    </button>
+    <button type="button" class="deep-tab-btn" data-deep="deep-exif"
+      style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:7px 14px; border-radius:5px; cursor:pointer; font-family:ui-monospace,monospace; font-size:0.8rem;">
+      📷 EXIF &amp; GEOINT Metadata Inspector
+    </button>
+  </div>
+
+  <!-- PANNELLO 1: DNS LIVE DoH & PIVOT -->
+  <div id="deep-dns" class="deep-pane">
+    <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+      Interroga in diretta i record DNS (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>NS</code>, <code>TXT</code>) via DNS-over-HTTPS (Cloudflare/Google), verifica la postura anti-spoofing <strong>SPF / DMARC</strong> e genera link di <em>Pivoting</em> immediati.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <input type="text" id="deep-dns-input" placeholder="Inserisci dominio (es. anonlab.it)"
+        style="flex:1; min-width:210px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+      <button type="button" id="deep-dns-btn" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Dominio</button>
+    </div>
+    <div id="deep-dns-out" style="font-size:0.82rem; color:#94a3b8;"></div>
+  </div>
+
+  <!-- PANNELLO 2: EXIF & GEOINT OFFLINE -->
+  <div id="deep-exif" class="deep-pane" style="display:none;">
+    <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+      Analizza in locale i metadati binari EXIF di una fotografia <code>.jpg / .jpeg</code> originale (fotocamera, software, timestamp e coordinate GPS per analisi <strong>GEOINT</strong>) senza caricare il file online.
+    </p>
+    <div id="deep-exif-drop" style="border:1px dashed #00eaff88; background:#030712; border-radius:6px; padding:16px; text-align:center; color:#38bdf8; font-size:0.82rem; cursor:pointer; margin-bottom:12px;">
+      📷 Trascina qui un'immagine JPEG originale (oppure clicca) per estrarre EXIF e coordinate GPS
+      <input type="file" id="deep-exif-file" accept="image/jpeg,image/jpg" style="display:none;">
+    </div>
+    <div id="deep-exif-out" style="font-size:0.82rem; color:#94a3b8;"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  // Switch Tab isolato
+  document.querySelectorAll(".deep-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".deep-tab-btn").forEach(b => {
+        b.style.background = "#030712"; b.style.color = "#94a3b8"; b.style.borderColor = "#1e293b"; b.style.fontWeight = "normal";
+      });
+      document.querySelectorAll(".deep-pane").forEach(p => p.style.display = "none");
+      btn.style.background = "#00eaff"; btn.style.color = "#000"; btn.style.borderColor = "#00eaff"; btn.style.fontWeight = "bold";
+      document.getElementById(btn.dataset.deep).style.display = "block";
+    });
+  });
+
+  /* === 1. DNS LIVE DoH + SPF/DMARC + PIVOT === */
+  async function dohQuery(name, type) {
+    try {
+      const r1 = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+        headers: { "Accept": "application/dns-json" }
+      });
+      if (r1.ok) return await r1.json();
+    } catch {}
+    const r2 = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`);
+    if (!r2.ok) throw new Error("DoH non raggiungibile");
+    return await r2.json();
+  }
+
+  async function runDnsAudit() {
+    let dom = document.getElementById("deep-dns-input").value.trim().toLowerCase()
+      .replace(/^hxxps?:\/\//, "").replace(/^https?:\/\//, "").replace(/\[\.\]/g, ".").split("/")[0].split(":")[0];
+    const out = document.getElementById("deep-dns-out");
+
+    if (!/^(?:[a-z0-9-]+\.)+[a-z]{2,24}$/.test(dom)) {
+      out.innerHTML = `<span style="color:#f87171;">Inserisci un nome a dominio valido (es. example.com).</span>`;
+      return;
+    }
+
+    out.innerHTML = `<span style="color:#38bdf8;">Interrogazione record DNS via DoH per ${esc(dom)}...</span>`;
+    try {
+      const [rA, rAAAA, rMX, rNS, rTXT, rDMARC] = await Promise.all([
+        dohQuery(dom, "A"), dohQuery(dom, "AAAA"), dohQuery(dom, "MX"),
+        dohQuery(dom, "NS"), dohQuery(dom, "TXT"), dohQuery(`_dmarc.${dom}`, "TXT")
+      ]);
+
+      const extractVals = (res, expectedType) => (res.Answer || [])
+        .filter(a => !expectedType || a.type === expectedType)
+        .map(a => String(a.data || "").replace(/^"|"$/g, "").replace(/"\s*"/g, ""));
+
+      const aRecs = extractVals(rA, 1);
+      const aaaaRecs = extractVals(rAAAA, 28);
+      const mxRecs = extractVals(rMX, 15);
+      const nsRecs = extractVals(rNS, 2);
+      const txtRecs = extractVals(rTXT, 16);
+      const dmarcRecs = extractVals(rDMARC, 16).filter(t => /v=DMARC1/i.test(t));
+      const spfRec = txtRecs.find(t => /v=spf1/i.test(t)) || "";
+
+      let spfStatus = `<span style="color:#f87171;">✘ Assente (dominio esposto a spoofing)</span>`;
+      if (spfRec) {
+        if (/\-all\b/i.test(spfRec)) spfStatus = `<span style="color:#34d399;">✔ HardFail (-all) configurato</span>`;
+        else if (/\~all\b/i.test(spfRec)) spfStatus = `<span style="color:#fbbf24;">⚠ SoftFail (~all)</span>`;
+        else spfStatus = `<span style="color:#f87171;">⚠ Policy debole (?all / +all)</span>`;
+      }
+
+      let dmarcStatus = `<span style="color:#f87171;">✘ Assente</span>`;
+      if (dmarcRecs.length) {
+        const d = dmarcRecs[0];
+        if (/p=reject/i.test(d)) dmarcStatus = `<span style="color:#34d399;">✔ p=reject (Massima protezione)</span>`;
+        else if (/p=quarantine/i.test(d)) dmarcStatus = `<span style="color:#fbbf24;">⚠ p=quarantine</span>`;
+        else dmarcStatus = `<span style="color:#fbbf24;">⚠ p=none (Solo monitoraggio)</span>`;
+      }
+
+      const row = (label, arr) => `<div style="margin-bottom:6px;"><strong style="color:#00eaff;">${label}:</strong> ${arr.length ? arr.map(x => `<code>${esc(x)}</code>`).join(", ") : `<span style="color:#64748b;">Nessuno</span>`}</div>`;
+
+      out.innerHTML = `
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:10px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7; word-break:break-all;">
+          ${row("A (IPv4)", aRecs)}
+          ${row("AAAA (IPv6)", aaaaRecs)}
+          ${row("MX", mxRecs)}
+          ${row("NS", nsRecs)}
+          ${row("TXT", txtRecs)}
+          <div style="margin-top:8px; border-top:1px dashed #1e293b; padding-top:8px;">
+            <div><strong style="color:#00eaff;">Audit SPF:</strong> ${spfStatus}</div>
+            <div><strong style="color:#00eaff;">Audit DMARC:</strong> ${dmarcStatus} ${dmarcRecs[0] ? `<br><code style="color:#94a3b8;">${esc(dmarcRecs[0])}</code>` : ""}</div>
+          </div>
+        </div>
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-size:0.8rem;">
+          <div style="color:#00eaff; font-weight:bold; margin-bottom:6px;">Pivoting OSINT Rapido su "${esc(dom)}"</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a href="https://crt.sh/?q=${encodeURIComponent(dom)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">crt.sh (Certificati SSL) ↗</a>
+            <a href="https://web.archive.org/web/*/${encodeURIComponent(dom)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Wayback Machine ↗</a>
+            <a href="https://urlscan.io/search/#domain:${encodeURIComponent(dom)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">URLScan.io ↗</a>
+            <a href="https://www.virustotal.com/gui/domain/${encodeURIComponent(dom)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">VirusTotal ↗</a>
+            <a href="https://www.shodan.io/search?query=hostname:${encodeURIComponent(dom)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Shodan ↗</a>
+            ${aRecs.map(ip => `<a href="https://www.abuseipdb.com/check/${encodeURIComponent(ip)}" target="_blank" rel="noopener noreferrer" style="color:#34d399;">AbuseIPDB (${esc(ip)}) ↗</a>`).join("")}
+          </div>
+        </div>`;
+    } catch (err) {
+      out.innerHTML = `<span style="color:#f87171;">Errore risoluzione DoH: ${esc(err.message)}</span>`;
+    }
+  }
+
+  document.getElementById("deep-dns-btn").addEventListener("click", runDnsAudit);
+
+  // Auto-esecuzione se la pagina viene aperta con ?ioc=dominio.tld
+  const qIoc = new URLSearchParams(window.location.search).get("ioc");
+  if (qIoc && !/^CVE-/i.test(qIoc)) {
+    document.getElementById("deep-dns-input").value = qIoc.trim();
+    runDnsAudit();
+  }
+
+  /* === 2. EXIF & GEOINT METADATA PARSER (PURE JS JPEG/TIFF) === */
+  function readStr(view, start, len) {
+    let out = "";
+    for (let i = 0; i < len && start + i < view.byteLength; i++) {
+      const ch = view.getUint8(start + i);
+      if (ch === 0) break;
+      out += String.fromCharCode(ch);
+    }
+    return out.trim();
+  }
+
+  function readRational(view, offset, le) {
+    if (offset + 8 > view.byteLength) return 0;
+    const num = view.getUint32(offset, le), den = view.getUint32(offset + 4, le);
+    return den ? num / den : 0;
+  }
+
+  function parseIFD(view, tiffStart, ifdOffset, le) {
+    const tags = {};
+    if (ifdOffset + 2 > view.byteLength) return tags;
+    const count = view.getUint16(ifdOffset, le);
+    const sizes = { 1:1, 2:1, 3:2, 4:4, 5:8, 7:1, 9:4, 10:8 };
+
+    for (let i = 0; i < count; i++) {
+      const entry = ifdOffset + 2 + i * 12;
+      if (entry + 12 > view.byteLength) break;
+      const tag = view.getUint16(entry, le);
+      const type = view.getUint16(entry + 2, le);
+      const cnt = view.getUint32(entry + 4, le);
+      const totalBytes = cnt * (sizes[type] || 1);
+      const valOff = totalBytes <= 4 ? (entry + 8) : (tiffStart + view.getUint32(entry + 8, le));
+      if (valOff + totalBytes > view.byteLength) continue;
+
+      if (type === 2) tags[tag] = readStr(view, valOff, cnt);
+      else if (type === 3) tags[tag] = view.getUint16(valOff, le);
+      else if (type === 4) tags[tag] = view.getUint32(valOff, le);
+      else if (type === 5) {
+        if (cnt === 1) tags[tag] = readRational(view, valOff, le);
+        else tags[tag] = Array.from({ length: cnt }, (_, k) => readRational(view, valOff + k * 8, le));
+      }
+    }
+    return tags;
+  }
+
+  function extractExif(buf) {
+    const view = new DataView(buf);
+    if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return { error: "File non riconosciuto come JPEG valido." };
+
+    let off = 2;
+    while (off + 4 < view.byteLength) {
+      const marker = view.getUint16(off, false);
+      if (marker === 0xFFE1) {
+        const len = view.getUint16(off + 2, false);
+        if (readStr(view, off + 4, 6) === "Exif") {
+          const tiff = off + 10;
+          const bo = view.getUint16(tiff, false);
+          const le = (bo === 0x4949);
+          if (!le && bo !== 0x4D4D) return { error: "Intestazione TIFF EXIF non valida." };
+          const ifd0Off = tiff + view.getUint32(tiff + 4, le);
+          const ifd0 = parseIFD(view, tiff, ifd0Off, le);
+          const exifIfd = ifd0[0x8769] ? parseIFD(view, tiff, tiff + ifd0[0x8769], le) : {};
+          const gpsIfd  = ifd0[0x8825] ? parseIFD(view, tiff, tiff + ifd0[0x8825], le) : {};
+
+          let lat = null, lon = null;
+          if (Array.isArray(gpsIfd[0x0002]) && Array.isArray(gpsIfd[0x0004])) {
+            const dms = a => a[0] + (a[1] || 0) / 60 + (a[2] || 0) / 3600;
+            lat = dms(gpsIfd[0x0002]) * (gpsIfd[0x0001] === "S" ? -1 : 1);
+            lon = dms(gpsIfd[0x0004]) * (gpsIfd[0x0003] === "W" ? -1 : 1);
+          }
+          return {
+            make: ifd0[0x010F] || "", model: ifd0[0x0110] || "", software: ifd0[0x0131] || "",
+            dateTime: exifIfd[0x9003] || ifd0[0x0132] || "", lens: exifIfd[0xA434] || "",
+            artist: ifd0[0x013B] || "", lat, lon, alt: gpsIfd[0x0006] ?? null
+          };
+        }
+        off += 2 + len;
+      } else if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA || marker === 0xFFD9) {
+        break;
+      } else {
+        off += 2 + view.getUint16(off + 2, false);
+      }
+    }
+    return { empty: true };
+  }
+
+  async function handleImageFile(file) {
+    if (!file) return;
+    const out = document.getElementById("deep-exif-out");
+    const r = extractExif(await file.arrayBuffer());
+    if (r.error) { out.innerHTML = `<span style="color:#f87171;">${esc(r.error)}</span>`; return; }
+    if (r.empty) {
+      out.innerHTML = `<div style="color:#fbbf24;">Nessun blocco EXIF trovato in <b>${esc(file.name)}</b> (molti social network e app di messaggistica rimuovono automaticamente i metadati).</div>`;
+      return;
+    }
+
+    const hasGps = typeof r.lat === "number" && typeof r.lon === "number" && !Number.isNaN(r.lat);
+    out.innerHTML = `
+      <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.75;">
+        <div><strong style="color:#00eaff;">File:</strong> ${esc(file.name)} (${file.size} byte)</div>
+        <div><strong style="color:#00eaff;">Dispositivo:</strong> ${esc([r.make, r.model].filter(Boolean).join(" ") || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Obiettivo:</strong> ${esc(r.lens || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Software / Firmware:</strong> ${esc(r.software || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Data/Ora Scatto:</strong> ${esc(r.dateTime || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Autore:</strong> ${esc(r.artist || "N/D")}</div>
+        <div style="margin-top:8px; border-top:1px dashed #1e293b; padding-top:8px;">
+          <strong style="color:#00eaff;">Coordinate GPS (GEOINT):</strong>
+          ${hasGps
+            ? `<span style="color:#34d399; font-weight:bold;">${r.lat.toFixed(6)}, ${r.lon.toFixed(6)}</span>${r.alt !== null ? ` (Alt: ${r.alt.toFixed(1)} m)` : ""}
+               <div style="margin-top:6px; display:flex; gap:10px; flex-wrap:wrap;">
+                 <a href="https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=16/${r.lat}/${r.lon}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Apri su OpenStreetMap ↗</a>
+                 <a href="https://www.google.com/maps?q=${r.lat},${r.lon}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Apri su Google Maps ↗</a>
+               </div>`
+            : `<span style="color:#94a3b8;">Nessuna coordinata GPS presente nei tag EXIF.</span>`}
+        </div>
+      </div>`;
+  }
+
+  const drop = document.getElementById("deep-exif-drop"), finp = document.getElementById("deep-exif-file");
+  drop.addEventListener("click", () => finp.click());
+  finp.addEventListener("change", () => handleImageFile(finp.files[0]));
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.background = "#0f2a3a"; });
+  drop.addEventListener("dragleave", () => { drop.style.background = "#030712"; });
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.style.background = "#030712"; handleImageFile(e.dataTransfer.files[0]); });
+})();
+</script>
+
 <!-- Annuncio AdSense -->
 <ins class="adsbygoogle"
      style="display:block; margin:25px 0;"
