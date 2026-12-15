@@ -238,6 +238,139 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
         </div>
       </div>
 
+		<!-- ============================================================
+     TOOL 3: ANALIZZATORE HEADER EMAIL (PHISHING TRIAGE)
+     ============================================================ -->
+<div class="section" id="tool-email-triage" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      📧 Analizzatore Header Email (Phishing Triage)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      CLIENT-SIDE OSINT
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Incolla gli header grezzi (<em>Show Original</em>) di un'email sospetta per ricostruire gli hop <code>Received</code>, verificare l'allineamento SPF/DKIM/DMARC e individuare l'IP pubblico reale del mittente.
+  </p>
+
+  <textarea id="et-input" rows="7" placeholder="Incolla qui il sorgente grezzo degli header email..."
+    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px;">
+    <button type="button" id="et-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Header</button>
+    <button type="button" id="et-btn-sample" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Carica Esempio Phishing</button>
+  </div>
+
+  <div id="et-results"></div>
+</div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const getDomain = s => (String(s || "").match(/@([a-z0-9.-]+\.[a-z]{2,})/i) || [])[1]?.toLowerCase() || "";
+  const isPriv = ip => /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip);
+
+  function parseHeaders(raw) {
+    const lines = raw.replace(/\r?\n[ \t]+/g, " ").split(/\r?\n/);
+    const map = {}, rec = [];
+    lines.forEach(l => {
+      const i = l.indexOf(":");
+      if (i === -1) return;
+      const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim();
+      if (k === "received") rec.push(v);
+      else (map[k] ||= []).push(v);
+    });
+    const first = k => (map[k] && map[k][0]) || "";
+    const authStr = (map["authentication-results"] || []).concat(map["received-spf"] || []).join(" | ");
+    const checkAuth = p => {
+      const m = authStr.match(new RegExp(p + "\\s*=\\s*(pass|fail|softfail|neutral|none|temperror|permerror)", "i"));
+      if (m) return m[1].toLowerCase();
+      if (p === "spf") { const m2 = first("received-spf").match(/^(pass|fail|softfail|neutral|none)/i); if (m2) return m2[1].toLowerCase(); }
+      return "n/d";
+    };
+
+    const hops = rec.slice().reverse().map((r, idx) => {
+      const ips = [...new Set((r.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
+      return { hop: idx + 1, raw: r, pubIps: ips.filter(ip => !isPriv(ip)) };
+    });
+
+    const xOrig = (first("x-originating-ip") || first("x-sender-ip")).match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+    const originIp = xOrig ? xOrig[0] : (hops.find(h => h.pubIps.length)?.pubIps[0] || "");
+
+    return {
+      subject: first("subject"), from: first("from"), returnPath: first("return-path"), replyTo: first("reply-to"),
+      fromDom: getDomain(first("from")), retDom: getDomain(first("return-path")), repDom: getDomain(first("reply-to")),
+      spf: checkAuth("spf"), dkim: checkAuth("dkim"), dmarc: checkAuth("dmarc"),
+      originIp, hops
+    };
+  }
+
+  document.getElementById("et-btn-sample").addEventListener("click", () => {
+    document.getElementById("et-input").value =
+`Return-Path: <bounce-441@mail-verify-alert.xyz>
+Authentication-Results: mx.anonlab.it;
+ spf=softfail (domain does not designate 185.220.101.44);
+ dkim=fail header.i=@paypal-security.com;
+ dmarc=fail (p=REJECT) header.from=paypal.com
+Received: from mail.anonlab.it (10.0.1.5) by mailbox.anonlab.it with ESMTPS; Tue, 15 Dec 2026 07:10:00 +0100
+Received: from unknown (185.220.101.44) by mx.anonlab.it with ESMTP; Tue, 15 Dec 2026 07:09:58 +0100
+From: "PayPal Support" <service@paypal.com>
+Reply-To: <support@fast-check-login.ru>
+Subject: [URGENT] Account limited - action required`;
+  });
+
+  document.getElementById("et-btn-run").addEventListener("click", () => {
+    const raw = document.getElementById("et-input").value.trim();
+    const out = document.getElementById("et-results");
+    if (!raw) { out.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla gli header email per iniziare.</div>`; return; }
+
+    const r = parseHeaders(raw);
+    const badgeColor = v => v === "pass" ? "#059669" : (v === "softfail" || v === "neutral") ? "#b45309" : v === "n/d" ? "#1d4ed8" : "#dc2626";
+    const alerts = [];
+    if (r.fromDom && r.retDom && r.fromDom !== r.retDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Return-Path (<b>${esc(r.retDom)}</b>)`);
+    if (r.fromDom && r.repDom && r.fromDom !== r.repDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Reply-To (<b>${esc(r.repDom)}</b>)`);
+
+    out.innerHTML = `
+      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.84rem;line-height:1.7;">
+        <div><strong style="color:#00eaff;">Subject:</strong> ${esc(r.subject || "N/D")}</div>
+        <div><strong style="color:#00eaff;">From:</strong> ${esc(r.from || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Return-Path:</strong> ${esc(r.returnPath || "N/D")}</div>
+        <div><strong style="color:#00eaff;">Reply-To:</strong> ${esc(r.replyTo || "N/D")}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-family:ui-monospace,monospace;">
+          <span style="background:${badgeColor(r.spf)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">SPF: ${esc(r.spf.toUpperCase())}</span>
+          <span style="background:${badgeColor(r.dkim)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DKIM: ${esc(r.dkim.toUpperCase())}</span>
+          <span style="background:${badgeColor(r.dmarc)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DMARC: ${esc(r.dmarc.toUpperCase())}</span>
+        </div>
+        <div style="margin-top:10px;border-top:1px dashed #1e293b;padding-top:8px;">
+          ${alerts.length ? alerts.map(a => `<div style="color:#f87171;">⚠️ ${a}</div>`).join("") : `<div style="color:#34d399;">✅ Allineamento domini From / Return-Path / Reply-To coerente.</div>`}
+          <div style="margin-top:6px;">
+            <strong style="color:#00eaff;">IP Pubblico Origine:</strong>
+            ${r.originIp
+              ? `<code style="color:#38bdf8;">${esc(r.originIp)}</code>
+                 <button type="button" class="et-ip-btn" data-ip="${esc(r.originIp)}" style="margin-left:8px;background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:0.75rem;">Verifica su AbuseIPDB ↗</button>`
+              : `<span style="color:#64748b;">Non rilevato</span>`}
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;">Catena Server Received (${r.hops.length} hop)</div>
+        ${r.hops.length ? r.hops.map(h => `
+          <div style="padding:6px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
+            <strong style="color:#38bdf8;">Hop ${h.hop}:</strong> ${esc(h.raw)}
+            ${h.pubIps.map(ip => ` <button type="button" class="et-ip-btn" data-ip="${esc(ip)}" style="background:#0f172a;color:#00eaff;border:1px solid #1e293b;padding:1px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">AbuseIPDB: ${esc(ip)}</button>`).join("")}
+          </div>`).join("") : `<div style="color:#64748b;font-size:0.8rem;">Nessun header Received trovato.</div>`}
+      </div>`;
+
+    out.querySelectorAll(".et-ip-btn").forEach(b => b.addEventListener("click", () => {
+      window.open(`https://www.abuseipdb.com/check/${encodeURIComponent(b.dataset.ip)}`, "_blank", "noopener noreferrer");
+    }));
+  });
+})();
+</script>
+
       <div class="section">
         <h2>Video: Correlazione degli Indicatori di Compromissione</h2>
 
