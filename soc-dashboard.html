@@ -601,6 +601,271 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 </div>
 
 		<!-- ============================================================
+     TOOL: ATTACK PATH VISUALIZER (CYTOSCAPE.JS RED/BLUE TEAM)
+     ============================================================ -->
+<div class="section" id="tool-attack-path" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🕸️ Attack Path Visualizer (Lateral Movement &amp; MITRE ATT&amp;CK)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      CYTOSCAPE ENGINE • INTERACTIVE GRAPH
+    </span>
+  </div>
+
+  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+    Simula percorsi di movimento laterale dal punto di ingresso fino all'asset critico. Clicca un nodo o un arco per ispezionare la tecnica <strong>MITRE ATT&amp;CK</strong> e usa <em>"Simula Mitigazione"</em> per verificare in tempo reale l'interruzione della Kill Chain.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+    <select id="apv-scenario" style="flex:1; min-width:220px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+      <option value="ad">Scenario 1: Phishing → Kerberoasting → Domain Controller (AD)</option>
+      <option value="cloud">Scenario 2: SSRF Web App → IAM Role → S3 &amp; Prod DB (Cloud)</option>
+      <option value="supply">Scenario 3: Compromised CI/CD → Pivot VPN → Ransomware (Enterprise)</option>
+    </select>
+    <button type="button" id="apv-fit" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Centra Grafo</button>
+    <button type="button" id="apv-reset" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Reset Mitigazioni</button>
+    <button type="button" id="apv-export" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Esporta JSON</button>
+  </div>
+
+  <!-- Stato Reachability -->
+  <div id="apv-status" style="margin-bottom:10px; padding:8px 12px; border-radius:6px; font-family:ui-monospace,monospace; font-size:0.8rem; background:#030712; border:1px solid #1e293b;"></div>
+
+  <!-- Canvas Cytoscape -->
+  <div id="apv-cy" style="width:100%; height:400px; background:#020617; border:1px solid #1e293b; border-radius:8px; margin-bottom:12px;"></div>
+
+  <!-- Pannello Dettaglio Nodo / Arco -->
+  <div id="apv-inspector" style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-size:0.83rem;">
+    <span style="color:#64748b;">Clicca su un nodo o una freccia nel grafo per vedere dettagli MITRE ATT&amp;CK e azioni Blue Team.</span>
+  </div>
+
+  <!-- Builder rapido per aggiungere nodo/arco personalizzato -->
+  <details style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; font-size:0.82rem;">
+    <summary style="color:#00eaff; cursor:pointer; font-weight:bold;">➕ Aggiungi Nodo / Arco Personalizzato al Grafo</summary>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:10px;">
+      <input type="text" id="apv-add-src" placeholder="Da Nodo ID (es. n2)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
+      <input type="text" id="apv-add-dst" placeholder="Nuovo Target (es. FileServer)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
+      <input type="text" id="apv-add-tech" placeholder="Tecnica (es. T1021 SMB)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
+      <button type="button" id="apv-add-btn" style="background:#00eaff; color:#000; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer;">Collega al Grafo</button>
+    </div>
+  </details>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  const SCENARIOS = {
+    ad: {
+      nodes: [
+        { data: { id: "entry", label: "External Attacker", role: "entry", mitre: "TA0001 Initial Access", detail: "Campagna Phishing con allegato macro/LNK verso dipendente.", defense: "Email Gateway + DMARC p=reject + Block Office child processes." } },
+        { data: { id: "ws01", label: "Workstation HR-04", role: "pivot", mitre: "T1566.001 / T1059.001", detail: "Esecuzione PowerShell offuscato e beacon C2 in memoria.", defense: "EDR behavioral blocking + Attack Surface Reduction (ASR)." } },
+        { data: { id: "jump", label: "IT Jump Host", role: "pivot", mitre: "T1558.003 Kerberoasting", detail: "Estrazione ticket TGS di servizio con password debole e cracking offline.", defense: "gMSA / Password > 25 char + AES-only Kerberos." } },
+        { data: { id: "srv02", label: "File Server Backup", role: "pivot", mitre: "T1021.002 SMB Lateral", detail: "Accesso tramite credenziali riutilizzate in cache LSASS.", defense: "Credential Guard + Disabilitare NTLM / SMB signing." } },
+        { data: { id: "dc01", label: "Domain Controller (DC01)", role: "target", mitre: "T1003.006 DCSync", detail: "Dump completo NTDS.dit e distribuzione globale Ransomware via GPO.", defense: "Tiering Model AD + Alerting su Event ID 4662 (DS-Replication)." } }
+      ],
+      edges: [
+        { data: { id: "e1", source: "entry", target: "ws01", label: "Spearphishing", mitre: "T1566", cmd: "powershell -enc ..." } },
+        { data: { id: "e2", source: "ws01", target: "jump", label: "BloodHound + TGS", mitre: "T1558.003", cmd: "Rubeus.exe kerberoast" } },
+        { data: { id: "e3", source: "ws01", target: "srv02", label: "Pass-the-Hash", mitre: "T1550.002", cmd: "impacket-smbexec" } },
+        { data: { id: "e4", source: "jump", target: "dc01", label: "Admin Pivot (RDP)", mitre: "T1021.001", cmd: "mimikatz lsadump::dcsync" } },
+        { data: { id: "e5", source: "srv02", target: "dc01", label: "GPO Abuse", mitre: "T1484.001", cmd: "SharpGPOAbuse" } }
+      ]
+    },
+    cloud: {
+      nodes: [
+        { data: { id: "entry", label: "Internet / WAF Bypass", role: "entry", mitre: "T1190 Exploit Public App", detail: "Sfruttamento SSRF su microservizio esposto.", defense: "WAF rules + Validazione URL server-side." } },
+        { data: { id: "ec2", label: "EC2 Web Container", role: "pivot", mitre: "T1552.005 IMDSv1", detail: "Query verso 169.254.169.254 per rubare token temporanei IAM.", defense: "Obbligare IMDSv2 (Hop limit = 1)." } },
+        { data: { id: "iam", label: "IAM Role Over-Privileged", role: "pivot", mitre: "T1078.004 Cloud Accounts", detail: "Il ruolo possiede permessi s3:* e rds:Describe* non necessari.", defense: "Principio Least Privilege + IAM Access Analyzer." } },
+        { data: { id: "db", label: "Prod Customer DB & S3", role: "target", mitre: "T1530 Data from Cloud", detail: "Esfiltrazione snapshot RDS e bucket S3 non cifrati con KMS dedicato.", defense: "Bucket Policy restrittive + CloudTrail anomaly detection." } }
+      ],
+      edges: [
+        { data: { id: "c1", source: "entry", target: "ec2", label: "SSRF Payload", mitre: "T1190", cmd: "GET /proxy?url=http://169.254.169.254/" } },
+        { data: { id: "c2", source: "ec2", target: "iam", label: "Token Theft", mitre: "T1552.005", cmd: "aws sts get-caller-identity" } },
+        { data: { id: "c3", source: "iam", target: "db", label: "Snapshot Exfil", mitre: "T1537", cmd: "aws s3 sync s3://prod-backups ." } }
+      ]
+    },
+    supply: {
+      nodes: [
+        { data: { id: "entry", label: "Typosquatted npm Pkg", role: "entry", mitre: "T1195.002 Supply Chain", detail: "Pacchetto malevolo esegue script postinstall nella pipeline.", defense: "Lockfile integrity + SBOM scanning (OSV.dev)." } },
+        { data: { id: "cicd", label: "CI/CD Build Runner", role: "pivot", mitre: "T1552.001 Secrets in Env", detail: "Lettura di variabili d'ambiente con chiavi deploy e VPN cert.", defense: "OIDC ephemeral tokens al posto di static secrets." } },
+        { data: { id: "vpn", label: "Prod Bastion / Registry", role: "pivot", mitre: "T1525 Implant Image", detail: "Iniezione backdoor nell'immagine container di produzione.", defense: "Image signing (Cosign/Sigstore) + Admission Controller." } },
+        { data: { id: "prod", label: "Production Cluster", role: "target", mitre: "T1486 / T1496", detail: "Compromissione cluster e cifratura/esfiltrazione dati.", defense: "NetworkPolicies Zero Trust + Falco runtime detection." } }
+      ],
+      edges: [
+        { data: { id: "s1", source: "entry", target: "cicd", label: "postinstall RCE", mitre: "T1195", cmd: "node install.js -> curl C2" } },
+        { data: { id: "s2", source: "cicd", target: "vpn", label: "Deploy Key Pivot", mitre: "T1078", cmd: "docker push backdoored:latest" } },
+        { data: { id: "s3", source: "vpn", target: "prod", label: "Cluster Takeover", mitre: "T1610", cmd: "kubectl exec / ransomware" } }
+      ]
+    }
+  };
+
+  let cy = null;
+
+  function computeReachability() {
+    if (!cy) return;
+    const entry = cy.nodes('[role = "entry"]')[0];
+    const target = cy.nodes('[role = "target"]')[0];
+    if (!entry || !target) return;
+
+    cy.edges().removeClass("active-path blocked-path");
+
+    // BFS reale sui soli nodi non mitigati
+    const visited = new Set();
+    const queue = [entry];
+    if (!entry.data("mitigated")) visited.add(entry.id());
+
+    while (queue.length) {
+      const cur = queue.shift();
+      cur.outgoers("edge").forEach(edge => {
+        const dst = edge.target();
+        if (cur.data("mitigated") || dst.data("mitigated")) {
+          edge.addClass("blocked-path");
+        } else {
+          edge.addClass("active-path");
+          if (!visited.has(dst.id())) {
+            visited.add(dst.id());
+            queue.push(dst);
+          }
+        }
+      });
+    }
+
+    const compromised = visited.has(target.id());
+    const st = document.getElementById("apv-status");
+    if (compromised) {
+      st.style.borderColor = "#dc2626";
+      st.innerHTML = `<span style="color:#f87171;font-weight:bold;">🚨 PERCORSO ATTIVO RILEVATO:</span> L'attaccante può ancora raggiungere <b>${esc(target.data("label"))}</b>. Clicca un nodo intermedio e simula la mitigazione per interrompere il path.`;
+    } else {
+      st.style.borderColor = "#059669";
+      st.innerHTML = `<span style="color:#34d399;font-weight:bold;">🛡️ KILL CHAIN INTERROTTA:</span> Nessun percorso attivo verso <b>${esc(target.data("label"))}</b> grazie alle mitigazioni applicate.`;
+    }
+  }
+
+  function loadScenario(key) {
+    if (typeof cytoscape !== "function") {
+      document.getElementById("apv-cy").innerHTML = `<div style="padding:20px;color:#f87171;">Impossibile caricare Cytoscape.js dalla CDN.</div>`;
+      return;
+    }
+    const sc = JSON.parse(JSON.stringify(SCENARIOS[key]));
+    if (cy) cy.destroy();
+
+    cy = cytoscape({
+      container: document.getElementById("apv-cy"),
+      elements: [...sc.nodes, ...sc.edges],
+      layout: { name: "breadthfirst", directed: true, spacingFactor: 1.35, padding: 25 },
+      style: [
+        {
+          selector: "node",
+          style: {
+            "background-color": "#0f172a",
+            "border-width": 2,
+            "border-color": "#38bdf8",
+            "label": "data(label)",
+            "color": "#e2e8f0",
+            "font-size": "11px",
+            "font-family": "monospace",
+            "text-valign": "bottom",
+            "text-margin-y": 6,
+            "text-wrap": "wrap",
+            "text-max-width": "120px",
+            "width": 38, "height": 38
+          }
+        },
+        { selector: 'node[role="entry"]', style: { "border-color": "#f59e0b", "background-color": "#451a03" } },
+        { selector: 'node[role="target"]', style: { "border-color": "#ef4444", "background-color": "#450a0a", "shape": "diamond", "width": 44, "height": 44 } },
+        { selector: "node[?mitigated]", style: { "border-color": "#10b981", "background-color": "#064e3b", "border-style": "dashed" } },
+        {
+          selector: "edge",
+          style: {
+            "width": 2.5,
+            "line-color": "#ef4444",
+            "target-arrow-color": "#ef4444",
+            "target-arrow-shape": "triangle",
+            "curve-style": "bezier",
+            "label": "data(label)",
+            "font-size": "9px",
+            "font-family": "monospace",
+            "color": "#94a3b8",
+            "text-background-color": "#020617",
+            "text-background-opacity": 0.85,
+            "text-background-padding": "2px"
+          }
+        },
+        { selector: "edge.blocked-path", style: { "line-color": "#334155", "target-arrow-color": "#334155", "line-style": "dashed", "opacity": 0.45 } }
+      ]
+    });
+
+    cy.on("tap", "node", (evt) => {
+      const n = evt.target, d = n.data();
+      const canMitigate = d.role === "pivot";
+      const box = document.getElementById("apv-inspector");
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <strong style="color:#00eaff;">Nodo: ${esc(d.label)} <span style="color:#64748b;">(ID: ${esc(d.id)})</span></strong>
+          ${canMitigate
+            ? `<button type="button" id="apv-toggle-mit" style="background:${d.mitigated ? "#059669" : "#dc2626"};color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:0.76rem;font-weight:bold;">
+                 ${d.mitigated ? "✔ Mitigato (Ripristina)" : "🛡️ Simula Mitigazione / Isola"}
+               </button>`
+            : `<span style="font-size:0.75rem;color:#fbbf24;">${d.role === "entry" ? "Entry Point" : "Crown Jewel (Target)"}</span>`}
+        </div>
+        <div><strong style="color:#38bdf8;">MITRE ATT&amp;CK:</strong> ${esc(d.mitre || "Custom")}</div>
+        <div><strong style="color:#38bdf8;">Tecnica Red Team:</strong> ${esc(d.detail || "Nodo personalizzato aggiunto al grafo.")}</div>
+        <div><strong style="color:#34d399;">Difesa Blue Team:</strong> ${esc(d.defense || "Segmentazione di rete e monitoraggio EDR.")}</div>`;
+
+      const btn = document.getElementById("apv-toggle-mit");
+      if (btn) btn.addEventListener("click", () => {
+        n.data("mitigated", !n.data("mitigated"));
+        computeReachability();
+        n.emit("tap");
+      });
+    });
+
+    cy.on("tap", "edge", (evt) => {
+      const d = evt.target.data();
+      document.getElementById("apv-inspector").innerHTML = `
+        <div><strong style="color:#00eaff;">Movimento Laterale:</strong> ${esc(d.label)} (${esc(d.source)} → ${esc(d.target)})</div>
+        <div><strong style="color:#38bdf8;">Tecnica MITRE:</strong> ${esc(d.mitre || "N/D")}</div>
+        <div><strong style="color:#f87171;">Esempio Comando / Vettore:</strong> <code>${esc(d.cmd || "N/D")}</code></div>`;
+    });
+
+    computeReachability();
+  }
+
+  document.getElementById("apv-scenario").addEventListener("change", e => loadScenario(e.target.value));
+  document.getElementById("apv-fit").addEventListener("click", () => cy && cy.fit(undefined, 25));
+  document.getElementById("apv-reset").addEventListener("click", () => loadScenario(document.getElementById("apv-scenario").value));
+  document.getElementById("apv-export").addEventListener("click", () => {
+    if (!cy) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(cy.json().elements, null, 2)], { type: "application/json" }));
+    a.download = "attack_path_anonlab.json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("apv-add-btn").addEventListener("click", () => {
+    if (!cy) return;
+    const src = document.getElementById("apv-add-src").value.trim();
+    const dstLabel = document.getElementById("apv-add-dst").value.trim();
+    const tech = document.getElementById("apv-add-tech").value.trim() || "Lateral Move";
+    if (!src || !dstLabel || !cy.getElementById(src).length) {
+      alert("Inserisci un ID nodo sorgente valido esistente (vedi l'ID cliccando un nodo) e un nome target.");
+      return;
+    }
+    const newId = "custom_" + Date.now().toString(36);
+    cy.add([
+      { group: "nodes", data: { id: newId, label: dstLabel, role: "pivot", mitre: tech, detail: "Nodo aggiunto dinamicamente.", defense: "Applicare policy Zero Trust." } },
+      { group: "edges", data: { id: "e_" + newId, source: src, target: newId, label: tech, mitre: tech, cmd: "Custom pivot" } }
+    ]);
+    cy.layout({ name: "breadthfirst", directed: true, spacingFactor: 1.35, padding: 25 }).run();
+    computeReachability();
+  });
+
+  window.addEventListener("DOMContentLoaded", () => loadScenario("ad"));
+})();
+</script>
+
+		<!-- ============================================================
      VIDEO CORRELATI // SIEM & SECURITY MONITORING (OFFICIAL YOUTUBE)
      ============================================================ -->
 <div class="soc-videos-container" style="margin-top: 35px;">
