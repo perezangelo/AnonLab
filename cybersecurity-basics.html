@@ -62,6 +62,48 @@ table th, table td {
 table th {
     background:#0f1a20;
 }
+    .soc-stack {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:14px;
+}
+.soc-card {
+    background:#0a0f18;
+    border:1px solid #1e293b;
+    border-left:3px solid #00eaff;
+    border-radius:8px;
+    padding:16px 18px;
+}
+.soc-card-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+}
+.soc-card-header h3 {
+    margin:0;
+    color:#00eaff;
+    font-size:1rem;
+    line-height:1.3;
+}
+.soc-badge {
+    font-family:ui-monospace, monospace;
+    font-size:0.72rem;
+    padding:3px 8px;
+    border-radius:4px;
+    background:#030712;
+    border:1px solid #1e293b;
+    color:#38bdf8;
+    white-space:nowrap;
+}
+.soc-card p {
+    margin:0;
+    font-size:0.93rem;
+    color:#d1d5db;
+}
 </style>
 
 <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
@@ -136,7 +178,7 @@ table th {
       "mainEntityOfPage": "https://anonlab.it/cybersecurity-basics.html",
       "image": "https://anonlab.it/img/eyes.png",
       "datePublished": "2024-01-15T08:00:00+01:00",
-      "dateModified": "2026-11-26T20:00:00+01:00",
+      "dateModified": "2026-12-16T20:35:00+01:00",
       "proficiencyLevel": "Beginner",
       "author": {
         "@type": "Organization",
@@ -153,7 +195,7 @@ table th {
       ],
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": ["#minacce", "#pilastri", "#faq-section"]
+        "cssSelector": ["#minacce", "#pilastri", "#framework-monitoraggio", "#faq-section"]
       }
     },
     {
@@ -401,6 +443,59 @@ osservare trend di attacco e fornire insight tecnici utili a SOC e analisti.
     <li>📚 <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework</a></li>
   </ul>
 </div>
+</div>
+
+    <div class="section" id="framework-monitoraggio">
+<h2>Framework di Monitoraggio e Detection Engineering</h2>
+<p>
+Oltre agli standard organizzativi generali, la difesa operativa moderna allinea regole di rilevamento, telemetria e risposta agli incidenti a quattro framework specializzati, misurando la copertura reale lungo l'intera catena dell'attacco:
+</p>
+
+<div class="soc-stack">
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>MITRE ATT&amp;CK®</h3>
+      <span class="soc-badge">TATTICHE &amp; TTP</span>
+    </div>
+    <p>
+      Catalogo globale delle tecniche avversarie in 14 tattiche: da <em>Initial Access</em> (T1566, T1190) ed <em>Execution</em> (T1059) fino a <em>Kerberoasting</em> (T1558.003), <em>Lateral Movement</em> (T1021) ed <em>Exfiltration</em>. Mappare ogni regola SIEM e percorso di attacco su un ID ATT&amp;CK permette di individuare subito eventuali punti ciechi nella difesa.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Pyramid of Pain (David Bianco)</h3>
+      <span class="soc-badge">RESILIENZA RILEVAMENTO</span>
+    </div>
+    <p>
+      Classifica gli indicatori in base al costo imposto all'attaccante. Bloccare <strong>Hash</strong> o <strong>IP</strong> è semplice ma effimero; rilevare <strong>Artefatti di Rete/Host</strong>, <strong>Tooling</strong> e <strong>TTP comportamentali</strong> obbliga il threat actor a riscrivere l'intera operazione.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>NIST CSF 2.0 &amp; SP 800-61</h3>
+      <span class="soc-badge">GOVERNANCE &amp; IR</span>
+    </div>
+    <p>
+      Il CSF 2.0 struttura la difesa in sei pilastri continui: <strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>. I playbook di risposta agli incidenti seguono lo standard <strong>NIST SP 800-61</strong>: Preparazione, Rilevamento e Analisi, Contenimento/Eradicazione/Ripristino e <em>Lessons Learned</em>.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Unified Kill Chain &amp; SOC-CMM</h3>
+      <span class="soc-badge">MATURITÀ DIFENSIVA</span>
+    </div>
+    <p>
+      Estende la Kill Chain perimetrale includendo le fasi interne di <em>Pivoting</em>, <em>Discovery</em>, <em>Privilege Escalation</em> e <em>Defense Evasion</em>. La copertura dei log e la maturità dei processi vengono misurate periodicamente con modelli <strong>SOC-CMM</strong> e <strong>MaGMa</strong>.
+    </p>
+  </div>
+</div>
+
+<p style="margin-top:14px; font-size:0.9rem; color:#94a3b8;">
+  Vuoi vedere come questi framework vengono applicati a log Sysmon, regole Sigma/YARA e simulazioni di movimento laterale? Consulta la <a href="/soc-dashboard.html">AnonLab SOC Dashboard</a>.
+</p>
 </div>
 
     <!-- ============================================================
