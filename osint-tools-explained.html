@@ -1324,6 +1324,100 @@ La disponibilità pubblica di un dato non ne autorizza qualsiasi utilizzo. Un'in
     </span>
   </div>
 
+	<!-- MATRICE PRATICA DI PIVOTING OSINT (~580 px) -->
+<div class="section" id="pivoting-osint">
+<h2>Matrice Pratica di Pivoting OSINT</h2>
+<p>
+Nell'investigazione digitale il valore reale non deriva dal singolo dato isolato, ma dalla capacità di usarlo come punto di snodo (<em>pivot</em>) per scoprire altri nodi infrastrutturali collegati allo stesso attore o alla stessa campagna:
+</p>
+
+<div class="soc-stack">
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Pivot 1: Dominio → Certificato TLS → Infrastrutture Gemelle</h3>
+      <span class="soc-badge">CRT.SH • CENSYS</span>
+    </div>
+    <p>
+      Partendo da un dominio sospetto, si estraggono i campi <strong>Subject Alternative Name (SAN)</strong> e l'hash <strong>SHA-256</strong> del certificato SSL tramite <code>crt.sh</code>. Se lo stesso certificato wildcard o multi-dominio copre altri hostname, emergono immediatamente domini secondari usati nella stessa campagna phishing o C2.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Pivot 2: Indirizzo IP → ASN → Favicon Hash &amp; Banner</h3>
+      <span class="soc-badge">SHODAN • JARM</span>
+    </div>
+    <p>
+      Quando un server cambia IP dietro proxy o VPS usa e getta, l'analisi si sposta sui fingerprint applicativi: su Shodan e Censys il filtro <code>http.favicon.hash</code> o la firma TLS <code>JARM</code> permettono di rintracciare tutti i server esposti nel mondo che eseguono lo stesso pannello di controllo o la stessa web app.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Pivot 3: Email → MX / SPF → Repository Pubblici</h3>
+      <span class="soc-badge">SOCMINT • GIT LOG</span>
+    </div>
+    <p>
+      Un indirizzo email associato a un dominio o estratto dai commit pubblici di repository Git (<code>git log --format="%ae"</code>) può essere correlato ad account su piattaforme di sviluppo, chiavi PGP pubbliche, registrazioni storiche WHOIS e occorrenze in data breach passati.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Pivot 4: Documenti &amp; Immagini → Metadati &amp; GEOINT</h3>
+      <span class="soc-badge">EXIFTOOL • FOCA</span>
+    </div>
+    <p>
+      File PDF, DOCX o immagini JPEG non sanitizzate spesso conservano nei tag XMP/EXIF il nome utente della workstation locale (<code>C:\Users\nome\...</code>), la versione esatta del software autore, il fuso orario di creazione e, nei file originali, le coordinate GPS verificabili su immagini satellitari.
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- VALUTAZIONE FONTI: ADMIRALTY SCALE (~480 px) -->
+<div class="section" id="admiralty-scale">
+<h2>Valutazione delle Fonti: Scala Admiralty (A1–F6)</h2>
+<p>
+Prima di inserire un indicatore in un report o applicare un blocco difensivo, gli analisti OSINT e CTI classificano ogni evidenza separando l'<strong>affidabilità della sorgente</strong> dalla <strong>credibilità dell'informazione</strong> secondo lo standard NATO/Intelligence <em>Admiralty Code</em>:
+</p>
+
+<div class="soc-stack">
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Affidabilità della Sorgente (Lettere A–F)</h3>
+      <span class="soc-badge">SOURCE RELIABILITY</span>
+    </div>
+    <p>
+      <strong>A (Completamente affidabile):</strong> registri ufficiali RDAP, log Certificate Transparency, feed CSIRT.<br>
+      <strong>B–C (Di solito / Abbastanza affidabile):</strong> repository TI consolidati (VirusTotal, Shodan, URLScan).<br>
+      <strong>D–F (Poco affidabile / Non valutabile):</strong> post anonimi su forum, canali Telegram non verificati o paste grezzi.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Credibilità del Dato (Numeri 1–6)</h3>
+      <span class="soc-badge">INFO CREDIBILITY</span>
+    </div>
+    <p>
+      <strong>1 (Confermato):</strong> corroborato da almeno due sorgenti tecniche indipendenti (es. DNS live + storico Passive DNS).<br>
+      <strong>2–3 (Probabile / Possibile):</strong> coerente con la timeline ma privo di seconda conferma diretta.<br>
+      <strong>4–6 (Dubbio / Improbabile / Non giudicabile):</strong> richiede ulteriore verifica prima di qualsiasi attribuzione.
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>Regola Operativa Anti-Bias (Doppia Conferma)</h3>
+      <span class="soc-badge">TRIAGE OSINT</span>
+    </div>
+    <p>
+      Evita il <em>confirmation bias</em> durante le attribuzioni: un indirizzo IP condiviso su CDN o provider VPS (es. Cloudflare, DigitalOcean) non prova da solo il collegamento tra due domini se non è accompagnato da un secondo artefatto univoco (stesso certificato, stesso tracking ID o stesso payload).
+    </p>
+  </div>
+</div>
+</div>
+
   <!-- 4 KPI COMPACT BOXES -->
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:10px; margin-bottom:14px;">
     <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #00eaff; border-radius:7px; padding:10px;">
