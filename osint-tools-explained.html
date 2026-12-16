@@ -1305,6 +1305,240 @@ La disponibilità pubblica di un dato non ne autorizza qualsiasi utilizzo. Un'in
 </p>
 </div>
 
+		<!-- ============================================================
+     TOOL AUTONOMO: OSINT LIVE THREAT & PHISHING RADAR
+     Stack: Python (GitHub Actions) -> JSON -> PHP (AlterVista) -> JS
+     ============================================================ -->
+<div class="section" id="tool-osint-radar" style="background:#070c14; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+        🛰️ OSINT Phishing &amp; Infrastructure Radar
+      </h2>
+      <div id="radar-sync-meta" style="font-family:ui-monospace, monospace; font-size:0.74rem; color:#94a3b8; margin-top:3px;">
+        Sincronizzazione feed JSON in corso...
+      </div>
+    </div>
+    <span id="radar-status-pill" style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:4px 9px; border:1px solid #059669; border-radius:5px;">
+      ● AUTO-SYNC PYTHON + PHP
+    </span>
+  </div>
+
+  <!-- 4 KPI COMPACT BOXES -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:10px; margin-bottom:14px;">
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #00eaff; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">URL Phishing Attivi</div>
+      <div id="rk-phish" style="font-family:ui-monospace, monospace; font-size:1.25rem; font-weight:bold; color:#00eaff;">--</div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #f59e0b; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">TLD Più Abusato</div>
+      <div id="rk-tld" style="font-family:ui-monospace, monospace; font-size:1.25rem; font-weight:bold; color:#fbbf24;">--</div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #ef4444; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">Top Brand Spoofed</div>
+      <div id="rk-brand" style="font-family:ui-monospace, monospace; font-size:1.15rem; font-weight:bold; color:#f87171; text-transform:uppercase;">--</div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #10b981; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">IP Honeypot (L3)</div>
+      <div id="rk-ips" style="font-family:ui-monospace, monospace; font-size:1.25rem; font-weight:bold; color:#34d399;">--</div>
+    </div>
+  </div>
+
+  <!-- GRAFICI DISTRIBUZIONE TLD & BRAND (CSS PURO) -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:14px;">
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+      <div style="font-size:0.78rem; color:#00eaff; font-weight:bold; margin-bottom:8px; text-transform:uppercase;">Top 5 TLD Abusati (OpenPhish)</div>
+      <div id="radar-tld-bars" style="display:flex; flex-direction:column; gap:7px; font-family:ui-monospace, monospace; font-size:0.75rem;"></div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+      <div style="font-size:0.78rem; color:#00eaff; font-weight:bold; margin-bottom:8px; text-transform:uppercase;">Brand Target Più Frequenti</div>
+      <div id="radar-brand-bars" style="display:flex; flex-direction:column; gap:7px; font-family:ui-monospace, monospace; font-size:0.75rem;"></div>
+    </div>
+  </div>
+
+  <!-- FILTRI LIVE + SELETTORE VISTA -->
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+    <button type="button" class="radar-view-btn active" data-rview="phish" style="background:#00eaff; color:#000; border:1px solid #00eaff; padding:6px 12px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.78rem;">Domini Phishing</button>
+    <button type="button" class="radar-view-btn" data-rview="ips" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:6px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem;">IP Honeypot</button>
+    <button type="button" class="radar-view-btn" data-rview="kev" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:6px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Ultime CISA KEV</button>
+    <input type="text" id="radar-filter" placeholder="Filtra per brand, TLD o CVE..."
+      style="flex:1; min-width:170px; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:6px 10px; font-family:ui-monospace, monospace; font-size:0.78rem;">
+  </div>
+
+  <!-- LISTA FEED DINAMICA -->
+  <div id="radar-feed-list" style="display:flex; flex-direction:column; gap:8px; max-height:310px; overflow-y:auto; padding-right:2px; margin-bottom:12px;"></div>
+
+  <!-- RISULTATO ARRICCHIMENTO LIVE PHP -->
+  <div id="radar-enrich-box" style="display:none; background:#020617; border:1px solid #00eaff66; border-radius:8px; padding:12px; margin-bottom:14px; font-family:ui-monospace, monospace; font-size:0.78rem;"></div>
+
+  <!-- GUIDA OPERATIVA & LEGENDA INTEGRATA -->
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:14px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.86rem; margin-bottom:8px; text-transform:uppercase;">
+      📖 Guida Rapida &amp; Legenda Indicatori
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-family:ui-monospace, monospace; font-size:0.74rem;">
+      <span style="background:#450a0a; color:#fca5a5; border:1px solid #dc2626; padding:3px 8px; border-radius:4px;">CRITICO: Brand noto + Entropia ≥ 3.4</span>
+      <span style="background:#451a03; color:#fcd34d; border:1px solid #d97706; padding:3px 8px; border-radius:4px;">ELEVATO: Brand spoofed o Entropia ≥ 3.6</span>
+      <span style="background:#064e3b; color:#6ee7b7; border:1px solid #059669; padding:3px 8px; border-radius:4px;">MONITOR: Anomalia generica</span>
+    </div>
+    <ol style="margin:0; padding-left:18px; font-size:0.82rem; color:#cbd5e1; line-height:1.65;">
+      <li><strong>Pipeline Autonoma:</strong> uno script Python schedulato su GitHub Actions genera il dataset JSON ogni 6 ore normalizzando OpenPhish, IPsum (L3) e CISA KEV; se il JSON statico è assente interviene la cache PHP su AlterVista.</li>
+      <li><strong>Entropia di Shannon:</strong> misura la casualità dei caratteri del sottodominio; valori <code>&ge; 3.5</code> segnalano possibili sottodomini generati algoritmicamente (DGA) per eludere i filtri statici.</li>
+      <li><strong>Arricchimento Live PHP:</strong> cliccando <code>⚡ Analizza Live</code> su un dominio o IP (già neutralizzati con <code>[.]</code>), il backend PHP risolve l'IP pubblico e interroga Shodan InternetDB in tempo reale senza esporre il tuo browser.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STATIC_JSON = "/data/osint-live-feed.json";
+  const PHP_API     = "https://angelonline.altervista.org/newsops/osint_live_enrich.php";
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  let feedData = null;
+  let currentView = "phish";
+
+  function renderBars(elId, items, keyName, color) {
+    const el = document.getElementById(elId);
+    if (!items || !items.length) { el.innerHTML = `<span style="color:#64748b;">Nessun dato disponibile</span>`; return; }
+    const max = Math.max(...items.map(i => i.count), 1);
+    el.innerHTML = items.map(i => {
+      const pct = Math.max(8, Math.round((i.count / max) * 100));
+      return `
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <span style="color:#e2e8f0;">${esc(i[keyName])}</span>
+            <span style="color:#94a3b8;">${i.count}</span>
+          </div>
+          <div style="height:6px; background:#0f172a; border-radius:4px; overflow:hidden;">
+            <div style="width:${pct}%; height:100%; background:${color}; border-radius:4px;"></div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  async function enrichTarget(rawTarget) {
+    const box = document.getElementById("radar-enrich-box");
+    box.style.display = "block";
+    box.innerHTML = `<span style="color:#38bdf8;">⚡ Risoluzione DNS e query Shodan InternetDB via PHP per ${esc(rawTarget)}...</span>`;
+    try {
+      const res = await fetch(`${PHP_API}?target=${encodeURIComponent(rawTarget)}`);
+      const d = await res.json();
+      if (!res.ok || d.error) throw new Error(d.error || "Errore endpoint PHP");
+      const ports = d.shodan?.ports?.length ? d.shodan.ports.join(", ") : "Nessuna esposta / filtrata";
+      const vulns = d.shodan?.vulns?.length ? d.shodan.vulns.join(", ") : "Nessuna CVE nota";
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#00eaff;">🔎 Arricchimento Live PHP: ${esc(d.target)}</strong>
+          <span style="color:#64748b;">${esc(d.checked_utc)}</span>
+        </div>
+        <div><strong style="color:#38bdf8;">IP Risolto:</strong> ${esc(d.resolved_ip)}</div>
+        <div><strong style="color:#38bdf8;">Porte Aperte (Shodan):</strong> ${esc(ports)}</div>
+        <div><strong style="color:#f87171;">CVE Associate:</strong> ${esc(vulns)}</div>`;
+    } catch (e) {
+      box.innerHTML = `<span style="color:#f87171;">Errore arricchimento PHP: ${esc(e.message)}</span>`;
+    }
+  }
+
+  function renderFeedList() {
+    if (!feedData) return;
+    const q = document.getElementById("radar-filter").value.trim().toLowerCase();
+    const list = document.getElementById("radar-feed-list");
+
+    if (currentView === "phish") {
+      const rows = (feedData.phishing_radar || []).filter(r =>
+        !q || r.raw_host.includes(q) || r.brand.includes(q) || r.tld.includes(q)
+      ).slice(0, 8);
+
+      list.innerHTML = rows.length ? rows.map(r => {
+        const badgeBg = r.risk === "CRITICO" ? "#450a0a" : r.risk === "ELEVATO" ? "#451a03" : "#064e3b";
+        const badgeCol = r.risk === "CRITICO" ? "#fca5a5" : r.risk === "ELEVATO" ? "#fcd34d" : "#6ee7b7";
+        return `
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="min-width:200px; flex:1;">
+              <div style="font-family:ui-monospace, monospace; font-size:0.82rem; color:#e2e8f0; overflow-wrap:anywhere;">${esc(r.host)}</div>
+              <div style="font-size:0.74rem; color:#94a3b8; margin-top:3px;">
+                Brand: <strong style="color:#38bdf8;">${esc(r.brand)}</strong> • TLD: <code>${esc(r.tld)}</code> • Entropia: <code>${r.entropy}</code>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-family:ui-monospace, monospace; font-size:0.7rem; padding:2px 7px; border-radius:4px; background:${badgeBg}; color:${badgeCol};">${esc(r.risk)}</span>
+              <button type="button" class="radar-enrich-btn" data-t="${esc(r.raw_host)}" style="background:#0a1420; color:#00eaff; border:1px solid #00eaff66; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.74rem;">⚡ Analizza Live</button>
+            </div>
+          </div>`;
+      }).join("") : `<div style="color:#64748b; font-size:0.82rem;">Nessun dominio corrispondente al filtro.</div>`;
+    } else if (currentView === "ips") {
+      const rows = (feedData.honeypot_ips || []).filter(r => !q || r.raw_ip.includes(q));
+      list.innerHTML = rows.length ? rows.map(r => `
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="font-family:ui-monospace, monospace; font-size:0.84rem; color:#fca5a5;">${esc(r.ip)}</span>
+            <span style="font-size:0.75rem; color:#94a3b8; margin-left:8px;">Segnalato da <b>${r.sources}</b> blocklist honeypot</span>
+          </div>
+          <button type="button" class="radar-enrich-btn" data-t="${esc(r.raw_ip)}" style="background:#0a1420; color:#00eaff; border:1px solid #00eaff66; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.74rem;">⚡ Analizza Live</button>
+        </div>`).join("") : `<div style="color:#64748b; font-size:0.82rem;">Nessun IP honeypot disponibile (esegui lo script Python su GitHub).</div>`;
+    } else {
+      const rows = (feedData.kev_latest || []).filter(r =>
+        !q || r.cve.toLowerCase().includes(q) || r.vendor.toLowerCase().includes(q) || r.product.toLowerCase().includes(q)
+      );
+      list.innerHTML = rows.length ? rows.map(r => `
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:10px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong style="color:#00eaff; font-family:ui-monospace, monospace; font-size:0.84rem;">${esc(r.cve)} — ${esc(r.vendor)} ${esc(r.product)}</strong>
+            <span style="font-size:0.72rem; color:#fbbf24;">Aggiunta: ${esc(r.added)} • Ransomware: ${esc(r.ransomware)}</span>
+          </div>
+        </div>`).join("") : `<div style="color:#64748b; font-size:0.82rem;">Nessuna CISA KEV disponibile in cache locale.</div>`;
+    }
+
+    list.querySelectorAll(".radar-enrich-btn").forEach(btn => {
+      btn.addEventListener("click", () => enrichTarget(btn.dataset.t));
+    });
+  }
+
+  async function initRadar() {
+    const cacheBust = Math.floor(Date.now() / 3600000);
+    try {
+      let r = await fetch(`${STATIC_JSON}?v=${cacheBust}`);
+      if (!r.ok) throw new Error("Static JSON not found");
+      feedData = await r.json();
+    } catch {
+      try {
+        const r2 = await fetch(`${PHP_API}?mode=feed`);
+        feedData = await r2.json();
+      } catch {
+        document.getElementById("radar-sync-meta").textContent = "Feed in attesa del primo sync Python/PHP.";
+        return;
+      }
+    }
+
+    document.getElementById("radar-sync-meta").textContent =
+      `Ultimo aggiornamento: ${feedData.updated_utc} • Motore: ${feedData.engine}`;
+    document.getElementById("rk-phish").textContent = feedData.stats?.total_phish_urls ?? "--";
+    document.getElementById("rk-tld").textContent   = feedData.stats?.top_tld ?? "--";
+    document.getElementById("rk-brand").textContent = feedData.stats?.top_brand ?? "--";
+    document.getElementById("rk-ips").textContent   = feedData.stats?.total_bad_ips ?? "--";
+
+    renderBars("radar-tld-bars", feedData.top_tlds, "tld", "linear-gradient(90deg,#00eaff,#3b82f6)");
+    renderBars("radar-brand-bars", feedData.top_brands, "brand", "linear-gradient(90deg,#f59e0b,#ef4444)");
+    renderFeedList();
+  }
+
+  document.querySelectorAll(".radar-view-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".radar-view-btn").forEach(b => {
+        b.style.background = "#030712"; b.style.color = "#94a3b8"; b.style.borderColor = "#1e293b"; b.style.fontWeight = "normal";
+      });
+      btn.style.background = "#00eaff"; btn.style.color = "#000"; btn.style.borderColor = "#00eaff"; btn.style.fontWeight = "bold";
+      currentView = btn.dataset.rview;
+      renderFeedList();
+    });
+  });
+
+  document.getElementById("radar-filter").addEventListener("input", renderFeedList);
+  window.addEventListener("DOMContentLoaded", initRadar);
+})();
+</script>
+
 <!-- FAQ SECTION COMPATTA (DETAILS) ALLINEATA A SCHEMA.ORG -->
 <div class="section" id="faq-osint">
   <h2>Domande Frequenti sugli Strumenti OSINT (FAQ)</h2>
