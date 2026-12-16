@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOC Dashboard: Monitoraggio Attacchi Hacker in Tempo Reale</title>
+<title>SOC Dashboard: Monitoraggio Minacce, Metriche, Event Logs &amp; Framework</title>
 
 <!-- Meta SEO ottimizzati per Google e Bing (<155 car.) -->
-<meta name="description" content="AnonLab SOC Dashboard: monitoraggio attacchi hacker e minacce cyber in tempo reale con radar live, feed IOC e analisi delle vulnerabilità.">
+<meta name="description" content="AnonLab SOC Dashboard: guida operativa a metriche SOC (MTTD/MTTR), analisi event logs, threat level, framework MITRE ATT&CK e tool interattivi SIEM/Rule Studio.">
 <link rel="canonical" href="https://anonlab.it/soc-dashboard.html">
 
 <!-- SEO -->
@@ -14,16 +14,16 @@
 <meta name="author" content="AnonLab">
 
 <!-- Open Graph -->
-<meta property="og:title" content="SOC Dashboard: Monitoraggio Attacchi Hacker Live | AnonLab">
-<meta property="og:description" content="Architettura di monitoraggio cyber in tempo reale: radar minacce, feed SOC e analisi degli attacchi informatici.">
+<meta property="og:title" content="SOC Dashboard: Metriche, Event Logs, Threat Level &amp; Rule Studio | AnonLab">
+<meta property="og:description" content="Architettura di monitoraggio cyber, KPI SOC, analisi Event ID/Sysmon, matrice Threat Level e simulatori Detection Rule Studio e Attack Path.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://anonlab.it/soc-dashboard.html">
 <meta property="og:image" content="https://anonlab.it/img/eyes.webp">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SOC Dashboard: Monitoraggio Attacchi Hacker Live | AnonLab">
-<meta name="twitter:description" content="Architettura di monitoraggio cyber in tempo reale con radar minacce e feed SOC.">
+<meta name="twitter:title" content="SOC Dashboard: Monitoraggio Cyber, Metriche &amp; Event Logs | AnonLab">
+<meta name="twitter:description" content="Metriche SOC, analisi log SIEM/Sysmon, framework NIST/MITRE e tool interattivi per Blue Team.">
 <meta name="twitter:image" content="https://anonlab.it/img/eyes.webp">
 
 <!-- CSS -->
@@ -40,7 +40,7 @@ body {
 }
 h1, h2, h3 {
     color:#00eaff;
-    margin-top:40px;
+    margin-top:34px;
 }
 a { color:#00eaff; }
 .section {
@@ -49,6 +49,108 @@ a { color:#00eaff; }
     border-radius:12px;
     border:1px solid #00eaff33;
     margin-bottom:40px;
+}
+.section > h2:first-child {
+    margin-top:0;
+}
+.soc-cat-nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:18px 0 28px;
+    padding:14px;
+    background:#0d131d;
+    border:1px solid #00eaff33;
+    border-radius:10px;
+}
+.soc-cat-nav a {
+    text-decoration:none;
+    font-size:0.84rem;
+    padding:6px 12px;
+    border-radius:6px;
+    background:#060a10;
+    border:1px solid #1e293b;
+    color:#7fdfff;
+    transition:border-color 0.2s, color 0.2s;
+}
+.soc-cat-nav a:hover {
+    border-color:#00eaff;
+    color:#00eaff;
+}
+.soc-table-wrap {
+    overflow-x:auto;
+    margin:16px 0;
+}
+.soc-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+    background:#090d14;
+}
+.soc-table th, .soc-table td {
+    border:1px solid #1e293b;
+    padding:10px 12px;
+    text-align:left;
+    vertical-align:top;
+}
+.soc-table th {
+    background:#0f172a;
+    color:#00eaff;
+    font-weight:bold;
+}
+.soc-code {
+    background:#05080f;
+    border:1px solid #1e293b;
+    border-radius:8px;
+    padding:14px;
+    overflow-x:auto;
+    font-family:ui-monospace, monospace;
+    font-size:0.83rem;
+    line-height:1.55;
+    color:#cbd5e1;
+}
+.soc-grid-2 {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:14px;
+    margin-top:14px;
+}
+.soc-card {
+    background:#0a0f18;
+    border:1px solid #1e293b;
+    border-radius:8px;
+    padding:15px;
+}
+.soc-card h3, .soc-card h4 {
+    margin-top:0;
+    margin-bottom:8px;
+    color:#00eaff;
+    font-size:1rem;
+}
+.soc-faq-item {
+    background:#0a0f18;
+    border:1px solid #1e293b;
+    border-radius:8px;
+    padding:12px 15px;
+    margin-bottom:10px;
+}
+.soc-faq-item summary {
+    cursor:pointer;
+    font-weight:bold;
+    color:#7fdfff;
+}
+.soc-faq-item p {
+    margin:10px 0 0;
+    font-size:0.93rem;
+    color:#d1d5db;
+}
+code {
+    background:#050a12;
+    color:#7fdfff;
+    padding:2px 5px;
+    border-radius:4px;
+    font-family:ui-monospace, monospace;
+    font-size:0.88em;
 }
 </style>
 
@@ -97,11 +199,26 @@ tcfVersion: 2,
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebApplication",
+      "name": "AnonLab SOC Workbench — Detection Rule Studio & Attack Path Visualizer",
+      "url": "https://anonlab.it/soc-dashboard.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "it-IT",
+      "description": "Piattaforma operativa per Security Operations Center con generazione regole Sigma/YARA/SPL/KQL, simulazione di lateral movement su grafo MITRE ATT&CK e documentazione tecnica su KPI SOC ed event logs.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "AnonLab",
+        "url": "https://anonlab.it/"
+      }
+    },
+    {
       "@type": "TechArticle",
-      "headline": "AnonLab SOC Dashboard: Monitoraggio Attacchi Hacker e Minacce Cyber in Tempo Reale",
-      "description": "Guida tecnica e architettura della dashboard SOC di AnonLab per il monitoraggio di attacchi informatici, radar minacce e indicatori di compromissione.",
+      "headline": "AnonLab SOC Dashboard: Metriche SOC, Analisi Event Logs, Threat Level e Framework di Monitoraggio",
+      "description": "Guida tecnica approfondita all'architettura SOC di AnonLab: KPI operativi (MTTD, MTTC, MTTR, Dwell Time), calcolo della Threat Posture, matrice Threat Level e TLP 2.0, correlazione Event ID Windows/Sysmon e framework MITRE ATT&CK e NIST CSF 2.0.",
       "url": "https://anonlab.it/soc-dashboard.html",
       "inLanguage": "it-IT",
+      "proficiencyLevel": "Intermediate to Advanced",
       "author": {
         "@type": "Organization",
         "name": "AnonLab",
@@ -117,22 +234,63 @@ tcfVersion: 2,
       }
     },
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://anonlab.it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SOC Dashboard",
+          "item": "https://anonlab.it/soc-dashboard.html"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Come monitora gli attacchi hacker in tempo reale la SOC Dashboard?",
+          "name": "Come vengono calcolati i KPI fondamentali di un SOC (MTTD, MTTC, MTTR)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La dashboard correla flussi API di Threat Intelligence, log di honeypot e feed di vulnerabilità CVE per evidenziare vettori di attacco attivi e anomalie di traffico."
+            "text": "MTTD misura il tempo medio tra la compromissione e la generazione di un alert validato; MTTC calcola il tempo necessario a isolare l'host o bloccare il vettore d'attacco; MTTR quantifica l'intero ciclo fino all'eradicazione e al ripristino sicuro del servizio."
           }
         },
         {
           "@type": "Question",
-          "name": "Quali componenti include la dashboard SOC di AnonLab?",
+          "name": "Quali fonti log ed Event ID sono prioritari nella correlazione SIEM?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Comprende un Threat Radar per la visualizzazione geografica delle minacce, un System Status per l'operatività dei servizi, un feed di allerta live e strumenti per l'analisi OSINT."
+            "text": "Su sistemi Windows sono centrali gli Event ID 4624, 4625, 4688, 4720, 1102 e gli eventi Sysmon 1, 3, 11 e 22; su Linux auth.log e auditd (EXECVE); sul perimetro log WAF, NetFlow e query DNS ad alta entropia normalizzati in schemi ECS o OCSF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come vengono definiti i Threat Level e l'escalation tra Tier 1, Tier 2 e Tier 3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I livelli (Low, Elevated, High, Critical Lockdown) dipendono dalla correlazione tra pressione perimetrale, exploit attivi CISA KEV e segnali comportamentali interni, attivando SLA progressivamente più stringenti dal triage di Tier 1 fino all'Incident Response di Tier 2 e al Threat Hunting di Tier 3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come funziona la Threat Posture rispetto al solo punteggio CVSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mentre il CVSS esprime la severità teorica di una vulnerabilità, la Threat Posture operativa incrocia sfruttamento attivo confermato (CISA KEV), probabilità statistica di exploit entro 30 giorni (EPSS) e campagne phishing live (OpenPhish)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A cosa servono Detection Rule Studio e Attack Path Visualizer in questa pagina?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Detection Rule Studio traduce log grezzi Sysmon o firewall in regole Sigma, YARA, Splunk SPL e Microsoft KQL; Attack Path Visualizer modella grafi di movimento laterale mappati su MITRE ATT&CK per verificare come le mitigazioni interrompano la Kill Chain."
           }
         }
       ]
@@ -154,83 +312,67 @@ tcfVersion: 2,
   <main class="page">
     <section class="main-column">
 
-<h1>AnonLab SOC Dashboard — Monitoraggio Attacchi Hacker e Minacce Cyber in Tempo Reale</h1>
-		<div style="background: rgba(0, 234, 255, 0.08); border: 1px solid #00eaff; border-radius: 8px; padding: 16px; margin: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+<h1>AnonLab SOC Dashboard — Architettura di Monitoraggio, Metriche Operative e Detection Engineering</h1>
+
+<div style="background: rgba(0, 234, 255, 0.08); border: 1px solid #00eaff; border-radius: 8px; padding: 16px; margin: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
   <div>
-    <strong style="color: #00eaff; font-size: 1.1rem; display: block;">Vuoi vedere il monitoraggio interattivo dal vivo?</strong>
-    <span style="color: #ccc; font-size: 0.9rem;">Accedi direttamente alla dashboard operativa con radar, statistiche e grafici aggiornati al minuto.</span>
+    <strong style="color: #00eaff; font-size: 1.1rem; display: block;">Console Operativa Live &amp; Telemetria in Tempo Reale</strong>
+    <span style="color: #ccc; font-size: 0.9rem;">Accedi alla vista interattiva con Threat Posture (CISA KEV + OpenPhish), Radar attività sospette e stato dei nodi sensore.</span>
   </div>
   <a href="/dashboard.html" style="background: #00eaff; color: #000 !important; font-weight: bold; text-decoration: none; padding: 10px 18px; border-radius: 6px; box-shadow: 0 0 12px rgba(0, 234, 255, 0.4); white-space: nowrap;">
     🚀 Apri Dashboard Live →
   </a>
 </div>
-<div class="dashboard-links" style="margin:14px 0 26px; font-size:15px; color:#7fdfff; line-height:1.6;">
-  <p style="color:#ccc; margin-bottom:10px;">
-    Questa SOC Dashboard mostra indicatori avanzati, log eventi, attività sospette e metriche operative.
-    Se vuoi approfondire altri aspetti della sicurezza o consultare strumenti tecnici,
-    puoi visitare anche le sezioni correlate qui sotto:
-  </p>
 
-  <a href="/dashboard.html" style="color:#00eaff;">Dashboard Principale</a> —  
-  panoramica generale dello stato dei sistemi e dei principali indicatori cyber.
+<!-- NAVIGAZIONE CATEGORIZZATA INTERNA -->
+<nav class="soc-cat-nav" aria-label="Navigazione rapida sezioni tecniche SOC">
+  <a href="#architettura">1. Architettura &amp; Pipeline</a>
+  <a href="#metriche-soc">2. Metriche SOC &amp; Threat Posture</a>
+  <a href="#threat-levels">3. Threat Level &amp; TLP 2.0</a>
+  <a href="#event-logs">4. Analisi Event Logs &amp; SIEM</a>
+  <a href="#tool-rule-studio">⚙️ Detection Rule Studio</a>
+  <a href="#framework-monitoraggio">5. Framework di Monitoraggio</a>
+  <a href="#tool-attack-path">🕸️ Attack Path Visualizer</a>
+  <a href="#faq-soc">6. FAQ Tecniche</a>
+</nav>
 
-  <br>
-
-  <a href="/lab-resources.html" style="color:#00eaff;">Lab Resources</a> —  
-  raccolta completa di strumenti, software, VPN, browser tools e risorse tecniche.
-
-  <br>
-
-  <a href="/tools.html" style="color:#00eaff;">Tools</a> —  
-  utility operative per attività cyber, OSINT e analisi.
-
-  <br>
-
-  <a href="/cyber.html" style="color:#00eaff;">Cybersecurity</a> —  
-  articoli e contenuti dedicati alla sicurezza informatica.
-
-  <br>
-
-  <a href="/osint-tools-explained.html" style="color:#00eaff;">OSINT</a> —  
-  guida completa agli strumenti OSINT e alle tecniche investigative.
-
-  <br>
-
-  <a href="/vulnerabilities-cve-analysis.html" style="color:#00eaff;">CVE Analysis</a> —  
-  analisi tecniche delle vulnerabilità più rilevanti.
-
-  <br>
-
-  <a href="/threat-intelligence-report.html" style="color:#00eaff;">Threat Intelligence</a> —  
-  report sulle minacce attuali e indicatori di compromissione.
-
-  <br>
-
-  <a href="/osint-investigation-case-study.html" style="color:#00eaff;">Case Study OSINT</a> —  
-  indagine reale basata su tecniche OSINT.
-</div>
-
-<div class="section">
+<div class="section" id="architettura">
+<h2>1. Architettura Ibrida di Monitoraggio e Pipeline dei Dati</h2>
 <p>
-La <strong>AnonLab SOC Dashboard</strong> è una piattaforma avanzata progettata per offrire una visione completa e centralizzata delle attività di sicurezza informatica, threat intelligence e monitoraggio tecnico.  
-È costruita con un’architettura ibrida che combina:
+La <strong>AnonLab SOC Dashboard</strong> è progettata secondo un'architettura disaccoppiata che separa il layer di presentazione statico dal motore di aggregazione della telemetria. Questa separazione riduce la superficie d'attacco esposta lato client, isola le chiavi dei feed di Threat Intelligence sul backend e permette al frontend di rimanere reattivo anche durante picchi di traffico o fasi di sincronizzazione asincrona dei sensori.
 </p>
 
-<ul>
-<li><strong>Frontend statico</strong> su GitHub Pages</li>
-<li><strong>Backend dinamico</strong> su AlterVista (PHP + MySQL)</li>
-<li><strong>Widget interattivi</strong> in JavaScript</li>
-<li><strong>API personalizzate</strong> per dati real‑time</li>
-<li><strong>Stile cyber‑neon</strong> per una visualizzazione moderna</li>
-</ul>
+<div class="soc-grid-2">
+  <div class="soc-card">
+    <h3>Layer di Presentazione (Frontend Statico)</h3>
+    <p>
+      Servito tramite GitHub Pages con asset statici minificati e rendering modulare client-side. Oltre ai pannelli di stato e al modulo <code>radar.js</code> per la rappresentazione vettoriale delle anomalie, questa pagina integra due strumenti operativi per analisti Blue/Red Team: il <strong>Detection Rule Studio</strong> e l'<strong>Attack Path Visualizer</strong> basato su Cytoscape.js.
+    </p>
+  </div>
+  <div class="soc-card">
+    <h3>Motore di Aggregazione (Backend API PHP/MySQL)</h3>
+    <p>
+      Il backend applicativo su AlterVista gestisce il polling schedulato delle sorgenti OSINT/TI esterne (come <strong>CISA KEV</strong> e <strong>OpenPhish</strong>), il caching su database relazionale MySQL per evitare rate-limiting verso i provider upstream e l'esposizione di endpoint JSON normalizzati con validazione degli header e controllo accessi di sessione per le funzionalità AI di AnonBot.
+    </p>
+  </div>
+</div>
+
+<h3>Endpoint Telemetria e Normalizzazione dei Flussi</h3>
+<p>
+I widget operativi interrogano interfacce REST dedicate che restituiscono payload JSON strutturati. Prima di raggiungere il browser, gli indicatori grezzi attraversano una fase di deduplicazione, validazione sintattica (IPv4/IPv6 CIDR, hash SHA-256, dominio FQDN) e marcatura temporale UTC:
+</p>
+
+<pre class="soc-code">https://angelonline.altervista.org/api/get-threats.php     # Aggregazione CISA KEV + URL OpenPhish (finestra 14 giorni)
+https://angelonline.altervista.org/api/system-status.php   # Telemetria nodi sensore, latenza API e stato filtri
+https://angelonline.altervista.org/api/radar-data.php      # Coordinate vettoriali, porte target e severità eventi</pre>
 
 <p>
-Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti contiene e come viene utilizzata per analisi tecniche, monitoraggio e threat intelligence.
+Sul piano della resilienza operativa, i moduli frontend adottano una gestione degradata degli stati di rete: in caso di latenza elevata o indisponibilità temporanea di un feed esterno, la console mantiene l'ultimo snapshot valido in cache locale e segnala l'eventuale stato di <em>stale telemetry</em> senza interrompere la consultazione degli altri pannelli diagnostici.
 </p>
 </div>
 
 <!-- ============================================================
-     VIDEO CORRELATI // SECURITY OPERATIONS CENTER (SPOSTATO IN ALTO COME INTRO)
+     VIDEO CORRELATI // SECURITY OPERATIONS CENTER
      ============================================================ -->
 <div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
 
@@ -244,18 +386,14 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
     </div>
 
     <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-
-        <!-- VIDEO: SICURANEXT // INTRODUZIONE AL SOC -->
         <li>
             <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
                         SicuraNext // Introduzione al Security Operation Center (SOC) &amp; XDR
                     </h4>
                     <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
                 </div>
-
                 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
                     <iframe
                         src="https://www.youtube-nocookie.com/embed/1m_zYs32Mvw?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
@@ -266,11 +404,9 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
                         allowfullscreen>
                     </iframe>
                 </div>
-
                 <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
                     Panoramica divulgativa e tecnica a cura di SicuraNext sul ruolo del Security Operations Center (SOC): come orchestrare tecnologie XDR, intelligenza artificiale e team di analisti specializzati per prevenire attacchi informatici in tempo reale, gestire gli incidenti e ridurre i tempi di remediation aziendale.
                 </p>
-
                 <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
                     <span style="color:#64748b;">Canale ufficiale:</span>
                     <a href="https://www.youtube.com/@sicuranext" target="_blank" rel="noopener noreferrer"
@@ -278,10 +414,8 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
                         Visita canale su YouTube ↗
                     </a>
                 </div>
-
             </div>
         </li>
-
     </ul>
 
 </div>
@@ -294,59 +428,115 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
      data-ad-format="auto"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Architettura della Dashboard</h2>
-
-<h3>Frontend: GitHub Pages</h3>
+<!-- MODULO 2: METRICHE SOC & THREAT POSTURE -->
+<div class="section" id="metriche-soc">
+<h2>2. Metriche Operative SOC e Modello di Calcolo della Threat Posture</h2>
 <p>
-Il frontend della dashboard è ospitato su GitHub Pages, una soluzione ideale per:
+L'efficacia di un Security Operations Center non si misura dal volume grezzo degli eventi ingeriti, bensì dalla rapidità e precisione con cui gli analisti isolano i segnali malevoli reali dal rumore di fondo di Internet. Nella pratica Blue Team, questo equilibrio è governato da cinque indicatori chiave di prestazione (<strong>KPI</strong>) e da un modello dinamico di valutazione del rischio chiamato <strong>Threat Posture</strong>.
 </p>
 
+<h3>KPI Fondamentali di Monitoraggio e Incident Response</h3>
+<div class="soc-table-wrap">
+  <table class="soc-table">
+    <thead>
+      <tr>
+        <th>Metrica SOC</th>
+        <th>Definizione Tecnica</th>
+        <th>Formula &amp; Soglia Operativa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>MTTD</strong><br><em>Mean Time to Detect</em></td>
+        <td>Intervallo medio tra l'istante della compromissione iniziale (es. prima esecuzione anomala o beacon C2) e la generazione dell'alert validato sul SIEM/EDR.</td>
+        <td><code>Σ(T_alert - T_compromissione) / N_incidenti</code><br>Riferimento per minacce critiche: &lt; 15–30 minuti.</td>
+      </tr>
+      <tr>
+        <td><strong>MTTC</strong><br><em>Mean Time to Contain</em></td>
+        <td>Tempo richiesto dal SOC per bloccare la propagazione: isolamento dell'endpoint via EDR, revoca dei token di sessione o regola <code>DROP</code> su firewall/WAF.</td>
+        <td><code>Σ(T_isolamento - T_alert) / N_incidenti</code><br>Determinante per impedire il movimento laterale verso il Domain Controller.</td>
+      </tr>
+      <tr>
+        <td><strong>MTTR</strong><br><em>Mean Time to Respond / Recover</em></td>
+        <td>Durata complessiva dalla rilevazione alla completa eradicazione dell'artefatto, rotazione delle credenziali e ripristino verificato del servizio.</td>
+        <td><code>Σ(T_chiusura - T_alert) / N_incidenti</code><br>Misura la maturità complessiva dei playbook SOAR e IR.</td>
+      </tr>
+      <tr>
+        <td><strong>FPR</strong><br><em>False Positive Rate</em></td>
+        <td>Rapporto tra gli alert chiusi come benigni durante il triage di Tier 1 e il totale degli alert generati dalle regole di correlazione.</td>
+        <td><code>(Alert_Benigni / Alert_Totali) × 100</code><br>Un FPR &gt; 25% genera <em>alert fatigue</em> e richiede tuning immediato.</td>
+      </tr>
+      <tr>
+        <td><strong>Dwell Time</strong></td>
+        <td>Tempo totale di permanenza non rilevata di un attaccante all'interno della rete prima che venga scoperto da un alert o da un'attività di Threat Hunting.</td>
+        <td>Indicatore strategico di visibilità: la combinazione di log di rete, EDR e hunting mira a ridurlo da settimane a poche ore.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Calcolo della Threat Posture: Oltre il Semplice CVSS</h3>
+<p>
+Affidarsi esclusivamente al punteggio <strong>CVSS</strong> (<em>Common Vulnerability Scoring System</em>) genera spesso priorità distorte, poiché il CVSS descrive la gravità tecnica teorica di una vulnerabilità ma non indica se esistano exploit pubblici attivamente usati dai threat actor. Per questo la telemetria SOC moderna combina tre dimensioni complementari:
+</p>
 <ul>
-<li>velocità di caricamento</li>
-<li>affidabilità</li>
-<li>assenza di costi</li>
-<li>perfetta integrazione con HTML, CSS e JavaScript</li>
+  <li><strong>Sfruttamento Confermato (CISA KEV):</strong> il catalogo <em>Known Exploited Vulnerabilities</em> isola le CVE per cui esistono prove di sfruttamento attivo in produzione, rendendole prioritarie indipendentemente dal fatto che il CVSS sia 7.5 o 9.8.</li>
+  <li><strong>Probabilità Predittiva (EPSS):</strong> l'<em>Exploit Prediction Scoring System</em> stima statisticamente (da 0 a 1) la probabilità che una specifica CVE venga sfruttata nei successivi 30 giorni, incrociando dati su PoC pubblici, attività scanner e menzioni su repository di exploit.</li>
+  <li><strong>Pressione Phishing &amp; Perimetrale:</strong> l'aggregazione della finestra mobile a 14 giorni sui feed <strong>OpenPhish</strong> e sui tentativi di scansione automatizzata verso porte esposte (<code>22/SSH</code>, <code>445/SMB</code>, <code>3389/RDP</code>, pannelli API/admin) misura l'intensità reale degli attacchi opportunistici e di credential harvesting in corso.</li>
 </ul>
+</div>
 
+<!-- MODULO 3: THREAT LEVEL & TLP 2.0 -->
+<div class="section" id="threat-levels">
+<h2>3. Matrice dei Threat Level, Escalation Tier 1/2/3 e Protocollo TLP 2.0</h2>
 <p>
-La parte visiva della dashboard include:
+Gli indicatori di stato operativo traducono la telemetria quantitativa in soglie decisionali univoche per il team di difesa. Ogni passaggio di stato definisce con precisione i trigger di attivazione, i tempi massimi di presa in carico (SLA) tra i livelli di analisi e le azioni di contenimento consentite.
 </p>
 
+<div class="soc-table-wrap">
+  <table class="soc-table">
+    <thead>
+      <tr>
+        <th>Threat Level</th>
+        <th>Condizioni Trigger nella Telemetria</th>
+        <th>Escalation &amp; Contromisure Operative</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LOW / STANDARD</strong><br>(Baseline Operativa)</td>
+        <td>Scansioni opportunistiche ordinarie su porte pubbliche, traffico crawler noto, nessuna CVE KEV applicabile allo stack esposto e FPR sotto soglia.</td>
+        <td>Monitoraggio continuo automatizzato, logging ordinario su SIEM, aggiornamento schedulato delle blocklist IP/domini e verifica integrità sensori.</td>
+      </tr>
+      <tr>
+        <td><strong>ELEVATED / GUARDED</strong><br>(Allerta Moderata)</td>
+        <td>Picchi statistici di brute-force SSH/HTTP (&gt; 2σ rispetto alla baseline), nuove campagne phishing mirate al dominio aziendale o CVE critiche su tecnologie in inventario.</td>
+        <td>Triage prioritario <strong>Tier 1</strong> (&lt; 30 min), hardening del rate-limiting su WAF/Reverse Proxy, audit patch-level e hunting mirato su eventuali tentativi di login riusciti.</td>
+      </tr>
+      <tr>
+        <td><strong>HIGH / SEVERE</strong><br>(Minaccia Attiva)</td>
+        <td>Correlazione multipla di indicatori ad alta confidenza: payload exploit rilevati su WAF associati a processi anomali sull'host o traffico outbound verso nodi C2/Tor non autorizzati.</td>
+        <td>Escalation immediata <strong>Tier 2 Incident Response</strong> (&lt; 10 min), isolamento di rete dell'host sospetto (micro-segmentazione), acquisizione memoria volatile e albero dei processi.</td>
+      </tr>
+      <tr>
+        <td><strong>CRITICAL / LOCKDOWN</strong><br>(Emergenza Confermata)</td>
+        <td>Compromissione validata, esecuzione di tool di credential dumping (es. DCSync), staging ransomware o esfiltrazione dati attiva verso endpoint esterni.</td>
+        <td>Attivazione playbook <strong>NIST SP 800-61</strong> con supporto <strong>Tier 3 Forensics</strong>: blocco traffico egress non essenziale, revoca globale token/API key, snapshot forense e notifica CSIRT.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Condivisione Sicura degli IoC: Traffic Light Protocol (TLP 2.0)</h3>
+<p>
+Nello scambio di Indicatori di Compromissione (IP, hash, regole YARA, report su campagne APT) tra dashboard SOC, partner e team CSIRT si applica la classificazione standardizzata <strong>TLP 2.0 (FIRST)</strong>:
+</p>
 <ul>
-<li>blocchi neon</li>
-<li>widget interattivi</li>
-<li>grafici</li>
-<li>radar delle minacce</li>
-<li>pannelli informativi</li>
+  <li><code>TLP:CLEAR</code> — Informazioni pubbliche distribuibili senza restrizioni (ad esempio bollettini CISA KEV o feed di Threat Intelligence open source).</li>
+  <li><code>TLP:GREEN</code> — Condivisibile all'interno della community di settore e con altri team di sicurezza fidati, ma non pubblicabile su canali web aperti.</li>
+  <li><code>TLP:AMBER</code> / <code>TLP:AMBER+STRICT</code> — Limitato all'organizzazione e ai soli partner direttamente coinvolti nella mitigazione (con <code>+STRICT</code> ristretto esclusivamente al perimetro interno).</li>
+  <li><code>TLP:RED</code> — Riservatezza massima per indagini su incidenti attivi: accessibile solo ai destinatari nominativi presenti nel briefing o nel ticket IR.</li>
 </ul>
-
-<h3>Backend: AlterVista (PHP + MySQL)</h3>
-<p>
-AlterVista viene utilizzato come backend per:
-</p>
-
-<ul>
-<li>API PHP</li>
-<li>database MySQL</li>
-<li>gestione dei dati dinamici</li>
-<li>log tecnici</li>
-<li>endpoint per i widget</li>
-</ul>
-
-<p>
-Il sito anonlab.it punta a GitHub Pages, mentre AlterVista fornisce i dati tramite API come:
-</p>
-
-<pre>
-https://angelonline.altervista.org/api/get-threats.php
-https://angelonline.altervista.org/api/system-status.php
-https://angelonline.altervista.org/api/radar-data.php
-</pre>
-
-<p>
-Questa separazione garantisce sicurezza, modularità e performance.
-</p>
 </div>
 
 <!-- Annuncio AdSense -->
@@ -357,51 +547,68 @@ Questa separazione garantisce sicurezza, modularità e performance.
      data-ad-format="horizontal"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Componenti principali della SOC Dashboard</h2>
-
-<h3>1. System Status Widget</h3>
+<!-- MODULO 4: ANALISI EVENT LOGS & CORRELAZIONE SIEM -->
+<div class="section" id="event-logs">
+<h2>4. Analisi degli Event Logs, Normalizzazione e Correlazione SIEM</h2>
 <p>
-Mostra lo stato dei sistemi monitorati: uptime, risorse, servizi attivi, API funzionanti.  
-Utilizza chiamate AJAX verso AlterVista per ottenere dati aggiornati.
+Una piattaforma SOC è efficace quanto la qualità della sua pipeline di <strong>log ingestion, parsing e normalizzazione</strong>. Sorgenti eterogenee utilizzano formati incompatibili tra loro (Syslog RFC 5424, Windows EVTX XML, JSON applicativi, CEF/LEEF). Per poter scrivere regole di rilevamento portabili, gli eventi vengono mappati in schemi comuni come <strong>ECS (Elastic Common Schema)</strong> o <strong>OCSF (Open Cybersecurity Schema Framework)</strong>, uniformando nomi di campi critici quali <code>source.ip</code>, <code>user.name</code>, <code>process.command_line</code> ed <code>event.outcome</code>.
 </p>
 
-<h3>2. Threat Monitor</h3>
+<h3>Sorgenti Log Primarie ed Eventi ad Alto Valore Diagnostico</h3>
+<div class="soc-grid-2">
+  <div class="soc-card">
+    <h4>Windows Security Log &amp; Sysmon</h4>
+    <p>
+      Nei sistemi Windows, il solo log Security spesso non basta senza <strong>Sysmon</strong> (System Monitor). Gli Event ID essenziali da indicizzare nel SIEM sono:
+    </p>
+    <ul>
+      <li><code>4624 / 4625</code>: Logon riuscito / fallito (verificare il <em>Logon Type</em>: Type 3 rete, Type 10 RDP).</li>
+      <li><code>4688</code> &amp; <code>Sysmon ID 1</code>: Creazione processo con riga di comando completa e relazione <em>ParentImage → Image</em> (es. <code>WINWORD.EXE</code> che lancia <code>powershell.exe</code>).</li>
+      <li><code>4720</code>: Creazione di un nuovo account locale o di dominio (persistenza).</li>
+      <li><code>1102</code>: Cancellazione del registro di controllo (segnale classico di <em>defense evasion</em>).</li>
+      <li><code>Sysmon ID 3 / 11 / 22</code>: Connessioni di rete associate al processo, creazione file eseguibili e query DNS per rilevare beaconing C2.</li>
+    </ul>
+  </div>
+
+  <div class="soc-card">
+    <h4>Linux (auditd / auth.log), WAF &amp; Rete</h4>
+    <p>
+      Su server Linux e apparati perimetrali la visibilità nasce dall'incrocio tra autenticazione, syscall del kernel e traffico HTTP/DNS:
+    </p>
+    <ul>
+      <li><code>auth.log / journald</code>: sequenze rapide di <code>Failed password</code>, login SSH con chiave non prevista ed escalation tramite <code>sudo</code> o modifica di <code>/etc/sudoers</code>.</li>
+      <li><code>auditd (EXECVE)</code>: esecuzione di binari o script da directory scrivibili temporanee (<code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>).</li>
+      <li><code>WAF / Nginx / Apache</code>: burst di errori <code>401/403/404</code> (directory scanning), payload SQLi/XSS, Path Traversal (<code>../</code>) e tentativi SSRF verso metadati cloud (<code>169.254.169.254</code>).</li>
+      <li><code>NetFlow &amp; DNS</code>: connessioni persistenti a intervalli fissi (jitter basso), volumi anomali in uscita e domini ad alta entropia tipici di DGA o DNS tunneling.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Anatomia di una Regola di Correlazione Comportamentale (Stile Sigma)</h3>
 <p>
-Analizza indicatori di compromissione (IOC), vulnerabilità recenti (CVE), feed di minacce e trend globali.  
-Il widget è progettato per essere leggero ma informativo.
+Il rilevamento basato su singoli eventi genera migliaia di falsi positivi. Il valore aggiunto del motore SIEM sta nella <strong>correlazione temporale su più condizioni</strong> (esempio tipico: attacco brute-force seguito da successo sullo stesso IP, oppure esecuzione offuscata generata da un processo Office):
 </p>
 
-<h3>3. Radar delle Minacce</h3>
-<p>
-Il radar è uno dei componenti più avanzati della dashboard.  
-Visualizza:
-</p>
+<pre class="soc-code">title: Correlazione Brute-Force Seguito da Accesso Riuscito
+status: stable
+logsource:
+    category: authentication
+detection:
+    failed_attempts:
+        event.outcome: 'failure'
+    successful_login:
+        event.outcome: 'success'
+    timeframe: 5m
+    condition: failed_attempts | count() by source.ip >= 15 and followed_by(successful_login)
+falsepositives:
+    - Utenti legittimi con password scaduta in cache su client legacy
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110</pre>
 
-<ul>
-<li>livello di rischio</li>
-<li>categoria della minaccia</li>
-<li>origine</li>
-<li>trend temporale</li>
-</ul>
-
 <p>
-Il rendering è gestito da <strong>radar.js</strong>, un modulo personalizzato che interpreta i dati provenienti dal backend AlterVista.
-</p>
-
-<h3>4. OSINT Tools Panel</h3>
-<p>
-Una sezione dedicata agli strumenti OSINT integrati nella dashboard, con link rapidi e funzioni utili per investigazioni digitali.
-</p>
-
-<h3>5. Download Center</h3>
-<p>
-Un pannello che raccoglie software utili per cybersecurity, con link diretti e blocchi neon personalizzati.
-</p>
-
-<h3>6. Log Viewer</h3>
-<p>
-Permette di visualizzare log tecnici provenienti dal backend, utili per analisi e debugging.
+Puoi testare subito la traduzione di un log grezzo Sysmon o firewall in una regola <strong>Sigma</strong>, <strong>YARA</strong>, <strong>Splunk SPL</strong> o <strong>Microsoft KQL</strong> utilizzando il pannello interattivo qui sotto.
 </p>
 </div>
 
@@ -447,7 +654,6 @@ Permette di visualizzare log tecnici provenienti dal backend, utili per analisi 
 
 <script>
 (() => {
-  // ⚠️ INCOLLA QUI L'URL ESATTO DEL TUO FILE anonbot.php SU ALTERVISTA:
   const ANONBOT_API_URL = "https://angelonline.altervista.org/cyber-assistant/api/assistant.php";
 
   let rawCode = "";
@@ -533,53 +739,46 @@ CommandLine: powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3A
      data-ad-layout="in-article"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Integrazione con API e Backend</h2>
+<!-- MODULO 5: FRAMEWORK DI MONITORAGGIO -->
+<div class="section" id="framework-monitoraggio">
+<h2>5. Framework di Monitoraggio, Detection Engineering e Governance</h2>
 <p>
-La dashboard comunica con AlterVista tramite API PHP.  
-Ogni widget effettua richieste come:
+Un SOC maturo non accumula regole isolate: allinea telemetria, rilevamento e risposta agli incidenti a framework riconosciuti a livello internazionale, garantendo copertura misurabile lungo tutta la catena dell'attacco ed eliminando i punti ciechi architetturali.
 </p>
 
-<pre>
-fetch("https://angelonline.altervista.org/api/system-status.php")
-  .then(r => r.json())
-  .then(data => updateWidget(data));
-</pre>
+<div class="soc-grid-2">
+  <div class="soc-card">
+    <h3>MITRE ATT&amp;CK® (Tattiche e Tecniche)</h3>
+    <p>
+      Modella il comportamento reale degli avversari in 14 tattiche operative: da <em>Initial Access</em> (T1566 Phishing, T1190 Exploit Public-Facing Application) ed <em>Execution</em> (T1059) fino a <em>Credential Access</em> (T1558.003 Kerberoasting), <em>Lateral Movement</em> (T1021) ed <em>Exfiltration</em>. Mappare ogni regola SIEM e ogni percorso nel simulatore Attack Path su un ID ATT&amp;CK consente di misurare la copertura difensiva reale.
+    </p>
+  </div>
 
-<p>
-Questa architettura permette:
-</p>
+  <div class="soc-card">
+    <h3>Pyramid of Pain (David Bianco)</h3>
+    <p>
+      Gerarchia che misura il costo operativo imposto all'attaccante quando un indicatore viene bloccato. Mentre <strong>Hash</strong> (MD5/SHA256) e <strong>Indirizzi IP</strong> hanno valore effimero perché facili da ruotare, rilevare <strong>Artefatti di Rete/Host</strong>, <strong>Tooling</strong> e soprattutto <strong>TTP comportamentali</strong> obbliga il threat actor a riprogettare l'intera operazione.
+    </p>
+  </div>
 
-<ul>
-<li>aggiornamenti real‑time</li>
-<li>separazione tra frontend e backend</li>
-<li>scalabilità</li>
-<li>sicurezza</li>
-<li>manutenzione semplificata</li>
-</ul>
+  <div class="soc-card">
+    <h3>NIST CSF 2.0 &amp; SP 800-61</h3>
+    <p>
+      Il <em>Cybersecurity Framework 2.0</em> organizza la postura difensiva attorno a sei funzioni continue: <strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>. Sul piano operativo, i playbook di Incident Response seguono il ciclo <strong>NIST SP 800-61</strong>: Preparazione, Rilevamento e Analisi, Contenimento/Eradicazione/Ripristino e Attività Post-Incidente (<em>Lessons Learned</em>).
+    </p>
+  </div>
+
+  <div class="soc-card">
+    <h3>Unified Kill Chain &amp; SOC-CMM</h3>
+    <p>
+      A differenza della classica Kill Chain perimetrale a 7 fasi, la <strong>Unified Kill Chain</strong> modella in dettaglio le fasi interne di compromissione (<em>Pivoting</em>, <em>Discovery</em>, <em>Privilege Escalation</em>, <em>Defense Evasion</em>). La maturità della capacità di rilevamento viene infine valutata periodicamente tramite modelli come <strong>SOC-CMM</strong> e <strong>MaGMa</strong> per verificare log coverage, automazione SOAR e competenze del team.
+    </p>
+  </div>
 </div>
-
-<div class="section">
-<h2>Design Cyber‑Neon</h2>
-<p>
-La dashboard utilizza uno stile cyber‑neon con:
-</p>
-
-<ul>
-<li>colori blu elettrico</li>
-<li>glow effects</li>
-<li>pannelli scuri</li>
-<li>bordo luminoso</li>
-<li>animazioni leggere</li>
-</ul>
-
-<p>
-Questo stile non è solo estetico: migliora la leggibilità e rende la dashboard moderna e professionale.
-</p>
 </div>
 
 <!-- ============================================================
-     VIDEO CORRELATI // THREAT INTELLIGENCE & SOC (STACCATO DAL TOOL)
+     VIDEO CORRELATI // THREAT INTELLIGENCE & SOC
      ============================================================ -->
 <div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
 
@@ -593,18 +792,14 @@ Questo stile non è solo estetico: migliora la leggibilità e rende la dashboard
     </div>
 
     <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-
-        <!-- VIDEO: CYBERTECH / CYBERSECURITY ITALIA -->
         <li>
             <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
                         Cybertech (Gruppo Engineering) // AI-Driven SOC &amp; Threat Intelligence
                     </h4>
                     <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
                 </div>
-
                 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
                     <iframe
                         src="https://www.youtube-nocookie.com/embed/XsU6xD0kzmo?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
@@ -615,11 +810,9 @@ Questo stile non è solo estetico: migliora la leggibilità e rende la dashboard
                         allowfullscreen>
                     </iframe>
                 </div>
-
                 <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
                     Analisi a cura di Cybertech (Gruppo Engineering): come integrare Threat Intelligence, correlazione SIEM/XDR e automazione SOAR per ridurre la finestra di esposizione, mitigare le minacce avanzate e governare la risposta agli incidenti.
                 </p>
-
                 <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
                     <span style="color:#64748b;">Canale ufficiale:</span>
                     <a href="https://www.youtube.com/@CybersecurityItalia" target="_blank" rel="noopener noreferrer"
@@ -627,36 +820,10 @@ Questo stile non è solo estetico: migliora la leggibilità e rende la dashboard
                         Visita canale su YouTube ↗
                     </a>
                 </div>
-
             </div>
         </li>
-
     </ul>
 
-</div>
-
-<div class="section">
-<h2>Funzioni avanzate</h2>
-
-<h3>Alerting</h3>
-<p>
-Il sistema può generare alert visivi quando rileva anomalie o minacce elevate.
-</p>
-
-<h3>Auto‑refresh</h3>
-<p>
-I widget possono aggiornarsi automaticamente ogni pochi secondi.
-</p>
-
-<h3>Data normalization</h3>
-<p>
-I dati provenienti dal backend vengono normalizzati per garantire coerenza e leggibilità.
-</p>
-
-<h3>Modularità</h3>
-<p>
-Ogni componente può essere aggiornato o sostituito senza modificare l’intera dashboard.
-</p>
 </div>
 
 <!-- ============================================================
@@ -687,22 +854,18 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
     <button type="button" id="apv-export" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Esporta JSON</button>
   </div>
 
-  <!-- Stato Reachability -->
   <div id="apv-status" style="margin-bottom:10px; padding:8px 12px; border-radius:6px; font-family:ui-monospace,monospace; font-size:0.8rem; background:#030712; border:1px solid #1e293b;"></div>
 
-  <!-- Canvas Cytoscape -->
   <div id="apv-cy" style="width:100%; height:400px; background:#020617; border:1px solid #1e293b; border-radius:8px; margin-bottom:12px;"></div>
 
-  <!-- Pannello Dettaglio Nodo / Arco -->
   <div id="apv-inspector" style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-size:0.83rem;">
     <span style="color:#64748b;">Clicca su un nodo o una freccia nel grafo per vedere dettagli MITRE ATT&amp;CK e azioni Blue Team.</span>
   </div>
 
-  <!-- Builder rapido per aggiungere nodo/arco personalizzato -->
   <details style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; font-size:0.82rem;">
     <summary style="color:#00eaff; cursor:pointer; font-weight:bold;">➕ Aggiungi Nodo / Arco Personalizzato al Grafo</summary>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:10px;">
-      <input type="text" id="apv-add-src" placeholder="Da Nodo ID (es. n2)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
+      <input type="text" id="apv-add-src" placeholder="Da Nodo ID (es. ws01)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
       <input type="text" id="apv-add-dst" placeholder="Nuovo Target (es. FileServer)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
       <input type="text" id="apv-add-tech" placeholder="Tecnica (es. T1021 SMB)" style="background:#0a0f14; color:#e2e8f0; border:1px solid #1e293b; padding:6px; border-radius:4px;">
       <button type="button" id="apv-add-btn" style="background:#00eaff; color:#000; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer;">Collega al Grafo</button>
@@ -770,7 +933,6 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 
     cy.edges().removeClass("active-path blocked-path");
 
-    // BFS reale sui soli nodi non mitigati
     const visited = new Set();
     const queue = [entry];
     if (!entry.data("mitigated")) visited.add(entry.id());
@@ -924,31 +1086,8 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 })();
 </script>
 
-<div class="section">
-<h2>Vantaggi della SOC Dashboard</h2>
-
-<p>
-L'utilizzo della AnonLab SOC Dashboard offre numerosi benefici operativi per attività di monitoraggio e cybersecurity.
-</p>
-
-<ul>
-<li>Monitoraggio centralizzato dei sistemi</li>
-<li>Visualizzazione immediata dello stato delle risorse</li>
-<li>Threat Intelligence integrata</li>
-<li>Analisi visuale tramite radar delle minacce</li>
-<li>Aggiornamenti in tempo reale tramite API</li>
-<li>Accesso rapido a strumenti OSINT</li>
-<li>Supporto alle attività di incident response</li>
-<li>Architettura modulare e facilmente scalabile</li>
-</ul>
-
-<p>
-La combinazione di dashboard interattiva, backend dedicato e servizi API consente di gestire in modo efficace eventi, vulnerabilità e informazioni di sicurezza.
-</p>
-</div>
-
 <!-- ============================================================
-     VIDEO CORRELATI // SIEM & SECURITY MONITORING (SPOSTATO IN BASSO)
+     VIDEO CORRELATI // SIEM & SECURITY MONITORING
      ============================================================ -->
 <div class="soc-videos-container" style="margin-top: 35px; margin-bottom: 35px;">
 
@@ -962,18 +1101,14 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
     </div>
 
     <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-
-        <!-- VIDEO: AGLEA // SIEM & SECURITY MONITORING -->
         <li>
             <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">
                         AGLEA // SIEM, Security Monitoring &amp; Log Correlation
                     </h4>
                     <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#38bdf8;">LATEST UPLOAD</span>
                 </div>
-
                 <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
                     <iframe
                         src="https://www.youtube-nocookie.com/embed/wKEc_9eIweg?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
@@ -984,11 +1119,9 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
                         allowfullscreen>
                     </iframe>
                 </div>
-
                 <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
                     I sistemi SIEM (Security Information and Event Management) raccolgono, normalizzano e correlano eventi e log di sicurezza provenienti da endpoint, apparati di rete e grandi applicativi enterprise (come SAP ed Enterprise Threat Detection), offrendo visibilità centralizzata e supporto operativo agli analisti SOC.
                 </p>
-
                 <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
                     <span style="color:#64748b;">Canale ufficiale:</span>
                     <a href="https://www.youtube.com/@AgleaSAPSecurity" target="_blank" rel="noopener noreferrer"
@@ -996,67 +1129,93 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
                         Visita canale su YouTube ↗
                     </a>
                 </div>
-
             </div>
         </li>
-
     </ul>
 
 </div>
 
-		<!-- FAQ SEMANTICHE PER GOOGLE E BING -->
-<div class="section">
-  <h2>Domande Frequenti sul Monitoraggio Cyber Live</h2>
-  
-  <h3 style="font-size: 1.1rem; margin-top: 15px;">Come vengono rilevati gli attacchi hacker in tempo reale?</h3>
-  <p>
-    Il sistema di monitoraggio analizza costantemente sorgenti di Threat Intelligence distribuite, rilevando tentativi di scansione botnet, attacchi DDoS verso infrastrutture critiche e sfruttamento di nuove vulnerabilità (0-day e CVE note). I dati vengono normalizzati e correlati per escludere falsi positivi.
-  </p>
+<!-- FAQ OPERATIVE -->
+<div class="section" id="faq-soc">
+  <h2>6. Domande Frequenti su Metriche SOC, Log e Monitoraggio</h2>
 
-  <h3 style="font-size: 1.1rem; margin-top: 15px;">A cosa serve il Threat Radar all'interno di un SOC?</h3>
-  <p>
-    Il radar consente agli analisti di identificare visivamente l'origine geografica del traffico malevolo, la frequenza degli eventi ostili e la severità dell'impatto sul perimetro protetto, accelerando i tempi di contenimento e remediation degli incidenti informatici.
-  </p>
+  <details class="soc-faq-item" open>
+    <summary>Come vengono calcolati i KPI fondamentali di un SOC (MTTD, MTTC, MTTR)?</summary>
+    <p>
+      <strong>MTTD</strong> misura il tempo medio tra la compromissione iniziale e la generazione dell'alert validato; <strong>MTTC</strong> calcola il tempo necessario per isolare l'host o applicare un blocco perimetrale; <strong>MTTR</strong> quantifica l'intero ciclo fino all'eradicazione, rotazione delle credenziali e ripristino sicuro del servizio.
+    </p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Quali fonti log ed Event ID sono prioritari nella correlazione SIEM?</summary>
+    <p>
+      Su ambienti Windows sono centrali gli Event ID <code>4624</code>, <code>4625</code>, <code>4688</code>, <code>4720</code> e <code>1102</code> insieme agli eventi Sysmon <code>1</code>, <code>3</code>, <code>11</code> e <code>22</code>. Su Linux risultano determinanti <code>auth.log</code> e <code>auditd</code> (<code>EXECVE</code>), mentre sul perimetro vanno correlati log WAF, NetFlow e query DNS anomale in schemi normalizzati ECS o OCSF.
+    </p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Come vengono definiti i Threat Level e l'escalation tra Tier 1, Tier 2 e Tier 3?</summary>
+    <p>
+      I livelli operativi (Low, Elevated, High, Critical Lockdown) dipendono dalla combinazione tra pressione perimetrale, exploit attivi CISA KEV e segnali comportamentali interni. Ad ogni soglia corrispondono SLA più stringenti: triage iniziale su Tier 1, contenimento ed analisi incidenti su Tier 2 e forensics avanzata o threat hunting proattivo su Tier 3.
+    </p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Come funziona la Threat Posture rispetto al solo punteggio CVSS?</summary>
+    <p>
+      Il CVSS esprime la severità teorica intrinseca di una vulnerabilità, ma non misura l'esposizione reale nel breve periodo. La Threat Posture operativa combina sfruttamento attivo confermato (<strong>CISA KEV</strong>), probabilità statistica di exploit nei successivi 30 giorni (<strong>EPSS</strong>) e pressione delle campagne di phishing live (<strong>OpenPhish</strong>).
+    </p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>A cosa servono Detection Rule Studio e Attack Path Visualizer?</summary>
+    <p>
+      Il <strong>Detection Rule Studio</strong> assiste gli analisti nel convertire log grezzi Sysmon, Apache o firewall in regole commentate Sigma, YARA, Splunk SPL e Microsoft KQL. L'<strong>Attack Path Visualizer</strong> modella invece percorsi di movimento laterale mappati su MITRE ATT&amp;CK per verificare in tempo reale come le contromisure Blue Team interrompano la Kill Chain verso gli asset critici.
+    </p>
+  </details>
 </div>
-		
-<!-- LINK INTERNI (AUTO-LINK RIMOSSO) -->
+
+<!-- LINK INTERNI -->
 <nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px;">
   <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
     Esplora altre sezioni AnonLab
   </h4>
   <ul style="list-style: none; padding-left: 0; margin: 0; line-height: 1.8;">
     <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Cybersecurity Basics</a>
+      <span role="img" aria-label="Dashboard">📡</span>
+      <a href="/dashboard.html" style="text-decoration: underline; color: inherit;">Dashboard Live — Telemetria e Threat Radar</a>
     </li>
     <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Tools Explained</a>
+      <span role="img" aria-label="Tools">🛠️</span>
+      <a href="/tools.html" style="text-decoration: underline; color: inherit;">Security &amp; OSINT Tools (34 Schede Tecniche)</a>
     </li>
     <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Case Study</a>
+      <span role="img" aria-label="Libro">📘</span>
+      <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit;">Cybersecurity Basics</a>
     </li>
     <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
+      <span role="img" aria-label="Libro">📘</span>
+      <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit;">OSINT Tools Explained</a>
     </li>
     <li style="margin-bottom: 8px;">
-      <span role="img" aria-label="Libro">📘</span> 
-      <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità &amp; CVE Analysis</a>
+      <span role="img" aria-label="Libro">📘</span>
+      <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit;">OSINT Case Study</a>
+    </li>
+    <li style="margin-bottom: 8px;">
+      <span role="img" aria-label="Libro">📘</span>
+      <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit;">Threat Intelligence Report</a>
+    </li>
+    <li style="margin-bottom: 8px;">
+      <span role="img" aria-label="Libro">📘</span>
+      <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit;">Vulnerabilità &amp; CVE Analysis</a>
     </li>
   </ul>
 </nav>
 
 <div class="section">
-<h2>Conclusione</h2>
+<h2>Sintesi Operativa</h2>
 <p>
-La <strong>AnonLab SOC Dashboard</strong> è una piattaforma completa, moderna e altamente personalizzata per analisi tecniche, threat intelligence e monitoraggio.  
-La combinazione GitHub Pages + AlterVista + API + widget neon crea un ecosistema potente, veloce e professionale.
-</p>
-
-<p>
-Questa pagina fornisce una panoramica dettagliata della struttura e delle funzioni della dashboard, contribuendo a migliorare la qualità dei contenuti del sito e a soddisfare i requisiti di Google AdSense.
+Un monitoraggio difensivo efficace unisce telemetria affidabile, normalizzazione rigorosa degli event log e regole di correlazione costruite sui comportamenti reali degli attaccanti. Integrando metriche quantitative come MTTD e MTTR con l'analisi dei percorsi di movimento laterale e la standardizzazione su framework come MITRE ATT&amp;CK e NIST CSF 2.0, il SOC trasforma segnali eterogenei in decisioni tempestive di contenimento.
 </p>
 </div>
 
