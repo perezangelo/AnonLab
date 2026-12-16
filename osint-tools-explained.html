@@ -1305,26 +1305,7 @@ La disponibilità pubblica di un dato non ne autorizza qualsiasi utilizzo. Un'in
 </p>
 </div>
 
-		<!-- ============================================================
-     TOOL AUTONOMO: OSINT LIVE THREAT & PHISHING RADAR
-     Stack: Python (GitHub Actions) -> JSON -> PHP (AlterVista) -> JS
-     ============================================================ -->
-<div class="section" id="tool-osint-radar" style="background:#070c14; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-        🛰️ OSINT Phishing &amp; Infrastructure Radar
-      </h2>
-      <div id="radar-sync-meta" style="font-family:ui-monospace, monospace; font-size:0.74rem; color:#94a3b8; margin-top:3px;">
-        Sincronizzazione feed JSON in corso...
-      </div>
-    </div>
-    <span id="radar-status-pill" style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:4px 9px; border:1px solid #059669; border-radius:5px;">
-      ● AUTO-SYNC PYTHON + PHP
-    </span>
-  </div>
-
-	<!-- MATRICE PRATICA DI PIVOTING OSINT (~580 px) -->
+		<!-- MATRICE PRATICA DI PIVOTING OSINT (~580 px) -->
 <div class="section" id="pivoting-osint">
 <h2>Matrice Pratica di Pivoting OSINT</h2>
 <p>
@@ -1417,6 +1398,25 @@ Prima di inserire un indicatore in un report o applicare un blocco difensivo, gl
   </div>
 </div>
 </div>
+
+		<!-- ============================================================
+     TOOL AUTONOMO: OSINT LIVE THREAT & PHISHING RADAR
+     Stack: Python (GitHub Actions) -> JSON -> PHP (AlterVista) -> JS
+     ============================================================ -->
+<div class="section" id="tool-osint-radar" style="background:#070c14; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+        🛰️ OSINT Phishing &amp; Infrastructure Radar
+      </h2>
+      <div id="radar-sync-meta" style="font-family:ui-monospace, monospace; font-size:0.74rem; color:#94a3b8; margin-top:3px;">
+        Sincronizzazione feed JSON in corso...
+      </div>
+    </div>
+    <span id="radar-status-pill" style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:4px 9px; border:1px solid #059669; border-radius:5px;">
+      ● AUTO-SYNC PYTHON + PHP
+    </span>
+  </div>
 
   <!-- 4 KPI COMPACT BOXES -->
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:10px; margin-bottom:14px;">
@@ -1630,6 +1630,219 @@ Prima di inserire un indicatore in un report o applicare un blocco difensivo, gl
 
   document.getElementById("radar-filter").addEventListener("input", renderFeedList);
   window.addEventListener("DOMContentLoaded", initRadar);
+})();
+</script>
+
+				<!-- ============================================================
+     TOOL 5: TYPOSQUATTING & HOMOGLYPH OSINT SCANNER (CLIENT-SIDE)
+     ============================================================ -->
+<div class="section" id="tool-typosquat" style="background:#070c14; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+        🛡️ Typosquatting &amp; Homoglyph OSINT Scanner
+      </h2>
+      <div style="font-family:ui-monospace, monospace; font-size:0.74rem; color:#94a3b8; margin-top:3px;">
+        Motore di permutazione lookalike + verifica DNS-over-HTTPS in tempo reale
+      </div>
+    </div>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:4px 9px; border:1px solid #059669; border-radius:5px;">
+      ● DNSTWIST-STYLE LIVE
+    </span>
+  </div>
+
+  <!-- Input Dominio + Azioni -->
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+    <input type="text" id="ts-domain" value="anonlab.it" placeholder="Inserisci dominio da proteggere (es. anonlab.it o google.com)"
+      style="flex:1; min-width:210px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+    <button type="button" id="ts-btn-gen" style="background:#00eaff; color:#000; border:none; padding:8px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.8rem;">
+      Genera Varianti
+    </button>
+    <button type="button" id="ts-btn-check" style="background:#0a1420; color:#38bdf8; border:1px solid #00eaff66; padding:8px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.8rem;">
+      ⚡ Verifica DNS Live (DoH)
+    </button>
+  </div>
+
+  <!-- 3 KPI Compatte -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:12px;">
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #00eaff; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">Varianti Generate</div>
+      <div id="ts-k-total" style="font-family:ui-monospace, monospace; font-size:1.2rem; font-weight:bold; color:#00eaff;">0</div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #ef4444; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">Domini Attivi (DNS A)</div>
+      <div id="ts-k-active" style="font-family:ui-monospace, monospace; font-size:1.2rem; font-weight:bold; color:#f87171;">--</div>
+    </div>
+    <div style="background:#030712; border:1px solid #1e293b; border-top:2px solid #10b981; border-radius:7px; padding:10px;">
+      <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">Non Risolti / Liberi</div>
+      <div id="ts-k-free" style="font-family:ui-monospace, monospace; font-size:1.2rem; font-weight:bold; color:#34d399;">--</div>
+    </div>
+  </div>
+
+  <!-- Lista Varianti -->
+  <div id="ts-list" style="display:flex; flex-direction:column; gap:7px; max-height:285px; overflow-y:auto; padding-right:2px; margin-bottom:14px;"></div>
+
+  <!-- Rilevatore Caratteri Omoglifi / IDN -->
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:14px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px; text-transform:uppercase;">
+      🔬 Ispettore IDN Homograph (Script Misti Unicode)
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <input type="text" id="ts-homo-in" placeholder="Incolla dominio o URL sospetto per cercare caratteri non-ASCII travestiti (es. аnonlab.it)"
+        style="flex:1; min-width:210px; background:#070b12; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:7px 10px; font-family:ui-monospace, monospace; font-size:0.8rem;">
+      <button type="button" id="ts-homo-btn" style="background:#0a0f18; color:#fbbf24; border:1px solid #d97706; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem; font-weight:bold;">
+        Controlla Omoglifi
+      </button>
+    </div>
+    <div id="ts-homo-out" style="margin-top:8px; font-family:ui-monospace, monospace; font-size:0.78rem; color:#94a3b8;"></div>
+  </div>
+
+  <!-- Guida & Legenda Integrata -->
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:14px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.85rem; margin-bottom:8px; text-transform:uppercase;">
+      📖 Guida Tecnica &amp; Legenda Tecniche Lookalike
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-family:ui-monospace, monospace; font-size:0.73rem;">
+      <span style="background:#450a0a; color:#fca5a5; border:1px solid #dc2626; padding:3px 8px; border-radius:4px;">● ATTIVO: Record A rilevato (possibile abuso)</span>
+      <span style="background:#064e3b; color:#6ee7b7; border:1px solid #059669; padding:3px 8px; border-radius:4px;">○ LIBERO: Nessun record A pubblico</span>
+    </div>
+    <ol style="margin:0; padding-left:18px; font-size:0.82rem; color:#cbd5e1; line-height:1.65;">
+      <li><strong>Combo-squatting &amp; TLD Abuse:</strong> combinazione del brand con prefissi fiduciari (<code>login-</code>, <code>secure-</code>, <code>-verify</code>) o migrazione su TLD economici (<code>.xyz</code>, <code>.top</code>, <code>.dev</code>).</li>
+      <li><strong>Omoglifi &amp; IDN Homograph:</strong> sostituzione di caratteri simili (<code>0/o</code>, <code>1/l</code>) o uso di glifi non latini (es. <code>а</code> cirillico U+0430) che i browser convertono in Punycode (<code>xn--...</code>).</li>
+      <li><strong>Difesa Proattiva OSINT:</strong> monitorare periodicamente le varianti attive su <code>crt.sh</code> consente di avviare procedure di takedown prima dell'invio di campagne phishing o credential harvesting.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const defang = s => String(s).replace(/\./g, "[.]");
+  let variants = [];
+
+  function buildPermutations(rawDom) {
+    const clean = rawDom.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\[\.\]/g, ".").split("/")[0];
+    if (!/^(?:[a-z0-9-]+\.)+[a-z]{2,15}$/.test(clean)) return [];
+    const parts = clean.split(".");
+    const tld = parts.pop();
+    const sld = parts.join(".");
+    const out = [];
+    const seen = new Set([clean]);
+    const pushVar = (dom, tech) => {
+      if (!seen.has(dom) && /^[a-z0-9.-]+$/.test(dom)) {
+        seen.add(dom);
+        out.push({ domain: dom, tech, status: "PENDING", ip: "" });
+      }
+    };
+
+    // 1. Omissione
+    if (sld.length > 4) pushVar(`${sld.slice(0, 2)}${sld.slice(3)}.${tld}`, "Omission");
+    // 2. Trasposizione
+    if (sld.length > 4) {
+      const i = Math.floor(sld.length / 2);
+      pushVar(`${sld.slice(0, i - 1)}${sld[i]}${sld[i - 1]}${sld.slice(i + 1)}.${tld}`, "Transposition");
+    }
+    // 3. Duplicazione carattere
+    if (sld.length > 3) pushVar(`${sld.slice(0, 2)}${sld[1]}${sld.slice(2)}.${tld}`, "Repetition");
+    // 4. Homoglyph ASCII
+    const homo = sld.replace(/o/g, "0").replace(/l/g, "1").replace(/i/g, "1");
+    if (homo !== sld) pushVar(`${homo}.${tld}`, "Homoglyph ASCII");
+    // 5. Combo-squatting
+    pushVar(`login-${sld}.${tld}`, "Combo-squatting");
+    pushVar(`secure-${sld}.${tld}`, "Combo-squatting");
+    pushVar(`${sld}-verify.${tld}`, "Combo-squatting");
+    pushVar(`${sld}-support.${tld}`, "Combo-squatting");
+    // 6. TLD abuse
+    ["com", "net", "xyz", "top", "dev", "online"].forEach(alt => {
+      if (alt !== tld) pushVar(`${sld}.${alt}`, "TLD Abuse");
+    });
+    return out.slice(0, 12);
+  }
+
+  function renderList() {
+    const list = document.getElementById("ts-list");
+    document.getElementById("ts-k-total").textContent = variants.length;
+    if (!variants.length) {
+      list.innerHTML = `<div style="color:#f87171;font-size:0.82rem;">Inserisci un dominio valido (es. anonlab.it).</div>`;
+      return;
+    }
+
+    const activeCount = variants.filter(v => v.status === "ACTIVE").length;
+    const freeCount = variants.filter(v => v.status === "FREE").length;
+    const hasChecked = variants.some(v => v.status !== "PENDING");
+    document.getElementById("ts-k-active").textContent = hasChecked ? activeCount : "--";
+    document.getElementById("ts-k-free").textContent = hasChecked ? freeCount : "--";
+
+    list.innerHTML = variants.map(v => {
+      let badge = `<span style="font-family:ui-monospace,monospace;font-size:0.7rem;padding:2px 7px;border-radius:4px;background:#0f172a;color:#94a3b8;">IN ATTESA</span>`;
+      if (v.status === "ACTIVE") badge = `<span style="font-family:ui-monospace,monospace;font-size:0.7rem;padding:2px 7px;border-radius:4px;background:#450a0a;color:#fca5a5;border:1px solid #dc2626;">● ATTIVO (${esc(defang(v.ip))})</span>`;
+      else if (v.status === "FREE") badge = `<span style="font-family:ui-monospace,monospace;font-size:0.7rem;padding:2px 7px;border-radius:4px;background:#064e3b;color:#6ee7b7;">○ NON RISOLTO</span>`;
+
+      return `
+        <div style="background:#030712;border:1px solid #1e293b;border-radius:6px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <span style="font-family:ui-monospace,monospace;font-size:0.82rem;color:#e2e8f0;">${esc(defang(v.domain))}</span>
+            <span style="font-size:0.72rem;color:#38bdf8;margin-left:8px;">[${esc(v.tech)}]</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${badge}
+            <a href="https://crt.sh/?q=${encodeURIComponent(v.domain)}" target="_blank" rel="noopener noreferrer" style="font-size:0.73rem;color:#38bdf8;">crt.sh ↗</a>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  async function checkLiveDns() {
+    if (!variants.length) return;
+    document.getElementById("ts-btn-check").textContent = "Verifica DoH in corso...";
+    await Promise.allSettled(variants.map(async v => {
+      try {
+        const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(v.domain)}&type=A`, {
+          headers: { "Accept": "application/dns-json" }
+        });
+        const j = await r.json();
+        const ans = (j.Answer || []).find(a => a.type === 1);
+        if (ans && ans.data) { v.status = "ACTIVE"; v.ip = ans.data; }
+        else { v.status = "FREE"; }
+      } catch {
+        v.status = "FREE";
+      }
+    }));
+    document.getElementById("ts-btn-check").textContent = "⚡ Verifica DNS Live (DoH)";
+    renderList();
+  }
+
+  function inspectHomoglyphs() {
+    const val = document.getElementById("ts-homo-in").value.trim();
+    const out = document.getElementById("ts-homo-out");
+    if (!val) { out.innerHTML = `<span style="color:#f87171;">Inserisci una stringa o un dominio da ispezionare.</span>`; return; }
+
+    const anomalies = [];
+    [...val].forEach((ch, idx) => {
+      const cp = ch.codePointAt(0);
+      if (cp > 127) {
+        anomalies.push(`Posizione ${idx + 1}: "${esc(ch)}" → U+${cp.toString(16).toUpperCase().padStart(4, "0")}`);
+      }
+    });
+
+    if (anomalies.length) {
+      out.innerHTML = `<span style="color:#f87171;font-weight:bold;">🚨 RILEVATI ${anomalies.length} CARATTERI NON-ASCII (Possibile IDN Homograph Attack):</span><br>${anomalies.join(" • ")}`;
+    } else {
+      out.innerHTML = `<span style="color:#34d399;">✔ Solo caratteri ASCII standard rilevati (nessuno script misto Unicode nascosto).</span>`;
+    }
+  }
+
+  document.getElementById("ts-btn-gen").addEventListener("click", () => {
+    variants = buildPermutations(document.getElementById("ts-domain").value);
+    renderList();
+  });
+  document.getElementById("ts-btn-check").addEventListener("click", checkLiveDns);
+  document.getElementById("ts-homo-btn").addEventListener("click", inspectHomoglyphs);
+
+  window.addEventListener("DOMContentLoaded", () => {
+    variants = buildPermutations(document.getElementById("ts-domain").value);
+    renderList();
+  });
 })();
 </script>
 
