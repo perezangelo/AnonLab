@@ -508,7 +508,7 @@ tcfVersion: 2,
   <a href="#threat-levels">4. Threat Level</a>
   <a href="#event-logs">5. Event Logs</a>
   <a href="#tool-rule-studio">⚙️ Rule Studio</a>
-  <a href="#framework-monitoraggio">6. Framework SOC</a>
+  <a href="#faq-soc">6. FAQ Tecniche</a>
   <a href="#tool-attack-path">🕸️ Attack Path</a>
 </nav>
 
@@ -1189,56 +1189,6 @@ Ogni componente può essere aggiornato o sostituito senza modificare l’intera 
 </p>
 </div>
 
-<!-- INTEGRAZIONE SPRINT 1 — FRAMEWORK DI MONITORAGGIO -->
-<div class="section" id="framework-monitoraggio">
-<h2>Framework di Monitoraggio e Detection Engineering</h2>
-<p>
-Un SOC maturo allinea regole di rilevamento, telemetria e risposta agli incidenti a framework standardizzati, misurando la copertura reale lungo l'intera catena dell'attacco:
-</p>
-
-<div class="soc-stack">
-  <div class="soc-card">
-    <div class="soc-card-header">
-      <h3>MITRE ATT&amp;CK®</h3>
-      <span class="soc-badge">TATTICHE &amp; TTP</span>
-    </div>
-    <p>
-      Catalogo globale delle tecniche avversarie in 14 tattiche: da <em>Initial Access</em> (T1566, T1190) ed <em>Execution</em> (T1059) fino a <em>Kerberoasting</em> (T1558.003), <em>Lateral Movement</em> (T1021) ed <em>Exfiltration</em>. Ogni regola SIEM e ogni arco nel grafo Attack Path è mappato su un ID ATT&amp;CK.
-    </p>
-  </div>
-
-  <div class="soc-card">
-    <div class="soc-card-header">
-      <h3>Pyramid of Pain (David Bianco)</h3>
-      <span class="soc-badge">RESILIENZA RILEVAMENTO</span>
-    </div>
-    <p>
-      Classifica gli indicatori in base al costo imposto all'attaccante. Bloccare <strong>Hash</strong> o <strong>IP</strong> è semplice ma effimero; rilevare <strong>Artefatti di Rete/Host</strong>, <strong>Tooling</strong> e <strong>TTP comportamentali</strong> obbliga il threat actor a riscrivere l'intera operazione.
-    </p>
-  </div>
-
-  <div class="soc-card">
-    <div class="soc-card-header">
-      <h3>NIST CSF 2.0 &amp; SP 800-61</h3>
-      <span class="soc-badge">GOVERNANCE &amp; IR</span>
-    </div>
-    <p>
-      Il CSF 2.0 struttura la difesa in sei pilastri continui: <strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>. I playbook di risposta seguono lo standard <strong>NIST SP 800-61</strong>: Preparazione, Rilevamento e Analisi, Contenimento/Eradicazione/Ripristino e <em>Lessons Learned</em>.
-    </p>
-  </div>
-
-  <div class="soc-card">
-    <div class="soc-card-header">
-      <h3>Unified Kill Chain &amp; SOC-CMM</h3>
-      <span class="soc-badge">MATURITÀ DIFENSIVA</span>
-    </div>
-    <p>
-      Estende la Kill Chain perimetrale includendo le fasi interne di <em>Pivoting</em>, <em>Discovery</em>, <em>Privilege Escalation</em> e <em>Defense Evasion</em>. La copertura dei log e la maturità dei processi vengono misurate periodicamente con modelli <strong>SOC-CMM</strong> e <strong>MaGMa</strong>.
-    </p>
-  </div>
-</div>
-</div>
-
 <!-- ============================================================
      TOOL: ATTACK PATH VISUALIZER (CYTOSCAPE.JS RED/BLUE TEAM)
      ============================================================ -->
@@ -1664,6 +1614,9 @@ La combinazione di dashboard interattiva, backend dedicato e servizi API consent
 <h2>Sintesi Operativa</h2>
 <p>
 La <strong>AnonLab SOC Dashboard</strong> unisce architettura disaccoppiata GitHub Pages + AlterVista, widget di monitoraggio real-time, normalizzazione rigorosa degli event log e regole di correlazione costruite sui comportamenti reali degli attaccanti. Integrando metriche quantitative (MTTD, MTTC, MTTR), gestione dei Threat Level e framework come MITRE ATT&amp;CK e NIST CSF 2.0, l'ecosistema trasforma segnali eterogenei in decisioni tempestive di difesa e incident response.
+</p>
+	<p>
+Per l'approfondimento completo su <strong>MITRE ATT&amp;CK®</strong>, <strong>Pyramid of Pain</strong>, <strong>NIST CSF 2.0</strong> e <strong>Unified Kill Chain</strong>, consulta la sezione dedicata in <a href="/cybersecurity-basics.html#framework-monitoraggio">Cybersecurity Basics → Framework Difensivi</a>.
 </p>
 </div>
 
