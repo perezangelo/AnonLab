@@ -1923,13 +1923,23 @@ Prima di inserire un indicatore in un report o applicare un blocco difensivo, gl
   </ul>
 </nav>
 
-		<div class="section" style="margin-top:26px;">
-<h2>Sintesi Operativa</h2>
-<p>
-Un utilizzo efficace degli strumenti OSINT non si esaurisce nella singola interrogazione, ma richiede metodo, capacità di pivoting tra domini, certificati e metadati, validazione incrociata tramite scala di affidabilità e rigoroso rispetto di OPSEC e normativa vigente. Integrando ricognizione passiva client-side, analisi DNS/RDAP e workflow riproducibili, l'OSINT diventa un moltiplicatore diretto della capacità difensiva di un SOC.
-</p>
-</div>
+<div class="section" style="margin-top:26px;">
+  <h2>Sintesi Operativa e Workflow di Chiusura</h2>
+  <p>
+    Un utilizzo efficace degli strumenti OSINT non si esaurisce nella singola interrogazione, ma richiede metodo, capacità di pivoting tra domini, certificati TLS e metadati, validazione incrociata tramite scala di affidabilità e rigoroso rispetto di OPSEC e normativa vigente. Integrando ricognizione passiva client-side, analisi DNS/RDAP e monitoraggio continuo dei trend di phishing, l'OSINT diventa un moltiplicatore diretto della capacità difensiva di un SOC.
+  </p>
+  <p>
+    Prima di archiviare un'indagine o inoltrare gli indicatori al team di Incident Response per l'implementazione di regole su firewall, WAF o SIEM, verifica sempre questi passaggi finali di qualità:
+  </p>
 
+  <h3>Checklist di Validazione Pre-Reporting</h3>
+  <ul style="margin-bottom:0; line-height:1.75;">
+    <li><strong>Integrità e Neutralizzazione (Defang):</strong> tutti gli URL, indirizzi IP e domini malevoli sono stati neutralizzati con <code>hxxp</code> e <code>[.]</code> e le prove volatili sono state salvate con hash SHA-256.</li>
+    <li><strong>Doppia Conferma e Codice Admiralty:</strong> ogni attribuzione critica è supportata da almeno due sorgenti tecniche indipendenti (es. <code>crt.sh</code> + <code>RDAP</code> o <code>Shodan</code>) con livello esplicito da <code>A1</code> a <code>F6</code>.</li>
+    <li><strong>Classificazione TLP 2.0:</strong> il documento riporta chiaramente il livello di riservatezza (<code>TLP:CLEAR</code>, <code>GREEN</code>, <code>AMBER</code> o <code>RED</code>) prima della condivisione esterna.</li>
+    <li><strong>Conformità e Minimizzazione GDPR:</strong> eventuali dati riconducibili a persone fisiche non indispensabili alla mitigazione tecnica sono stati anonimizzati o esclusi dal report finale.</li>
+  </ul>
+</div>
     </section>
 
     <!-- SIDEBAR -->
