@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Strumenti OSINT: Guida, Framework e Tecniche di Ricerca | AnonLab</title>
+<title>Strumenti OSINT: Guida, Ciclo Intelligence, Pivoting e OPSEC | AnonLab</title>
 
-<meta name="description" content="Guida completa ai migliori strumenti OSINT, framework di investigazione e tecniche di intelligence su fonti aperte per analisi cyber e threat hunting.">
+<meta name="description" content="Guida completa agli strumenti OSINT, ciclo dell'intelligence, pivoting DNS/TLS/ASN, limiti legali GDPR, Google Dorking e utility interattive per analisi cyber.">
 <link rel="canonical" href="https://anonlab.it/osint-tools-explained.html">
 
 <!-- SEO -->
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="AnonLab">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Strumenti OSINT: Guida, Framework e Tecniche di Ricerca | AnonLab">
-<meta property="og:description" content="Guida completa agli strumenti OSINT moderni, framework di raccolta dati e tecniche di intelligence digitale.">
+<meta property="og:description" content="Guida tecnica agli strumenti OSINT, pivoting infrastrutturale, OPSEC, GDPR e utility client-side.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://anonlab.it/osint-tools-explained.html">
 <meta property="og:image" content="https://anonlab.it/img/eyes.png">
@@ -23,7 +23,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Strumenti OSINT: Guida, Framework e Tecniche | AnonLab">
-<meta name="twitter:description" content="Strumenti OSINT, tecniche di raccolta dati, dorking e investigazioni digitali.">
+<meta name="twitter:description" content="Strumenti OSINT, pivoting DNS/TLS/ASN, dorking e investigazioni digitali.">
 <meta name="twitter:image" content="https://anonlab.it/img/eyes.png">
 
 <!-- Google AdSense -->
@@ -39,49 +39,206 @@ body {
     background:#0a0a0a;
     color:#e0e0e0;
     font-family:Arial, sans-serif;
-    line-height:1.7;
+    line-height:1.68;
     padding:20px;
 }
-h1, h2, h3 {
+h1 {
     color:#00eaff;
-    margin-top:40px;
+    font-size:clamp(1.35rem, 2.3vw, 1.72rem);
+    line-height:1.28;
+    margin-top:10px;
+    margin-bottom:18px;
+}
+.h1-sub {
+    display:block;
+    font-size:0.72em;
+    font-weight:500;
+    color:#7fdfff;
+    margin-top:4px;
+}
+h2 {
+    color:#00eaff;
+    font-size:clamp(1.1rem, 1.8vw, 1.28rem);
+    line-height:1.3;
+    margin-top:24px;
+    margin-bottom:12px;
+}
+h3 {
+    color:#00eaff;
+    font-size:1.02rem;
+    line-height:1.35;
+    margin-top:20px;
+    margin-bottom:8px;
 }
 a { color:#00eaff; }
 .section {
     background:#111;
-    padding:25px;
+    padding:22px;
     border-radius:12px;
     border:1px solid #00eaff33;
-    margin-bottom:40px;
+    margin-bottom:26px;
+}
+.section > h2:first-child {
+    margin-top:0;
+}
+
+/* Navigazione 4x2 simmetrica */
+.soc-cat-nav {
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:10px;
+    margin:14px 0 22px;
+    padding:12px;
+    background:#0d131d;
+    border:1px solid #00eaff33;
+    border-radius:10px;
+}
+.soc-cat-nav a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    text-decoration:none;
+    font-size:0.83rem;
+    font-weight:600;
+    line-height:1.25;
+    padding:10px 8px;
+    min-height:42px;
+    box-sizing:border-box;
+    border-radius:7px;
+    background:#060a10;
+    border:1px solid #1e293b;
+    color:#7fdfff;
+    transition:border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+}
+.soc-cat-nav a:hover {
+    border-color:#00eaff;
+    color:#00eaff;
+    background:#091322;
+    transform:translateY(-1px);
+}
+@media (max-width: 760px) {
+    .soc-cat-nav { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+    .soc-cat-nav { grid-template-columns:1fr; }
+}
+
+/* Callout compatto inline (senza doppi bordi) */
+.osint-callout {
+    margin-top:14px;
+    padding:12px 14px;
+    background:#0a0f14;
+    border:1px solid #0f2a3a;
+    border-radius:8px;
+}
+.osint-callout h4 {
+    color:#00eaff;
+    margin:0 0 6px;
+    font-size:0.95rem;
+}
+.osint-callout ul {
+    list-style:none;
+    padding-left:0;
+    margin:0;
+    line-height:1.65;
+    font-size:0.9rem;
+}
+
+/* Card verticali */
+.soc-stack {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:12px;
+}
+.soc-card {
+    background:#0a0f18;
+    border:1px solid #1e293b;
+    border-left:3px solid #00eaff;
+    border-radius:8px;
+    padding:14px 16px;
+}
+.soc-card-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+}
+.soc-card-header h3 {
+    margin:0;
+    color:#00eaff;
+    font-size:0.98rem;
+    line-height:1.3;
+}
+.soc-badge {
+    font-family:ui-monospace, monospace;
+    font-size:0.71rem;
+    padding:2px 7px;
+    border-radius:4px;
+    background:#030712;
+    border:1px solid #1e293b;
+    color:#38bdf8;
+    white-space:nowrap;
+}
+.soc-card p {
+    margin:0;
+    font-size:0.91rem;
+    color:#d1d5db;
+}
+
+/* Blocchi codice senza scrollbar orizzontale */
+.soc-code {
+    background:#030712;
+    border:1px solid #1e293b;
+    padding:12px 14px;
+    border-radius:6px;
+    color:#38bdf8;
+    font-family:ui-monospace, monospace;
+    font-size:0.82rem;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    overflow-x:hidden;
+    margin:10px 0 14px;
+}
+
+.osint-table-wrap {
+    overflow-x:auto;
+    margin-top:12px;
 }
 .osint-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 .osint-table th, .osint-table td {
-    padding: 12px 14px;
+    padding: 10px 12px;
     border: 1px solid #1e293b;
     text-align: left;
+    vertical-align: top;
 }
 .osint-table th {
     background: #030712;
     color: #00eaff;
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     letter-spacing: 0.05em;
 }
 .osint-table tr:hover {
     background: #0b1320;
 }
+
 /* Stile Mini-Tool OSINT Interattivo */
 .osint-toolkit-widget {
     background: #090e17;
     border: 1px solid #00eaff55;
     border-radius: 8px;
     padding: 20px;
-    margin: 30px 0;
+    margin: 26px 0;
     box-shadow: 0 4px 20px rgba(0, 234, 255, 0.15);
 }
 .osint-tabs {
@@ -142,6 +299,37 @@ a { color:#00eaff; }
     word-break: break-all;
     min-height: 24px;
 }
+
+/* FAQ compatte */
+.soc-faq-item {
+    background:#0a0f18;
+    border:1px solid #1e293b;
+    border-radius:8px;
+    padding:11px 14px;
+    margin-bottom:9px;
+}
+.soc-faq-item summary {
+    cursor:pointer;
+    font-weight:bold;
+    font-size:0.95rem;
+    color:#7fdfff;
+    line-height:1.4;
+}
+.soc-faq-item p {
+    margin:8px 0 0;
+    font-size:0.91rem;
+    color:#d1d5db;
+}
+
+code {
+    background:#050a12;
+    color:#7fdfff;
+    padding:2px 5px;
+    border-radius:4px;
+    font-family:ui-monospace, monospace;
+    font-size:0.87em;
+    overflow-wrap:anywhere;
+}
 </style>
 
 <!-- CMP Iubenda -->
@@ -184,18 +372,33 @@ a { color:#00eaff; }
 </script>
 <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
 
-<!-- Dati Strutturati Avanzati: TechArticle + FAQPage + BreadcrumbList -->
+<!-- Dati Strutturati Avanzati: WebApplication + TechArticle + FAQPage + BreadcrumbList -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebApplication",
+      "name": "AnonLab OSINT Toolkit — Quick-Utility, Deep Inspector & Domain Profiler",
+      "url": "https://anonlab.it/osint-tools-explained.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "it-IT",
+      "description": "Suite interattiva per ricognizione OSINT passiva: Defanger/Refanger, Hash Identifier, Google Dork Builder, DNS Live DoH, parser EXIF/GEOINT locale e Domain Footprint Profiler (RDAP, crt.sh, Shodan).",
+      "publisher": {
+        "@type": "Organization",
+        "name": "AnonLab",
+        "url": "https://anonlab.it/"
+      }
+    },
+    {
       "@type": "TechArticle",
       "@id": "https://anonlab.it/osint-tools-explained.html#article",
-      "headline": "Strumenti OSINT: Guida, Framework e Tecniche di Ricerca",
-      "description": "Guida completa ai migliori strumenti OSINT, framework di investigazione e tecniche di intelligence su fonti aperte per analisi cyber e threat hunting.",
+      "headline": "Strumenti OSINT: Guida, Ciclo Intelligence, Pivoting e OPSEC",
+      "description": "Guida completa ai migliori strumenti OSINT, ciclo dell'intelligence, tecnica di pivoting infrastrutturale, limiti legali GDPR e ricognizione passiva.",
       "image": "https://anonlab.it/img/eyes.png",
-      "inLanguage": "it",
+      "inLanguage": "it-IT",
+      "proficiencyLevel": "Intermediate",
       "author": {
         "@type": "Organization",
         "name": "AnonLab",
@@ -238,10 +441,10 @@ a { color:#00eaff; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Cos’è un OSINT tool?",
+          "name": "Cos'è un OSINT tool e a cosa serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un OSINT tool è uno strumento software progettato per automatizzare o facilitare la raccolta, il filtraggio e l'analisi di dati provenienti da fonti pubblicamente accessibili (open data, motori di ricerca, registri DNS, social media e registri pubblici)."
+            "text": "Un OSINT tool è uno strumento software progettato per automatizzare o facilitare la raccolta, il filtraggio e l'analisi di dati provenienti da fonti pubblicamente accessibili come open data, motori di ricerca, registri DNS, certificati TLS e archivi pubblici."
           }
         },
         {
@@ -249,15 +452,31 @@ a { color:#00eaff; }
           "name": "Quali sono i migliori OSINT tools nel 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tra i principali strumenti OSINT spiccano Shodan per l'analisi di dispositivi connessi, Maltego per la link analysis relazionale, SpiderFoot per l'automazione delle scansioni di perimetro, theHarvester per la ricognizione di email e sottodomini, e OSINT Framework per la catalogazione delle fonti."
+            "text": "Tra i principali strumenti OSINT spiccano Shodan per l'analisi dei servizi esposti, Maltego per la link analysis relazionale, SpiderFoot per l'automazione passiva, theHarvester per email e sottodomini, ExifTool per i metadati e OSINT Framework."
           }
         },
         {
           "@type": "Question",
-          "name": "Come si usa un OSINT tool per analizzare un dominio?",
+          "name": "Come si usa l'OSINT per analizzare un dominio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "L'analisi OSINT di un dominio parte dall'interrogazione dei record WHOIS e DNS storici, prosegue con l'enumerazione dei sottodomini, la scansione passiva delle porte e certificati SSL esposti e la correlazione con eventuali violazioni nei data breach."
+            "text": "L'analisi OSINT di un dominio parte dall'interrogazione dei record RDAP/WHOIS e DNS storici, prosegue con i log Certificate Transparency (crt.sh), la verifica di SPF/DMARC, la scansione passiva di porte/IP su Shodan e la correlazione con eventuali data breach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual è la differenza tra OSINT passivo e attivo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'OSINT passivo interroga esclusivamente archivi di terze parti (RDAP, crt.sh, Shodan, DNS cache, Wayback Machine) senza inviare traffico ai server del bersaglio. La ricognizione attiva interagisce invece direttamente con l'infrastruttura target lasciando tracce nei log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quali sono i limiti legali e GDPR nell'OSINT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La liceità dell'OSINT richiede di attenersi a fonti aperte senza bypassare controlli di accesso, evitare lo sfruttamento di credenziali trafugate per accedere ad account privati e trattare eventuali dati personali nel rispetto del principio di minimizzazione e finalità lecita previsti dal GDPR."
           }
         }
       ]
@@ -274,41 +493,57 @@ a { color:#00eaff; }
 
 <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
 <script src="/js/ticker.js" defer></script>
-	
+
   <main class="page">
     <section class="main-column">
 
-<h1>Strumenti OSINT e Tecniche di Intelligence Digitale</h1>
+<h1>
+  Strumenti OSINT
+  <span class="h1-sub">Guida Tecnica, Pivoting e Intelligence Digitale</span>
+</h1>
+
+<!-- NAVIGAZIONE 4x2 SIMMETRICA -->
+<nav class="soc-cat-nav" aria-label="Navigazione rapida guida OSINT">
+  <a href="#cos-e-osint">1. Cos'è l'OSINT</a>
+  <a href="#categorie-tools">2. Categorie Tool</a>
+  <a href="#tool-osint-deep">🛰️ Deep Inspector</a>
+  <a href="#tabella-osint">3. Confronto Tool</a>
+  <a href="#tool-domain-profiler">🔎 Profiler RDAP</a>
+  <a href="#metodologia-osint">4. Ciclo OSINT</a>
+  <a href="#opsec-legale">5. OPSEC &amp; GDPR</a>
+  <a href="#faq-osint">6. FAQ Tecniche</a>
+</nav>
 
 <div class="section">
 <p>
-L’<strong>OSINT (Open Source Intelligence)</strong> è la disciplina che si occupa della raccolta, correlazione e analisi di informazioni provenienti esclusivamente da fonti pubbliche e legali.  
+L’<strong>OSINT (Open Source Intelligence)</strong> è la disciplina che si occupa della raccolta, correlazione e analisi di informazioni provenienti esclusivamente da fonti pubbliche e legali.
 Nel 2026 l’OSINT costituisce uno dei pilastri fondamentali per investigatori digitali, analisti SOC, ricercatori di cybersecurity, giornalisti d'inchiesta ed esperti di incident response.
 </p>
-<div class="section" style="margin-top:25px;">
-  <h4 style="color:#00eaff;">Pagine correlate</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>➡️ <a href="/cybersecurity-basics.html">Cybersecurity Basics</a> — Concetti fondamentali della sicurezza informatica</li>
-    <li>➡️ <a href="/soc-dashboard.html">AnonLab SOC Dashboard</a> — Monitoraggio minacce e architettura SOC</li>
-    <li>➡️ <a href="/dashboard.html">Dashboard Operativa Live</a> — Mappa interattiva degli attacchi hacker in tempo reale</li>
-  </ul>
-</div>
 <p>
-Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT, sui framework di ricognizione passiva e sulle metodologie di analisi del footprinting digitale.
+Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT, sul ciclo dell'intelligence, sulle catene di pivoting infrastrutturale e sui limiti operativi e legali dell'analisi su fonti aperte.
 </p>
 
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT autorevoli</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🔍 <a href="https://www.bellingcat.com" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Bellingcat OSINT Investigations</a></li>
-    <li>🔍 <a href="https://www.occrp.org/en" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">OCCRP — Organized Crime &amp; Corruption Reporting Project</a></li>
-    <li>🔍 <a href="https://www.first.org" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">FIRST — Incident Response Community</a></li>
+<div class="osint-callout">
+  <h4>Pagine correlate AnonLab</h4>
+  <ul>
+    <li>➡️ <a href="/cybersecurity-basics.html">Cybersecurity Basics</a> — Concetti fondamentali della sicurezza informatica</li>
+    <li>➡️ <a href="/soc-dashboard.html">AnonLab SOC Dashboard</a> — Monitoraggio minacce, KPI SOC e architettura SIEM</li>
+    <li>➡️ <a href="/dashboard.html">Dashboard Operativa Live</a> — Telemetria degli attacchi in tempo reale</li>
+  </ul>
+</div>
+
+<div class="osint-callout">
+  <h4>Fonti OSINT autorevoli</h4>
+  <ul>
+    <li>🔍 <a href="https://www.bellingcat.com" target="_blank" rel="noopener noreferrer">Bellingcat OSINT Investigations</a></li>
+    <li>🔍 <a href="https://www.occrp.org/en" target="_blank" rel="noopener noreferrer">OCCRP — Organized Crime &amp; Corruption Reporting Project</a></li>
+    <li>🔍 <a href="https://www.first.org" target="_blank" rel="noopener noreferrer">FIRST — Incident Response Community</a></li>
   </ul>
 </div>
 </div>
 
 <!-- ============================================================
-     ⭐ NUOVO WIDGET CLIENT-SIDE: ANONLAB OSINT QUICK-INVESTIGATOR
+     WIDGET CLIENT-SIDE: ANONLAB OSINT QUICK-INVESTIGATOR
      ============================================================ -->
 <div class="osint-toolkit-widget">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -317,7 +552,7 @@ Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT
     </h3>
     <span style="font-family: monospace; font-size: 0.7rem; color: #34d399; background: #030712; padding: 2px 6px; border: 1px solid #1e293b; border-radius: 3px;">LIVE UTILITY</span>
   </div>
-  
+
   <p style="font-size: 0.78rem; color: #94a3b8; margin: 0 0 14px 0;">
     Strumento operativo per analisti: neutralizza/ripristina indicatori pericolosi (Defang/Refang), identifica algoritmi hash o genera query di Google Dorking per ricognizione passiva.
   </p>
@@ -331,7 +566,7 @@ Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT
   <!-- TAB 1: DEFANG / REFANG -->
   <div id="tab-defang" class="osint-tab-content">
     <input type="text" id="defang-input" class="osint-input-field" placeholder="Es. https://malicious-domain.com/evil o 192.168.1[.]1">
-    <div style="display: flex; gap: 8px;">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
       <button class="osint-btn" onclick="runDefang(true)">Defang (Neutralizza)</button>
       <button class="osint-btn" style="background: #38bdf8;" onclick="runDefang(false)">Refang (Ripristina)</button>
     </div>
@@ -347,7 +582,7 @@ Questa guida offre una panoramica tecnica e pratica sui migliori strumenti OSINT
 
   <!-- TAB 3: DORK BUILDER -->
   <div id="tab-dork" class="osint-tab-content" style="display: none;">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px;">
       <input type="text" id="dork-target" class="osint-input-field" style="margin-bottom:0;" placeholder="Target (es. target.com)">
       <select id="dork-type" class="osint-input-field" style="margin-bottom:0;">
         <option value="filetype:pdf">Documenti PDF sensibili</option>
@@ -439,53 +674,24 @@ function runDorkBuilder() {
      data-ad-format="auto"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Cos’è l’OSINT</h2>
+<div class="section" id="cos-e-osint">
+<h2>Cos’è l’OSINT e Perché è Fondamentale</h2>
 <p>
-L’OSINT consiste nell’analisi metodica di informazioni reperibili pubblicamente, senza ricorrere a intrusioni o alla violazione di sistemi protetti.
+L’OSINT consiste nell’analisi metodica di informazioni reperibili pubblicamente, senza ricorrere a intrusioni o alla violazione di sistemi protetti. L’obiettivo dell'intelligence è trasformare dati grezzi dispersi in evidenze strutturate, verificate e utilizzabili a livello tattico o strategico:
 </p>
 
 <ul>
-<li>Siti web e archivi storici digitali (Wayback Machine)</li>
-<li>Motori di ricerca generalisti e specializzati su dispositivi IoT</li>
-<li>Social network e piattaforme di messaggistica aperta</li>
-<li>Database pubblici e registri camerali ufficiali</li>
-<li>Repository di codice sorgente (GitHub, GitLab, Pastebin)</li>
-<li>Dark web (directory e motori indicizzati legalmente accessibili)</li>
+<li><strong>Archivi web &amp; cache storiche:</strong> Wayback Machine e snapshot storici per ricostruire modifiche di domini e pagine rimosse.</li>
+<li><strong>Motori infrastrutturali (IoT &amp; Banner):</strong> Shodan e Censys per censire porte esposte, header HTTP e certificati TLS senza scansioni attive.</li>
+<li><strong>Registri pubblici &amp; repository di codice:</strong> registri camerali, record DNS/WHOIS, GitHub, GitLab e paste pubblici dove spesso trapelano chiavi API o file <code>.env</code>.</li>
+<li><strong>Monitoraggio minacce e phishing:</strong> tracciamento precoce di domini typosquatting registrati di recente, canali pubblici RaaS e nuovi IoC.</li>
 </ul>
 
-<p>L’obiettivo cardine dell'intelligence è trasformare dati grezzi dispersi in informazioni strutturate, contestualizzate e utilizzabili a livello tattico o strategico.</p>
-
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti OSINT istituzionali</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>📚 <a href="https://www.europol.europa.eu/activities-services/europol-innovation-lab" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Europol Innovation Lab</a></li>
-    <li>📚 <a href="https://www.interpol.int/How-we-work/Innovation" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">INTERPOL Digital Innovation</a></li>
-    <li>📚 <a href="https://www.nato.int/cps/en/natohq/topics_78170.htm" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">NATO Cyber Defence</a></li>
-  </ul>
-</div>
-</div>
-
-<div class="section">
-<h2>Perché l’OSINT è fondamentale oggi</h2>
-
-<p>Nel contesto cyber attuale, la mole di dati generata costantemente in rete cresce a tassi esponenziali:</p>
-
-<ul>
-<li>Esposizione involontaria di credenziali aziendali e file di configurazione</li>
-<li>Registrazione continua di nuovi domini usati per campagne di phishing</li>
-<li>Pubblicazione immediata di nuovi IOC (Indicator of Compromise) e sample malevoli</li>
-<li>Tracciamento di gruppi criminali Ransomware-as-a-Service sui canali pubblici</li>
-</ul>
-
-<p>L’applicazione metodica delle tecniche OSINT consente di anticipare gli attacchi, individuare i vettori d'ingresso prima che vengano sfruttati e condurre indagini forensi accurate.</p>
-
-<div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
-  <h4 style="color:#00eaff; margin-bottom:8px;">Fonti di intelligence</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
-    <li>🛰️ <a href="https://www.fireeye.com/blog/threat-research.html" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">FireEye / Mandiant Threat Research</a></li>
-    <li>🛰️ <a href="https://www.kroll.com/en/insights/publications/cyber-risk" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Kroll Cyber Risk Reports</a></li>
-    <li>🛰️ <a href="https://www.unit42.paloaltonetworks.com" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Unit42 Threat Intelligence</a></li>
+<div class="osint-callout">
+  <h4>Fonti istituzionali e Threat Research</h4>
+  <ul>
+    <li>📚 <a href="https://www.europol.europa.eu/activities-services/europol-innovation-lab" target="_blank" rel="noopener noreferrer">Europol Innovation Lab</a> • <a href="https://www.interpol.int/How-we-work/Innovation" target="_blank" rel="noopener noreferrer">INTERPOL Innovation</a> • <a href="https://www.nato.int/cps/en/natohq/topics_78170.htm" target="_blank" rel="noopener noreferrer">NATO Cyber Defence</a></li>
+    <li>🛰️ <a href="https://www.fireeye.com/blog/threat-research.html" target="_blank" rel="noopener noreferrer">Mandiant Threat Research</a> • <a href="https://www.kroll.com/en/insights/publications/cyber-risk" target="_blank" rel="noopener noreferrer">Kroll Cyber Risk</a> • <a href="https://www.unit42.paloaltonetworks.com" target="_blank" rel="noopener noreferrer">Unit42 Palo Alto</a></li>
   </ul>
 </div>
 </div>
@@ -498,73 +704,48 @@ L’OSINT consiste nell’analisi metodica di informazioni reperibili pubblicame
      data-ad-format="horizontal"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section">
-<h2>Strumenti OSINT fondamentali e Categorie</h2>
-<div class="section" style="margin-top:25px;">
-  <h4 style="color:#00eaff;">Approfondimenti correlati</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
+<div class="section" id="categorie-tools">
+<h2>Strumenti OSINT Fondamentali e Categorie</h2>
+
+<div class="osint-callout" style="margin-bottom:16px;">
+  <h4>Approfondimenti correlati</h4>
+  <ul>
     <li>🔗 <a href="/osint-investigation-case-study.html">OSINT Case Study</a> — Esempio pratico di correlazione dati in un'indagine reale</li>
   </ul>
 </div>
 
 <h3>1. Motori di ricerca avanzati e Google Dorking</h3>
-<p>
-Google, Bing e DuckDuckGo permettono un'efficace ricognizione passiva tramite operatori di ricerca avanzati:
-</p>
+<p>Google, Bing e DuckDuckGo permettono un'efficace ricognizione passiva tramite operatori combinati:</p>
 <ul>
 <li><code>site:</code> — limita l'indagine a un dominio specifico o a un TLD</li>
-<li><code>filetype:</code> — individua formati specifici esposti (PDF, XLS, ENV, SQL)</li>
-<li><code>intitle:</code> — estrae parole chiave nei tag del titolo</li>
+<li><code>filetype:</code> — individua formati specifici esposti (<code>pdf</code>, <code>xlsx</code>, <code>env</code>, <code>sql</code>)</li>
+<li><code>intitle:</code> — estrae parole chiave nei tag del titolo (es. <code>intitle:"index of"</code>)</li>
 <li><code>inurl:</code> — individua parametri e stringhe nel percorso dell'URL</li>
 </ul>
 
 <h3>2. WHOIS, DNS e Network Intelligence</h3>
-<p>
-Strumenti indispensabili per mappare le infrastrutture avversarie:
-</p>
+<p>Strumenti indispensabili per mappare le infrastrutture avversarie e lo storico dei name server:</p>
 <ul>
-<li><strong>WhoisXML &amp; ViewDNS</strong> — cronologia delle registrazioni di dominio</li>
-<li><strong>DNSDumpster</strong> — mappatura dei record A, MX, NS e sottodomini</li>
-<li><strong>SecurityTrails &amp; Censys</strong> — rilevamento rapido di IP storici e certificati SSL</li>
+<li><strong>WhoisXML &amp; ViewDNS:</strong> cronologia delle registrazioni di dominio e reverse IP lookup.</li>
+<li><strong>DNSDumpster:</strong> mappatura dei record A, MX, NS e sottodomini esposti.</li>
+<li><strong>SecurityTrails &amp; Censys:</strong> rilevamento di IP storici, catene di certificati SSL/TLS e fingerprint JARM.</li>
 </ul>
 
 <h3>3. SOCMINT — Social Media Intelligence</h3>
-<p>
-Piattaforme per l'analisi di profili pubblici, username riutilizzati e correlazioni su forum e chat:
-</p>
+<p>Piattaforme per l'analisi di profili pubblici, username riutilizzati e correlazioni su forum e chat:</p>
 <ul>
-<li>SocialScan e WhatsMyName (verifica riutilizzo username su centinaia di servizi)</li>
-<li>TweetDeck &amp; X Advanced Search (cronologia e geolocalizzazione tweet)</li>
-<li>Telegram OSINT bots (monitoraggio gruppi broadcast di leak e cybercrime)</li>
+<li><strong>SocialScan &amp; WhatsMyName:</strong> verifica riutilizzo username su centinaia di servizi web.</li>
+<li><strong>X Advanced Search &amp; Telegram OSINT:</strong> monitoraggio cronologico, geolocalizzazione e canali broadcast pubblici.</li>
 </ul>
 
 <h3>4. Data Breach &amp; Credential Intelligence</h3>
-<p>
-Per analizzare se un dominio o un account è stato compromesso in data breach passati:
-</p>
-<ul>
-<li>HaveIBeenPwned (verifica hash e account compromessi)</li>
-<li>DeHashed &amp; LeakCheck (ricerca correlata su breach storici)</li>
-<li>Intelligence X (motore di archiviazione dati leakati e paste esposti)</li>
-</ul>
+<p>Per verificare se un dominio o un account aziendale è stato coinvolto in violazioni storiche: <strong>HaveIBeenPwned</strong>, <strong>DeHashed</strong>, <strong>LeakCheck</strong> e <strong>Intelligence X</strong>.</p>
 
-<h3>5. File &amp; Metadata Analysis</h3>
-<p>
-Estrazione di coordinate GPS, software autore e timestamp memorizzati nei file:
-</p>
-<ul>
-<li>ExifTool (standard industriale per l'analisi metadati multimediali)</li>
-<li>FOCA (estrazione automatica di metadati da documenti indicizzati)</li>
-</ul>
-
-<h3>6. OSINT Framework</h3>
-<p>
-Il punto di riferimento globale per la catalogazione gerarchica delle fonti open source:
-</p>
-<p><a href="https://osintframework.com" target="_blank" rel="noopener noreferrer">https://osintframework.com</a></p>
+<h3>5. File &amp; Metadata Analysis + OSINT Framework</h3>
+<p>Estrazione di coordinate GPS, software autore e timestamp con <strong>ExifTool</strong> e <strong>FOCA</strong>. Per la catalogazione completa delle sorgenti per categoria: <a href="https://osintframework.com" target="_blank" rel="noopener noreferrer">osintframework.com</a>.</p>
 </div>
 
-		<!-- ============================================================
+<!-- ============================================================
      TOOL: OSINT DEEP INSPECTOR (DNS LIVE DoH + EXIF/GEOINT)
      ============================================================ -->
 <div class="section" id="tool-osint-deep" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
@@ -577,7 +758,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
     </span>
   </div>
 
-  <!-- Tab dedicate (separate dal widget superiore) -->
   <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
     <button type="button" class="deep-tab-btn" data-deep="deep-dns"
       style="background:#00eaff; color:#000; border:1px solid #00eaff; padding:7px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-family:ui-monospace,monospace; font-size:0.8rem;">
@@ -619,7 +799,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 (() => {
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-  // Switch Tab isolato
   document.querySelectorAll(".deep-tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".deep-tab-btn").forEach(b => {
@@ -631,7 +810,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
     });
   });
 
-  /* === 1. DNS LIVE DoH + SPF/DMARC + PIVOT === */
   async function dohQuery(name, type) {
     try {
       const r1 = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
@@ -720,14 +898,12 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 
   document.getElementById("deep-dns-btn").addEventListener("click", runDnsAudit);
 
-  // Auto-esecuzione se la pagina viene aperta con ?ioc=dominio.tld
   const qIoc = new URLSearchParams(window.location.search).get("ioc");
   if (qIoc && !/^CVE-/i.test(qIoc)) {
     document.getElementById("deep-dns-input").value = qIoc.trim();
     runDnsAudit();
   }
 
-  /* === 2. EXIF & GEOINT METADATA PARSER (PURE JS JPEG/TIFF) === */
   function readStr(view, start, len) {
     let out = "";
     for (let i = 0; i < len && start + i < view.byteLength; i++) {
@@ -862,46 +1038,48 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
      data-ad-layout="in-article"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
-<div class="section" style="margin-top:40px;">
+<div class="section" id="tabella-osint">
   <h2>Tabella Comparativa Strumenti OSINT</h2>
 
-  <p style="margin-bottom:20px;">
+  <p style="margin-bottom:12px;">
     Confronto sintetico tra i principali strumenti di intelligence open source impiegati da team SOC e investigatori digitali:
   </p>
 
-  <table class="osint-table">
-    <thead>
-      <tr>
-        <th>Tool</th>
-        <th>Funzione Primaria</th>
-        <th>Livello Tecnico</th>
-        <th>Modello</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Whois / ViewDNS</strong></td><td>Analisi registrar e DNS storici</td><td>Base</td><td>Gratuito</td></tr>
-      <tr><td><strong>Shodan</strong></td><td>Scansione dispositivi IoT e server esposti</td><td>Avanzato</td><td>Freemium / API</td></tr>
-      <tr><td><strong>Maltego</strong></td><td>Link analysis e visualizzazione relazionale dei nodi</td><td>Avanzato</td><td>Community / Commerciale</td></tr>
-      <tr><td><strong>SpiderFoot</strong></td><td>Automazione della ricognizione passiva OSINT</td><td>Avanzato</td><td>Open Source / Cloud</td></tr>
-      <tr><td><strong>FOCA</strong></td><td>Estrazione automatica metadati su file e web</td><td>Intermedio</td><td>Open Source</td></tr>
-      <tr><td><strong>theHarvester</strong></td><td>Raccolta email, sottodomini, host e dipendenti</td><td>Intermedio</td><td>Open Source</td></tr>
-    </tbody>
-  </table>
+  <div class="osint-table-wrap">
+    <table class="osint-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Funzione Primaria</th>
+          <th>Livello</th>
+          <th>Modello</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Whois / ViewDNS</strong></td><td>Analisi registrar e DNS storici</td><td>Base</td><td>Gratuito</td></tr>
+        <tr><td><strong>Shodan</strong></td><td>Scansione dispositivi IoT e server esposti</td><td>Avanzato</td><td>Freemium / API</td></tr>
+        <tr><td><strong>Maltego</strong></td><td>Link analysis relazionale dei nodi</td><td>Avanzato</td><td>Community / Pro</td></tr>
+        <tr><td><strong>SpiderFoot</strong></td><td>Automazione ricognizione passiva OSINT</td><td>Avanzato</td><td>Open Source / Cloud</td></tr>
+        <tr><td><strong>FOCA</strong></td><td>Estrazione metadati su documenti web</td><td>Intermedio</td><td>Open Source</td></tr>
+        <tr><td><strong>theHarvester</strong></td><td>Raccolta email, sottodomini e host</td><td>Intermedio</td><td>Open Source</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h3 style="margin-top:30px;">Glossario Rapido OSINT</h3>
-  <ul style="line-height:1.8;">
-    <li><strong>Footprinting:</strong> raccolta preliminare sistematica di informazioni sul target.</li>
-    <li><strong>Pivoting:</strong> tecnica che utilizza un singolo dato noto (es. un'email o un indirizzo IP) per rintracciare ulteriori nodi correlati.</li>
-    <li><strong>Link Analysis:</strong> rappresentazione visiva dei legami e delle interazioni tra entità distinte.</li>
-    <li><strong>Metadata Extraction:</strong> recupero dei metadati EXIF, XMP o autore incorporati nei file.</li>
-    <li><strong>GEOINT:</strong> intelligence geospaziale basata su immagini satellitari, ombre, coordinate e riferimenti topografici.</li>
+  <h3>Glossario Rapido OSINT</h3>
+  <ul style="line-height:1.75; margin-bottom:0;">
+    <li><strong>Footprinting:</strong> raccolta preliminare sistematica di informazioni sulla superficie esposta del target.</li>
+    <li><strong>Pivoting:</strong> tecnica che usa un singolo dato noto (email, IP, certificato SSL) per risalire ad asset correlati.</li>
+    <li><strong>Link Analysis:</strong> rappresentazione visiva su grafo dei legami tra domini, persone e infrastrutture.</li>
+    <li><strong>Metadata Extraction:</strong> recupero dei metadati EXIF, XMP o autore incorporati nei file pubblicati.</li>
+    <li><strong>GEOINT:</strong> intelligence geospaziale basata su immagini, ombre, coordinate e riferimenti topografici.</li>
   </ul>
 </div>
 
-		<!-- ============================================================
+<!-- ============================================================
      TOOL 2: RDAP DOMAIN AGE, CRT.SH SUBDOMAINS & SHODAN PROFILER
      ============================================================ -->
-<div class="section" id="tool-domain-profiler" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
+<div class="section" id="tool-domain-profiler" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
     <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
       🔎 Domain Footprint Profiler (RDAP, crt.sh &amp; Shodan)
@@ -915,7 +1093,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
     Esegui una ricognizione passiva su un dominio: estrae <strong>Registrar ed età reale</strong> via RDAP ufficiale, enumera i <strong>sottodomini</strong> dai log pubblici dei certificati (<code>crt.sh</code>) e interroga <strong>Shodan InternetDB</strong> per individuare porte aperte e CVE note sull'IP.
   </p>
 
-  <!-- MICRO-WORKFLOW VISIVO -->
   <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
     <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
       <strong style="color:#00eaff;">Step 1:</strong> Dominio Target
@@ -936,21 +1113,19 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 
   <div id="prof-results"></div>
 
-  <!-- GUIDA METODOLOGICA & INTERPRETAZIONE (SEO & DWELL TIME) -->
   <div class="tool-guide-steps" style="margin-top:16px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:16px;">
     <h3 style="color:#00eaff; margin:0 0 10px 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em;">
       📖 Metodologia OSINT: Come analizzare il footprinting di un dominio
     </h3>
-    
-    <ol style="margin:0; padding-left:18px; line-height:1.75; font-size:0.82rem; color:#cbd5e1;">
-      <li style="margin-bottom:8px;">
-        <strong style="color:#fff;">Stima dell'età e affidabilità (RDAP):</strong> Il protocollo RDAP (Registration Data Access Protocol) è il successore strutturato del vecchio WHOIS. Un dominio registrato da meno di 30 giorni ha un coefficiente di rischio intrinseco molto più alto rispetto a un dominio storico attivo da oltre 5 anni.
+    <ol style="margin:0; padding-left:18px; line-height:1.7; font-size:0.82rem; color:#cbd5e1;">
+      <li style="margin-bottom:6px;">
+        <strong style="color:#fff;">Stima dell'età e affidabilità (RDAP):</strong> Il protocollo RDAP sostituisce il vecchio WHOIS in JSON strutturato. Un dominio registrato da meno di 30 giorni presenta un rischio molto più elevato rispetto a un dominio storico.
       </li>
-      <li style="margin-bottom:8px;">
-        <strong style="color:#fff;">Superficie d'attacco su Shodan:</strong> L'interrogazione dell'IP risolto estrae le porte TCP/UDP realmente esposte su Internet senza inviare pacchetti attivi contro il bersaglio (<em>ricognizione passiva</em>). Verifica se sono presenti porte amministrative pericolose (es. <code>22 SSH</code>, <code>3389 RDP</code>, <code>445 SMB</code> o database <code>3306 MySQL</code>) o CVE note associate.
+      <li style="margin-bottom:6px;">
+        <strong style="color:#fff;">Superficie d'attacco su Shodan:</strong> Estrae le porte TCP/UDP realmente esposte senza inviare pacchetti attivi al target, evidenziando servizi critici (<code>22 SSH</code>, <code>3389 RDP</code>, <code>445 SMB</code>, <code>3306 MySQL</code>) e CVE note.
       </li>
       <li>
-        <strong style="color:#fff;">Mappatura Sottodomini via Certificate Transparency (crt.sh):</strong> I log pubblici di emissione dei certificati SSL registrano ogni sottodominio per cui è stato richiesto un certificato (es. <code>dev.target.com</code>, <code>vpn.target.com</code>, <code>test.target.com</code>). Questa tecnica permette di scovare ambienti di staging, pannelli interni e server dimenticati non indicizzati su Google.
+        <strong style="color:#fff;">Mappatura Sottodomini via Certificate Transparency (crt.sh):</strong> I log SSL pubblici registrano ogni sottodominio certificato (<code>dev.*</code>, <code>vpn.*</code>, <code>staging.*</code>), rivelando ambienti non indicizzati sui motori di ricerca.
       </li>
     </ol>
   </div>
@@ -958,7 +1133,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 
 <script>
 (() => {
-  // Configura l'endpoint del file PHP su AlterVista:
   const PHP_ENDPOINT = "https://angelonline.altervista.org/newsops/osint_domain_profile.php";
 
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -975,8 +1149,7 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
       if (!res.ok || data.error) throw new Error(data.error || "Errore HTTP " + res.status);
 
       out.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-top:10px;">
-          <!-- CARD 1: RDAP WHOIS -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:10px;">
           <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
             <div style="color:#00eaff; font-weight:bold; font-size:0.85rem; margin-bottom:6px;">📋 Dati Registro (RDAP)</div>
             <div><strong style="color:#38bdf8;">Dominio:</strong> ${esc(data.domain)}</div>
@@ -987,7 +1160,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
             ${data.rdap.status.length ? `<div style="color:#64748b; font-size:0.72rem; margin-top:4px;">Stato: ${esc(data.rdap.status.join(", "))}</div>` : ""}
           </div>
 
-          <!-- CARD 2: SHODAN INTERNETDB -->
           <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
             <div style="color:#00eaff; font-weight:bold; font-size:0.85rem; margin-bottom:6px;">📡 Shodan Host Intel</div>
             <div><strong style="color:#38bdf8;">IP Risolto:</strong> ${esc(data.shodan.ip)}</div>
@@ -997,7 +1169,6 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
           </div>
         </div>
 
-        <!-- CARD 3: SOTTODOMINI CRT.SH -->
         <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-top:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="color:#00eaff; font-weight:bold;">🌐 Sottodomini rilevati via Certificate Transparency (${data.subdomains.length})</span>
@@ -1017,149 +1188,187 @@ Il punto di riferimento globale per la catalogazione gerarchica delle fonti open
 })();
 </script>
 
-<div class="section">
-<h2>Metodologia di Investigazione OSINT</h2>
-<div class="section" style="margin-top:25px;">
-  <h4 style="color:#00eaff;">Threat Intelligence Integrata</h4>
-  <ul style="list-style:none; padding-left:0; line-height:1.7;">
+<!-- METODOLOGIA + INTEGRAZIONE CICLO INTELLIGENCE & PIVOTING -->
+<div class="section" id="metodologia-osint">
+<h2>Ciclo dell'Intelligence OSINT e Catena di Pivoting</h2>
+
+<div class="osint-callout" style="margin-bottom:14px;">
+  <h4>Threat Intelligence Integrata</h4>
+  <ul>
     <li>🛡️ <a href="/vulnerabilities-cve-analysis.html">Vulnerabilità &amp; CVE Analysis</a> — Analisi delle vulnerabilità più sfruttate</li>
     <li>🛡️ <a href="/threat-intelligence-report.html">Threat Intelligence Report</a> — Trend globali e indicatori di compromissione</li>
   </ul>
 </div>
 
-<h3>1. Raccolta Passiva (Scoping)</h3>
-<p>Identificazione delle fonti e raccolta dati senza toccare direttamente i server del bersaglio, per evitare di allertare firewall e sistemi SIEM.</p>
+<p>
+Un'investigazione OSINT strutturata non procede per ricerche casuali ma segue il classico <strong>Intelligence Cycle</strong> a cinque fasi, abbinato alla verifica incrociata su fonti indipendenti:
+</p>
 
-<h3>2. Filtraggio e Normalizzazione</h3>
-<p>Pulizia dei dati raccolti, eliminazione dei falsi positivi e strutturazione in schemi comparabili.</p>
+<div class="soc-stack">
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>1. Pianificazione &amp; Scoping (Direction)</h3>
+      <span class="soc-badge">FASE 1</span>
+    </div>
+    <p>Definizione precisa degli obiettivi (attribuzione infrastruttura phishing, verifica superficie d'attacco aziendale), perimetro autorizzato e raccolta esclusivamente passiva per non allertare firewall o SIEM target.</p>
+  </div>
 
-<h3>3. Verifica e Correlazione Incrociata</h3>
-<p>Nessun dato viene assunto come veritiero senza la conferma di almeno due fonti distinte e indipendenti.</p>
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>2. Raccolta &amp; Normalizzazione (Collection &amp; Processing)</h3>
+      <span class="soc-badge">FASE 2–3</span>
+    </div>
+    <p>Acquisizione da registri RDAP, Certificate Transparency, banner Shodan e repository pubblici; rimozione dei duplicati, neutralizzazione degli indicatori (<em>defanging</em>) e marcatura temporale UTC.</p>
+  </div>
 
-<h3>4. Reporting e Condivisione IoC</h3>
-<p>Elaborazione di report di sicurezza con timeline chiara, indicatori validati e indicazioni operative per la mitigazione.</p>
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>3. Correlazione Incrociata &amp; Pivoting (Analysis)</h3>
+      <span class="soc-badge">FASE 4</span>
+    </div>
+    <p>Nessun dato è considerato valido senza conferma da almeno due fonti indipendenti. La catena di pivoting tipica segue il flusso: <code>Dominio → Record A/MX/TXT → Certificato TLS (SAN / SHA-256) → IP &amp; ASN → Altri domini sullo stesso fingerprint</code>.</p>
+  </div>
+
+  <div class="soc-card">
+    <div class="soc-card-header">
+      <h3>4. Reporting &amp; Condivisione IoC (Dissemination)</h3>
+      <span class="soc-badge">FASE 5</span>
+    </div>
+    <p>Produzione di report operativi con timeline ricostruita, livello di confidenza delle fonti, IoC validati pronti per blocchi WAF/SIEM e raccomandazioni di takedown o remediation.</p>
+  </div>
+</div>
 </div>
 
 <div class="section">
-<h2>Esempi di Comandi OSINT da Terminale</h2>
+<h2>Esempi di Comandi OSINT e Filtri da Terminale</h2>
 
-<h3>Analisi di un Dominio</h3>
-<pre style="background:#030712; border:1px solid #1e293b; padding:12px; border-radius:6px; color:#38bdf8;">
-whois anonlab.it
+<h3>Analisi Dominio, DNS e Header HTTP</h3>
+<pre class="soc-code">whois anonlab.it
 dig anonlab.it ANY +noall +answer
-curl -I https://anonlab.it
-</pre>
+curl -I https://anonlab.it</pre>
 
-<h3>Analisi di un Host su Shodan CLI</h3>
-<pre style="background:#030712; border:1px solid #1e293b; padding:12px; border-radius:6px; color:#38bdf8;">
-shodan host 8.8.8.8
-</pre>
+<h3>Query Mirate su Shodan CLI &amp; Censys</h3>
+<pre class="soc-code">shodan host 8.8.8.8
+shodan search 'ssl.cert.subject.cn:"target.com" http.status:200'
+shodan search 'org:"ASN Provider" port:3389,445'</pre>
 
-<h3>Estrazione Metadati con ExifTool</h3>
-<pre style="background:#030712; border:1px solid #1e293b; padding:12px; border-radius:6px; color:#38bdf8;">
-exiftool -all= target_immagine.jpg  # Rimuove i metadati
-exiftool target_immagine.jpg       # Legge tutti i campi EXIF
-</pre>
+<h3>Estrazione e Pulizia Metadati con ExifTool</h3>
+<pre class="soc-code">exiftool target_immagine.jpg       # Legge tutti i campi EXIF e GPS
+exiftool -all= target_immagine.jpg  # Rimuove i metadati prima della pubblicazione</pre>
 </div>
 
-		<!-- FEED VIDEO CORRELATI (CORSI-X) -->
+<!-- FEED VIDEO CORRELATI (CORSI-X) -->
 <div class="section">
   <div class="soc-videos-container">
-    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-      <li>
-        <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">CorsiX // OSINT, Ethical Hacking &amp; Kali Linux</h4>
-            <span style="font-family:monospace; font-size:0.68rem; color:#38bdf8;">TUTORIAL VIDEO</span>
-          </div>
-          <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
+    <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">CorsiX // OSINT, Ethical Hacking &amp; Kali Linux</h4>
+        <span style="font-family:monospace; font-size:0.68rem; color:#38bdf8;">TUTORIAL VIDEO</span>
+      </div>
+      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/dA6RlplWaqQ?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
+            title="CorsiX Tutorial OSINT (Sottotitoli in italiano)"
+            loading="lazy"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+      </div>
+      <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
+        Tutorial pratico all'OSINT Framework: ricognizione passiva, automazione su Kali Linux e tecniche per tracciare credenziali compromesse.
+      </p>
+      <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
+        <a href="https://www.youtube.com/@CorsixETH" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none; font-weight:600;">
+          Visita canale CorsiX su YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPSEC + LIMITI LEGALI GDPR -->
+<div class="section" id="opsec-legale">
+<h2>Best Practice OPSEC e Limiti Legali (GDPR)</h2>
+
+<h3>Sicurezza Operativa (OPSEC) per Analisti</h3>
+<ul>
+<li><strong>Isolamento dell'ambiente:</strong> Conduci le indagini sempre dentro macchine virtuali dedicate (es. CSI Linux o Kali Linux) con snapshot ripristinabili.</li>
+<li><strong>Anonimato perimetrale:</strong> Utilizza connessioni VPN dedicate, proxy separati dalla rete aziendale o la rete Tor per analizzare infrastrutture malevole senza esporre l'IP reale.</li>
+<li><strong>Sock Puppet account:</strong> Mai utilizzare profili personali o aziendali per investigazioni su social network o forum pubblici.</li>
+<li><strong>Verifica dell'integrità:</strong> Archivia prove volatili tramite Wayback Machine o Archive.today calcolandone l'hash SHA-256 per certificarne lo stato nel tempo.</li>
+</ul>
+
+<h3>Confine tra OSINT Passivo, Attivo e Conformità GDPR</h3>
+<p>
+La disponibilità pubblica di un dato non ne autorizza qualsiasi utilizzo. Un'indagine OSINT conforme separa nettamente la <strong>ricognizione passiva</strong> (consultazione di archivi pubblici come RDAP, crt.sh, Shodan e motori di ricerca) dalla <strong>ricognizione attiva invasiva</strong> (port scanning aggressivo, brute-force di directory o autenticazione non autorizzata, che configurano accesso abusivo ex art. 615-ter c.p.). Nel trattamento di dati riconducibili a persone fisiche all'interno dell'UE, l'analista è inoltre tenuto al rispetto del <strong>GDPR</strong> (base giuridica legittima, minimizzazione dei dati e divieto di utilizzo di credenziali provenienti da data breach per accedere a servizi terzi).
+</p>
+</div>
+
+<!-- FAQ SECTION COMPATTA (DETAILS) ALLINEATA A SCHEMA.ORG -->
+<div class="section" id="faq-osint">
+  <h2>Domande Frequenti sugli Strumenti OSINT (FAQ)</h2>
+
+  <details class="soc-faq-item" open>
+    <summary>Cos'è un OSINT tool e a cosa serve?</summary>
+    <p>Uno strumento software progettato per automatizzare o facilitare la raccolta, il filtraggio e l'analisi di dati provenienti da fonti pubblicamente accessibili come open data, registri DNS, certificati TLS, archivi di dominio e social media.</p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Quali sono i migliori OSINT tools nel 2026?</summary>
+    <p>I capisaldi del settore includono Shodan, Maltego, SpiderFoot, theHarvester, ExifTool, FOCA e i repository catalogati su OSINT Framework.</p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Come si usa l'OSINT per analizzare un dominio?</summary>
+    <p>L'analisi comincia con l'interrogazione dei record RDAP/WHOIS e DNS, prosegue con l'individuazione di certificati SSL emessi (<code>crt.sh</code>), sottodomini esposti, postura SPF/DMARC, porte su Shodan e infine verifica l'eventuale presenza nei data breach pubblici.</p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Qual è la differenza tra OSINT passivo e attivo?</summary>
+    <p>L'OSINT passivo interroga esclusivamente archivi pubblici di terze parti (RDAP, crt.sh, Shodan, Wayback Machine) senza inviare traffico verso i server del bersaglio. La ricognizione attiva interagisce invece direttamente con l'infrastruttura target lasciando tracce nei log.</p>
+  </details>
+
+  <details class="soc-faq-item">
+    <summary>Quali sono i limiti legali e GDPR nell'OSINT?</summary>
+    <p>L'OSINT lecito utilizza solo fonti aperte senza eludere controlli di accesso, vieta l'uso di credenziali trafugate da breach e rispetta i principi GDPR di proporzionalità e minimizzazione nel trattamento di eventuali dati personali.</p>
+  </details>
+</div>
+
+<div class="section">
+  <h2 style="color:#00eaff;">Risorse Multimediali e Approfondimenti</h2>
+  <p>Video accademico su crittografia, hashing e funzionamento dei protocolli a supporto dell'analisi tecnica:</p>
+
+  <div class="soc-videos-container" style="margin-top: 16px;">
+    <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">Computerphile // Crittografia e Struttura Dati</h4>
+            <span style="font-family:monospace; font-size:0.68rem; color:#38bdf8;">ACCADEMICO</span>
+        </div>
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
             <iframe
-                src="https://www.youtube-nocookie.com/embed/dA6RlplWaqQ?cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-                title="CorsiX Tutorial OSINT (Sottotitoli in italiano)"
+                src="https://www.youtube-nocookie.com/embed/videoseries?list=UU9-y-6csu5WGm29I7JiwpnA&amp;cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
+                title="Computerphile Latest Video"
                 loading="lazy"
                 style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
             </iframe>
-          </div>
-          <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
-            Tutorial pratico all'OSINT Framework: ricognizione passiva, automazione su Kali Linux e tecniche per tracciare credenziali compromesse.
-          </p>
-          <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
-            <a href="https://www.youtube.com/@CorsixETH" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none; font-weight:600;">
-              Visita canale CorsiX su YouTube ↗
-            </a>
-          </div>
         </div>
-      </li>
-    </ul>
-  </div>
-</div>
-
-<div class="section">
-<h2>Best Practice di Sicurezza Operativa (OPSEC)</h2>
-
-<ul>
-<li><strong>Isolamento dell'ambiente:</strong> Conduci le indagini sempre all'interno di macchine virtuali dedicate (es. CSI Linux o Kali Linux).</li>
-<li><strong>Anonimato perimetrale:</strong> Utilizza connessioni VPN affidabili, server proxy multipli e la rete Tor quando opportuno.</li>
-<li><strong>Sock Puppet account:</strong> Mai utilizzare profili personali per investigazioni su social network o forum.</li>
-<li><strong>Verifica dell'integrità:</strong> Archivia pagine web tramite Wayback Machine o Archive.today per certificarne lo stato nel tempo.</li>
-</ul>
-</div>
-
-<!-- FAQ SECTION CONTESTUALIZZATA SCHEMA.ORG -->
-<div class="section">
-  <h2>Domande Frequenti sugli Strumenti OSINT (FAQ)</h2>
-
-  <h3>Cos’è un OSINT tool?</h3>
-  <p>Uno strumento software progettato per automatizzare o facilitare la raccolta, il filtraggio e l'analisi di dati provenienti da fonti pubblicamente accessibili come open data, registri DNS, archivi di dominio e social media.</p>
-
-  <h3>Quali sono i migliori OSINT tools del 2026?</h3>
-  <p>I capisaldi del settore includono Shodan, Maltego, SpiderFoot, theHarvester, FOCA e i repository catalogati su OSINT Framework.</p>
-
-  <h3>Come si usa un OSINT tool per analizzare un dominio?</h3>
-  <p>L'analisi comincia con l'interrogazione dei record WHOIS e DNS, procede con l'individuazione di certificati SSL emessi, sottodomini esposti e infine verifica l'eventuale presenza di credenziali aziendali all'interno di data breach pubblici.</p>
-</div>
-
-<div class="section">
-  <h2 style="color:#00eaff;">Risorse Multimediali e Video Guide</h2>
-  <p>Video e approfondimenti per sviluppare competenze operative nelle tecniche di indagine OSINT:</p>
-
-  <!-- FEED VIDEO CORRELATI -->
-  <div class="soc-videos-container" style="margin-top: 25px;">
-    <ul style="list-style:none; padding-left:0; line-height:1.7; margin:0; display:flex; flex-direction:column; gap:24px;">
-        <li>	
-            <div style="border:1px solid #0f2a3a; border-radius:10px; padding:18px; background:#0a0f14; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h4 style="color:#00eaff; margin:0; font-size:1.02rem;">Computerphile // Crittografia e Struttura Dati</h4>
-                    <span style="font-family:monospace; font-size:0.68rem; color:#38bdf8;">ACCADEMICO</span>
-                </div>
-                <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b;">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/videoseries?list=UU9-y-6csu5WGm29I7JiwpnA&amp;cc_load_policy=1&amp;cc_lang_pref=it&amp;hl=it"
-                        title="Computerphile Latest Video"
-                        loading="lazy"
-                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
-                    Approfondimenti accademici su crittografia, algoritmi di hashing e funzionamento dei protocolli di rete.
-                </p>
-                <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
-                    <a href="https://www.youtube.com/@Computerphile" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none; font-weight:600;">
-                        Visita canale Computerphile su YouTube ↗
-                    </a>
-                </div>
-            </div>
-        </li>
-    </ul>
+        <p style="color:#ccc; font-size:0.82rem; margin:12px 0 10px 0; line-height:1.5;">
+            Approfondimenti accademici su crittografia, algoritmi di hashing e funzionamento dei protocolli di rete.
+        </p>
+        <div style="border-top:1px dashed #0f2a3a; padding-top:8px; font-size:0.75rem;">
+            <a href="https://www.youtube.com/@Computerphile" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none; font-weight:600;">
+                Visita canale Computerphile su YouTube ↗
+            </a>
+        </div>
+    </div>
   </div>
 </div>
 
 <!-- LINK INTERNI SEMANTICI -->
-<nav class="anonlab-explorer" aria-label="Esplora sezioni correlate AnonLab" style="margin-top: 25px;">
+<nav class="anonlab-explorer" aria-label="Esplora sezioni correlate AnonLab" style="margin-top: 20px;">
   <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
     Esplora altre sezioni di AnonLab
   </h4>
@@ -1182,7 +1391,7 @@ exiftool target_immagine.jpg       # Legge tutti i campi EXIF
 
 <!-- ⭐ FOOTER (UNIFICATO) -->
 <div id="footer"></div>
-	
+
   <!-- ⭐ BACK TO TOP (UNIFICATO E OTTIMIZZATO) -->
   <button id="backToTop" aria-label="Torna in cima">↑</button>
   <script>
@@ -1231,6 +1440,6 @@ exiftool target_immagine.jpg       # Legge tutti i campi EXIF
         analytics_Storage: "granted"
     });
   </script>
-  
+
 </body>
 </html>
