@@ -982,6 +982,128 @@ Subject: [URGENT] Account limited - action required`;
         </p>
       </div>
 
+		<!-- ============================================================
+     1. TIMELINE CRONOLOGICA DETTAGLIATA DELL'INCIDENTE
+     ============================================================ -->
+<div class="section" style="background:#090e17; border:1px solid #1e293b;">
+  <h2 style="color:#00eaff; margin-top:0; font-size:1.15rem; text-transform:uppercase; letter-spacing:0.04em;">
+    ⏱️ Cronologia Forense Minuto per Minuto (Incident Lifecycle Timeline)
+  </h2>
+  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+    Ricostruzione temporale rigorosa degli eventi correlati durante l'investigazione, dal rilascio dell'infrastruttura ostile fino all'intervento del CSIRT:
+  </p>
+
+  <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px; position:relative; padding-left:14px; border-left:2px solid #00eaff33;">
+    
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span style="color:#00eaff; font-family:ui-monospace,monospace; font-size:0.75rem; font-weight:bold;">T - 72 ORE • REGISTRAZIONE DOMINIO</span>
+        <span style="color:#64748b; font-size:0.72rem;">12 Dicembre 2026, 03:15 UTC</span>
+      </div>
+      <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0 0 0;">
+        Registrazione dell'FQDN <code>login-secure-verification.xyz</code> tramite registrar offshore con pagamento anonimo in criptovalute. Nessun record DNS pubblico impostato in questa fase.
+      </p>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span style="color:#fbbf24; font-family:ui-monospace,monospace; font-size:0.75rem; font-weight:bold;">T - 14 ORE • ATTIVAZIONE TLS &amp; REVERSE PROXY</span>
+        <span style="color:#64748b; font-size:0.72rem;">14 Dicembre 2026, 17:40 UTC</span>
+      </div>
+      <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0 0 0;">
+        Richiesta e rilascio automatico del certificato TLS Let's Encrypt registrato nei log Certificate Transparency (crt.sh). Avvio del server Evilginx sulla VPS con IP <code>185.220.101.44</code>.
+      </p>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span style="color:#f87171; font-family:ui-monospace,monospace; font-size:0.75rem; font-weight:bold;">T = 0 • DIFFUSIONE SPEARPHISHING &amp; PRIMO ACCESSO</span>
+        <span style="color:#64748b; font-size:0.72rem;">15 Dicembre 2026, 07:10 UTC</span>
+      </div>
+      <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0 0 0;">
+        Invio di 45 email mirate a dirigenti con oggetto <em>"[URGENT] Account limited"</em>. Un dipendente clicca sul link e inserisce credenziali e OTP sul portale intercettatore.
+      </p>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <span style="color:#34d399; font-family:ui-monospace,monospace; font-size:0.75rem; font-weight:bold;">T + 35 MINUTI • TRIAGE OSINT &amp; ISOLAMENTO HOST</span>
+        <span style="color:#64748b; font-size:0.72rem;">15 Dicembre 2026, 07:45 UTC</span>
+      </div>
+      <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0 0 0;">
+        L'analista di turno correla l'header email con l'IP bulletproof, estrae gli artefatti tramite i tool OSINT di AnonLab, revoca le sessioni cloud e blocca il dominio sul perimetro aziendale.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     2. SIMULATORE A SCELTE MULTIPLE DI PIVOTING OSINT
+     ============================================================ -->
+<div class="section" id="tool-pivoting-sim" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+        🎮 Simulatore Decisionale: Quale Mossa OSINT Faresti Ora?
+      </h2>
+      <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
+        Mettiti alla prova: scegli la mossa investigativa migliore di fronte all'ostacolo dell'aggressore
+      </div>
+    </div>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      INTERACTIVE CHALLENGE
+    </span>
+  </div>
+
+  <p id="piv-q-text" style="font-size:0.9rem; color:#fff; font-weight:600; margin-top:0;">
+    <strong>Scenario di Triage:</strong> Hai analizzato il dominio malevolo, ma l'IP risolve su Cloudflare (IP proxy 104.21.x.x) che nasconde l'indirizzo reale del server di comando e controllo (C2). Quale tecnica OSINT passiva provi per scavalcare il proxy senza allertare il target?
+  </p>
+
+  <div id="piv-options" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+    <button type="button" class="piv-opt-btn" data-correct="false" data-fb="Errato. Una scansione di porte attiva (es. Nmap) su Cloudflare colpirà solo i firewall di Cloudflare, con il rischio di farsi bloccare l'IP dell'analista." style="background:#030712; color:#cbd5e1; border:1px solid #1e293b; padding:10px 14px; border-radius:6px; cursor:pointer; text-align:left; font-size:0.83rem;">
+      A) Eseguo una scansione Nmap intensiva su tutte le 65535 porte dell'IP Cloudflare.
+    </button>
+    <button type="button" class="piv-opt-btn" data-correct="true" data-fb="Corretto! Interrogare i log storici di Certificate Transparency (crt.sh) e il Passive DNS (SecurityTrails/CIRCL) spesso rivela l'indirizzo IP originario utilizzato prima di attivare la protezione Cloudflare." style="background:#030712; color:#cbd5e1; border:1px solid #1e293b; padding:10px 14px; border-radius:6px; cursor:pointer; text-align:left; font-size:0.83rem;">
+      B) Consulto la cronologia Passive DNS e i log Certificate Transparency (crt.sh) per scoprire i record A emessi prima dell'attivazione del proxy.
+    </button>
+    <button type="button" class="piv-opt-btn" data-correct="false" data-fb="Inutile. Il WHOIS dei domini recenti è protetto da GDPR/WhoisGuard e mostrerà solo dati oscurati del registrar." style="background:#030712; color:#cbd5e1; border:1px solid #1e293b; padding:10px 14px; border-radius:6px; cursor:pointer; text-align:left; font-size:0.83rem;">
+      C) Invio una mail di richiesta informazioni ai contatti WHOIS del registrar.
+    </button>
+  </div>
+
+  <div id="piv-feedback" style="display:none; padding:12px; border-radius:6px; font-size:0.84rem; line-height:1.6;"></div>
+</div>
+
+<script>
+(() => {
+  document.querySelectorAll(".piv-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".piv-opt-btn").forEach(b => {
+        b.disabled = true;
+        b.style.cursor = "default";
+      });
+      const isOk = btn.dataset.correct === "true";
+      const fb = document.getElementById("piv-feedback");
+      fb.style.display = "block";
+      if (isOk) {
+        btn.style.borderColor = "#34d399";
+        btn.style.background = "#064e3b";
+        fb.style.background = "#022c22";
+        fb.style.border = "1px solid #059669";
+        fb.innerHTML = `<strong style="color:#34d399;">✅ Mossa Investigativa Perfetta!</strong><br>${btn.dataset.fb}`;
+      } else {
+        btn.style.borderColor = "#f87171";
+        btn.style.background = "#450a0a";
+        fb.style.background = "#450a0a";
+        fb.style.border = "1px solid #dc2626";
+        fb.innerHTML = `<strong style="color:#f87171;">❌ Scelta Sub-Ottimale:</strong><br>${btn.dataset.fb}`;
+      }
+    });
+  });
+})();
+</script>
+
       <div class="section">
         <h2>Fase 3 — Verifica e Validazione</h2>
         <p>Verifica incrociata tramite fonti indipendenti:</p>
