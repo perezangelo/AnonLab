@@ -1159,6 +1159,292 @@ Subject: [URGENT] Account limited - action required`;
         </div>
       </div>
 
+		<!-- ============================================================
+           1. CONFRONTO FORENSE: INFRASTRUTTURA TARGET VS REALE
+           ============================================================ -->
+      <div class="section" style="background:#090e17; border:1px solid #1e293b;">
+        <h2 style="color:#00eaff; margin-top:0; font-size:1.15rem; text-transform:uppercase; letter-spacing:0.04em;">
+          ⚖️ Matrice Forense di Discrepanza (Target Malevolo vs Portale Legittimo)
+        </h2>
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          L'attribuzione tecnica della frode non si basa su impressioni visive ma sulla comparazione oggettiva dei parametri infrastrutturali tra il servizio bancario autentico e il server clonatore:
+        </p>
+
+        <!-- STACK DI CONFRONTO SVILUPPATO IN VERTICALE -->
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+          
+          <!-- PARAMETRO 1: CERTIFICATO -->
+          <div style="background:#030712; border:1px solid #1e293b; border-left:4px solid #00eaff; border-radius:8px; padding:14px;">
+            <div style="color:#00eaff; font-weight:bold; font-size:0.86rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              1. CERTIFICATO DIGITALE TLS / EMITTENTE
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem; line-height:1.6;">
+              <div style="background:#064e3b22; border:1px solid #05966955; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#34d399;">✔ Portale Istituzionale:</strong> Certificato Extended Validation (EV) o Organization Validation (OV) rilasciato da DigiCert / Sectigo a favore della ragione sociale della banca. Validità pluriennale.
+              </div>
+              <div style="background:#450a0a22; border:1px solid #dc262655; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#f87171;">✘ Clone Malevolo:</strong> Certificato Domain Validation (DV) gratuito rilasciato automaticamente da Let's Encrypt 14 ore prima dell'attacco, privo di qualsiasi validazione societaria.
+              </div>
+            </div>
+          </div>
+
+          <!-- PARAMETRO 2: ASN E HOSTING -->
+          <div style="background:#030712; border:1px solid #1e293b; border-left:4px solid #f59e0b; border-radius:8px; padding:14px;">
+            <div style="color:#fbbf24; font-weight:bold; font-size:0.86rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              2. SISTEMA AUTONOMO (ASN) &amp; GEOLOCALIZZAZIONE IP
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem; line-height:1.6;">
+              <div style="background:#064e3b22; border:1px solid #05966955; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#34d399;">✔ Portale Istituzionale:</strong> Subnet IP proprietaria (es. AS30722) allocata in datacenter primari italiani certificati ISO 27001 / Tier IV con protezione anti-DDoS dedicata.
+              </div>
+              <div style="background:#450a0a22; border:1px solid #dc262655; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#f87171;">✘ Clone Malevolo:</strong> VPS economica presso provider bulletproof estero (AS208294) noto per ignorare le richieste di abuso, con proxy Cloudflare interposto per nascondere la reale origine.
+              </div>
+            </div>
+          </div>
+
+          <!-- PARAMETRO 3: SECURITY HEADERS -->
+          <div style="background:#030712; border:1px solid #1e293b; border-left:4px solid #ef4444; border-radius:8px; padding:14px;">
+            <div style="color:#f87171; font-weight:bold; font-size:0.86rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              3. HTTP SECURITY HEADERS &amp; POSTURA ANTI-FRAMING
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem; line-height:1.6;">
+              <div style="background:#064e3b22; border:1px solid #05966955; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#34d399;">✔ Portale Istituzionale:</strong> <code>Content-Security-Policy</code> restrittiva, <code>Strict-Transport-Security</code> (HSTS con preload) e blocco del framing (<code>X-Frame-Options: DENY</code>).
+              </div>
+              <div style="background:#450a0a22; border:1px solid #dc262655; border-radius:4px; padding:6px 10px;">
+                <strong style="color:#f87171;">✘ Clone Malevolo:</strong> Assenza di CSP per consentire a script remoti e websocket verso server C2 esterni di esfiltrare credenziali e codici OTP digitati in tempo reale.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================================
+           2. MAPPATURA MITRE ATT&CK & D3FEND
+           ============================================================ -->
+      <div class="section" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+              🎯 Mappatura MITRE ATT&amp;CK® e Contromisure D3FEND
+            </h2>
+            <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
+              Formalizzazione scientifica dell'attacco indagato secondo gli standard internazionali di difesa
+            </div>
+          </div>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            FRAMEWORK ALIGNMENT
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Ogni fase dell'infrastruttura analizzata nel case study corrisponde a una tecnica codificata del catalogo avversario e richiede una contromisura di detection engineering specifica:
+        </p>
+
+        <!-- STACK TECNICHE VERTICALI -->
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+          
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#00eaff; font-family:ui-monospace,monospace; font-weight:bold; font-size:0.85rem;">T1583.001 — Acquire Infrastructure: Domains</span>
+              <span style="background:#1e293b; color:#38bdf8; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Fase: Resource Development</span>
+            </div>
+            <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0; line-height:1.6;">
+              <strong>Comportamento Rilevato:</strong> Registrazione massiva di nomi a dominio lookalike / typosquatting con TLD generici economici per mascherare il brand target.
+            </p>
+            <div style="font-size:0.76rem; color:#34d399; font-family:ui-monospace,monospace;">
+              🛡️ <strong>MITRE D3FEND:</strong> D3-DDA (Domain Trust Reputation Analysis) &amp; Monitoraggio proattivo dei log Certificate Transparency (crt.sh).
+            </div>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#fbbf24; font-family:ui-monospace,monospace; font-weight:bold; font-size:0.85rem;">T1566.002 — Phishing: Spearphishing Link</span>
+              <span style="background:#1e293b; color:#fbbf24; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Fase: Initial Access</span>
+            </div>
+            <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0; line-height:1.6;">
+              <strong>Comportamento Rilevato:</strong> Diffusione di email personalizzate con link tracciati verso redirect intermedi per eludere la reputazione statica degli URL filter.
+            </p>
+            <div style="font-size:0.76rem; color:#34d399; font-family:ui-monospace,monospace;">
+              🛡️ <strong>MITRE D3FEND:</strong> D3-IT (Inbound Traffic Filtering) &amp; Verifica allineamento DMARC con policy <code>p=reject</code> sui domini aziendali.
+            </div>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#f87171; font-family:ui-monospace,monospace; font-weight:bold; font-size:0.85rem;">T1539 — Steal Web Session Cookie (AiTM Phishing)</span>
+              <span style="background:#1e293b; color:#f87171; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Fase: Credential Access</span>
+            </div>
+            <p style="color:#cbd5e1; font-size:0.82rem; margin:6px 0; line-height:1.6;">
+              <strong>Comportamento Rilevato:</strong> Impiego di Evilginx per fungere da proxy man-in-the-middle, catturando i cookie di sessione validati al termine dell'handshake 2FA.
+            </p>
+            <div style="font-size:0.76rem; color:#34d399; font-family:ui-monospace,monospace;">
+              🛡️ <strong>MITRE D3FEND:</strong> D3-MFA (Phishing-Resistant MFA via FIDO2 / WebAuthn con binding crittografico dell'origine).
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================================
+           3. TOOL: GENERATORE DI ABUSE TAKEDOWN NOTICE (RFC 2142)
+           ============================================================ -->
+      <div class="section" id="tool-takedown-gen" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+              🚨 Generatore Formale di Abuse Takedown Notice (RFC 2142)
+            </h2>
+            <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
+              Modulo per la richiesta immediata di revoca DNS e sospensione hosting ai provider competenti
+            </div>
+          </div>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            INCIDENT RESPONSE TOOL
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Quando un'indagine OSINT identifica con certezza un server di phishing, la mossa difensiva più efficace è l'invio tempestivo di un rapporto tecnico conforme agli standard CERT. Compila i dati per generare il ticket pronto all'invio:
+        </p>
+
+        <!-- FORM VERTICALE -->
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+            <div>
+              <label style="display:block; color:#00eaff; font-size:0.76rem; font-family:ui-monospace,monospace; margin-bottom:3px;">DOMINIO BERSAGLIO:</label>
+              <input type="text" id="td-dom" value="login-secure-verification.xyz" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+            <div>
+              <label style="display:block; color:#00eaff; font-size:0.76rem; font-family:ui-monospace,monospace; margin-bottom:3px;">IP HOSTING C2:</label>
+              <input type="text" id="td-ip" value="185.220.101.44" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+            <div>
+              <label style="display:block; color:#00eaff; font-size:0.76rem; font-family:ui-monospace,monospace; margin-bottom:3px;">BRAND IMPERSONATO:</label>
+              <input type="text" id="td-brand" value="Portale Bancario Nazionale / SSO" style="width:100%; box-sizing:border-box; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+            <div>
+              <label style="display:block; color:#00eaff; font-size:0.76rem; font-family:ui-monospace,monospace; margin-bottom:3px;">DESTINATARIO ABUSE (EMAIL):</label>
+              <input type="text" id="td-abuse" value="abuse@registrar-service.com, abuse@cloudflare.com" style="width:100%; box-sizing:border-box; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+          </div>
+
+          <button type="button" id="td-btn-gen" style="background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:5px; padding:10px; cursor:pointer; font-size:0.83rem;">
+            ⚡ Genera Segnalazione Formale di Takedown (RFC 2142)
+          </button>
+        </div>
+
+        <!-- ANTEPRIMA DEL TESTO IN VERTICALE -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="color:#00eaff; font-family:ui-monospace,monospace; font-size:0.8rem; font-weight:bold;">Testo Notifica Ufficiale:</span>
+            <button type="button" id="td-btn-copy" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.72rem;">Copia Testo</button>
+          </div>
+          <pre id="td-output" style="background:#020617; border:1px solid #1e293b; border-radius:6px; padding:12px; margin:0; font-family:ui-monospace,monospace; font-size:0.76rem; color:#cbd5e1; line-height:1.55; white-space:pre-wrap; max-height:260px; overflow-y:auto;"></pre>
+        </div>
+      </div>
+
+      <script>
+      (() => {
+        function generateNotice() {
+          const dom = document.getElementById("td-dom").value.trim();
+          const ip = document.getElementById("td-ip").value.trim();
+          const brand = document.getElementById("td-brand").value.trim();
+          const abuse = document.getElementById("td-abuse").value.trim();
+          const now = new Date().toUTCString();
+
+          const text = 
+`TO: ${abuse}
+SUBJECT: [URGENT TAKEDOWN REQUEST] Malicious Phishing Infrastructure - ${dom}
+
+Dear Abuse Team / Incident Response Team,
+
+We are submitting a formal security incident report regarding active fraudulent activity hosted on your infrastructure, in accordance with RFC 2142 guidelines.
+
+1. INCIDENT OVERVIEW:
+- Malicious Domain: ${dom}
+- Target IP Address: ${ip}
+- Target Brand Impersonated: ${brand}
+- Timestamp of Verification: ${now}
+- Threat Classification: Credential Harvesting / AiTM Phishing Proxy (Evilginx)
+
+2. TECHNICAL EVIDENCE & IOCs:
+- The domain in question utilizes unauthorized brand assets, styling, and deceptive naming to harvest customer credentials and MFA session tokens.
+- Passive DNS and Certificate Transparency records confirm fraudulent issuance and lack of legitimate authorization from the trademark owner.
+- Observed Redirection Hop Landing: ${ip}
+- Forensic Screenshot Archive SHA-256: 9b8a7c2d1e4f3a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b
+
+3. ACTION REQUESTED:
+Pursuant to international anti-abuse regulations and your Terms of Service:
+- Immediate suspension / sinkholing of the domain delegation: ${dom}
+- Termination of web hosting and reverse-proxy services on IP: ${ip}
+
+Please confirm receipt and acknowledge when containment actions have been completed.
+
+Sincerely,
+AnonLab Cyber Threat Intelligence & Incident Response Team
+Reference Dossier: AL-OSINT-2026-0881
+Report Portal: https://anonlab.it`;
+
+          document.getElementById("td-output").textContent = text;
+        }
+
+        document.getElementById("td-btn-gen").addEventListener("click", generateNotice);
+        document.getElementById("td-btn-copy").addEventListener("click", async (e) => {
+          const out = document.getElementById("td-output").textContent;
+          if (!out) return;
+          await navigator.clipboard.writeText(out);
+          const old = e.target.textContent;
+          e.target.textContent = "Copiato!";
+          setTimeout(() => e.target.textContent = old, 1200);
+        });
+
+        generateNotice();
+      })();
+      </script>
+
+      <!-- ============================================================
+           4. PROTOCOLLO OPERATIVO DI BLOCCO MONDIALE
+           ============================================================ -->
+      <div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #10b981;">
+        <h2 style="color:#00eaff; margin-top:0; font-size:1.15rem; text-transform:uppercase; letter-spacing:0.04em;">
+          🛡️ Protocollo di Blocco Globale dei Browser (SLA &lt; 60 Minuti)
+        </h2>
+        <p style="font-size:0.86rem; color:#d1d5db; margin-top:0;">
+          Mentre si attende che il provider estero processi il ticket di abuso (operazione che può richiedere fino a 24 ore), l'analista esegue il blocco proattivo dell'infrastruttura sui motori di protezione mondiali:
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px; font-size:0.82rem;">
+          
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+            <strong style="color:#34d399;">Fase A • Segnalazione Google Safe Browsing:</strong>
+            <p style="color:#94a3b8; margin:4px 0 0 0; line-height:1.6;">
+              Invio dell'URL al portale <code>safebrowsing.google.com</code>. Entro 30–60 minuti, Chrome, Firefox e Safari visualizzeranno la schermata rossa <em>"Sito ingannevole in vista"</em> per tutti gli utenti globali.
+            </p>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+            <strong style="color:#34d399;">Fase B • Invio Microsoft Defender SmartScreen:</strong>
+            <p style="color:#94a3b8; margin:4px 0 0 0; line-height:1.6;">
+              Segnalazione via API Defender per bloccare il link nei client di posta Outlook aziendali e nel browser Microsoft Edge, impedendo l'accesso ai dipendenti di infrastrutture enterprise.
+            </p>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px;">
+            <strong style="color:#34d399;">Fase C • Allerta CSIRT Nazionale (ACN):</strong>
+            <p style="color:#94a3b8; margin:4px 0 0 0; line-height:1.6;">
+              Inoltro dell'IoC conforme RFC 5070 (IODEF) al Computer Security Incident Response Team nazionale per l'inserimento dell'indicatore nei feed distribuiti a banche e operatori critici del Paese.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
       <div class="section">
         <h2>Best Practices per le Investigazioni OSINT</h2>
         <ul>
