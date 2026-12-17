@@ -322,17 +322,28 @@
   </form>
 </div>
 
-<!-- WIDGET TELEMETRIA VARESE (SENZA TEMPERATURA DUPLICATA) -->
+<!-- WIDGET TELEMETRIA VARESE PRO (MULTI-MODEL + COPERNICUS CAMS + EFFEMERIDI) -->
 <div id="anon-cockpit-widget" data-nosnippet style="background:#0a0f14; border:1px solid #00eaff55; box-shadow:0 0 12px #00eaff33, 0 0 20px #00eaff1a inset; border-radius:8px; padding:16px; margin-bottom:20px; font-family:monospace; color:#e2e8f0; box-sizing:border-box;">
 
   <!-- HEADER -->
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
     <span style="color:#00eaff; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase;">
       🛰️ Telemetry — Varese
     </span>
     <button type="button" id="anon-refresh-btn" title="Aggiorna sensori Varese" style="background:#061420; color:#00ff99; border:1px solid #00ff9955; border-radius:4px; padding:2px 7px; font-size:11px; font-family:monospace; cursor:pointer;">
       🔄 Live
     </button>
+  </div>
+
+  <!-- SELETTORE MODELLO NUMERICO -->
+  <div style="margin-bottom:10px;">
+    <select id="anon-model-sel" title="Seleziona modello meteorologico" style="width:100%; box-sizing:border-box; background:#050b12; color:#7fdfff; border:1px solid #132a3e; border-radius:4px; padding:5px 7px; font-family:monospace; font-size:11px;">
+      <option value="italia_meteo_arpae_icon_2i">🇮🇹 ItaliaMeteo ICON-2I (2.2 km)</option>
+      <option value="ecmwf_ifs025">🇪🇺 ECMWF IFS (9 km)</option>
+      <option value="icon_d2">🇩🇪 DWD ICON-D2 (2.2 km)</option>
+      <option value="meteofrance_arome_france_hd">🇫🇷 Météo-France AROME HD</option>
+      <option value="gfs_seamless">🇺🇸 NOAA GFS (Globale)</option>
+    </select>
   </div>
 
   <!-- 1) OROLOGIO + DATA + ZULU TIME -->
@@ -352,21 +363,26 @@
     </div>
   </div>
 
-  <!-- 2) QUALITÀ ARIA (EAQI), PM2.5, PM10, UV & PRECIPITAZIONI -->
+  <!-- 2) QUALITÀ ARIA COPERNICUS CAMS (EAQI, PM, DUST SAHARA, POLLINI, UV) -->
   <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:10px; margin-bottom:12px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-      <span style="font-size:11px; color:#7fdfff;">Aria Varese (EAQI)</span>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <span style="font-size:11px; color:#7fdfff;">Aria Varese (CAMS)</span>
       <span id="anon-aqi-label" style="font-size:11px; font-weight:bold; color:#00eaff;">--</span>
     </div>
 
-    <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
-      <strong id="anon-aqi-val" style="font-size:24px; color:#00ff99; line-height:1;">--</strong>
-      <span style="font-size:11px; color:#94a3b8;">indice europeo</span>
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;">
+      <div style="display:flex; align-items:baseline; gap:8px;">
+        <strong id="anon-aqi-val" style="font-size:24px; color:#00ff99; line-height:1;">--</strong>
+        <span style="font-size:11px; color:#94a3b8;">EAQI</span>
+      </div>
+      <a href="https://atmosphere.copernicus.eu" target="_blank" rel="noopener" style="font-size:9px; color:#38bdf8; border:1px solid #132a3e; padding:1px 5px; border-radius:3px; text-decoration:none;">Copernicus ↗</a>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:11px; color:#94a3b8;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; font-size:11px; color:#94a3b8;">
       <div>PM2.5: <strong id="anon-pm25" style="color:#fff;">--</strong></div>
       <div>PM10: <strong id="anon-pm10" style="color:#fff;">--</strong></div>
+      <div>Sabbia: <strong id="anon-dust" style="color:#fbbf24;">--</strong></div>
+      <div>Pollini: <strong id="anon-pollen" style="color:#34d399;">--</strong></div>
       <div>Indice UV: <strong id="anon-uv" style="color:#ffaa00;">--</strong></div>
       <div>Pioggia: <strong id="anon-rain" style="color:#00eaff;">-- mm</strong></div>
       <div>Umidità: <strong id="anon-hum" style="color:#00ff99;">--%</strong></div>
@@ -376,8 +392,6 @@
 
   <!-- 3) BAROMETRO (hPa) & TACHIMETRO VENTO (km/h) -->
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-
-    <!-- BAROMETRO -->
     <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px 6px; text-align:center;">
       <div style="font-size:10px; color:#7fdfff; text-transform:uppercase; margin-bottom:4px;">Barometro</div>
       <svg viewBox="0 0 120 74" width="100%" style="max-width:120px; display:block; margin:0 auto;">
@@ -392,7 +406,6 @@
       <div id="anon-baro-trend" style="font-size:10px; color:#ffaa00;">--</div>
     </div>
 
-    <!-- TACHIMETRO VENTO -->
     <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px 6px; text-align:center;">
       <div style="font-size:10px; color:#7fdfff; text-transform:uppercase; margin-bottom:4px;">Tachimetro</div>
       <svg viewBox="0 0 120 74" width="100%" style="max-width:120px; display:block; margin:0 auto;">
@@ -406,10 +419,41 @@
       <div id="anon-wind-val" style="font-size:13px; font-weight:bold; color:#fff; margin-top:2px;">-- km/h</div>
       <div id="anon-wind-dir" style="font-size:10px; color:#00eaff;">Dir --</div>
     </div>
-
   </div>
 
-  <!-- 4) RAFFICHE -->
+  <!-- 4) DURATA DEL GIORNO & FASI LUNARI -->
+  <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:10px; margin-bottom:10px; font-size:11px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; border-bottom:1px dashed #132a3e; padding-bottom:4px;">
+      <span style="color:#ffaa00;">☀️ Durata Giorno</span>
+      <strong id="anon-daylight" style="color:#fff;">--h --m</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; color:#94a3b8; margin-bottom:7px; font-size:10px;">
+      <span>Alba: <strong id="anon-sunrise" style="color:#ffaa00;">--:--</strong></span>
+      <span>Tramonto: <strong id="anon-sunset" style="color:#ff7b54;">--:--</strong></span>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; border-top:1px dashed #132a3e; padding-top:6px;">
+      <span id="anon-moon-icon" style="color:#7fdfff;">🌙 Fase Lunare</span>
+      <strong id="anon-moon-illum" style="color:#00eaff;">--%</strong>
+    </div>
+    <div id="anon-moon-name" style="color:#fff; font-weight:bold; font-size:11px;">--</div>
+    <div id="anon-moon-times" style="color:#64748b; font-size:10px; margin-top:2px;">Sorge: --:-- • Tramonta: --:--</div>
+  </div>
+
+  <!-- 5) SATELLITE EUMETSAT METEOSAT-12 LIVE (A COMPARSA) -->
+  <details style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px; margin-bottom:10px; font-size:11px;">
+    <summary style="color:#00eaff; cursor:pointer; font-weight:bold;">🛰️ Satellite Meteosat-12 Live</summary>
+    <div style="margin-top:8px; text-align:center;">
+      <img id="anon-eumetsat-img"
+           src="https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000"
+           alt="Meteosat-12 MTG GeoColour Live"
+           loading="lazy"
+           style="width:100%; border-radius:4px; border:1px solid #1e3a4c; display:block;">
+      <div style="font-size:9px; color:#64748b; margin-top:4px;">EUMETSAT Meteosat-12 MTG-I GeoColour</div>
+    </div>
+  </details>
+
+  <!-- 6) RAFFICHE -->
   <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; background:#050b12; border:1px solid #132a3e; border-radius:4px; padding:6px 8px;">
     <span>Raffiche max: <strong id="anon-wind-gusts" style="color:#fff;">-- km/h</strong></span>
     <span style="color:#7fdfff;">45.82°N 8.83°E</span>
