@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Basics: Fondamenti, Minacce e Difesa | AnonLab</title>
 
 <meta name="description" content="Impara i fondamenti della cybersecurity con una guida alle minacce informatiche, alla difesa digitale, ai SOC, alla threat intelligence e alle best practice.">
 <link rel="canonical" href="https://anonlab.it/cybersecurity-basics.html">
@@ -1224,6 +1226,137 @@ AnonLab mette a disposizione risorse e dashboard dedicate alla sicurezza informa
     </div>
   </div>
 </div>
+
+    <!-- ============================================================
+     WIDGET DINAMICO: BROWSER PRIVACY & FINGERPRINT AUDIT (2x2)
+     ============================================================ -->
+<style>
+  .cb-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    .cb-grid-2x2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="section" id="tool-privacy-audit" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:12px;">
+    <h2 style="margin:0; font-size:1.02rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🕵️ Privacy Check: Cosa Vede il Web di Te?
+    </h2>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; border:1px solid #1e293b; padding:3px 8px; border-radius:4px;">
+        100% LOCALE • ZERO LOG
+      </span>
+      <button type="button" id="fp-rescan-btn" style="background:#030712; color:#00eaff; border:1px solid #1e293b; padding:3px 8px; border-radius:4px; cursor:pointer; font-family:ui-monospace,monospace; font-size:0.72rem;">
+        ↻
+      </button>
+    </div>
+  </div>
+
+  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+    Anche senza cookie, i siti moderni usano il <strong>Browser Fingerprinting</strong> per identificare il tuo dispositivo. Ecco i parametri reali che il tuo browser sta esponendo in questo istante:
+  </p>
+
+  <!-- GRIGLIA SIMMETRICA 2x2 -->
+  <div class="cb-grid-2x2" style="font-family:ui-monospace, monospace; font-size:0.76rem;">
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:6px; padding:10px;">
+      <div style="color:#64748b; font-size:0.68rem;">SISTEMA &amp; HARDWARE</div>
+      <div id="fp-hw" style="color:#e2e8f0; margin-top:3px; word-break:break-word;">--</div>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:6px; padding:10px;">
+      <div style="color:#64748b; font-size:0.68rem;">SCHEDA GRAFICA (WEBGL)</div>
+      <div id="fp-gpu" style="color:#fbbf24; margin-top:3px; word-break:break-word;">--</div>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; border-radius:6px; padding:10px;">
+      <div style="color:#64748b; font-size:0.68rem;">SCHERMO, FUSO &amp; LINGUA</div>
+      <div id="fp-locale" style="color:#7fdfff; margin-top:3px; word-break:break-word;">--</div>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #34d399; border-radius:6px; padding:10px;">
+      <div style="color:#64748b; font-size:0.68rem;">SEGNALI ANTI-TRACKING</div>
+      <div id="fp-privacy" style="color:#34d399; margin-top:3px; word-break:break-word;">--</div>
+    </div>
+  </div>
+
+  <!-- VALUTAZIONE ESPOSIZIONE + CONSIGLIO DINAMICO -->
+  <div id="fp-summary" style="background:#030712; border:1px solid #1e293b; border-left:4px solid #f59e0b; border-radius:6px; padding:12px; font-size:0.82rem; line-height:1.55;">
+    Analisi esposizione in corso...
+  </div>
+</div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  function getGpuInfo() {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (!gl) return { text: "WebGL Disabilitato (Protetto)", exposed: false };
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      if (!dbg) return { text: "Mascherata / Protetta", exposed: false };
+      const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "";
+      if (!renderer || /swiftshader|llvmpipe|generic/i.test(renderer)) {
+        return { text: renderer || "Generica / Protetta", exposed: false };
+      }
+      return { text: renderer.slice(0, 52) + (renderer.length > 52 ? "..." : ""), exposed: true };
+    } catch {
+      return { text: "Bloccata dal Browser", exposed: false };
+    }
+  }
+
+  function runFingerprintAudit() {
+    const plat  = navigator.userAgentData?.platform || navigator.platform || "N/D";
+    const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Core CPU` : "CPU nascosta";
+    const ram   = navigator.deviceMemory ? `${navigator.deviceMemory} GB RAM` : "RAM protetta";
+    document.getElementById("fp-hw").innerHTML = `<strong>${esc(plat)}</strong><br>${esc(cores)} • ${esc(ram)}`;
+
+    const gpu = getGpuInfo();
+    document.getElementById("fp-gpu").textContent = gpu.text;
+
+    const tz   = Intl.DateTimeFormat().resolvedOptions().timeZone || "N/D";
+    const lang = navigator.language || "N/D";
+    const scr  = `${screen.width}×${screen.height} (${screen.colorDepth}-bit)`;
+    document.getElementById("fp-locale").innerHTML = `${esc(scr)}<br>${esc(tz)} (${esc(lang)})`;
+
+    const gpc = navigator.globalPrivacyControl === true;
+    const dnt = navigator.doNotTrack === "1";
+    const cookies = navigator.cookieEnabled ? "Attivi" : "Bloccati";
+    document.getElementById("fp-privacy").innerHTML =
+      `GPC: <strong>${gpc ? "Attivo ✔" : "Assente"}</strong> • DNT: ${dnt ? "On" : "Off"}<br>Cookie: ${cookies}`;
+
+    // Calcolo esposizione fingerprinting
+    let risk = 15;
+    const tips = [];
+    if (gpu.exposed) { risk += 30; tips.push("modello GPU WebGL esposto"); }
+    if (navigator.deviceMemory) { risk += 15; tips.push("quantità di RAM visibile"); }
+    if (navigator.hardwareConcurrency > 2) { risk += 15; tips.push("numero esatto di core CPU"); }
+    if (!gpc && !dnt) { risk += 25; tips.push("nessun segnale Global Privacy Control (GPC)"); }
+
+    const box = document.getElementById("fp-summary");
+    let lvl = "BASSA", col = "#34d399", msg = "Ottima igiene browser: il tuo dispositivo espone pochissimi tratti univoci.";
+    if (risk >= 70) {
+      lvl = "ALTA"; col = "#f87171";
+      msg = `Tracciabilità elevata (${tips.join(", ")}). Consiglio: usa un browser anti-fingerprinting (Brave / Firefox Strict) e attiva DNS-over-HTTPS.`;
+    } else if (risk >= 40) {
+      lvl = "MEDIA"; col = "#fbbf24";
+      msg = `Alcuni parametri hardware sono leggibili (${tips.join(", ")}). Consiglio: abilita l'estensione uBlock Origin e il segnale GPC.`;
+    }
+
+    box.style.borderLeftColor = col;
+    box.innerHTML = `<strong style="color:${col};">Esposizione al Fingerprinting: ${lvl} (${risk}/100)</strong><br><span style="color:#cbd5e1;">${esc(msg)}</span>`;
+  }
+
+  document.getElementById("fp-rescan-btn").addEventListener("click", runFingerprintAudit);
+  runFingerprintAudit();
+})();
+</script>
 
 <!-- SEZIONE FAQ -->
 <div class="section" id="faq-section">
