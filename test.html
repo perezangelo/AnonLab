@@ -1,1543 +1,407 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- WIDGET TELEMETRIA VARESE PRO (MULTI-MODEL + COPERNICUS CAMS + EFFEMERIDI) -->
+<div id="anon-cockpit-widget" data-nosnippet style="background:#0a0f14; border:1px solid #00eaff55; box-shadow:0 0 12px #00eaff33, 0 0 20px #00eaff1a inset; border-radius:8px; padding:16px; margin-bottom:20px; font-family:monospace; color:#e2e8f0; box-sizing:border-box;">
 
-    <title>Lab Resources: Toolkit Cyber Security, OSINT, Sysinternals e Forensics | AnonLab</title>
+  <!-- HEADER -->
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+    <span style="color:#00eaff; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase;">
+      🛰️ Telemetry — Varese
+    </span>
+    <button type="button" id="anon-refresh-btn" title="Aggiorna sensori Varese" style="background:#061420; color:#00ff99; border:1px solid #00ff9955; border-radius:4px; padding:2px 7px; font-size:11px; font-family:monospace; cursor:pointer;">
+      🔄 Live
+    </button>
+  </div>
 
-    <!-- SEO BASE & GEO -->
-    <meta name="description" content="Archivio risorse tecniche AnonLab: 21 categorie con tool di sicurezza, suite Sysinternals, guide VPN, digital forensics, cheat sheet OSINT, ISO OS e documentazione.">
-    <meta name="author" content="AnonLab">
-    <link rel="canonical" href="https://anonlab.it/lab-resources.html">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <!-- SELETTORE MODELLO NUMERICO -->
+  <div style="margin-bottom:10px;">
+    <select id="anon-model-sel" title="Seleziona modello meteorologico" style="width:100%; box-sizing:border-box; background:#050b12; color:#7fdfff; border:1px solid #132a3e; border-radius:4px; padding:5px 7px; font-family:monospace; font-size:11px;">
+      <option value="italia_meteo_arpae_icon_2i">🇮🇹 ItaliaMeteo ICON-2I (2.2 km)</option>
+      <option value="ecmwf_ifs025">🇪🇺 ECMWF IFS (9 km)</option>
+      <option value="icon_d2">🇩🇪 DWD ICON-D2 (2.2 km)</option>
+      <option value="meteofrance_arome_france_hd">🇫🇷 Météo-France AROME HD</option>
+      <option value="gfs_seamless">🇺🇸 NOAA GFS (Globale)</option>
+    </select>
+  </div>
 
-    <!-- OPEN GRAPH -->
-    <meta property="og:title" content="Lab Resources: Toolkit Cyber Security, OSINT e Forensics | AnonLab">
-    <meta property="og:description" content="Strumenti, software Sysinternals, script, immagini forensi, cheat sheet OSINT e guide VPN curate dal laboratorio AnonLab.">
-    <meta property="og:image" content="https://anonlab.it/img/lab-resources-og.jpg">
-    <meta property="og:image:alt" content="Interfaccia neon con icone cyber e risorse tecniche AnonLab">
-    <meta property="og:url" content="https://anonlab.it/lab-resources.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="AnonLab">
-    <meta property="og:locale" content="it_IT">
+  <!-- 1) OROLOGIO + DATA + ZULU TIME -->
+  <div style="padding-bottom:12px; border-bottom:1px dashed #1e3a4c; margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <div id="anon-clock-time" style="font-size:27px; font-weight:bold; color:#fff; letter-spacing:2px; text-shadow:0 0 10px rgba(0,234,255,0.45);">
+        --:--:--
+      </div>
+      <span style="color:#00ff99; font-size:11px;">● LIVE</span>
+    </div>
+    <div id="anon-clock-date" style="font-size:11px; color:#94a3b8; margin-top:3px; text-transform:capitalize;">
+      Caricamento data...
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:6px;">
+      <span style="color:#7fdfff;">Zulu Time:</span>
+      <strong id="anon-clock-utc" style="color:#ffaa00;">--:--:-- UTC</strong>
+    </div>
+  </div>
 
-    <!-- TWITTER CARD -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lab Resources — Toolkit Cyber Security &amp; OSINT | AnonLab">
-    <meta name="twitter:description" content="Raccolta completa di utility, software per penetration testing, digital forensics, script e documentazione tecnica.">
-    <meta name="twitter:image" content="https://anonlab.it/img/lab-resources-og.jpg">
+  <!-- 2) QUALITÀ ARIA COPERNICUS CAMS (EAQI, PM, DUST SAHARA, POLLINI, UV) -->
+  <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:10px; margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <span style="font-size:11px; color:#7fdfff;">Aria Varese (CAMS)</span>
+      <span id="anon-aqi-label" style="font-size:11px; font-weight:bold; color:#00eaff;">--</span>
+    </div>
 
-    <!-- DATI STRUTTURATI SCHEMA.ORG (21 RISORSE + BREADCRUMB + MAINENTITY) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://anonlab.it/#website",
-          "url": "https://anonlab.it/",
-          "name": "AnonLab",
-          "description": "Laboratorio di ricerca su Cybersecurity, Intelligence e Tecnologie Digitali"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://anonlab.it/lab-resources.html#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://anonlab.it/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Lab Resources",
-              "item": "https://anonlab.it/lab-resources.html"
-            }
-          ]
-        },
-        {
-          "@type": "CollectionPage",
-          "@id": "https://anonlab.it/lab-resources.html#webpage",
-          "url": "https://anonlab.it/lab-resources.html",
-          "name": "AnonLab Technical Lab Resources & Tool Library",
-          "description": "Archivio di risorse tecniche e download: utility Windows/Sysinternals, penetration testing, memory forensics, modelli AI, OSINT e guide VPN.",
-          "breadcrumb": { "@id": "https://anonlab.it/lab-resources.html#breadcrumb" },
-          "isPartOf": { "@id": "https://anonlab.it/#website" },
-          "mainEntity": { "@id": "https://anonlab.it/lab-resources.html#itemlist" },
-          "inLanguage": "it",
-          "about": [
-            {"@type": "Thing", "name": "Cybersecurity"},
-            {"@type": "Thing", "name": "Digital Forensics"},
-            {"@type": "Thing", "name": "OSINT"},
-            {"@type": "Thing", "name": "Penetration Testing"}
-          ]
-        },
-        {
-          "@type": "ItemList",
-          "@id": "https://anonlab.it/lab-resources.html#itemlist",
-          "name": "Toolkit e Risorse AnonLab",
-          "numberOfItems": 21,
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Windows & Sysinternals", "url": "https://anonlab.it/lab-resources.html#windows" },
-            { "@type": "ListItem", "position": 2, "name": "Mac Tools", "url": "https://anonlab.it/lab-resources.html#mac" },
-            { "@type": "ListItem", "position": 3, "name": "Linux Tools", "url": "https://anonlab.it/lab-resources.html#linux" },
-            { "@type": "ListItem", "position": 4, "name": "Android Tools", "url": "https://anonlab.it/lab-resources.html#android" },
-            { "@type": "ListItem", "position": 5, "name": "Browser Privacy", "url": "https://anonlab.it/lab-resources.html#browser" },
-            { "@type": "ListItem", "position": 6, "name": "VPN & Privacy Software", "url": "https://anonlab.it/lab-resources.html#vpn" },
-            { "@type": "ListItem", "position": 7, "name": "Cyber Security Tools", "url": "https://anonlab.it/lab-resources.html#cyber" },
-            { "@type": "ListItem", "position": 8, "name": "Pentesting Tools", "url": "https://anonlab.it/lab-resources.html#pentesting" },
-            { "@type": "ListItem", "position": 9, "name": "Digital Forensics", "url": "https://anonlab.it/lab-resources.html#forensics" },
-            { "@type": "ListItem", "position": 10, "name": "Cloud Tools", "url": "https://anonlab.it/lab-resources.html#cloud" },
-            { "@type": "ListItem", "position": 11, "name": "AI Tools & Framework", "url": "https://anonlab.it/lab-resources.html#ai" },
-            { "@type": "ListItem", "position": 12, "name": "Developer Tools", "url": "https://anonlab.it/lab-resources.html#developer" },
-            { "@type": "ListItem", "position": 13, "name": "OSINT Investigation Tools", "url": "https://anonlab.it/lab-resources.html#osint" },
-            { "@type": "ListItem", "position": 14, "name": "ISO Operating Systems", "url": "https://anonlab.it/lab-resources.html#iso" },
-            { "@type": "ListItem", "position": 15, "name": "Utility & System Tools", "url": "https://anonlab.it/lab-resources.html#utility" },
-            { "@type": "ListItem", "position": 16, "name": "Documentazione Tecnica", "url": "https://anonlab.it/lab-resources.html#docs" },
-            { "@type": "ListItem", "position": 17, "name": "Cyber Graphics Resource Library", "url": "https://anonlab.it/lab-resources.html#graphics" },
-            { "@type": "ListItem", "position": 18, "name": "Script & Tools", "url": "https://anonlab.it/lab-resources.html#scripts" },
-            { "@type": "ListItem", "position": 19, "name": "Documenti PDF", "url": "https://anonlab.it/lab-resources.html#pdf" },
-            { "@type": "ListItem", "position": 20, "name": "Risorse Esterne Autorevoli", "url": "https://anonlab.it/lab-resources.html#external" },
-            { "@type": "ListItem", "position": 21, "name": "Risorse Interne AnonLab", "url": "https://anonlab.it/lab-resources.html#internal" }
-          ]
-        }
-      ]
-    }
-    </script>
-	
-    <!-- CSS -->
-    <link rel="stylesheet" href="/css/main.css">
-    <link rel="stylesheet" href="/css/custom.css">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;">
+      <div style="display:flex; align-items:baseline; gap:8px;">
+        <strong id="anon-aqi-val" style="font-size:24px; color:#00ff99; line-height:1;">--</strong>
+        <span style="font-size:11px; color:#94a3b8;">EAQI</span>
+      </div>
+      <a href="https://atmosphere.copernicus.eu" target="_blank" rel="noopener" style="font-size:9px; color:#38bdf8; border:1px solid #132a3e; padding:1px 5px; border-radius:3px; text-decoration:none;">Copernicus ↗</a>
+    </div>
 
-    <style>
-    /* 1. SEZIONI COMPATTE A BASSO INGOMBRO VERTICALE */
-    .section-box {
-        margin: 20px 0;
-        padding: 16px 20px;
-        border-radius: 12px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-    .section-box h2 {
-        margin: 0 0 4px 0;
-        font-size: 1.25rem;
-    }
-    .section-desc {
-        color: #aaa;
-        font-size: 0.82rem;
-        margin: 0 0 14px 0;
-        line-height: 1.4;
-    }
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; font-size:11px; color:#94a3b8;">
+      <div>PM2.5: <strong id="anon-pm25" style="color:#fff;">--</strong></div>
+      <div>PM10: <strong id="anon-pm10" style="color:#fff;">--</strong></div>
+      <div>Sabbia: <strong id="anon-dust" style="color:#fbbf24;">--</strong></div>
+      <div>Pollini: <strong id="anon-pollen" style="color:#34d399;">--</strong></div>
+      <div>Indice UV: <strong id="anon-uv" style="color:#ffaa00;">--</strong></div>
+      <div>Pioggia: <strong id="anon-rain" style="color:#00eaff;">-- mm</strong></div>
+      <div>Umidità: <strong id="anon-hum" style="color:#00ff99;">--%</strong></div>
+      <div>Rete: <strong id="anon-net-speed" style="color:#00ff99;">Online</strong></div>
+    </div>
+  </div>
 
-    /* 2. GRIGLIA AD ALTA DENSITÀ (PIÙ TOOL PER RIGA) */
-    .tools-inner-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-        gap: 12px;
-        box-sizing: border-box;
-        width: 100%;
-    }
+  <!-- 3) BAROMETRO (hPa) & TACHIMETRO VENTO (km/h) -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+    <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px 6px; text-align:center;">
+      <div style="font-size:10px; color:#7fdfff; text-transform:uppercase; margin-bottom:4px;">Barometro</div>
+      <svg viewBox="0 0 120 74" width="100%" style="max-width:120px; display:block; margin:0 auto;">
+        <path d="M 14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#1a2f42" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 14 62 A 46 46 0 0 1 40 21" fill="none" stroke="#ff4a4a" stroke-width="4" stroke-opacity="0.7"/>
+        <path d="M 40 21 A 46 46 0 0 1 80 21" fill="none" stroke="#00eaff" stroke-width="4" stroke-opacity="0.7"/>
+        <path d="M 80 21 A 46 46 0 0 1 106 62" fill="none" stroke="#00ff99" stroke-width="4" stroke-opacity="0.7"/>
+        <line id="anon-baro-needle" x1="60" y1="62" x2="60" y2="20" stroke="#ffaa00" stroke-width="2.5" stroke-linecap="round" transform="rotate(0 60 62)"/>
+        <circle cx="60" cy="62" r="4" fill="#ffaa00"/>
+      </svg>
+      <div id="anon-baro-val" style="font-size:13px; font-weight:bold; color:#fff; margin-top:2px;">---- hPa</div>
+      <div id="anon-baro-trend" style="font-size:10px; color:#ffaa00;">--</div>
+    </div>
 
-    /* 3. CARD COMPATTE CON MICRO-COPY E TASTO STREAMLINED */
-    .tool-card {
-        padding: 12px 14px;
-        background: #080808;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-sizing: border-box;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .tool-card:hover {
-        transform: translateY(-2px);
-    }
-    .tool-card h3 {
-        margin: 0 0 5px 0;
-        font-size: 0.98rem;
-        word-break: break-word;
-    }
-    .tool-card p {
-        color: #aaa;
-        font-size: 0.82rem;
-        line-height: 1.45;
-        margin: 0 0 10px 0;
-        flex-grow: 1;
-        word-break: break-word;
-    }
-    .tool-btn {
-        padding: 6px 12px;
-        display: inline-block;
-        background: #000;
-        border-radius: 6px;
-        text-align: center;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.8rem;
-        box-sizing: border-box;
-        transition: filter 0.15s ease;
-        width: fit-content;
-    }
-    .tool-btn:hover {
-        filter: brightness(1.3);
-    }
+    <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px 6px; text-align:center;">
+      <div style="font-size:10px; color:#7fdfff; text-transform:uppercase; margin-bottom:4px;">Tachimetro</div>
+      <svg viewBox="0 0 120 74" width="100%" style="max-width:120px; display:block; margin:0 auto;">
+        <path d="M 14 62 A 46 46 0 0 1 106 62" fill="none" stroke="#1a2f42" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 14 62 A 46 46 0 0 1 60 16" fill="none" stroke="#00ff99" stroke-width="4" stroke-opacity="0.7"/>
+        <path d="M 60 16 A 46 46 0 0 1 92 29" fill="none" stroke="#ffaa00" stroke-width="4" stroke-opacity="0.7"/>
+        <path d="M 92 29 A 46 46 0 0 1 106 62" fill="none" stroke="#ff4a4a" stroke-width="4" stroke-opacity="0.8"/>
+        <line id="anon-wind-needle" x1="60" y1="62" x2="60" y2="20" stroke="#00eaff" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 60 62)"/>
+        <circle cx="60" cy="62" r="4" fill="#00eaff"/>
+      </svg>
+      <div id="anon-wind-val" style="font-size:13px; font-weight:bold; color:#fff; margin-top:2px;">-- km/h</div>
+      <div id="anon-wind-dir" style="font-size:10px; color:#00eaff;">Dir --</div>
+    </div>
+  </div>
 
-    /* 4. INDICE 3 COLONNE DA 7 TASTI SENZA A CAPO */
-    .index-grid-3x7 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        width: 100%;
-        box-sizing: border-box;
-    }
-    .index-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 8px;
-        background: #0a0a0a;
-        border: 1px solid;
-        text-align: center;
-        font-size: 12.5px;
-        font-weight: 600;
-        border-radius: 6px;
-        text-decoration: none;
-        box-sizing: border-box;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-    .index-btn:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.25);
-        box-shadow: 0 0 8px rgba(0, 234, 255, 0.2);
-    }
+  <!-- 4) DURATA DEL GIORNO & FASI LUNARI -->
+  <div style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:10px; margin-bottom:10px; font-size:11px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; border-bottom:1px dashed #132a3e; padding-bottom:4px;">
+      <span style="color:#ffaa00;">☀️ Durata Giorno</span>
+      <strong id="anon-daylight" style="color:#fff;">--h --m</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; color:#94a3b8; margin-bottom:7px; font-size:10px;">
+      <span>Alba: <strong id="anon-sunrise" style="color:#ffaa00;">--:--</strong></span>
+      <span>Tramonto: <strong id="anon-sunset" style="color:#ff7b54;">--:--</strong></span>
+    </div>
 
-    /* MOBILE: SCALA A 2 COLONNE COMPATTE */
-    @media (max-width: 680px) {
-        .index-grid-3x7 {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-        }
-        .index-btn {
-            font-size: 11.5px;
-            padding: 8px 4px;
-        }
-        .tools-inner-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-    </style>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; border-top:1px dashed #132a3e; padding-top:6px;">
+      <span id="anon-moon-icon" style="color:#7fdfff;">🌙 Fase Lunare</span>
+      <strong id="anon-moon-illum" style="color:#00eaff;">--%</strong>
+    </div>
+    <div id="anon-moon-name" style="color:#fff; font-weight:bold; font-size:11px;">--</div>
+    <div id="anon-moon-times" style="color:#64748b; font-size:10px; margin-top:2px;">Sorge: --:-- • Tramonta: --:--</div>
+  </div>
 
-    <!-- IUBENDA -->
-    <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
-    <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/tcf/stub-v2.js"/>
-    <script src="https://cdn.iubenda.com/cs/tcf/stub-v2.js"></script>
-    <script>
-    (_iub=self._iub||[]).csConfiguration={
-        cookiePolicyId: 12413505,
-        siteId: 4661380,
-        localConsentDomain: 'anonlab.it',
-        timeoutLoadConfiguration: 30000,
-        lang: 'it',
-        enableTcf: true,
-        tcfVersion: 2,
-        tcfPurposes: {
-             "2": "consent_only", "3": "consent_only", "4": "consent_only",
-             "5": "consent_only", "6": "consent_only", "7": "consent_only",
-             "8": "consent_only", "9": "consent_only", "10": "consent_only"
-        },
-        invalidateConsentWithoutLog: true,
-        googleAdditionalConsentMode: true,
-        consentOnContinuedBrowsing: false,
-        banner: {
-            position: "bottom",
-            acceptButtonDisplay: true,
-            customizeButtonDisplay: true,
-            closeButtonDisplay: true,
-            closeButtonRejects: true,
-            fontSizeBody: "14px",
-        },
-    }
-    </script>
-    <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
-</head>
+  <!-- 5) SATELLITE EUMETSAT METEOSAT-12 LIVE (A COMPARSA) -->
+  <details style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px; margin-bottom:10px; font-size:11px;">
+    <summary style="color:#00eaff; cursor:pointer; font-weight:bold;">🛰️ Satellite Meteosat-12 Live</summary>
+    <div style="margin-top:8px; text-align:center;">
+      <img id="anon-eumetsat-img"
+           src="https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000"
+           alt="Meteosat-12 MTG GeoColour Live"
+           loading="lazy"
+           style="width:100%; border-radius:4px; border:1px solid #1e3a4c; display:block;">
+      <div style="font-size:9px; color:#64748b; margin-top:4px;">EUMETSAT Meteosat-12 MTG-I GeoColour</div>
+    </div>
+  </details>
 
-    <body>
+  <!-- 6) RAFFICHE -->
+  <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; background:#050b12; border:1px solid #132a3e; border-radius:4px; padding:6px 8px;">
+    <span>Raffiche max: <strong id="anon-wind-gusts" style="color:#fff;">-- km/h</strong></span>
+    <span style="color:#7fdfff;">45.82°N 8.83°E</span>
+  </div>
+</div>
 
-    <!-- HEADER -->
-    <div id="header"></div>
+/* === SIDEBAR TELEMETRIA VARESE PRO (IN `/js/ui.js`) === */
+<sript>
+(() => {
+  const VARESE_LAT = 45.8206;
+  const VARESE_LON = 8.8251;
+  const CACHE_KEY  = "anonlab_varese_telemetry_v3";
+  const CACHE_TTL  = 10 * 60 * 1000;
 
-    <!-- TICKER -->
-    <div id="ticker"></div>
+  let telemetryBooted = false;
+  let lastBoundBtn = null;
+  let lastBoundSel = null;
 
-    <!-- CARICAMENTO TICKER -->
-    <script>
-    fetch("/partials/ticker.html")
-      .then(r => r.text())
-      .then(html => {
-          document.getElementById("ticker").innerHTML = html;
-          if (typeof initTicker === "function") initTicker();
+  function windCompass(deg) {
+    const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+    return dirs[Math.round((Number(deg) || 0) / 45) % 8];
+  }
+
+  function setGaugeNeedle(id, value, min, max) {
+    const el = document.getElementById(id);
+    if (!el || !Number.isFinite(value)) return;
+    const ratio = Math.max(0, Math.min(1, (value - min) / (max - min)));
+    const angle = -90 + ratio * 180;
+    el.setAttribute("transform", `rotate(${angle.toFixed(1)} 60 62)`);
+  }
+
+  function updateMoonPhase() {
+    const iconEl  = document.getElementById("anon-moon-icon");
+    const nameEl  = document.getElementById("anon-moon-name");
+    const illumEl = document.getElementById("anon-moon-illum");
+    if (!iconEl && !nameEl && !illumEl) return;
+
+    const synodicMonth = 29.53058867;
+    const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const age = (((Date.now() - refNewMoon) / 86400000 % synodicMonth) + synodicMonth) % synodicMonth;
+    const phase = age / synodicMonth;
+    const illum = Math.round(((1 - Math.cos(phase * 2 * Math.PI)) / 2) * 100);
+
+    let icon = "🌑", name = "Luna Nuova";
+    if (phase < 0.03 || phase > 0.97) { icon = "🌑"; name = "Luna Nuova"; }
+    else if (phase < 0.22) { icon = "🌒"; name = "Luna Crescente"; }
+    else if (phase < 0.28) { icon = "🌓"; name = "Primo Quarto"; }
+    else if (phase < 0.47) { icon = "🌔"; name = "Gibbosa Crescente"; }
+    else if (phase < 0.53) { icon = "🌕"; name = "Luna Piena"; }
+    else if (phase < 0.72) { icon = "🌖"; name = "Gibbosa Calante"; }
+    else if (phase < 0.78) { icon = "🌗"; name = "Ultimo Quarto"; }
+    else { icon = "🌘"; name = "Luna Calante"; }
+
+    if (iconEl)  iconEl.textContent  = `${icon} Fase Lunare`;
+    if (nameEl)  nameEl.textContent  = `${name} (${age.toFixed(1)} gg)`;
+    if (illumEl) illumEl.textContent = `${illum}% illum.`;
+  }
+
+  function updateClockAndNet() {
+    const timeEl = document.getElementById("anon-clock-time");
+    if (!timeEl) return;
+
+    const now = new Date();
+    timeEl.textContent = now.toLocaleTimeString("it-IT", {
+      timeZone: "Europe/Rome",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+    const dateEl = document.getElementById("anon-clock-date");
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString("it-IT", {
+        timeZone: "Europe/Rome",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
       });
-    </script>
-
-    <!-- SCRIPT TICKER -->
-    <script src="/js/ticker.js"></script>
-
-    <main class="page">
-
-        <div class="main-column">
-
-            <!-- ⭐ TITOLO PAGINA -->
-            <section class="widget-large" style="margin-bottom:15px;">
-<h1 style="color:#00eaff; margin-bottom:10px;">📁 Lab Resources</h1>
-<div class="resource-links" style="margin:12px 0 18px; font-size:14px; color:#7fdfff; line-height:1.5;">
-  <p style="color:#ccc; margin-bottom:8px;">
-    Questa pagina raccoglie strumenti, risorse e materiali tecnici utili per la sicurezza informatica.
-    Per dashboard operative e contenuti editoriali correlati puoi esplorare:
-  </p>
-
-  <a href="/dashboard.html" style="color:#00eaff;">Dashboard Principale</a> — stato sistemi e indicatori cyber |  
-  <a href="/soc-dashboard.html" style="color:#00eaff;">SOC Dashboard</a> — monitoraggio avanzato e log |  
-  <a href="/tools.html" style="color:#00eaff;">Tools</a> — utility attive cyber e OSINT |  
-  <a href="/cyber.html" style="color:#00eaff;">Cybersecurity</a> — approfondimenti e guide |  
-  <a href="/osint-tools-explained.html" style="color:#00eaff;">OSINT</a> — tecniche di investigazione digitale |  
-  <a href="/vulnerabilities-cve-analysis.html" style="color:#00eaff;">CVE Analysis</a> — analisi vulnerabilità |  
-  <a href="/threat-intelligence-report.html" style="color:#00eaff;">Threat Intelligence</a> — indicatori di compromissione |  
-  <a href="/osint-investigation-case-study.html" style="color:#00eaff;">Case Study OSINT</a> — indagine reale.
-</div>
-<p style="color:#ccc; font-size:14px; margin:0;">
-    Archivio tecnico del laboratorio <strong>AnonLab</strong>: risorse, download, script, guide e immagini per cybersecurity, intelligence OSINT, sviluppo e digital forensics.
-</p>
-</section>
-
-<!-- ============================================== -->
-<!-- 🔍 BARRA DI RICERCA GLOBALE & INDICE 3x7 (21)  -->
-<!-- ============================================== -->
-<section class="widget-large" style="margin-bottom: 20px;">
-    <!-- Input Ricerca Globale -->
-    <div style="position: relative; margin-bottom: 14px;">
-        <input 
-            type="text" 
-            id="labSearchInput" 
-            placeholder="⚡ Cerca tra tutti i 108 tool (es: Nmap, Volatility, WireGuard, Ollama, Burp...)" 
-            autocomplete="off"
-            style="width: 100%; box-sizing: border-box; padding: 11px 16px; background: #080808; border: 1px solid #00eaff; border-radius: 6px; color: #00eaff; font-size: 14px; outline: none; box-shadow: 0 0 10px rgba(0,234,255,0.2); font-family: inherit;">
-        <button id="clearSearch" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#00eaff; cursor:pointer; font-size:16px;">✕</button>
-    </div>
-
-    <!-- Avviso Nessun Risultato -->
-    <div id="noResultsMsg" style="display:none; padding:15px; text-align:center; color:#ff0055; border:1px dashed #ff0055; border-radius:6px; margin-bottom: 15px; font-size: 13.5px;">
-        Nessun tool o risorsa corrisponde al termine cercato.
-    </div>
-
-    <!-- INDICE 3 COLONNE DA 7 TASTI (21 RISORSE) -->
-    <div id="quickIndexGrid" class="index-grid-3x7">
-        <!-- COLONNA 1 -->
-        <a href="#windows" class="index-btn" style="border-color:#00eaff55; color:#00eaff;">Windows Tools</a>
-        <a href="#mac" class="index-btn" style="border-color:#cc00ff55; color:#cc00ff;">Mac Tools</a>
-        <a href="#linux" class="index-btn" style="border-color:#00ff6655; color:#00ff66;">Linux Tools</a>
-        <a href="#android" class="index-btn" style="border-color:#ff880055; color:#ff8800;">Android Tools</a>
-        <a href="#browser" class="index-btn" style="border-color:#00c8ff55; color:#00c8ff;">Browser Privacy</a>
-        <a href="#vpn" class="index-btn" style="border-color:#00e5ff55; color:#00e5ff;">VPN & Privacy</a>
-        <a href="#cyber" class="index-btn" style="border-color:#ff006655; color:#ff0066;">Cyber Security</a>
-
-        <!-- COLONNA 2 -->
-        <a href="#pentesting" class="index-btn" style="border-color:#ff003355; color:#ff0033;">Pentesting Tools</a>
-        <a href="#forensics" class="index-btn" style="border-color:#b5179e55; color:#b5179e;">Digital Forensics</a>
-        <a href="#cloud" class="index-btn" style="border-color:#38bdf855; color:#38bdf8;">Cloud Tools</a>
-        <a href="#ai" class="index-btn" style="border-color:#ff6b0055; color:#ff6b00;">AI & Framework</a>
-        <a href="#developer" class="index-btn" style="border-color:#00f5a055; color:#00f5a0;">Developer Tools</a>
-        <a href="#osint" class="index-btn" style="border-color:#d500f955; color:#d500f9;">OSINT Tools</a>
-        <a href="#iso" class="index-btn" style="border-color:#ff2a5555; color:#ff2a55;">ISO OS Images</a>
-
-        <!-- COLONNA 3 -->
-        <a href="#utility" class="index-btn" style="border-color:#00fff255; color:#00fff2;">Utility & System</a>
-        <a href="#docs" class="index-btn" style="border-color:#3b82f655; color:#3b82f6;">Documentazione</a>
-        <a href="#graphics" class="index-btn" style="border-color:#06b6d455; color:#06b6d4;">Cyber Graphics</a>
-        <a href="#scripts" class="index-btn" style="border-color:#a855f755; color:#a855f7;">Script & Tools</a>
-        <a href="#pdf" class="index-btn" style="border-color:#ff2d5555; color:#ff2d55;">Documenti PDF</a>
-        <a href="#external" class="index-btn" style="border-color:#ffaa0055; color:#ffaa00;">Fonti Web Autorevoli</a>
-        <a href="#internal" class="index-btn" style="border-color:#ff550055; color:#ff5500;">Risorse AnonLab</a>
-    </div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🧩 1. WINDOWS TOOLS & SYSINTERNALS (#00eaff)    -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-windows">
-<div class="section-box" style="background:linear-gradient(135deg,#001018,#002d38); border:1px solid #00eaff; box-shadow:0 0 16px rgba(0,234,255,0.18);">
-    <h2 id="windows" style="color:#00eaff; text-shadow:0 0 8px #00eaff;">🧩 Windows Tools & Sysinternals</h2>
-    <p class="section-desc">Utility Microsoft e strumenti di diagnostica avanzata del kernel per hardening e monitoraggio.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">7-Zip</h3>
-                <p>Archiviazione ed estrazione di archivi cifrati 7z, ZIP, RAR, TAR e ISO.</p>
-            </div>
-            <a href="https://www.7-zip.org/a/7z2408-x64.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">Notepad++</h3>
-                <p>Editor di codice con syntax highlighting per oltre 80 linguaggi e analisi log.</p>
-            </div>
-            <a href="https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.6.4/npp.8.6.4.Installer.x64.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">PowerToys</h3>
-                <p>Utility Microsoft: gestione finestre FancyZones, OCR e shortcut avanzate.</p>
-            </div>
-            <a href="https://github.com/microsoft/PowerToys/releases/latest/download/PowerToysSetup-x64.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">Process Explorer</h3>
-                <p>Monitor dei processi attivi, DLL caricate, handle bloccati e scansione VirusTotal.</p>
-            </div>
-            <a href="https://live.sysinternals.com/procexp64.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">Autoruns</h3>
-                <p>Controllo completo di punti di avvio, persistenza, driver e servizi di Windows.</p>
-            </div>
-            <a href="https://live.sysinternals.com/autoruns64.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">RAMMap</h3>
-                <p>Analisi dettagliata dell'allocazione fisica della RAM tra processi, cache e kernel.</p>
-            </div>
-            <a href="https://live.sysinternals.com/rammap.exe" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Scarica EXE →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00eaff44;">
-            <div>
-                <h3 style="color:#00eaff;">Sysinternals Suite</h3>
-                <p>Raccolta ufficiale completa di oltre 70 utility Microsoft per diagnostica e triage.</p>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a href="https://live.sysinternals.com/SysinternalsSuite.zip" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff; color:#00eaff;">Suite ZIP →</a>
-                <a href="https://live.sysinternals.com/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00eaff66; color:#00eaff;">Live Share →</a>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🍎 2. MAC TOOLS (#cc00ff)                       -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-mac">
-<div class="section-box" style="background:linear-gradient(135deg,#180018,#350035); border:1px solid #cc00ff; box-shadow:0 0 16px rgba(204,0,255,0.18);">
-    <h2 id="mac" style="color:#cc00ff; text-shadow:0 0 8px #cc00ff;">🍎 Mac Tools</h2>
-    <p class="section-desc">Terminali avanzati e gestori di pacchetti essenziali per macOS.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #cc00ff44;">
-            <div>
-                <h3 style="color:#cc00ff;">iTerm2</h3>
-                <p>Terminale avanzato con split-pane, search regex, autocomplete e profili colore.</p>
-            </div>
-            <a href="https://iterm2.com/downloads.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #cc00ff; color:#cc00ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #cc00ff44;">
-            <div>
-                <h3 style="color:#cc00ff;">Homebrew</h3>
-                <p>Gestore di pacchetti mancante per installare utility Unix e tool da riga di comando.</p>
-            </div>
-            <a href="https://brew.sh/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #cc00ff; color:#cc00ff;">Vai al sito →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🐧 3. LINUX TOOLS (#00ff66)                     -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-linux">
-<div class="section-box" style="background:linear-gradient(135deg,#001405,#003010); border:1px solid #00ff66; box-shadow:0 0 16px rgba(0,255,102,0.18);">
-    <h2 id="linux" style="color:#00ff66; text-shadow:0 0 8px #00ff66;">🐧 Linux Tools</h2>
-    <p class="section-desc">Auditing di rete e ricognizione attiva per distribuzioni Linux e server hardening.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00ff6644;">
-            <div>
-                <h3 style="color:#00ff66;">Nmap</h3>
-                <p>Scansione porte, discovery host, mappatura servizi e vulnerabilità NSE.</p>
-            </div>
-            <a href="https://nmap.org/dist/nmap-7.94.tar.bz2" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00ff66; color:#00ff66;">Scarica TAR →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 📱 4. ANDROID TOOLS (#ff8800)                   -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-android">
-<div class="section-box" style="background:linear-gradient(135deg,#1a0a00,#3a1700); border:1px solid #ff8800; box-shadow:0 0 16px rgba(255,136,0,0.18);">
-    <h2 id="android" style="color:#ff8800; text-shadow:0 0 8px #ff8800;">📱 Android Tools</h2>
-    <p class="section-desc">Navigazione mobile sicura e supporto ad add-on protettivi per Android.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff880044;">
-            <div>
-                <h3 style="color:#ff8800;">Firefox Android</h3>
-                <p>Browser mobile open-source con supporto nativo a uBlock Origin e script blocker.</p>
-            </div>
-            <a href="https://download.mozilla.org/?product=fennec-latest&os=android&lang=en-US" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff8800; color:#ff8800;">Scarica APK →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🌐 5. BROWSER PRIVACY (#00c8ff)                 -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-browser">
-<div class="section-box" style="background:linear-gradient(135deg,#00121e,#002c44); border:1px solid #00c8ff; box-shadow:0 0 16px rgba(0,200,255,0.18);">
-    <h2 id="browser" style="color:#00c8ff; text-shadow:0 0 8px #00c8ff;">🌐 Browser Privacy & Testing</h2>
-    <p class="section-desc">Browser per test di sicurezza applicativa, privacy e anonimato di rete.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00c8ff44;">
-            <div>
-                <h3 style="color:#00c8ff;">Firefox</h3>
-                <p>Isolamento contenitori multi-account e analisi avanzata header nei DevTools.</p>
-            </div>
-            <a href="https://www.mozilla.org/firefox/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00c8ff; color:#00c8ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00c8ff44;">
-            <div>
-                <h3 style="color:#00c8ff;">Google Chrome</h3>
-                <p>Browser Chromium standard per test di compatibilità e metriche Core Web Vitals.</p>
-            </div>
-            <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00c8ff; color:#00c8ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00c8ff44;">
-            <div>
-                <h3 style="color:#00c8ff;">Brave Browser</h3>
-                <p>Browser basato su Chromium con blocco nativo di fingerprinting, tracker e annunci.</p>
-            </div>
-            <a href="https://brave.com/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00c8ff; color:#00c8ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00c8ff44;">
-            <div>
-                <h3 style="color:#00c8ff;">Tor Browser</h3>
-                <p>Accesso alla rete Onion e mascheramento IP tramite 3 relay cifrati multilivello.</p>
-            </div>
-            <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00c8ff; color:#00c8ff;">Download →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🔐 6. VPN & PRIVACY SOFTWARE (#00e5ff)          -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-vpn">
-<div class="section-box" style="background:linear-gradient(135deg,#001018,#002a3a); border:1px solid #00e5ff; box-shadow:0 0 16px rgba(0,229,255,0.18);">
-    <h2 id="vpn" style="color:#00e5ff; text-shadow:0 0 8px #00e5ff;">🔐 VPN & Privacy Software</h2>
-    <p class="section-desc">Protocolli moderni e guide pratiche per creare tunnel cifrati point-to-point.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">WireGuard</h3>
-                <p>Protocollo VPN ultra-veloce integrato nel kernel Linux con ChaCha20.</p>
-            </div>
-            <a href="https://www.wireguard.com/install/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">OpenVPN</h3>
-                <p>Standard open-source consolidato per tunnel SSL/TLS e certificati CA.</p>
-            </div>
-            <a href="https://openvpn.net/community-downloads/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">SoftEther VPN</h3>
-                <p>Software multiprotocollo (OpenVPN, L2TP, IPsec, SSTP) per superare firewall.</p>
-            </div>
-            <a href="https://www.softether.org/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">ProtonVPN</h3>
-                <p>Servizio no-log basato in Svizzera con instradamento sicuro Secure Core.</p>
-            </div>
-            <a href="https://protonvpn.com/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">Mullvad VPN</h3>
-                <p>Provider orientato alla privacy con account numerici anonimi senza email.</p>
-            </div>
-            <a href="https://mullvad.net/en/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">Guida WireGuard</h3>
-                <p>Generazione chiavi asimmetriche e setup interfaccia wg0 su Linux.</p>
-            </div>
-            <a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Guida →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">Guida OpenVPN</h3>
-                <p>Configurazione server CA Easy-RSA, certificati utente e file .ovpn.</p>
-            </div>
-            <a href="https://openvpn.net/community-resources/how-to/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Guida →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00e5ff44;">
-            <div>
-                <h3 style="color:#00e5ff;">Split Tunneling</h3>
-                <p>Routing selettivo per convogliare solo specifiche subnet nel tunnel VPN.</p>
-            </div>
-            <a href="https://openvpn.net/faq/how-do-i-route-only-specific-subnets-through-the-vpn/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00e5ff; color:#00e5ff;">Guida →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🛡️ 7. CYBER SECURITY TOOLS (#ff0066)            -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-cyber">
-<div class="section-box" style="background:linear-gradient(135deg,#1c000c,#380018); border:1px solid #ff0066; box-shadow:0 0 16px rgba(255,0,102,0.18);">
-    <h2 id="cyber" style="color:#ff0066; text-shadow:0 0 8px #ff0066;">🛡️ Cyber Security Tools</h2>
-    <p class="section-desc">Intercettazione traffico web, scanner di vulnerabilità applicative e password vault.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff006644;">
-            <div>
-                <h3 style="color:#ff0066;">Burp Suite Community</h3>
-                <p>Interception proxy HTTP/S per analisi traffico, repeater API e web pentest.</p>
-            </div>
-            <a href="https://portswigger.net/burp/releases" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0066; color:#ff0066;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff006644;">
-            <div>
-                <h3 style="color:#ff0066;">OWASP ZAP</h3>
-                <p>Scanner DAST open-source per identificare falle SQLi, XSS e configurazioni errate.</p>
-            </div>
-            <a href="https://www.zaproxy.org/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0066; color:#ff0066;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff006644;">
-            <div>
-                <h3 style="color:#ff0066;">KeePassXC</h3>
-                <p>Password manager locale con vault cifrato offline in AES-256 per credenziali e SSH.</p>
-            </div>
-            <a href="https://keepassxc.org/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0066; color:#ff0066;">Download →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🔥 8. PENTESTING TOOLS (#ff0033)                -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-pentesting">
-<div class="section-box" style="background:linear-gradient(135deg,#1c0000,#3a0000); border:1px solid #ff0033; box-shadow:0 0 16px rgba(255,0,51,0.18);">
-    <h2 id="pentesting" style="color:#ff0033; text-shadow:0 0 8px #ff0033;">🔥 Pentesting Tools</h2>
-    <p class="section-desc">Piattaforme di exploit, cracking crittografico e verifica autorizzata di perimetri.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">Metasploit</h3>
-                <p>Piattaforma leader per exploit development, verifica patch e post-exploitation.</p>
-            </div>
-            <a href="https://www.metasploit.com/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">Hashcat</h3>
-                <p>Cracker di password su GPU ultra-veloce per MD5, SHA, NTLM e WPA.</p>
-            </div>
-            <a href="https://hashcat.net/hashcat/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">Hydra</h3>
-                <p>Cracker di credenziali online multithread per SSH, FTP, RDP, SMB e form HTTP.</p>
-            </div>
-            <a href="https://github.com/vanhauser-thc/thc-hydra" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">Aircrack-ng</h3>
-                <p>Suite completa per auditing 802.11, cattura handshake WPA2 e packet injection.</p>
-            </div>
-            <a href="https://www.aircrack-ng.org/downloads.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">John the Ripper</h3>
-                <p>Password cracker per audit su file shadow Unix e archivi cifrati protetti.</p>
-            </div>
-            <a href="https://www.openwall.com/john/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">SQLmap</h3>
-                <p>Strumento automatico per individuare e sfruttare vulnerabilità SQL Injection.</p>
-            </div>
-            <a href="https://github.com/sqlmapproject/sqlmap" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff003344;">
-            <div>
-                <h3 style="color:#ff0033;">Nikto</h3>
-                <p>Scanner per web server: individua file pericolosi, misconfiguration e software obsoleto.</p>
-            </div>
-            <a href="https://github.com/sullo/nikto" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff0033; color:#ff0033;">Repository →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🧬 9. FORENSICS TOOLS (#b5179e)                 -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-forensics">
-<div class="section-box" style="background:linear-gradient(135deg,#180016,#350030); border:1px solid #b5179e; box-shadow:0 0 16px rgba(181,23,158,0.18);">
-    <h2 id="forensics" style="color:#b5179e; text-shadow:0 0 8px #b5179e;">🧬 Forensics Tools</h2>
-    <p class="section-desc">Acquisizione bit-stream, memory forensics e analisi di artefatti del registro.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #b5179e44;">
-            <div>
-                <h3 style="color:#b5179e;">Autopsy</h3>
-                <p>Piattaforma grafica per analisi dischi (E01, RAW), file cancellati e timeline.</p>
-            </div>
-            <a href="https://www.autopsy.com/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #b5179e; color:#b5179e;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #b5179e44;">
-            <div>
-                <h3 style="color:#b5179e;">Volatility</h3>
-                <p>Framework di memory forensics per estrarre processi nascosti e socket attivi.</p>
-            </div>
-            <a href="https://www.volatilityfoundation.org/releases" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #b5179e; color:#b5179e;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #b5179e44;">
-            <div>
-                <h3 style="color:#b5179e;">FTK Imager</h3>
-                <p>Strumento di acquisizione bit-a-bit con verifica di integrità crittografica.</p>
-            </div>
-            <a href="https://www.exterro.com/ftk-imager" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #b5179e; color:#b5179e;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #b5179e44;">
-            <div>
-                <h3 style="color:#b5179e;">Magnet RAM Capture</h3>
-                <p>Utility leggera per estrarre la memoria volatile prima dello shutdown.</p>
-            </div>
-            <a href="https://www.magnetforensics.com/resources/magnet-ram-capture/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #b5179e; color:#b5179e;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #b5179e44;">
-            <div>
-                <h3 style="color:#b5179e;">RegRipper</h3>
-                <p>Parser open-source per estrarre chiavi di persistenza e tracce dagli hive di registro.</p>
-            </div>
-            <a href="https://github.com/keydet89/RegRipper3.0" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #b5179e; color:#b5179e;">Repository →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- ☁️ 10. CLOUD TOOLS (#38bdf8)                    -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-cloud">
-<div class="section-box" style="background:linear-gradient(135deg,#001420,#002a3f); border:1px solid #38bdf8; box-shadow:0 0 16px rgba(56,189,248,0.18);">
-    <h2 id="cloud" style="color:#38bdf8; text-shadow:0 0 8px #38bdf8;">☁️ Cloud Tools</h2>
-    <p class="section-desc">CLI per gestire cluster, container, provisioning IaC e perimetri multicloud.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">AWS CLI</h3>
-                <p>Gestione da terminale di istanze EC2, storage S3 e policy IAM Amazon.</p>
-            </div>
-            <a href="https://aws.amazon.com/cli/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Vai al sito →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">Azure CLI</h3>
-                <p>Interfaccia CLI Microsoft per distribuire VM e Virtual Network da terminale.</p>
-            </div>
-            <a href="https://learn.microsoft.com/cli/azure/install-azure-cli" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">Google Cloud SDK</h3>
-                <p>Comandi gcloud/gsutil per amministrare cluster GKE e servizi GCP.</p>
-            </div>
-            <a href="https://cloud.google.com/sdk/docs/install" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">Terraform</h3>
-                <p>Tool Infrastructure as Code di HashiCorp per provisioning multicloud dichiarativo.</p>
-            </div>
-            <a href="https://www.terraform.io/downloads" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">kubectl</h3>
-                <p>Client di comando per il control plane di Kubernetes, pod e deployment.</p>
-            </div>
-            <a href="https://kubernetes.io/docs/tasks/tools/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #38bdf844;">
-            <div>
-                <h3 style="color:#38bdf8;">Helm</h3>
-                <p>Package manager per distribuire stack applicativi su Kubernetes tramite Charts.</p>
-            </div>
-            <a href="https://helm.sh/docs/intro/install/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #38bdf8; color:#38bdf8;">Download →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🤖 11. AI TOOLS & FRAMEWORK (#ff6b00)           -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-ai">
-<div class="section-box" style="background:linear-gradient(135deg,#1c0900,#3b1500); border:1px solid #ff6b00; box-shadow:0 0 16px rgba(255,107,0,0.18);">
-    <h2 id="ai" style="color:#ff6b00; text-shadow:0 0 8px #ff6b00;">🤖 AI Tools, Modelli & Framework</h2>
-    <p class="section-desc">Modelli linguistici offline in locale e librerie per Machine Learning e Deep Learning.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">Ollama</h3>
-                <p>Esecutore locale per modelli linguistici (Llama 3, Mistral, DeepSeek) offline.</p>
-            </div>
-            <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">LM Studio</h3>
-                <p>Interfaccia desktop per eseguire modelli GGUF locali con accelerazione GPU.</p>
-            </div>
-            <a href="https://lmstudio.ai/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">GPT4All</h3>
-                <p>Ecosistema AI locale per analizzare documenti e codice su comuni CPU desktop.</p>
-            </div>
-            <a href="https://gpt4all.io/index.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">Whisper.cpp</h3>
-                <p>Trascrizione vocale audio-in-testo ad alta efficienza e zero connessione.</p>
-            </div>
-            <a href="https://github.com/ggerganov/whisper.cpp" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">ComfyUI</h3>
-                <p>Pipeline nodale per workflow generativi (Stable Diffusion, Flux) avanzati.</p>
-            </div>
-            <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">OpenAI Docs</h3>
-                <p>Documentazione ufficiale API per modelli di completion, embeddings e vision.</p>
-            </div>
-            <a href="https://platform.openai.com/docs" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">HuggingFace</h3>
-                <p>Hub centrale open-source per pesi di modelli, dataset e pipeline di AI.</p>
-            </div>
-            <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">TensorFlow</h3>
-                <p>Piattaforma Google end-to-end per addestramento reti neurali e Machine Learning.</p>
-            </div>
-            <a href="https://www.tensorflow.org" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff6b0044;">
-            <div>
-                <h3 style="color:#ff6b00;">PyTorch</h3>
-                <p>Framework di deep learning a grafi dinamici per prototipazione e ricerca scientifica.</p>
-            </div>
-            <a href="https://pytorch.org" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff6b00; color:#ff6b00;">Apri →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 💻 12. DEVELOPER TOOLS (#00f5a0)                -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-developer">
-<div class="section-box" style="background:linear-gradient(135deg,#00140c,#002d1b); border:1px solid #00f5a0; box-shadow:0 0 16px rgba(0,245,160,0.18);">
-    <h2 id="developer" style="color:#00f5a0; text-shadow:0 0 8px #00f5a0;">💻 Developer Tools</h2>
-    <p class="section-desc">Linguaggi, editor e versioning per sviluppo sicuro e script tecnici.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00f5a044;">
-            <div>
-                <h3 style="color:#00f5a0;">Python</h3>
-                <p>Linguaggio per exploit development, automazione di rete, parsing e AI.</p>
-            </div>
-            <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00f5a0; color:#00f5a0;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00f5a044;">
-            <div>
-                <h3 style="color:#00f5a0;">Visual Studio Code</h3>
-                <p>Editor di codice con remote SSH, container Docker e debugging integrato.</p>
-            </div>
-            <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00f5a0; color:#00f5a0;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00f5a044;">
-            <div>
-                <h3 style="color:#00f5a0;">Node.js LTS</h3>
-                <p>Runtime JavaScript basato su V8 per API REST veloci ed ecosistema npm.</p>
-            </div>
-            <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00f5a0; color:#00f5a0;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00f5a044;">
-            <div>
-                <h3 style="color:#00f5a0;">Git</h3>
-                <p>Controllo versione distribuito per tracciare cronologie codice e rami di sviluppo.</p>
-            </div>
-            <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00f5a0; color:#00f5a0;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00f5a044;">
-            <div>
-                <h3 style="color:#00f5a0;">Postman</h3>
-                <p>Client professionale per testare, documentare e debuggare endpoint API RESTful.</p>
-            </div>
-            <a href="https://www.postman.com/downloads/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00f5a0; color:#00f5a0;">Download →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🕵️ 13. OSINT TOOLS (#d500f9)                    -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-osint">
-<div class="section-box" style="background:linear-gradient(135deg,#1b001f,#38003f); border:1px solid #d500f9; box-shadow:0 0 16px rgba(213,0,249,0.18);">
-    <h2 id="osint" style="color:#d500f9; text-shadow:0 0 8px #d500f9;">🕵️ OSINT Tools</h2>
-    <p class="section-desc">Open Source Intelligence: link analysis, metadati e mappatura target.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #d500f944;">
-            <div>
-                <h3 style="color:#d500f9;">Maltego CE</h3>
-                <p>Link analysis grafica per correlare domini, IP, ASN, email e profili social.</p>
-            </div>
-            <a href="https://www.maltego.com/downloads/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #d500f9; color:#d500f9;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #d500f944;">
-            <div>
-                <h3 style="color:#d500f9;">FOCA</h3>
-                <p>Estrazione metadati da file pubblici (PDF, DOCX) per mappare utenti e server.</p>
-            </div>
-            <a href="https://github.com/ElevenPaths/FOCA" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #d500f9; color:#d500f9;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #d500f944;">
-            <div>
-                <h3 style="color:#d500f9;">SpiderFoot</h3>
-                <p>Automazione per ricognizione perimetrale OSINT su oltre 100 sorgenti di Threat Intel.</p>
-            </div>
-            <a href="https://www.spiderfoot.net/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #d500f9; color:#d500f9;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #d500f944;">
-            <div>
-                <h3 style="color:#d500f9;">TheHarvester</h3>
-                <p>Raccolta OSINT passiva di email aziendali, host e sottodomini esposti.</p>
-            </div>
-            <a href="https://github.com/laramies/theHarvester" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #d500f9; color:#d500f9;">Repository →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 💿 14. ISO OPERATING SYSTEMS (#ff2a55)          -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-iso">
-<div class="section-box" style="background:linear-gradient(135deg,#1d0006,#3a000e); border:1px solid #ff2a55; box-shadow:0 0 16px rgba(255,42,85,0.18);">
-    <h2 id="iso" style="color:#ff2a55; text-shadow:0 0 8px #ff2a55;">💿 ISO Operating Systems</h2>
-    <p class="section-desc">Immagini disco ufficiali per configurare macchine virtuali e lab di test.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff2a5544;">
-            <div>
-                <h3 style="color:#ff2a55;">Kali Linux ISO</h3>
-                <p>Distribuzione specializzata per penetration testing e sicurezza offensiva.</p>
-            </div>
-            <a href="https://www.kali.org/get-kali/#kali-installer-images" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2a55; color:#ff2a55;">Download ISO →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2a5544;">
-            <div>
-                <h3 style="color:#ff2a55;">Ubuntu ISO</h3>
-                <p>Sistema operativo Linux versatile per postazioni dev e container Docker.</p>
-            </div>
-            <a href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2a55; color:#ff2a55;">Download ISO →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2a5544;">
-            <div>
-                <h3 style="color:#ff2a55;">Debian ISO</h3>
-                <p>Distribuzione minimale, solida e stabile per server di produzione affidabili.</p>
-            </div>
-            <a href="https://www.debian.org/distrib/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2a55; color:#ff2a55;">Download ISO →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2a5544;">
-            <div>
-                <h3 style="color:#ff2a55;">Windows 11 ISO</h3>
-                <p>Immagine disco ufficiale per sandbox pulite e macchine virtuali isolate.</p>
-            </div>
-            <a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2a55; color:#ff2a55;">Download ISO →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🛠️ 15. UTILITY & SYSTEM TOOLS (#00fff2)        -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-utility">
-<div class="section-box" style="background:linear-gradient(135deg,#001414,#003330); border:1px solid #00fff2; box-shadow:0 0 16px rgba(0,255,242,0.18);">
-    <h2 id="utility" style="color:#00fff2; text-shadow:0 0 8px #00fff2;">🛠️ Utility & System Tools</h2>
-    <p class="section-desc">Virtualizzazione locale, monitoraggio hardware e manutenzione file system.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">Macrium Reflect</h3>
-                <p>Soluzione per backup, clonazione partizioni e disaster recovery del disco.</p>
-            </div>
-            <a href="https://www.macrium.com/reflectfree" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">VirtualBox</h3>
-                <p>Hypervisor open-source per eseguire VM Windows, Linux e BSD in sandbox.</p>
-            </div>
-            <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">HWiNFO</h3>
-                <p>Diagnostica hardware con monitoraggio in tempo reale di temperature e sensori.</p>
-            </div>
-            <a href="https://www.hwinfo.com/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">CrystalDiskInfo</h3>
-                <p>Controllo attributi S.M.A.R.T. per monitorare l'integrità di SSD e HDD.</p>
-            </div>
-            <a href="https://crystalmark.info/en/download/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">IrfanView</h3>
-                <p>Visualizzatore grafico ultraleggero con lettura EXIF e conversione batch.</p>
-            </div>
-            <a href="https://www.irfanview.com/main_download_engl.htm" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #00fff244;">
-            <div>
-                <h3 style="color:#00fff2;">HandBrake</h3>
-                <p>Transcoder open-source per comprimere e convertire video in H.264/H.265/AV1.</p>
-            </div>
-            <a href="https://handbrake.fr/downloads.php" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00fff2; color:#00fff2;">Download →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 📚 16. DOCUMENTAZIONE & RISORSE TECNICHE (#3b82f6) -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-docs">
-<div class="section-box" style="background:linear-gradient(135deg,#001026,#00244c); border:1px solid #3b82f6; box-shadow:0 0 16px rgba(59,130,246,0.18);">
-    <h2 id="docs" style="color:#3b82f6; text-shadow:0 0 8px #3b82f6;">📚 Documentazione & Risorse Tecniche</h2>
-    <p class="section-desc">Standard normativi, framework internazionali e documentazione per architetture sicure.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #3b82f644;">
-            <div>
-                <h3 style="color:#3b82f6;">OWASP Top Ten</h3>
-                <p>Standard sui 10 rischi di sicurezza applicativa web più critici.</p>
-            </div>
-            <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #3b82f6; color:#3b82f6;">Apri sito →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #3b82f644;">
-            <div>
-                <h3 style="color:#3b82f6;">NIST Cybersecurity</h3>
-                <p>Linee guida ufficiali NIST per risk management, incident response e perimetri.</p>
-            </div>
-            <a href="https://csrc.nist.gov/publications" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #3b82f6; color:#3b82f6;">Apri sito →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #3b82f644;">
-            <div>
-                <h3 style="color:#3b82f6;">SANS Whitepapers</h3>
-                <p>Ricerche e report tecnici condotti da analisti e difensori SANS.</p>
-            </div>
-            <a href="https://www.sans.org/white-papers/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #3b82f6; color:#3b82f6;">Apri sito →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #3b82f644;">
-            <div>
-                <h3 style="color:#3b82f6;">Microsoft Security</h3>
-                <p>Guide architetturali Microsoft per hardening Active Directory e Windows.</p>
-            </div>
-            <a href="https://learn.microsoft.com/security/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #3b82f6; color:#3b82f6;">Apri sito →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #3b82f644;">
-            <div>
-                <h3 style="color:#3b82f6;">MDN Web Docs</h3>
-                <p>Documentazione globale su standard web HTML5, CSS3, JS e Web Crypto API.</p>
-            </div>
-            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #3b82f6; color:#3b82f6;">Apri sito →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🖼️ 17. CYBER GRAPHICS RESOURCE LIBRARY (#06b6d4) -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-graphics">
-<div class="section-box" style="background:linear-gradient(135deg,#00141a,#002a35); border:1px solid #06b6d4; box-shadow:0 0 16px rgba(6,182,212,0.18);">
-    <h2 id="graphics" style="color:#06b6d4; text-shadow:0 0 8px #06b6d4;">🖼️ Cyber Graphics Resource Library</h2>
-    <p class="section-desc">Diagrammi tecnici, matrici di intelligence e infografiche ad alta risoluzione per report e slide.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">MITRE ATT&CK Matrix</h3>
-                <p>Diagramma completo delle tattiche e tecniche avversarie Enterprise.</p>
-            </div>
-            <a href="https://i.imgur.com/0YV0q7F.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">Cyber Kill Chain</h3>
-                <p>Schema sequenziale Lockheed Martin sulle 7 fasi di un attacco cibernetico.</p>
-            </div>
-            <a href="https://i.imgur.com/8m1zYtM.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">OSINT Flowchart</h3>
-                <p>Flusso metodologico per pianificare indagini digitali da fonti aperte.</p>
-            </div>
-            <a href="https://i.imgur.com/8qYk5mM.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">APT Groups World Map</h3>
-                <p>Mappa geopolitica dei principali gruppi statali di minaccia persistente.</p>
-            </div>
-            <a href="https://i.imgur.com/0xJ7m9p.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">Ransomware Ecosystem</h3>
-                <p>Infografica descrittiva delle catene operative Ransomware-as-a-Service.</p>
-            </div>
-            <a href="https://i.imgur.com/6sQm4tC.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">Network Architecture</h3>
-                <p>Modello architetturale con DMZ segmentata, firewall e IDS/IPS.</p>
-            </div>
-            <a href="https://i.imgur.com/7tYp8zC.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">SOC Dashboard</h3>
-                <p>Mockup di riferimento per monitoraggio eventi SIEM e metriche di alert.</p>
-            </div>
-            <a href="https://i.imgur.com/2YwX9Qk.png" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #06b6d444;">
-            <div>
-                <h3 style="color:#06b6d4;">Eyes — Logo AnonLab</h3>
-                <p>Logo ufficiale ad alta risoluzione del laboratorio AnonLab.</p>
-            </div>
-            <a href="/img/eyes.png" download class="tool-btn" style="border:1px solid #06b6d4; color:#06b6d4;">Scarica PNG →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🛠️ 18. SCRIPT & TOOLS (#a855f7)                -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-scripts">
-<div class="section-box" style="background:linear-gradient(135deg,#170020,#300040); border:1px solid #a855f7; box-shadow:0 0 16px rgba(168,85,247,0.18);">
-    <h2 id="scripts" style="color:#a855f7; text-shadow:0 0 8px #a855f7;">🛠️ Script & Tools</h2>
-    <p class="section-desc">Playbook di automazione, librerie grafiche e template open-source per cruscotti SOC.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">SOC-TV Backend (PHP)</h3>
-                <p>Playbook ed endpoint PHP per automazione flussi di Incident Response.</p>
-            </div>
-            <a href="https://github.com/socfortress/Playbooks" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">Repository →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">Radar.js</h3>
-                <p>Modulo radar di Chart.js per rappresentare metriche di rischio e vettori CVSS.</p>
-            </div>
-            <a href="https://www.chartjs.org/docs/latest/charts/radar.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">Documentazione →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">System Status Widget</h3>
-                <p>API UptimeRobot per mostrare lo stato di raggiungibilità dei server.</p>
-            </div>
-            <a href="https://uptimerobot.com/api" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">API →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">Threat Monitor API</h3>
-                <p>Feed IoC e reputazione IP malevoli integrati da AlienVault OTX.</p>
-            </div>
-            <a href="https://otx.alienvault.com/api" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">API →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">Template HTML Base</h3>
-                <p>Scheletro W3C conforme per pagine semantiche e Core Web Vitals 100/100.</p>
-            </div>
-            <a href="https://www.w3schools.com/default.asp" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">Dashboard SOC</h3>
-                <p>Repository Shuffle SOAR per workflow automatici di security triage.</p>
-            </div>
-            <a href="https://github.com/Shuffle/Shuffle" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #a855f744;">
-            <div>
-                <h3 style="color:#a855f7;">Template Landing Page</h3>
-                <p>Template responsive moderni di HTML5 UP per siti statici performanti.</p>
-            </div>
-            <a href="https://html5up.net/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #a855f7; color:#a855f7;">Apri →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 📄 19. DOCUMENTI PDF (#ff2d55)                  -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-pdf">
-<div class="section-box" style="background:linear-gradient(135deg,#1c0008,#380010); border:1px solid #ff2d55; box-shadow:0 0 16px rgba(255,45,85,0.18);">
-    <h2 id="pdf" style="color:#ff2d55; text-shadow:0 0 8px #ff2d55;">📄 Documenti PDF</h2>
-    <p class="section-desc">Cheat sheet, manuali operativi e poster tecnici scaricabili per studio immediato.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff2d5544;">
-            <div>
-                <h3 style="color:#ff2d55;">Threat Intel Sheet</h3>
-                <p>Poster SANS su piramide del dolore, IoC e modelli di attribuzione minacce.</p>
-            </div>
-            <a href="https://www.sans.org/media/score/Threat-Intelligence-Poster.pdf" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d55; color:#ff2d55;">Scarica PDF →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2d5544;">
-            <div>
-                <h3 style="color:#ff2d55;">SOC Playbook</h3>
-                <p>Manuale operativo di Incident Response per bonifica malware e intrusioni.</p>
-            </div>
-            <a href="https://github.com/socfortress/Playbooks/raw/main/Incident%20Response%20Plan.pdf" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d55; color:#ff2d55;">Scarica PDF →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2d5544;">
-            <div>
-                <h3 style="color:#ff2d55;">Guida OSINT</h3>
-                <p>Poster metodologico e accesso al portale per investigazioni aperte.</p>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <a href="https://www.sans.org/media/score/Threat-Intelligence-Poster.pdf" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d55; color:#ff2d55;">PDF Poster →</a>
-                <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d5566; color:#ff2d55;">Framework →</a>
-            </div>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2d5544;">
-            <div>
-                <h3 style="color:#ff2d55;">Guida HTML & CSS</h3>
-                <p>Reference documentale MDN su tag semantici, Grid/Flexbox e sicurezza.</p>
-            </div>
-            <a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d55; color:#ff2d55;">Documentazione →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff2d5544;">
-            <div>
-                <h3 style="color:#ff2d55;">AI Security NIST</h3>
-                <p>Pubblicazione NIST AI 100-1 su vulnerabilità e rischi dei modelli generativi.</p>
-            </div>
-            <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ff2d55; color:#ff2d55;">Scarica PDF →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🌐 20. RISORSE ESTERNE AUTOREVOLI (#ffaa00)     -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-external">
-<div class="section-box" style="background:linear-gradient(135deg,#1c1300,#382700); border:1px solid #ffaa00; box-shadow:0 0 16px rgba(255,170,0,0.18);">
-    <h2 id="external" style="color:#ffaa00; text-shadow:0 0 8px #ffaa00;">🌐 Risorse Esterne Autorevoli</h2>
-    <p class="section-desc">Database di vulnerabilità internazionali, portali di news indipendenti e motori di ricerca IoT.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">HTML.it</h3>
-                <p>Portale italiano su linguaggi di programmazione, web dev e sistemistica.</p>
-            </div>
-            <a href="https://www.html.it" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">WebLink</h3>
-                <p>Risorsa su registrazione domini, gestione server DNS e web mastering.</p>
-            </div>
-            <a href="https://www.weblink.it" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">MDN Web Docs</h3>
-                <p>Enciclopedia web per sviluppatori curata da Mozilla e Google.</p>
-            </div>
-            <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">W3Schools</h3>
-                <p>Piattaforma didattica con sandbox interattive per codice e database.</p>
-            </div>
-            <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">CISA KEV Catalog</h3>
-                <p>Catalogo federale delle vulnerabilità note sfruttate attivamente (KEV).</p>
-            </div>
-            <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">NVD (NIST CVE)</h3>
-                <p>Database pubblico NIST con punteggi CVSS e dettagli tecnici delle CVE.</p>
-            </div>
-            <a href="https://nvd.nist.gov" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">TheHackerNews</h3>
-                <p>Notiziario internazionale per zero-day, data breach e cyber incident globali.</p>
-            </div>
-            <a href="https://thehackernews.com" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">OWASP</h3>
-                <p>Fondazione mondiale per il miglioramento della sicurezza del software.</p>
-            </div>
-            <a href="https://owasp.org" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">MITRE ATT&CK</h3>
-                <p>Knowledge base globale basata su osservazioni reali delle tattiche nemiche.</p>
-            </div>
-            <a href="https://attack.mitre.org" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ffaa0044;">
-            <div>
-                <h3 style="color:#ffaa00;">Shodan</h3>
-                <p>Motore di ricerca per server, telecamere e dispositivi industriali esposti online.</p>
-            </div>
-            <a href="https://www.shodan.io" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #ffaa00; color:#ffaa00;">Apri →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-<!-- ============================================== -->
-<!-- 🏠 21. RISORSE INTERNE ANONLAB (#ff5500)        -->
-<!-- ============================================== -->
-<section class="widget-large" id="sec-internal">
-<div class="section-box" style="background:linear-gradient(135deg,#1c0900,#3a1400); border:1px solid #ff5500; box-shadow:0 0 16px rgba(255,85,0,0.18);">
-    <h2 id="internal" style="color:#ff5500; text-shadow:0 0 8px #ff5500;">🏠 Risorse Interne</h2>
-    <p class="section-desc">Collegamenti rapidi alle sezioni principali, alle dashboard operative e ai contenuti di AnonLab.</p>
-    <div class="tools-inner-grid">
-        <div class="tool-card" style="border:1px solid #ff550044;">
-            <div>
-                <h3 style="color:#ff5500;">Dashboard SOC</h3>
-                <p>Plancia di monitoraggio sullo stato di salute e telemetria dei servizi.</p>
-            </div>
-            <a href="/dashboard.html" class="tool-btn" style="border:1px solid #ff5500; color:#ff5500;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff550044;">
-            <div>
-                <h3 style="color:#ff5500;">Tools</h3>
-                <p>Utility web interattive per calcoli crittografici, conversioni e decodifiche.</p>
-            </div>
-            <a href="/tools.html" class="tool-btn" style="border:1px solid #ff5500; color:#ff5500;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff550044;">
-            <div>
-                <h3 style="color:#ff5500;">Cybersecurity</h3>
-                <p>Sezione editoriale con report tecnici, analisi CVE e guide di hardening.</p>
-            </div>
-            <a href="/cyber.html" class="tool-btn" style="border:1px solid #ff5500; color:#ff5500;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff550044;">
-            <div>
-                <h3 style="color:#ff5500;">Tech</h3>
-                <p>Approfondimenti su intelligenza artificiale, architetture hardware e open-source.</p>
-            </div>
-            <a href="/tech.html" class="tool-btn" style="border:1px solid #ff5500; color:#ff5500;">Apri →</a>
-        </div>
-        <div class="tool-card" style="border:1px solid #ff550044;">
-            <div>
-                <h3 style="color:#ff5500;">News</h3>
-                <p>Notiziario in tempo reale sugli attacchi cyber e annunci di sicurezza rilevanti.</p>
-            </div>
-            <a href="/news.html" class="tool-btn" style="border:1px solid #ff5500; color:#ff5500;">Apri →</a>
-        </div>
-    </div>
-</div>
-</section>
-
-</div> <!-- chiusura .main-column -->
-
-<!-- ASIDE SIDEBAR (AGGANCIATA A DESTRA E CON WIDGET OPERATIVI) -->
-<aside id="sidebar" class="sidebar" aria-label="Barra laterale" data-nosnippet></aside>
-<script>
-fetch("/partials/sidebar.html")
-  .then(res => {
-    if (!res.ok) throw new Error("Sidebar offline");
-    return res.text();
-  })
-  .then(data => {
-    const sb = document.getElementById("sidebar");
-    if (sb) {
-      sb.innerHTML = data;
-      if (typeof initCalculator === "function") initCalculator();
-      if (typeof initRadio === "function") initRadio();
-      if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-      if (typeof initOroscopo === "function") initOroscopo();
-      if (typeof initVisitCounter === "function") initVisitCounter();
     }
-  })
-  .catch(e => console.error(e));
-</script>
 
-</main>
+    const utcEl = document.getElementById("anon-clock-utc");
+    if (utcEl) {
+      const hh = String(now.getUTCHours()).padStart(2, "0");
+      const mm = String(now.getUTCMinutes()).padStart(2, "0");
+      const ss = String(now.getUTCSeconds()).padStart(2, "0");
+      utcEl.textContent = `${hh}:${mm}:${ss} UTC`;
+    }
 
-<!-- FOOTER -->
-<footer id="footer" aria-label="Piè di pagina" data-nosnippet></footer>
-<script>
-fetch("/partials/footer.html")
-  .then(r => r.ok ? r.text() : "")
-  .then(html => {
-    const el = document.getElementById("footer");
-    if (el && html) el.innerHTML = html;
-  }).catch(e => console.error(e));
-</script>
+    const netEl = document.getElementById("anon-net-speed");
+    if (netEl) {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && Number.isFinite(conn.downlink)) {
+        netEl.textContent = `${conn.downlink} Mbps`;
+      } else {
+        netEl.textContent = navigator.onLine ? "Online" : "Offline";
+      }
+    }
 
-<!-- SCRIPT GLOBALI -->
-<script src="/js/main.js" defer></script>
-<script src="/js/ui.js" defer></script>
+    // Collega pulsante Live e selettore modello appena #sidebar viene iniettata
+    const btn = document.getElementById("anon-refresh-btn");
+    if (btn && btn !== lastBoundBtn) {
+      lastBoundBtn = btn;
+      btn.addEventListener("click", () => fetchVareseAll(true));
+    }
 
-<!-- BACK TO TOP -->
-<button id="backToTop" aria-label="Torna in cima" style="display:none;">↑</button>
+    const sel = document.getElementById("anon-model-sel");
+    if (sel && sel !== lastBoundSel) {
+      lastBoundSel = sel;
+      sel.addEventListener("change", () => fetchVareseAll(true));
+    }
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const backToTop = document.getElementById('backToTop');
-    if (!backToTop) return;
+    updateMoonPhase();
 
-    window.addEventListener('scroll', function () {
-      backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
-    });
+    if (!telemetryBooted) {
+      telemetryBooted = true;
+      fetchVareseAll(false);
+      setInterval(() => fetchVareseAll(true), CACHE_TTL);
+    }
+  }
 
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-</script>
+  function renderData(wx, daily, aq) {
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
 
-<!-- SCRIPT RICERCA GLOBALE DEI TOOL (ZERO-CLS COMPATIBILE) -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('labSearchInput');
-    const clearBtn = document.getElementById('clearSearch');
-    const noResults = document.getElementById('noResultsMsg');
-    const quickIndex = document.getElementById('quickIndexGrid');
+    if (wx) {
+      const hum      = Number(wx.relative_humidity_2m);
+      const rain     = Number(wx.precipitation);
+      const pressure = Number(wx.pressure_msl);
+      const wind     = Number(wx.wind_speed_10m);
+      const gusts    = Number(wx.wind_gusts_10m);
+      const windDir  = Number(wx.wind_direction_10m);
 
-    const cards = Array.from(document.querySelectorAll('.tool-card'));
-    const sections = Array.from(document.querySelectorAll('.main-column > section[id^="sec-"]'));
+      setTxt("anon-hum", Number.isFinite(hum) ? `${Math.round(hum)}%` : "--%");
+      setTxt("anon-rain", Number.isFinite(rain) ? `${rain.toFixed(1)} mm` : "-- mm");
 
-    searchInput.addEventListener('input', () => {
-        const query = searchInput.value.toLowerCase().trim();
-        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+      if (Number.isFinite(pressure)) {
+        setTxt("anon-baro-val", `${Math.round(pressure)} hPa`);
+        setGaugeNeedle("anon-baro-needle", pressure, 960, 1050);
 
-        if (query === '') {
-            cards.forEach(card => card.style.display = '');
-            sections.forEach(sec => sec.style.display = '');
-            if (quickIndex) quickIndex.style.display = 'grid';
-            noResults.style.display = 'none';
-            return;
+        let trend = "Stabile", col = "#00eaff";
+        if (pressure >= 1020) { trend = "Alta Pressione"; col = "#00ff99"; }
+        else if (pressure <= 1005) { trend = "Bassa Pressione"; col = "#ff4a4a"; }
+        const tEl = document.getElementById("anon-baro-trend");
+        if (tEl) { tEl.textContent = trend; tEl.style.color = col; }
+      }
+
+      if (Number.isFinite(wind)) {
+        setTxt("anon-wind-val", `${Math.round(wind)} km/h`);
+        setGaugeNeedle("anon-wind-needle", wind, 0, 100);
+        setTxt("anon-wind-dir", `Dir: ${windCompass(windDir)} (${Math.round(windDir)}°)`);
+      }
+
+      setTxt("anon-wind-gusts", Number.isFinite(gusts) ? `${Math.round(gusts)} km/h` : "-- km/h");
+    }
+
+    if (daily) {
+      const fmtTime = iso => (iso && iso.length >= 16) ? iso.slice(11, 16) : "--:--";
+      setTxt("anon-sunrise", fmtTime(daily.sunrise?.[0]));
+      setTxt("anon-sunset",  fmtTime(daily.sunset?.[0]));
+
+      const sec = Number(daily.daylight_duration?.[0]);
+      if (Number.isFinite(sec) && sec > 0) {
+        const hrs  = Math.floor(sec / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        setTxt("anon-daylight", `${hrs}h ${String(mins).padStart(2, "0")}m`);
+      }
+
+      const mr = fmtTime(daily.moonrise?.[0]);
+      const ms = fmtTime(daily.moonset?.[0]);
+      setTxt("anon-moon-times", `Sorge: ${mr} • Tramonta: ${ms}`);
+    }
+
+    if (aq) {
+      const aqi    = Number(aq.european_aqi);
+      const pm25   = Number(aq.pm2_5);
+      const pm10   = Number(aq.pm10);
+      const uv     = Number(aq.uv_index);
+      const dust   = Number(aq.dust);
+      const pollen = (Number(aq.alder_pollen) || 0) + (Number(aq.birch_pollen) || 0) +
+                     (Number(aq.grass_pollen) || 0) + (Number(aq.olive_pollen) || 0);
+
+      if (Number.isFinite(aqi)) {
+        let lbl = "Ottima", col = "#00ff99";
+        if (aqi > 80)      { lbl = "Molto scarsa"; col = "#ff4a4a"; }
+        else if (aqi > 60) { lbl = "Scarsa";       col = "#ff7b00"; }
+        else if (aqi > 40) { lbl = "Discreta";     col = "#ffcc00"; }
+        else if (aqi > 20) { lbl = "Buona";        col = "#00eaff"; }
+
+        const valEl = document.getElementById("anon-aqi-val");
+        const lblEl = document.getElementById("anon-aqi-label");
+        if (valEl) { valEl.textContent = Math.round(aqi); valEl.style.color = col; }
+        if (lblEl) { lblEl.textContent = lbl; lblEl.style.color = col; }
+      }
+
+      setTxt("anon-pm25",   Number.isFinite(pm25) ? `${pm25.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-pm10",   Number.isFinite(pm10) ? `${pm10.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-dust",   Number.isFinite(dust) ? `${dust.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-pollen", pollen > 0 ? `${Math.round(pollen)} gr/m³` : "Assenti");
+      setTxt("anon-uv",     Number.isFinite(uv) ? uv.toFixed(1) : "--");
+    }
+
+    updateMoonPhase();
+  }
+
+  async function fetchVareseAll(force = false) {
+    const btn   = document.getElementById("anon-refresh-btn");
+    const sel   = document.getElementById("anon-model-sel");
+    const model = sel ? sel.value : "italia_meteo_arpae_icon_2i";
+
+    try {
+      if (!force) {
+        try {
+          const raw = sessionStorage.getItem(CACHE_KEY);
+          if (raw) {
+            const c = JSON.parse(raw);
+            if (c && c.model === model && (Date.now() - c.ts) < CACHE_TTL) {
+              renderData(c.wx, c.daily, c.aq);
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (btn) btn.textContent = "⏳ Sync";
+
+      // Modello meteo scelto + Effemeridi (Alba, Tramonto, Durata Giorno, Sorge/Tramonta Luna)
+      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&models=${encodeURIComponent(model)}&current=relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset,daylight_duration,moonrise,moonset&timezone=Europe%2FRome&forecast_days=1`;
+      // Copernicus CAMS Europe (Qualità aria + Polveri Sahariane + Pollini)
+      const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&domains=cams_europe&current=european_aqi,pm2_5,pm10,dust,uv_index,alder_pollen,birch_pollen,grass_pollen,olive_pollen&timezone=Europe%2FRome`;
+
+      const [wxRes, aqRes] = await Promise.allSettled([
+        fetch(wxUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null),
+        fetch(aqUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+      ]);
+
+      const wxVal = wxRes.status === "fulfilled" ? wxRes.value : null;
+      const wx    = wxVal?.current || null;
+      const daily = wxVal?.daily   || null;
+      const aq    = aqRes.status === "fulfilled" ? aqRes.value?.current : null;
+
+      renderData(wx, daily, aq);
+
+      // Aggiorna l'immagine satellite Meteosat-12 se aperta/forzata
+      if (force) {
+        const satImg = document.getElementById("anon-eumetsat-img");
+        if (satImg) {
+          satImg.src = `https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000&_t=${Date.now()}`;
         }
+      }
 
-        if (quickIndex) quickIndex.style.display = 'none';
+      try {
+        if (wx || aq) {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), model, wx, daily, aq }));
+        }
+      } catch (_) {}
 
-        let totalMatches = 0;
+      if (btn) btn.textContent = "🔄 Live";
+    } catch (_) {
+      if (btn) btn.textContent = "🔄 Riprova";
+    }
+  }
 
-        sections.forEach(sec => {
-            const secCards = Array.from(sec.querySelectorAll('.tool-card'));
-            if (secCards.length === 0) return;
-
-            let matchesInSec = 0;
-
-            secCards.forEach(card => {
-                const title = (card.querySelector('h3, strong')?.textContent || '').toLowerCase();
-                const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
-
-                if (title.includes(query) || desc.includes(query)) {
-                    card.style.display = '';
-                    matchesInSec++;
-                    totalMatches++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            sec.style.display = matchesInSec > 0 ? '' : 'none';
-        });
-
-        noResults.style.display = totalMatches === 0 ? 'block' : 'none';
-    });
-
-    clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        clearBtn.style.display = 'none';
-        cards.forEach(card => card.style.display = '');
-        sections.forEach(sec => sec.style.display = '');
-        if (quickIndex) quickIndex.style.display = 'grid';
-        noResults.style.display = 'none';
-        searchInput.focus();
-    });
-});
-</script>
-
-<script type="text/javascript">
-(function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "y46cg93s3m");
-</script>                  
-
-</body>
-</html>
+  // Avvio immediato + osservazione del DOM appena #sidebar viene iniettato
+  window.initVareseTelemetry = function () {
+    updateClockAndNet();
+    if (!window.__vareseClockStarted) {
+      window.__vareseClockStarted = true;
+      setInterval(updateClockAndNet, 1000);
+    }
+  };
+})();
+				</sript>
