@@ -482,6 +482,186 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
 })();
 </script>
 
+		<!-- ============================================================
+     TOOL RIALLOCATO: DECODER & HASHING MULTI-STRATO (PAYLOAD TRIAGE)
+     ============================================================ -->
+<div class="section" id="tool-cyberchef" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+      🔐 Obfuscation Decoder &amp; Hashing (Payload Triage)
+    </h2>
+    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+      WEB CRYPTO • ZERO UPLOAD
+    </span>
+  </div>
+
+  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+    Decodifica in locale command line offuscate (PowerShell <code>-EncodedCommand</code> UTF-16LE, Base64, Hex, URL, ROT13) e calcola all'istante gli hash MD5, SHA-1 e SHA-256 dei payload analizzati:
+  </p>
+
+  <div style="margin-bottom:10px;">
+    <select id="cc-mode" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:8px; font-family:ui-monospace, monospace; font-size:0.82rem;">
+      <option value="auto">Magic Decode (Rilevamento Automatico Multi-Strato)</option>
+      <option value="b64">Base64 (UTF-8 / PowerShell UTF-16LE)</option>
+      <option value="hex">Esadecimale → Testo</option>
+      <option value="url">URL Decode</option>
+      <option value="rot13">ROT13</option>
+    </select>
+  </div>
+
+  <textarea id="cc-input" rows="4" placeholder="Incolla qui comando PowerShell -enc, payload Base64, Hex o stringa offuscata..."
+    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
+
+  <div id="cc-dropzone" style="border:1px dashed #00eaff88; background:#030712; border-radius:6px; padding:10px; text-align:center; color:#38bdf8; font-size:0.78rem; cursor:pointer; margin:8px 0 12px;">
+    📁 Trascina qui un file per calcolare MD5 / SHA-1 / SHA-256 in locale senza inviarlo in rete
+    <input type="file" id="cc-file" style="display:none;">
+  </div>
+
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; margin-bottom:10px;">
+    <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Risultato Decodifica:</div>
+    <div id="cc-decode-out" style="font-family:ui-monospace, monospace; font-size:0.78rem; max-height:160px; overflow:auto; word-break:break-all;">
+      <span style="color:#64748b;">In attesa di input...</span>
+    </div>
+  </div>
+
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px;">
+    <div id="cc-hash-label" style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Hash Input:</div>
+    <div id="cc-hash-out" style="font-family:ui-monospace, monospace; font-size:0.76rem;"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+  function md5Bytes(bytes) {
+    const len = bytes.length, padLen = ((len + 8) >> 6 << 4) + 16, words = new Uint32Array(padLen);
+    for (let i = 0; i < len; i++) words[i >> 2] |= bytes[i] << ((i % 4) << 3);
+    words[len >> 2] |= 0x80 << ((len % 4) << 3);
+    const bitLen = len * 8;
+    words[padLen - 2] = bitLen >>> 0;
+    words[padLen - 1] = Math.floor(bitLen / 0x100000000) >>> 0;
+    const S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+    const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let i = 0; i < padLen; i += 16) {
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let j = 0; j < 64; j++) {
+        let f, g;
+        if (j < 16) { f = (B & C) | ((~B) & D); g = j; }
+        else if (j < 32) { f = (D & B) | ((~D) & C); g = (5 * j + 1) % 16; }
+        else if (j < 48) { f = B ^ C ^ D; g = (3 * j + 5) % 16; }
+        else { f = C ^ (B | (~D)); g = (7 * j) % 16; }
+        const sum = (A + f + K[j] + words[i + g]) >>> 0;
+        A = D; D = C; C = B;
+        B = (B + (((sum << S[j]) | (sum >>> (32 - S[j]))) >>> 0)) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    return [a0, b0, c0, d0].map(n => [0,8,16,24].map(s => ((n >>> s) & 0xff).toString(16).padStart(2,"0")).join("")).join("");
+  }
+
+  async function renderHashes(uint8, label) {
+    const toHex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+    const [s1, s256] = await Promise.all([
+      crypto.subtle.digest("SHA-1", uint8),
+      crypto.subtle.digest("SHA-256", uint8)
+    ]);
+    const list = [["MD5", md5Bytes(uint8)], ["SHA-1", toHex(s1)], ["SHA-256", toHex(s256)]];
+    document.getElementById("cc-hash-label").textContent = `Hash (${label})`;
+    const out = document.getElementById("cc-hash-out");
+    out.innerHTML = list.map(([k, v]) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dashed #1e293b;word-break:break-all;">
+        <span><strong style="color:#38bdf8;">${k}:</strong> ${v}</span>
+        <span style="display:flex;gap:4px;flex-shrink:0;">
+          <button type="button" class="cc-cp" data-v="${v}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
+          <button type="button" class="cc-vt" data-v="${v}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">VirusTotal</button>
+        </span>
+      </div>`).join("");
+    out.querySelectorAll(".cc-cp").forEach(b => b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.v);
+      const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
+    }));
+    out.querySelectorAll(".cc-vt").forEach(b => b.addEventListener("click", () => {
+      window.open(`https://www.virustotal.com/gui/search/${encodeURIComponent(b.dataset.v)}`, "_blank", "noopener noreferrer");
+    }));
+  }
+
+  const isPrintable = s => s && ([...s].filter(ch => { const c = ch.charCodeAt(0); return (c >= 32 && c <= 126) || c === 9 || c === 10 || c === 13; }).length / s.length) > 0.85;
+
+  function tryB64(str) {
+    const s = str.trim().replace(/\s+/g, "");
+    if (!/^[A-Za-z0-9+/=]+$/.test(s) || s.replace(/=/g, "").length < 4) return null;
+    try {
+      const bin = atob(s), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0) {
+        const u16 = new TextDecoder("utf-16le").decode(bytes);
+        if (isPrintable(u16)) return { label: "Base64 UTF-16LE (PowerShell)", text: u16 };
+      }
+      const u8 = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+      if (isPrintable(u8)) return { label: "Base64 UTF-8", text: u8 };
+    } catch {}
+    return null;
+  }
+
+  function tryHex(str) {
+    const c = str.trim().replace(/^0x/i, "").replace(/[\s:,-]/g, "");
+    if (c.length < 4 || c.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(c)) return null;
+    const t = new TextDecoder().decode(new Uint8Array(c.match(/.{2}/g).map(h => parseInt(h, 16))));
+    return isPrintable(t) ? t : null;
+  }
+
+  const rot13 = s => s.replace(/[a-zA-Z]/g, c => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
+
+  function run() {
+    const raw = document.getElementById("cc-input").value;
+    const mode = document.getElementById("cc-mode").value;
+    const out = document.getElementById("cc-decode-out");
+    if (!raw.trim()) {
+      out.innerHTML = `<span style="color:#64748b;">In attesa di input...</span>`;
+      renderHashes(new Uint8Array(0), "Vuoto");
+      return;
+    }
+    renderHashes(new TextEncoder().encode(raw), "Testo Input");
+
+    const layers = [];
+    if (mode === "auto") {
+      let cur = raw.trim();
+      for (let i = 0; i < 5; i++) {
+        let next = null;
+        if (/%[0-9a-fA-F]{2}/.test(cur)) {
+          try { const u = decodeURIComponent(cur); if (u !== cur) next = { label: "URL Decode", text: u }; } catch {}
+        }
+        if (!next) { const b = tryB64(cur); if (b && b.text !== cur) next = b; }
+        if (!next) { const h = tryHex(cur); if (h && h !== cur) next = { label: "Hex Decode", text: h }; }
+        if (!next) break;
+        layers.push(next); cur = next.text;
+      }
+    } else if (mode === "b64") { const b = tryB64(raw); if (b) layers.push(b); }
+    else if (mode === "hex") { const h = tryHex(raw); if (h) layers.push({ label: "Hex Decode", text: h }); }
+    else if (mode === "url") { try { layers.push({ label: "URL Decode", text: decodeURIComponent(raw) }); } catch {} }
+    else if (mode === "rot13") { layers.push({ label: "ROT13", text: rot13(raw) }); }
+
+    out.innerHTML = layers.length
+      ? layers.map((l, i) => `<div style="border-left:3px solid #00eaff;padding:4px 8px;margin-bottom:6px;background:#0a0f14;"><div style="color:#38bdf8;font-size:0.74rem;"><strong>Layer ${i + 1}:</strong> ${esc(l.label)}</div><div style="color:#e2e8f0;">${esc(l.text)}</div></div>`).join("")
+      : `<span style="color:#94a3b8;">Nessun encoding offuscato rilevato.</span>`;
+  }
+
+  document.getElementById("cc-input").addEventListener("input", run);
+  document.getElementById("cc-mode").addEventListener("change", run);
+
+  const dz = document.getElementById("cc-dropzone"), fi = document.getElementById("cc-file");
+  const handleFile = async f => { if (f) renderHashes(new Uint8Array(await f.arrayBuffer()), `File: ${f.name}`); };
+  dz.addEventListener("click", () => fi.click());
+  fi.addEventListener("change", () => handleFile(fi.files[0]));
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#0f2a3a"; });
+  dz.addEventListener("dragleave", () => { dz.style.background = "#030712"; });
+  dz.addEventListener("drop", e => { e.preventDefault(); dz.style.background = "#030712"; handleFile(e.dataTransfer.files[0]); });
+
+  renderHashes(new Uint8Array(0), "Vuoto");
+})();
+</script>
+
       <div class="section">
         <h2>APT (Advanced Persistent Threat)</h2>
         <p>
@@ -997,6 +1177,26 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </p>
       </div>
 
+		<!-- ============================================================
+     SCENARIO REALE: DALL'INDICATORE ALLA RISPOSTA ATTIVA
+     ============================================================ -->
+<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:3px solid #00eaff;">
+  <h2 style="color:#00eaff; margin-top:0;">Scenario Reale: Threat Hunting in Azione</h2>
+  
+  <p style="color:#d1d5db; font-size:0.92rem; line-height:1.7;">
+    Durante un'attività di ricognizione proattiva, un sensore EDR rileva l'esecuzione del processo anomalo <code>powershell.exe</code> generato da un allegato Word (<strong>T1059.001</strong>). Il comando offuscato conteneva un indirizzo IP precedentemente segnalato nei feed di Threat Intelligence come nodo C2 di un gruppo RaaS.
+  </p>
+  
+  <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px; margin-top:10px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+    <div style="color:#38bdf8; font-weight:bold; margin-bottom:4px;">Workflow di Risposta Orchestrata:</div>
+    <ul style="margin:0; padding-left:18px; color:#cbd5e1; line-height:1.65;">
+      <li><strong>Triage:</strong> L'analista usa il <a href="#tool-cyberchef" style="color:#00eaff;">Decoder integrato</a> per decodificare il comando Base64 ed estrarre l'URL di download del payload.</li>
+      <li><strong>Neutralizzazione IoC:</strong> L'hash binario viene elaborato nell'<a href="#tool-ioc-extractor" style="color:#00eaff;">IoC Extractor</a> e distribuito via API al firewall perimetrale.</li>
+      <li><strong>Isolamento:</strong> L'endpoint viene confinato dalla rete locale interrompendo la catena di movimento laterale prima della propagazione ransomware.</li>
+    </ul>
+  </div>
+</div>
+
       <div class="section">
         <h2>Previsioni</h2>
         <ul>
@@ -1015,6 +1215,38 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
           </ul>
         </div>
       </div>
+
+		<!-- ============================================================
+     GLOSSARIO ESSENZIALE DI CYBER THREAT INTELLIGENCE
+     ============================================================ -->
+<div class="section">
+  <h2>Glossario Tecnico CTI</h2>
+  <p style="font-size:0.9rem; color:#94a3b8; margin-top:0;">
+    Terminologia standard impiegata nei report di intelligence e nelle operazioni di difesa attiva:
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-top:12px;">
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:6px; padding:10px; font-size:0.83rem;">
+      <strong style="color:#00eaff;">IOC (Indicator of Compromise):</strong>
+      <span style="color:#cbd5e1; display:block; margin-top:2px;">Artefatto forense che comprova una violazione già avvenuta (es. hash MD5/SHA-256, IP C2 o dominio phishing).</span>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; border-radius:6px; padding:10px; font-size:0.83rem;">
+      <strong style="color:#38bdf8;">IOA (Indicator of Attack):</strong>
+      <span style="color:#cbd5e1; display:block; margin-top:2px;">Comportamento in tempo reale che indica un attacco in corso (es. iniezione memoria, esecuzione script non firmati).</span>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:6px; padding:10px; font-size:0.83rem;">
+      <strong style="color:#fbbf24;">TTP (Tactics, Techniques &amp; Procedures):</strong>
+      <span style="color:#cbd5e1; display:block; margin-top:2px;">Il pattern operativo e comportamentale dell'avversario mappato sul framework globale MITRE ATT&amp;CK.</span>
+    </div>
+
+    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; border-radius:6px; padding:10px; font-size:0.83rem;">
+      <strong style="color:#34d399;">STIX / TAXII:</strong>
+      <span style="color:#cbd5e1; display:block; margin-top:2px;">Linguaggio strutturato (STIX) e protocollo di trasporto applicativo (TAXII) per lo scambio automatico di threat feeds.</span>
+    </div>
+  </div>
+</div>
 
       <div class="section">
         <h2>Domande Frequenti sulla Threat Intelligence</h2>
@@ -1076,6 +1308,20 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
           </li>
         </ul>
       </nav>
+
+		<!-- ============================================================
+     DOWNLOAD CENTER: REGOLE YARA & BOLLETTINI CTI
+     ============================================================ -->
+<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
+  <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Firme YARA &amp; Indicator Feed</h3>
+  <p style="font-size:0.88rem; color:#d1d5db;">
+    Scarica le firme comportamentali e gli elenchi di indicatori compilati dal team per l'ingestione nei tuoi sistemi SIEM ed EDR:
+  </p>
+  <ul style="list-style:none; padding-left:0; line-height:2; font-size:0.84rem; font-family:ui-monospace, monospace;">
+    <li>📄 <a href="/docs/anonlab-ransomware-yara.yar" download style="color:#38bdf8; text-decoration:none;">[YARA] AnonLab Ransomware Detection Ruleset (.yar)</a> — Firme per l'individuazione di packer ed evasioni</li>
+    <li>📄 <a href="/docs/ioc-curated-threat-list.csv" download style="color:#38bdf8; text-decoration:none;">[CSV] Curated IOC Threat Intelligence Feed (.csv)</a> — Database normalizzato di hash e IP malevoli attivi</li>
+  </ul>
+</div>
               
       <div class="section">
         <h2>Conclusione</h2>
