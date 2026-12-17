@@ -127,15 +127,16 @@ async function loadMeteo() {
     }
 }
 
-/* === SIDEBAR TELEMETRIA VARESE (IN `/js/ui.js`) === */
+/* === SIDEBAR TELEMETRIA VARESE PRO (IN `/js/ui.js`) === */
 (() => {
   const VARESE_LAT = 45.8206;
   const VARESE_LON = 8.8251;
-  const CACHE_KEY  = "anonlab_varese_telemetry_v2";
+  const CACHE_KEY  = "anonlab_varese_telemetry_v3";
   const CACHE_TTL  = 10 * 60 * 1000;
 
   let telemetryBooted = false;
   let lastBoundBtn = null;
+  let lastBoundSel = null;
 
   function windCompass(deg) {
     const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
@@ -148,6 +149,33 @@ async function loadMeteo() {
     const ratio = Math.max(0, Math.min(1, (value - min) / (max - min)));
     const angle = -90 + ratio * 180;
     el.setAttribute("transform", `rotate(${angle.toFixed(1)} 60 62)`);
+  }
+
+  function updateMoonPhase() {
+    const iconEl  = document.getElementById("anon-moon-icon");
+    const nameEl  = document.getElementById("anon-moon-name");
+    const illumEl = document.getElementById("anon-moon-illum");
+    if (!iconEl && !nameEl && !illumEl) return;
+
+    const synodicMonth = 29.53058867;
+    const refNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const age = (((Date.now() - refNewMoon) / 86400000 % synodicMonth) + synodicMonth) % synodicMonth;
+    const phase = age / synodicMonth;
+    const illum = Math.round(((1 - Math.cos(phase * 2 * Math.PI)) / 2) * 100);
+
+    let icon = "🌑", name = "Luna Nuova";
+    if (phase < 0.03 || phase > 0.97) { icon = "🌑"; name = "Luna Nuova"; }
+    else if (phase < 0.22) { icon = "🌒"; name = "Luna Crescente"; }
+    else if (phase < 0.28) { icon = "🌓"; name = "Primo Quarto"; }
+    else if (phase < 0.47) { icon = "🌔"; name = "Gibbosa Crescente"; }
+    else if (phase < 0.53) { icon = "🌕"; name = "Luna Piena"; }
+    else if (phase < 0.72) { icon = "🌖"; name = "Gibbosa Calante"; }
+    else if (phase < 0.78) { icon = "🌗"; name = "Ultimo Quarto"; }
+    else { icon = "🌘"; name = "Luna Calante"; }
+
+    if (iconEl)  iconEl.textContent  = `${icon} Fase Lunare`;
+    if (nameEl)  nameEl.textContent  = `${name} (${age.toFixed(1)} gg)`;
+    if (illumEl) illumEl.textContent = `${illum}% illum.`;
   }
 
   function updateClockAndNet() {
@@ -191,12 +219,20 @@ async function loadMeteo() {
       }
     }
 
-    // Collega il pulsante Live se la sidebar è stata appena iniettata
+    // Collega pulsante Live e selettore modello appena #sidebar viene iniettata
     const btn = document.getElementById("anon-refresh-btn");
     if (btn && btn !== lastBoundBtn) {
       lastBoundBtn = btn;
       btn.addEventListener("click", () => fetchVareseAll(true));
     }
+
+    const sel = document.getElementById("anon-model-sel");
+    if (sel && sel !== lastBoundSel) {
+      lastBoundSel = sel;
+      sel.addEventListener("change", () => fetchVareseAll(true));
+    }
+
+    updateMoonPhase();
 
     if (!telemetryBooted) {
       telemetryBooted = true;
@@ -205,7 +241,7 @@ async function loadMeteo() {
     }
   }
 
-  function renderData(wx, aq) {
+  function renderData(wx, daily, aq) {
     const setTxt = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
@@ -242,11 +278,31 @@ async function loadMeteo() {
       setTxt("anon-wind-gusts", Number.isFinite(gusts) ? `${Math.round(gusts)} km/h` : "-- km/h");
     }
 
+    if (daily) {
+      const fmtTime = iso => (iso && iso.length >= 16) ? iso.slice(11, 16) : "--:--";
+      setTxt("anon-sunrise", fmtTime(daily.sunrise?.[0]));
+      setTxt("anon-sunset",  fmtTime(daily.sunset?.[0]));
+
+      const sec = Number(daily.daylight_duration?.[0]);
+      if (Number.isFinite(sec) && sec > 0) {
+        const hrs  = Math.floor(sec / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        setTxt("anon-daylight", `${hrs}h ${String(mins).padStart(2, "0")}m`);
+      }
+
+      const mr = fmtTime(daily.moonrise?.[0]);
+      const ms = fmtTime(daily.moonset?.[0]);
+      setTxt("anon-moon-times", `Sorge: ${mr} • Tramonta: ${ms}`);
+    }
+
     if (aq) {
-      const aqi  = Number(aq.european_aqi);
-      const pm25 = Number(aq.pm2_5);
-      const pm10 = Number(aq.pm10);
-      const uv   = Number(aq.uv_index);
+      const aqi    = Number(aq.european_aqi);
+      const pm25   = Number(aq.pm2_5);
+      const pm10   = Number(aq.pm10);
+      const uv     = Number(aq.uv_index);
+      const dust   = Number(aq.dust);
+      const pollen = (Number(aq.alder_pollen) || 0) + (Number(aq.birch_pollen) || 0) +
+                     (Number(aq.grass_pollen) || 0) + (Number(aq.olive_pollen) || 0);
 
       if (Number.isFinite(aqi)) {
         let lbl = "Ottima", col = "#00ff99";
@@ -261,22 +317,29 @@ async function loadMeteo() {
         if (lblEl) { lblEl.textContent = lbl; lblEl.style.color = col; }
       }
 
-      setTxt("anon-pm25", Number.isFinite(pm25) ? `${pm25.toFixed(1)} µg/m³` : "--");
-      setTxt("anon-pm10", Number.isFinite(pm10) ? `${pm10.toFixed(1)} µg/m³` : "--");
-      setTxt("anon-uv",   Number.isFinite(uv)   ? uv.toFixed(1) : "--");
+      setTxt("anon-pm25",   Number.isFinite(pm25) ? `${pm25.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-pm10",   Number.isFinite(pm10) ? `${pm10.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-dust",   Number.isFinite(dust) ? `${dust.toFixed(1)} µg/m³` : "--");
+      setTxt("anon-pollen", pollen > 0 ? `${Math.round(pollen)} gr/m³` : "Assenti");
+      setTxt("anon-uv",     Number.isFinite(uv) ? uv.toFixed(1) : "--");
     }
+
+    updateMoonPhase();
   }
 
   async function fetchVareseAll(force = false) {
-    const btn = document.getElementById("anon-refresh-btn");
+    const btn   = document.getElementById("anon-refresh-btn");
+    const sel   = document.getElementById("anon-model-sel");
+    const model = sel ? sel.value : "italia_meteo_arpae_icon_2i";
+
     try {
       if (!force) {
         try {
           const raw = sessionStorage.getItem(CACHE_KEY);
           if (raw) {
             const c = JSON.parse(raw);
-            if (c && (Date.now() - c.ts) < CACHE_TTL) {
-              renderData(c.wx, c.aq);
+            if (c && c.model === model && (Date.now() - c.ts) < CACHE_TTL) {
+              renderData(c.wx, c.daily, c.aq);
               return;
             }
           }
@@ -285,22 +348,34 @@ async function loadMeteo() {
 
       if (btn) btn.textContent = "⏳ Sync";
 
-      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&current=relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Europe%2FRome`;
-      const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&current=european_aqi,pm2_5,pm10,uv_index&timezone=Europe%2FRome`;
+      // Modello meteo scelto + Effemeridi (Alba, Tramonto, Durata Giorno, Sorge/Tramonta Luna)
+      const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&models=${encodeURIComponent(model)}&current=relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset,daylight_duration,moonrise,moonset&timezone=Europe%2FRome&forecast_days=1`;
+      // Copernicus CAMS Europe (Qualità aria + Polveri Sahariane + Pollini)
+      const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&domains=cams_europe&current=european_aqi,pm2_5,pm10,dust,uv_index,alder_pollen,birch_pollen,grass_pollen,olive_pollen&timezone=Europe%2FRome`;
 
       const [wxRes, aqRes] = await Promise.allSettled([
         fetch(wxUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null),
         fetch(aqUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
       ]);
 
-      const wx = wxRes.status === "fulfilled" ? wxRes.value?.current : null;
-      const aq = aqRes.status === "fulfilled" ? aqRes.value?.current : null;
+      const wxVal = wxRes.status === "fulfilled" ? wxRes.value : null;
+      const wx    = wxVal?.current || null;
+      const daily = wxVal?.daily   || null;
+      const aq    = aqRes.status === "fulfilled" ? aqRes.value?.current : null;
 
-      renderData(wx, aq);
+      renderData(wx, daily, aq);
+
+      // Aggiorna l'immagine satellite Meteosat-12 se aperta/forzata
+      if (force) {
+        const satImg = document.getElementById("anon-eumetsat-img");
+        if (satImg) {
+          satImg.src = `https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000&_t=${Date.now()}`;
+        }
+      }
 
       try {
         if (wx || aq) {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), wx, aq }));
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), model, wx, daily, aq }));
         }
       } catch (_) {}
 
