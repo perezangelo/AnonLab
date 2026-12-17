@@ -825,7 +825,7 @@ function initUpdateNotification() {
             <p style="margin: 0 0 10px 0; color: #ccc; font-size: 0.78rem; line-height: 1.4;">
                 Abbiamo aggiornato le sezioni in <strong>tools</strong>, <strong>restyling sidebar</strong> e <strong>MODULE: KNOWLEDGE BASE</strong>.
             </p>
-            <a href="/lab-resources" style="display: inline-block; color: #030712; background: #00eaff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; transition: opacity 0.2s;">
+            <a href="/tools" style="display: inline-block; color: #030712; background: #00eaff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; transition: opacity 0.2s;">
                 Scopri le novità →
             </a>
         </div>
