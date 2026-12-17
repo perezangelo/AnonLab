@@ -819,18 +819,418 @@ code {
       </script>
 
       <!-- ============================================================
-           SEZIONE: DOWNLOAD CENTER
+           TOOL: FORENSIC CASE BUILDER & CATENA DI CUSTODIA (CON UPLOAD/COPIA/INCOLLA)
            ============================================================ -->
-      <div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
-        <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Modelli e Linee Guida di Reporting</h3>
-        <p style="font-size:0.88rem; color:#d1d5db;">
-          Scarica i template operativi standardizzati adottati dagli analisti per la protocollazione e la catena di custodia delle indagini digitali:
+      <div class="section" id="tool-forensic-builder" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12); margin-top:25px;">
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+              🛡️ Forensic Case Studio: Generatore di Fascicolo &amp; Catena di Custodia
+            </h2>
+            <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:3px;">
+              Standard operativi conformi a ISO/IEC 27037, RFC 3227 e framework NIST SP 800-86
+            </div>
+          </div>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            LIVE DOC GENERATOR
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#cbd5e1; margin-top:0;">
+          Crea, personalizza e protocolla il tuo verbale d'indagine. Seleziona uno standard operativo, carica un verbale esistente dal PC oppure compila i campi in tempo reale:
         </p>
-        <ul style="list-style:none; padding-left:0; line-height:2.1; font-size:0.85rem; font-family:ui-monospace, monospace; margin:0;">
-          <li>📄 <a href="/docs/osint-investigation-template.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] OSINT Case Briefing &amp; Chain-of-Custody Template</a> — Modulo standard per la verbalizzazione delle prove</li>
-          <li>📄 <a href="/docs/admiralty-scale-quickref.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] Admiralty Code Matrix (A1–F6) Cheat Sheet</a> — Tabella rapida di valutazione delle sorgenti aperte</li>
-        </ul>
+
+        <!-- SELEZIONE DEL TEMPLATE STANDARD -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:14px;">
+          <label style="display:block; color:#00eaff; font-size:0.78rem; font-family:ui-monospace,monospace; font-weight:bold; margin-bottom:6px;">
+            1. SELEZIONA IL MODELLO STANDARD DA UTILIZZARE:
+          </label>
+          <select id="fb-template-select" style="width:100%; box-sizing:border-box; background:#070b12; color:#38bdf8; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+            <option value="custody">Verbale di Acquisizione &amp; Catena di Custodia Reperti Digitali (Standard ISO/IEC 27037)</option>
+            <option value="osint">Fascicolo Investigativo e Report di Intelligence OSINT (Standard NIST SP 800-86)</option>
+            <option value="takedown">Segnalazione Formale di Abuso &amp; Richiesta di Takedown Hosting (Standard RFC 2142)</option>
+          </select>
+        </div>
+
+        <!-- FORM DEI DATI CHIAVE (SVILUPPATO IN VERTICALE) -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:14px; margin-bottom:14px;">
+          <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:10px; font-family:ui-monospace,monospace; text-transform:uppercase;">
+            2. Parametri del Caso &amp; Dati Operativi
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:10px;">
+            <div>
+              <label style="display:block; color:#94a3b8; font-size:0.73rem; font-family:ui-monospace,monospace; margin-bottom:3px;">ID FASCICOLO / CASO:</label>
+              <input type="text" id="fb-case-id" value="AL-OSINT-2026-0881" style="width:100%; box-sizing:border-box; background:#070b12; color:#00eaff; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+            <div>
+              <label style="display:block; color:#94a3b8; font-size:0.73rem; font-family:ui-monospace,monospace; margin-bottom:3px;">ANALISTA RESPONSABILE:</label>
+              <input type="text" id="fb-analyst" value="AnonLab Forensics Unit" style="width:100%; box-sizing:border-box; background:#070b12; color:#e2e8f0; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+            <div>
+              <label style="display:block; color:#94a3b8; font-size:0.73rem; font-family:ui-monospace,monospace; margin-bottom:3px;">CLASSIFICAZIONE TLP:</label>
+              <select id="fb-tlp" style="width:100%; box-sizing:border-box; background:#070b12; color:#fbbf24; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+                <option value="TLP:AMBER+STRICT">TLP:AMBER+STRICT (Solo uso interno protetto)</option>
+                <option value="TLP:AMBER">TLP:AMBER (Ristretto all'organizzazione)</option>
+                <option value="TLP:GREEN">TLP:GREEN (Condivisibile con partner e CSIRT)</option>
+                <option value="TLP:CLEAR">TLP:CLEAR (Divulgabile pubblicamente)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:10px;">
+            <div>
+              <label style="display:block; color:#94a3b8; font-size:0.73rem; font-family:ui-monospace,monospace; margin-bottom:3px;">TARGET PRINCIPALE (DOMINIO / IP):</label>
+              <input type="text" id="fb-target" value="login-secure-verification.xyz" style="width:100%; box-sizing:border-box; background:#070b12; color:#00eaff; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+            <div>
+              <label style="display:block; color:#94a3b8; font-size:0.73rem; font-family:ui-monospace,monospace; margin-bottom:3px;">IP SERVER C2 / HOSTING:</label>
+              <input type="text" id="fb-c2-ip" value="185.220.101.44" style="width:100%; box-sizing:border-box; background:#070b12; color:#f87171; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.8rem;">
+            </div>
+          </div>
+
+          <!-- GENERATORE HASH FORENSE INTEGRATO -->
+          <div style="border-top:1px dashed #1e293b; padding-top:10px; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+              <label style="color:#34d399; font-size:0.75rem; font-family:ui-monospace,monospace; font-weight:bold;">
+                🔒 Certifica Reperto: Calcola Hash SHA-256 locale (Zero Upload)
+              </label>
+              <span id="fb-hash-status" style="font-size:0.7rem; color:#64748b;">Trascina un file o incolla testo</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <input type="text" id="fb-raw-evidence" placeholder="Incolla stringa reperto (es. URL, log) oppure carica file qui a fianco..." 
+                style="flex:1; min-width:210px; background:#070b12; color:#cbd5e1; border:1px solid #1e293b; border-radius:4px; padding:7px 9px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+              <label for="fb-file-hasher" style="background:#0a1420; color:#38bdf8; border:1px dashed #00eaff66; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.76rem; font-family:ui-monospace,monospace;">
+                📁 Calcola Hash File
+              </label>
+              <input type="file" id="fb-file-hasher" style="display:none;">
+            </div>
+            <div id="fb-hash-result" style="margin-top:6px; font-family:ui-monospace,monospace; font-size:0.75rem; color:#38bdf8; word-break:break-all;"></div>
+          </div>
+        </div>
+
+        <!-- ANTEPRIMA ED EDITOR DINAMICO CON TOOLBAR COMPLETA -->
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; font-family:ui-monospace,monospace; text-transform:uppercase;">
+              3. Editor &amp; Anteprima Documento
+            </div>
+            
+            <!-- TOOLBAR DI AZIONE: UPLOAD DA PC, INCOLLA, COPIA, RIGENERA -->
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <input type="file" id="fb-file-upload" accept=".md,.txt,.log,.json" style="display:none;">
+              <button type="button" id="fb-btn-upload" title="Carica un fascicolo o file di testo dal tuo computer" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace; display:flex; align-items:center; gap:4px;">
+                📂 Carica da PC
+              </button>
+              <button type="button" id="fb-btn-paste" title="Incolla testo dagli appunti del computer" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace; display:flex; align-items:center; gap:4px;">
+                📥 Incolla
+              </button>
+              <button type="button" id="fb-btn-copy" title="Copia tutto il documento negli appunti" style="background:#0f172a; color:#00eaff; border:1px solid #00eaff66; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace; display:flex; align-items:center; gap:4px;">
+                📋 Copia
+              </button>
+              <button type="button" id="fb-btn-reset" title="Ripristina il template con i dati del modulo" style="background:#0f172a; color:#fbbf24; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace; display:flex; align-items:center; gap:4px;">
+                ↺ Rigenera
+              </button>
+            </div>
+          </div>
+
+          <textarea id="fb-document-preview" rows="16" style="width:100%; box-sizing:border-box; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:6px; padding:12px; font-family:ui-monospace, monospace; font-size:0.78rem; line-height:1.6; resize:vertical;"></textarea>
+        </div>
+
+        <!-- PULSANTI DI ESPORTAZIONE E DOWNLOAD REALI -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px dashed #1e293b; padding-top:14px;">
+          <div style="color:#94a3b8; font-size:0.75rem;">
+            Nessun dato viene salvato su server remoti. L'elaborazione, l'upload e i download avvengono nel tuo computer.
+          </div>
+          
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="fb-btn-dl-md" style="background:#0a1420; color:#00eaff; border:1px solid #00eaff66; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.78rem;">
+              ⬇️ Scarica Fascicolo (.md)
+            </button>
+            <button type="button" id="fb-btn-dl-txt" style="background:#0a1420; color:#38bdf8; border:1px solid #38bdf866; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.78rem;">
+              ⬇️ Scarica Testo (.txt)
+            </button>
+            <button type="button" id="fb-btn-print" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.78rem;">
+              🖨️ Stampa / Salva in PDF
+            </button>
+          </div>
+        </div>
+
       </div>
+
+      <script>
+      (() => {
+        let currentHash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+        let evidenceName = "Screenshot_Landing_Page.png";
+
+        // Calcolo SHA-256 reale in WebCrypto
+        async function sha256Bytes(bytes) {
+          const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+          return [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        // Listener per testo libero
+        document.getElementById("fb-raw-evidence").addEventListener("input", async (e) => {
+          const txt = e.target.value.trim();
+          if (!txt) return;
+          currentHash = await sha256Bytes(new TextEncoder().encode(txt));
+          evidenceName = "Stringa_Telemetria_Evidenza";
+          document.getElementById("fb-hash-result").innerHTML = `✔ SHA-256 calcolato: <code>${currentHash}</code>`;
+          generateDoc();
+        });
+
+        // Listener per file reale
+        document.getElementById("fb-file-hasher").addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const buf = await file.arrayBuffer();
+          currentHash = await sha256Bytes(new Uint8Array(buf));
+          evidenceName = file.name;
+          document.getElementById("fb-hash-status").textContent = `File: ${file.name} (${file.size} byte)`;
+          document.getElementById("fb-hash-result").innerHTML = `✔ SHA-256 calcolato per <b>${file.name}</b>:<br><code>${currentHash}</code>`;
+          generateDoc();
+        });
+
+        // Costruttore dei 3 template standardizzati
+        function generateDoc() {
+          const tpl = document.getElementById("fb-template-select").value;
+          const caseId = document.getElementById("fb-case-id").value.trim() || "AL-CASE-001";
+          const analyst = document.getElementById("fb-analyst").value.trim() || "Forensic Unit";
+          const tlp = document.getElementById("fb-tlp").value;
+          const target = document.getElementById("fb-target").value.trim() || "target.xyz";
+          const c2Ip = document.getElementById("fb-c2-ip").value.trim() || "185.x.x.x";
+          const dateUtc = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+
+          let output = "";
+
+          if (tpl === "custody") {
+            output = 
+`================================================================================
+VERBALE DI ACQUISIZIONE DIGITALE E CATENA DI CUSTODIA (CHAIN OF CUSTODY)
+Standard di Riferimento: ISO/IEC 27037:2012 & RFC 3227 (Order of Volatility)
+================================================================================
+
+1. DATI AMMINISTRATIVI DEL CASO
+- Numero Protocollo / Caso : ${caseId}
+- Data e Ora di Acquisizione: ${dateUtc}
+- Ufficiale / Analista Forense : ${analyst}
+- Livello di Protezione TLP   : ${tlp}
+- Bersaglio dell'Indagine      : ${target} (IP: ${c2Ip})
+
+2. DISPOSITIVO E STATO DELLA SORGENTE
+- Tipologia di Acquisizione : Acquisizione Passiva Remota / Telemetria di Rete
+- Indirizzo IP Acquisito    : ${c2Ip} (Porte esposte: 80, 443 TCP)
+- Metodologia Anti-Manomissione: Copia speculare bit-to-bit / Dump HTTP Header
+
+3. REGISTRO REPERTI E MARCATURA CRITTOGRAFICA (HASH FORENSE)
+--------------------------------------------------------------------------------
+Reperto ID : REP-01
+Descrizione: ${evidenceName}
+Impronta Crittografica (SHA-256):
+${currentHash}
+Algoritmo  : SHA-256 (NIST FIPS 180-4)
+Stato      : Integrità verificata al momento dell'acquisizione
+--------------------------------------------------------------------------------
+
+4. NOTE OPERATIVE SULLA CATENA DI CUSTODIA
+- Le evidenze sono state acquisite senza interagire con script attivi lato server.
+- I record passivi DNS e Certificate Transparency attestano la titolarità fraudolenta.
+- Nessuna alterazione è stata apportata al dump originale conservato nell'Evidence Vault.
+
+5. SOTTOSCRIZIONE
+Firma dell'Analista: _____________________________
+AnonLab Cyber Research Lab — Certificazione Forense Conforme ISO 27037`;
+          
+          } else if (tpl === "osint") {
+            output = 
+`# FASCICOLO INVESTIGATIVO CYBER THREAT INTELLIGENCE (CTI)
+**Protocollo**: ${caseId} | **Classificazione**: ${tlp}
+**Data di Compilazione**: ${dateUtc} | **Analista**: ${analyst}
+
+---
+
+## 1. OBIETTIVO DELL'INVESTIGAZIONE
+Analisi approfondita dell'infrastruttura fraudolenta attestata sul dominio **${target}** e sul server host **${c2Ip}**, finalizzata alla mappatura dei TTP avversari e all'isolamento tempestivo degli IoC.
+
+## 2. RIEPILOGO TECNICO & PROFILO DELLA MINACCIA
+- **Target Primario FQDN**: \`${target}\`
+- **Hosting / C2 Server**: \`${c2Ip}\` (AS208294 - Bulletproof Network)
+- **Vettore di Attacco**: AiTM Phishing Proxy (Evilginx2) con bypass token MFA
+- **Valutazione Admiralty Scale**: **A1** (Fonte certa / Dato corroborato da Passive DNS e crt.sh)
+
+## 3. INDICATORI DI COMPROMISSIONE (IOC) DOCUMENTATI
+| Tipo Indicatore | Valore Rilevato | Confidenza | Azione Consigliata |
+| :--- | :--- | :--- | :--- |
+| FQDN Phishing | \`${target}\` | Alta | Blocco WAF / DNS Sinkhole |
+| Indirizzo IPv4 | \`${c2Ip}\` | Alta | Blocco Perimetrale Firewall |
+| SHA-256 Reperto | \`${currentHash}\` | Certa | Caricamento in SIEM / EDR |
+
+## 4. RICOSTRUZIONE DELLA KILL CHAIN (MITRE ATT&CK)
+- **T1583.001**: Registrazione dominio typosquatting tramite registrar offshore.
+- **T1566.002**: Diffusione di email personalizzate con link tracciati.
+- **T1539**: Sottrazione cookie di sessione validati al termine del login.
+
+## 5. AZIONI ATTUATE E TAKEDOWN
+- [x] Ingestione regole IoC nel SIEM aziendale.
+- [x] Segnalazione a Google Safe Browsing e Microsoft SmartScreen.
+- [x] Redazione notifica di abuso RFC 2142 indirizzata all'Hosting Provider.`;
+
+          } else {
+            output = 
+`TO: abuse@registrar-service.com, abuse@cloudflare.com
+CC: cert@cert-agid.gov.it
+SUBJECT: [URGENT TAKEDOWN NOTICE] Security Incident Report - Case ${caseId} - ${target}
+
+Date: ${dateUtc}
+Investigator: ${analyst} (AnonLab Security Incident Response Unit)
+Classification: ${tlp}
+
+Dear Abuse Handling Team,
+
+We are submitting a formal security abuse notification regarding active criminal infrastructure hosted on your network, in compliance with RFC 2142 standard procedures.
+
+1. TARGET IDENTIFICATION:
+- Fraudulent Domain : ${target}
+- Resolving IP / Host: ${c2Ip}
+- Associated SHA-256 : ${currentHash}
+- Threat Classification: Credential Harvesting / Reverse-Proxy AiTM Phishing
+
+2. STATEMENT OF EVIDENCE:
+Our forensic telemetry has confirmed that the domain above impersonates an authorized financial portal without permission. 
+The system intercepts authentication cookies and customer credentials in real time.
+Passive DNS and SSL Certificate logs confirm the malicious deployment without legitimate business authorization.
+
+3. REQUIRED REMEDIATION:
+Pursuant to international anti-abuse regulations and your Terms of Service:
+1. Immediate suspension and de-delegation of the domain: ${target}
+2. Termination of hosting and proxy services on IP address: ${c2Ip}
+
+We request confirmation of receipt and notice when mitigation has been enforced.
+
+Sincerely,
+${analyst}
+AnonLab Threat Intelligence Lab (https://anonlab.it)
+Case File Reference: ${caseId}`;
+          }
+
+          document.getElementById("fb-document-preview").value = output;
+        }
+
+        // Trigger cambi input
+        document.getElementById("fb-template-select").addEventListener("change", generateDoc);
+        ["fb-case-id", "fb-analyst", "fb-tlp", "fb-target", "fb-c2-ip"].forEach(id => {
+          document.getElementById(id).addEventListener("input", generateDoc);
+        });
+
+        // 1. TASTO UPLOAD DA PC (Carica file locale nell'editor)
+        const uploadBtn = document.getElementById("fb-btn-upload");
+        const fileUpload = document.getElementById("fb-file-upload");
+        uploadBtn.addEventListener("click", () => fileUpload.click());
+        fileUpload.addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            document.getElementById("fb-document-preview").value = text;
+            const oldText = uploadBtn.innerHTML;
+            uploadBtn.innerHTML = `✔ ${file.name.slice(0, 10)}...`;
+            setTimeout(() => uploadBtn.innerHTML = oldText, 2000);
+          } catch (err) {
+            alert("Errore lettura file: " + err.message);
+          }
+        });
+
+        // 2. TASTO INCOLLA DAGLI APPUNTI
+        const pasteBtn = document.getElementById("fb-btn-paste");
+        pasteBtn.addEventListener("click", async () => {
+          try {
+            const text = await navigator.clipboard.readText();
+            if (!text) {
+              alert("Gli appunti sono vuoti o non contengono testo.");
+              return;
+            }
+            document.getElementById("fb-document-preview").value = text;
+            const oldText = pasteBtn.innerHTML;
+            pasteBtn.innerHTML = "✔ Incollato!";
+            setTimeout(() => pasteBtn.innerHTML = oldText, 1500);
+          } catch (err) {
+            alert("Accesso agli appunti negato dal browser. Puoi incollare con Ctrl+V (o Cmd+V) direttamente dentro l'area di testo.");
+          }
+        });
+
+        // 3. TASTO COPIA NEGLI APPUNTI
+        const copyBtn = document.getElementById("fb-btn-copy");
+        copyBtn.addEventListener("click", async () => {
+          const text = document.getElementById("fb-document-preview").value;
+          if (!text) return;
+          await navigator.clipboard.writeText(text);
+          const oldText = copyBtn.innerHTML;
+          copyBtn.innerHTML = "✔ Copiato!";
+          setTimeout(() => copyBtn.innerHTML = oldText, 1500);
+        });
+
+        // 4. TASTO RIGENERA / RIPRISTINA
+        document.getElementById("fb-btn-reset").addEventListener("click", () => {
+          generateDoc();
+        });
+
+        // Funzione download reale
+        function downloadFile(filename, text, mime) {
+          const blob = new Blob([text], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        // Export Markdown
+        document.getElementById("fb-btn-dl-md").addEventListener("click", () => {
+          const doc = document.getElementById("fb-document-preview").value;
+          const caseId = document.getElementById("fb-case-id").value.trim() || "case";
+          downloadFile(`${caseId}_forensic_dossier.md`, doc, "text/markdown;charset=utf-8");
+        });
+
+        // Export Testo TXT
+        document.getElementById("fb-btn-dl-txt").addEventListener("click", () => {
+          const doc = document.getElementById("fb-document-preview").value;
+          const caseId = document.getElementById("fb-case-id").value.trim() || "case";
+          downloadFile(`${caseId}_chain_of_custody.txt`, doc, "text/plain;charset=utf-8");
+        });
+
+        // Stampa / Salva in PDF nativo
+        document.getElementById("fb-btn-print").addEventListener("click", () => {
+          const doc = document.getElementById("fb-document-preview").value;
+          const win = window.open("", "_blank");
+          win.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <title>Verbale Forense - Stampa</title>
+              <style>
+                body { font-family: ui-monospace, monospace; padding: 25px; line-height: 1.5; color: #000; font-size: 12px; }
+                pre { white-space: pre-wrap; word-break: break-all; font-family: inherit; }
+              </style>
+            </head>
+            <body>
+              <pre>${doc.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
+              <script>
+                window.onload = function() { window.print(); }
+              <\/script>
+            </body>
+            </html>
+          `);
+          win.document.close();
+        });
+
+        // Inizializzazione al caricamento
+        generateDoc();
+      })();
+      </script>
 
       <!-- TOOL: ANALIZZATORE HEADER EMAIL -->
       <div class="section" id="tool-email-triage" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
