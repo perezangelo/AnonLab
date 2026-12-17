@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Analisi completa delle minacce informatiche globali.">
 <meta name="twitter:image" content="https://anonlab.it/img/eyes.png">
 
-	<!-- DATI STRUTTURATI SCHEMA.ORG -->
+<!-- DATI STRUTTURATI SCHEMA.ORG -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,9 +103,26 @@
 <link rel="stylesheet" href="/css/custom.css">
 
 <style>
-body { background:#0a0a0a; color:#e0e0e0; font-family:Arial; line-height:1.7; padding:20px; }
-h1, h2, h3 { color:#00eaff; margin-top:40px; }
-.section { background:#111; padding:25px; border-radius:12px; border:1px solid #00eaff33; margin-bottom:40px; }
+body { background:#0a0a0a; color:#e0e0e0; font-family:Arial, sans-serif; line-height:1.7; padding:20px; }
+h1, h2, h3 { color:#00eaff; margin-top:36px; }
+a { color:#00eaff; }
+.section { background:#111; padding:25px; border-radius:12px; border:1px solid #00eaff33; margin-bottom:36px; box-sizing:border-box; }
+.section > h2:first-child { margin-top:0; }
+.main-column { min-width:0; max-width:100%; overflow-x:hidden; }
+code { overflow-wrap:anywhere; word-break:break-word; }
+
+/* Griglia 2x2 simmetrica per Diamond Model */
+.dm-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+    .dm-grid-2x2 {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
      
 <!-- META ADSENSE -->
@@ -235,19 +252,76 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </div>
       </div>
 
+      <!-- BAROMETRO VISIVO DEL RISCHIO GLOBALE (SOSTITUISCE I VECCHI DOPPIONI) -->
+      <div class="section" style="background:#090e17; border:1px solid #1e293b;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            📊 Barometro Pressione Minacce 2026
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#fbbf24; background:#451a03; border:1px solid #d97706; padding:3px 8px; border-radius:4px;">
+            THREAT INDEX
+          </span>
+        </div>
+
+        <p style="font-size:0.85rem; color:#94a3b8; margin-top:0;">
+          Distribuzione percentuale dell'intensità operativa osservata nei report CTI internazionali sui principali vettori d'attacco:
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:12px; font-family:ui-monospace, monospace; font-size:0.78rem;">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:#f87171; font-weight:bold;">Ransomware &amp; Doppia Estorsione (RaaS)</span>
+              <span style="color:#fca5a5;">CRITICO • 92%</span>
+            </div>
+            <div style="height:8px; background:#030712; border:1px solid #1e293b; border-radius:4px; overflow:hidden;">
+              <div style="width:92%; height:100%; background:linear-gradient(90deg, #f59e0b, #ef4444);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:#fbbf24; font-weight:bold;">Exploit Zero-Day su VPN / Edge Appliance</span>
+              <span style="color:#fcd34d;">ALTO • 84%</span>
+            </div>
+            <div style="height:8px; background:#030712; border:1px solid #1e293b; border-radius:4px; overflow:hidden;">
+              <div style="width:84%; height:100%; background:linear-gradient(90deg, #00eaff, #f59e0b);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:#38bdf8; font-weight:bold;">Phishing AiTM (Bypass 2FA) &amp; Deepfake BEC</span>
+              <span style="color:#7fdfff;">ALTO • 78%</span>
+            </div>
+            <div style="height:8px; background:#030712; border:1px solid #1e293b; border-radius:4px; overflow:hidden;">
+              <div style="width:78%; height:100%; background:linear-gradient(90deg, #0284c7, #00eaff);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="color:#34d399; font-weight:bold;">Supply Chain &amp; Compromissione CI/CD</span>
+              <span style="color:#6ee7b7;">ELEVATO • 68%</span>
+            </div>
+            <div style="height:8px; background:#030712; border:1px solid #1e293b; border-radius:4px; overflow:hidden;">
+              <div style="width:68%; height:100%; background:linear-gradient(90deg, #059669, #34d399);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="section">
         <h2>Video: Global Cyber Threat Landscape</h2>
-
-        <iframe
-        src="https://www.youtube.com/embed/fNzpcB7ODxQ"
-        title="Global Cyber Threat Landscape"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-
-        <p>
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/fNzpcB7ODxQ"
+            title="Global Cyber Threat Landscape"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="margin:0;">
         Le minacce informatiche evolvono costantemente. Questo approfondimento descrive
         le principali tendenze globali, l'aumento degli attacchi ransomware e
         l'espansione del panorama di rischio digitale.
@@ -273,394 +347,392 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
 
       <div class="section">
         <h2>Video: Come operano i gruppi Ransomware</h2>
-
-        <iframe
-        src="https://www.youtube.com/embed/RMBNnd8XObs"
-        title="Ransomware Operations"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-
-        <p>
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/RMBNnd8XObs"
+            title="Ransomware Operations"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="margin:0;">
         Il modello Ransomware-as-a-Service ha trasformato il cybercrime in un ecosistema
         organizzato. Questo video mostra le tecniche utilizzate dai gruppi criminali,
         le fasi dell'attacco e le metodologie di mitigazione.
         </p>
       </div>
 
-		<!-- ============================================================
-     TOOL: WASM MALWARE INSPECTOR (ZERO UPLOAD • WEBASSEMBLY)
-     ============================================================ -->
-<div class="section" id="tool-wasm-malware" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🧬 Wasm Malware Inspector (Analisi Binaria Zero-Upload)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      WEBASSEMBLY ENGINE • 100% LOCALE
-    </span>
-  </div>
-
-  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
-    Trascina un file sospetto (eseguibile <code>.exe/.dll</code>, script, archivio o documento): il motore <strong>WebAssembly (hash-wasm)</strong> calcola gli hash crittografici in locale e analizza Magic Bytes, sezioni PE, entropia di Shannon (rilevamento packer/ransomware) e API sospette senza inviare mai il file in rete.
-  </p>
-
-  <div id="wmi-drop" style="border:1px dashed #00eaff88; background:#030712; border-radius:8px; padding:18px; text-align:center; color:#38bdf8; font-size:0.84rem; cursor:pointer; margin-bottom:14px;">
-    🛡️ Trascina qui un file sospetto (oppure clicca) per avviare l'ispezione WebAssembly locale
-    <input type="file" id="wmi-file" style="display:none;">
-  </div>
-
-  <div id="wmi-out"></div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/hash-wasm@4"></script>
-<script>
-(() => {
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
-  function detectMagic(bytes) {
-    const hex = [...bytes.slice(0, 8)].map(b => b.toString(16).padStart(2, "0")).join(" ").toUpperCase();
-    if (bytes[0] === 0x4D && bytes[1] === 0x5A) return { type: "Windows PE Executable (MZ)", extMatch: ["exe","dll","sys","scr","cpl"], hex };
-    if (bytes[0] === 0x7F && bytes[1] === 0x45 && bytes[2] === 0x4C && bytes[3] === 0x46) return { type: "Linux ELF Binary", extMatch: ["elf","so","bin","out",""], hex };
-    if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return { type: "PDF Document", extMatch: ["pdf"], hex };
-    if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) return { type: "ZIP / Office OOXML / JAR / APK", extMatch: ["zip","docx","xlsx","pptx","jar","apk"], hex };
-    if (bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0) return { type: "Legacy MS Office (OLE2 / Macro capable)", extMatch: ["doc","xls","ppt","msi"], hex };
-    if (bytes[0] === 0x23 && bytes[1] === 0x21) return { type: "Unix Shell Script (#!)", extMatch: ["sh","py","pl","rb"], hex };
-    return { type: "Testo / Dati generici / Sconosciuto", extMatch: null, hex };
-  }
-
-  function shannonEntropy(bytes) {
-    if (!bytes.length) return 0;
-    const freq = new Uint32Array(256);
-    for (let i = 0; i < bytes.length; i++) freq[bytes[i]]++;
-    let ent = 0;
-    for (let i = 0; i < 256; i++) {
-      if (!freq[i]) continue;
-      const p = freq[i] / bytes.length;
-      ent -= p * Math.log2(p);
-    }
-    return ent;
-  }
-
-  function parsePE(bytes) {
-    if (bytes.length < 64 || bytes[0] !== 0x4D || bytes[1] !== 0x5A) return null;
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const peOff = view.getUint32(0x3C, true);
-    if (peOff + 24 > bytes.length || view.getUint32(peOff, true) !== 0x00004550) return null;
-
-    const machine = view.getUint16(peOff + 4, true);
-    const numSections = view.getUint16(peOff + 6, true);
-    const timeStamp = view.getUint32(peOff + 8, true);
-    const optSize = view.getUint16(peOff + 20, true);
-    const arch = machine === 0x8664 ? "x64 (AMD64)" : machine === 0x014C ? "x86 (i386)" : `0x${machine.toString(16)}`;
-    const secStart = peOff + 24 + optSize;
-    const sections = [];
-
-    for (let i = 0; i < Math.min(numSections, 32); i++) {
-      const off = secStart + i * 40;
-      if (off + 40 > bytes.length) break;
-      let name = "";
-      for (let k = 0; k < 8 && bytes[off + k] !== 0; k++) name += String.fromCharCode(bytes[off + k]);
-      const rawSize = view.getUint32(off + 16, true);
-      const rawPtr  = view.getUint32(off + 20, true);
-      const sliceEnd = Math.min(rawPtr + rawSize, bytes.length);
-      const secEnt = (rawSize > 0 && rawPtr < bytes.length) ? shannonEntropy(bytes.subarray(rawPtr, sliceEnd)) : 0;
-      sections.push({ name: name || "(unnamed)", size: rawSize, entropy: secEnt });
-    }
-
-    return {
-      arch,
-      compiled: timeStamp ? new Date(timeStamp * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC" : "Azzerato/Falsificato",
-      sections
-    };
-  }
-
-  function scanStrings(bytes) {
-    const sample = bytes.subarray(0, Math.min(bytes.length, 4 * 1024 * 1024));
-    const txt = new TextDecoder("latin1").decode(sample);
-    const suspiciousApis = ["VirtualAlloc","VirtualProtect","WriteProcessMemory","CreateRemoteThread","NtUnmapViewOfSection","IsDebuggerPresent","ShellExecute","WinExec","URLDownloadToFile","RegSetValue","CryptEncrypt","GetAsyncKeyState","SetWindowsHookEx"];
-    const foundApis = suspiciousApis.filter(api => txt.includes(api));
-    const urls = [...new Set(txt.match(/https?:\/\/[a-zA-Z0-9._:/?&=%-]{6,90}/g) || [])].slice(0, 12);
-    const ips  = [...new Set((txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))].slice(0, 12);
-    return { foundApis, urls, ips };
-  }
-
-  async function inspectFile(file) {
-    if (!file) return;
-    const out = document.getElementById("wmi-out");
-    out.innerHTML = `<div style="color:#38bdf8;font-family:ui-monospace,monospace;font-size:0.82rem;">⚙️ Analisi binaria WebAssembly in corso su <b>${esc(file.name)}</b>...</div>`;
-
-    const buf = await file.arrayBuffer();
-    const bytes = new Uint8Array(buf);
-    const ext = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-
-    // Calcolo hash tramite WebAssembly reale (hash-wasm), con fallback WebCrypto se CDN bloccata
-    let hashes = {};
-    let engineLabel = "WebAssembly (hash-wasm C->WASM)";
-    if (window.hashwasm) {
-      const [md5, sha1, sha256, blake3, crc32] = await Promise.all([
-        window.hashwasm.md5(bytes),
-        window.hashwasm.sha1(bytes),
-        window.hashwasm.sha256(bytes),
-        window.hashwasm.blake3(bytes),
-        window.hashwasm.crc32(bytes)
-      ]);
-      hashes = { MD5: md5, "SHA-1": sha1, "SHA-256": sha256, BLAKE3: blake3, CRC32: crc32 };
-    } else {
-      engineLabel = "Web Crypto API (Fallback)";
-      const toHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-      const [s1, s256] = await Promise.all([crypto.subtle.digest("SHA-1", bytes), crypto.subtle.digest("SHA-256", bytes)]);
-      hashes = { "SHA-1": toHex(s1), "SHA-256": toHex(s256) };
-    }
-
-    const magic = detectMagic(bytes);
-    const spoofing = magic.extMatch && !magic.extMatch.includes(ext);
-    const entropy = shannonEntropy(bytes);
-    const pe = parsePE(bytes);
-    const strings = scanStrings(bytes);
-
-    let riskScore = 0;
-    const reasons = [];
-    if (spoofing) { riskScore += 40; reasons.push(`Possibile Extension Spoofing (.${ext || "nessuna"} vs ${magic.type})`); }
-    if (entropy > 7.2) { riskScore += 30; reasons.push(`Entropia molto elevata (${entropy.toFixed(2)}/8.00 → possibile packing/cifratura)`); }
-    else if (entropy > 6.5) { riskScore += 12; reasons.push(`Entropia medio-alta (${entropy.toFixed(2)}/8.00)`); }
-    if (pe && pe.sections.some(s => /upx|packed|\.vmp|themida/i.test(s.name))) { riskScore += 25; reasons.push("Rilevata sezione PE tipica di packer/obfuscator"); }
-    if (strings.foundApis.length >= 3) { riskScore += 25; reasons.push(`${strings.foundApis.length} API Windows sensibili rilevate (injection/evasion)`); }
-    else if (strings.foundApis.length > 0) { riskScore += 10; reasons.push(`${strings.foundApis.length} API Windows sensibili rilevate`); }
-
-    const verdict = riskScore >= 60 ? { lbl: "ALTO RISCHIO / SOSPETTO", col: "#dc2626" }
-      : riskScore >= 25 ? { lbl: "ATTENZIONE / DA APPROFONDIRE", col: "#d97706" }
-      : { lbl: "BASSO RISCHIO STATICO", col: "#059669" };
-
-    out.innerHTML = `
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.78rem;line-height:1.7;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <strong style="color:#00eaff;">${esc(file.name)} (${bytes.length.toLocaleString()} byte)</strong>
-          <span style="background:${verdict.col};color:#fff;padding:2px 8px;border-radius:4px;font-weight:bold;">${verdict.lbl} (${Math.min(riskScore, 100)}/100)</span>
+      <!-- ============================================================
+           TOOL: WASM MALWARE INSPECTOR (ZERO UPLOAD • WEBASSEMBLY)
+           ============================================================ -->
+      <div class="section" id="tool-wasm-malware" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🧬 Wasm Malware Inspector (Analisi Binaria)
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            WEBASSEMBLY • ZERO UPLOAD
+          </span>
         </div>
-        <div><strong style="color:#38bdf8;">Motore:</strong> ${esc(engineLabel)}</div>
-        <div><strong style="color:#38bdf8;">Magic Bytes (${esc(magic.hex)}):</strong> ${esc(magic.type)} ${spoofing ? `<span style="color:#f87171;font-weight:bold;">⚠ ESTENSIONE DIFFORME (.${esc(ext)})</span>` : ""}</div>
-        <div><strong style="color:#38bdf8;">Entropia Shannon Globale:</strong> <span style="color:${entropy > 7.2 ? "#f87171" : entropy > 6.5 ? "#fbbf24" : "#34d399"};font-weight:bold;">${entropy.toFixed(3)} / 8.000</span></div>
-        ${reasons.length ? `<div style="margin-top:6px;color:#fbbf24;">${reasons.map(r => `• ${esc(r)}`).join("<br>")}</div>` : ""}
+
+        <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+          Trascina un file sospetto (eseguibile <code>.exe/.dll</code>, script, archivio o documento): il motore <strong>WebAssembly (hash-wasm)</strong> calcola gli hash crittografici in locale e analizza Magic Bytes, sezioni PE, entropia di Shannon (rilevamento packer/ransomware) e API sospette senza inviare mai il file in rete.
+        </p>
+
+        <div id="wmi-drop" style="border:1px dashed #00eaff88; background:#030712; border-radius:8px; padding:18px; text-align:center; color:#38bdf8; font-size:0.84rem; cursor:pointer; margin-bottom:14px;">
+          🛡️ Trascina qui un file sospetto (oppure clicca) per avviare l'ispezione WebAssembly locale
+          <input type="file" id="wmi-file" style="display:none;">
+        </div>
+
+        <div id="wmi-out"></div>
       </div>
 
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
-        <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Hash Crittografici (Calcolati in WebAssembly)</div>
-        ${Object.entries(hashes).map(([k, v]) => `<div><strong style="color:#38bdf8;">${k}:</strong> ${esc(v)}</div>`).join("")}
-        ${hashes["SHA-256"] ? `<div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="https://www.virustotal.com/gui/file/${hashes["SHA-256"]}" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Cerca solo Hash su VirusTotal ↗</a>
-          <a href="https://bazaar.abuse.ch/browse.php?search=sha256%3A${hashes["SHA-256"]}" target="_blank" rel="noopener noreferrer" style="color:#34d399;">MalwareBazaar ↗</a>
-        </div>` : ""}
-      </div>
+      <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4"></script>
+      <script>
+      (() => {
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-      ${pe ? `
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.76rem;">
-        <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Struttura PE Windows (${esc(pe.arch)} • Compilato: ${esc(pe.compiled)})</div>
-        ${pe.sections.map(s => `
-          <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #1e293b;">
-            <span><b>${esc(s.name)}</b> (${s.size} byte)</span>
-            <span style="color:${s.entropy > 7.2 ? "#f87171" : "#34d399"};">Entropia: ${s.entropy.toFixed(2)}</span>
-          </div>`).join("")}
-      </div>` : ""}
-
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
-        <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Indicatori &amp; Stringhe Estratte</div>
-        <div><strong style="color:#f87171;">API Sensibili:</strong> ${strings.foundApis.length ? esc(strings.foundApis.join(", ")) : `<span style="color:#64748b;">Nessuna</span>`}</div>
-        <div style="margin-top:4px;"><strong style="color:#38bdf8;">URL:</strong> ${strings.urls.length ? esc(strings.urls.join(" | ")) : `<span style="color:#64748b;">Nessuno</span>`}</div>
-        <div style="margin-top:4px;"><strong style="color:#38bdf8;">IPv4:</strong> ${strings.ips.length ? esc(strings.ips.join(", ")) : `<span style="color:#64748b;">Nessuno</span>`}</div>
-      </div>`;
-  }
-
-  const drop = document.getElementById("wmi-drop"), finp = document.getElementById("wmi-file");
-  drop.addEventListener("click", () => finp.click());
-  finp.addEventListener("change", () => inspectFile(finp.files[0]));
-  drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.background = "#0f2a3a"; });
-  drop.addEventListener("dragleave", () => { drop.style.background = "#030712"; });
-  drop.addEventListener("drop", e => { e.preventDefault(); drop.style.background = "#030712"; inspectFile(e.dataTransfer.files[0]); });
-})();
-</script>
-
-		<!-- ============================================================
-     TOOL RIALLOCATO: DECODER & HASHING MULTI-STRATO (PAYLOAD TRIAGE)
-     ============================================================ -->
-<div class="section" id="tool-cyberchef" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🔐 Obfuscation Decoder &amp; Hashing (Payload Triage)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      WEB CRYPTO • ZERO UPLOAD
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Decodifica in locale command line offuscate (PowerShell <code>-EncodedCommand</code> UTF-16LE, Base64, Hex, URL, ROT13) e calcola all'istante gli hash MD5, SHA-1 e SHA-256 dei payload analizzati:
-  </p>
-
-  <div style="margin-bottom:10px;">
-    <select id="cc-mode" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:8px; font-family:ui-monospace, monospace; font-size:0.82rem;">
-      <option value="auto">Magic Decode (Rilevamento Automatico Multi-Strato)</option>
-      <option value="b64">Base64 (UTF-8 / PowerShell UTF-16LE)</option>
-      <option value="hex">Esadecimale → Testo</option>
-      <option value="url">URL Decode</option>
-      <option value="rot13">ROT13</option>
-    </select>
-  </div>
-
-  <textarea id="cc-input" rows="4" placeholder="Incolla qui comando PowerShell -enc, payload Base64, Hex o stringa offuscata..."
-    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
-
-  <div id="cc-dropzone" style="border:1px dashed #00eaff88; background:#030712; border-radius:6px; padding:10px; text-align:center; color:#38bdf8; font-size:0.78rem; cursor:pointer; margin:8px 0 12px;">
-    📁 Trascina qui un file per calcolare MD5 / SHA-1 / SHA-256 in locale senza inviarlo in rete
-    <input type="file" id="cc-file" style="display:none;">
-  </div>
-
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; margin-bottom:10px;">
-    <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Risultato Decodifica:</div>
-    <div id="cc-decode-out" style="font-family:ui-monospace, monospace; font-size:0.78rem; max-height:160px; overflow:auto; word-break:break-all;">
-      <span style="color:#64748b;">In attesa di input...</span>
-    </div>
-  </div>
-
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px;">
-    <div id="cc-hash-label" style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Hash Input:</div>
-    <div id="cc-hash-out" style="font-family:ui-monospace, monospace; font-size:0.76rem;"></div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
-  function md5Bytes(bytes) {
-    const len = bytes.length, padLen = ((len + 8) >> 6 << 4) + 16, words = new Uint32Array(padLen);
-    for (let i = 0; i < len; i++) words[i >> 2] |= bytes[i] << ((i % 4) << 3);
-    words[len >> 2] |= 0x80 << ((len % 4) << 3);
-    const bitLen = len * 8;
-    words[padLen - 2] = bitLen >>> 0;
-    words[padLen - 1] = Math.floor(bitLen / 0x100000000) >>> 0;
-    const S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
-    const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0);
-    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
-    for (let i = 0; i < padLen; i += 16) {
-      let A = a0, B = b0, C = c0, D = d0;
-      for (let j = 0; j < 64; j++) {
-        let f, g;
-        if (j < 16) { f = (B & C) | ((~B) & D); g = j; }
-        else if (j < 32) { f = (D & B) | ((~D) & C); g = (5 * j + 1) % 16; }
-        else if (j < 48) { f = B ^ C ^ D; g = (3 * j + 5) % 16; }
-        else { f = C ^ (B | (~D)); g = (7 * j) % 16; }
-        const sum = (A + f + K[j] + words[i + g]) >>> 0;
-        A = D; D = C; C = B;
-        B = (B + (((sum << S[j]) | (sum >>> (32 - S[j]))) >>> 0)) >>> 0;
-      }
-      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
-    }
-    return [a0, b0, c0, d0].map(n => [0,8,16,24].map(s => ((n >>> s) & 0xff).toString(16).padStart(2,"0")).join("")).join("");
-  }
-
-  async function renderHashes(uint8, label) {
-    const toHex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
-    const [s1, s256] = await Promise.all([
-      crypto.subtle.digest("SHA-1", uint8),
-      crypto.subtle.digest("SHA-256", uint8)
-    ]);
-    const list = [["MD5", md5Bytes(uint8)], ["SHA-1", toHex(s1)], ["SHA-256", toHex(s256)]];
-    document.getElementById("cc-hash-label").textContent = `Hash (${label})`;
-    const out = document.getElementById("cc-hash-out");
-    out.innerHTML = list.map(([k, v]) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dashed #1e293b;word-break:break-all;">
-        <span><strong style="color:#38bdf8;">${k}:</strong> ${v}</span>
-        <span style="display:flex;gap:4px;flex-shrink:0;">
-          <button type="button" class="cc-cp" data-v="${v}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
-          <button type="button" class="cc-vt" data-v="${v}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">VirusTotal</button>
-        </span>
-      </div>`).join("");
-    out.querySelectorAll(".cc-cp").forEach(b => b.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(b.dataset.v);
-      const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
-    }));
-    out.querySelectorAll(".cc-vt").forEach(b => b.addEventListener("click", () => {
-      window.open(`https://www.virustotal.com/gui/search/${encodeURIComponent(b.dataset.v)}`, "_blank", "noopener noreferrer");
-    }));
-  }
-
-  const isPrintable = s => s && ([...s].filter(ch => { const c = ch.charCodeAt(0); return (c >= 32 && c <= 126) || c === 9 || c === 10 || c === 13; }).length / s.length) > 0.85;
-
-  function tryB64(str) {
-    const s = str.trim().replace(/\s+/g, "");
-    if (!/^[A-Za-z0-9+/=]+$/.test(s) || s.replace(/=/g, "").length < 4) return null;
-    try {
-      const bin = atob(s), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0) {
-        const u16 = new TextDecoder("utf-16le").decode(bytes);
-        if (isPrintable(u16)) return { label: "Base64 UTF-16LE (PowerShell)", text: u16 };
-      }
-      const u8 = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
-      if (isPrintable(u8)) return { label: "Base64 UTF-8", text: u8 };
-    } catch {}
-    return null;
-  }
-
-  function tryHex(str) {
-    const c = str.trim().replace(/^0x/i, "").replace(/[\s:,-]/g, "");
-    if (c.length < 4 || c.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(c)) return null;
-    const t = new TextDecoder().decode(new Uint8Array(c.match(/.{2}/g).map(h => parseInt(h, 16))));
-    return isPrintable(t) ? t : null;
-  }
-
-  const rot13 = s => s.replace(/[a-zA-Z]/g, c => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
-
-  function run() {
-    const raw = document.getElementById("cc-input").value;
-    const mode = document.getElementById("cc-mode").value;
-    const out = document.getElementById("cc-decode-out");
-    if (!raw.trim()) {
-      out.innerHTML = `<span style="color:#64748b;">In attesa di input...</span>`;
-      renderHashes(new Uint8Array(0), "Vuoto");
-      return;
-    }
-    renderHashes(new TextEncoder().encode(raw), "Testo Input");
-
-    const layers = [];
-    if (mode === "auto") {
-      let cur = raw.trim();
-      for (let i = 0; i < 5; i++) {
-        let next = null;
-        if (/%[0-9a-fA-F]{2}/.test(cur)) {
-          try { const u = decodeURIComponent(cur); if (u !== cur) next = { label: "URL Decode", text: u }; } catch {}
+        function detectMagic(bytes) {
+          const hex = [...bytes.slice(0, 8)].map(b => b.toString(16).padStart(2, "0")).join(" ").toUpperCase();
+          if (bytes[0] === 0x4D && bytes[1] === 0x5A) return { type: "Windows PE Executable (MZ)", extMatch: ["exe","dll","sys","scr","cpl"], hex };
+          if (bytes[0] === 0x7F && bytes[1] === 0x45 && bytes[2] === 0x4C && bytes[3] === 0x46) return { type: "Linux ELF Binary", extMatch: ["elf","so","bin","out",""], hex };
+          if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return { type: "PDF Document", extMatch: ["pdf"], hex };
+          if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) return { type: "ZIP / Office OOXML / JAR / APK", extMatch: ["zip","docx","xlsx","pptx","jar","apk"], hex };
+          if (bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0) return { type: "Legacy MS Office (OLE2 / Macro capable)", extMatch: ["doc","xls","ppt","msi"], hex };
+          if (bytes[0] === 0x23 && bytes[1] === 0x21) return { type: "Unix Shell Script (#!)", extMatch: ["sh","py","pl","rb"], hex };
+          return { type: "Testo / Dati generici / Sconosciuto", extMatch: null, hex };
         }
-        if (!next) { const b = tryB64(cur); if (b && b.text !== cur) next = b; }
-        if (!next) { const h = tryHex(cur); if (h && h !== cur) next = { label: "Hex Decode", text: h }; }
-        if (!next) break;
-        layers.push(next); cur = next.text;
-      }
-    } else if (mode === "b64") { const b = tryB64(raw); if (b) layers.push(b); }
-    else if (mode === "hex") { const h = tryHex(raw); if (h) layers.push({ label: "Hex Decode", text: h }); }
-    else if (mode === "url") { try { layers.push({ label: "URL Decode", text: decodeURIComponent(raw) }); } catch {} }
-    else if (mode === "rot13") { layers.push({ label: "ROT13", text: rot13(raw) }); }
 
-    out.innerHTML = layers.length
-      ? layers.map((l, i) => `<div style="border-left:3px solid #00eaff;padding:4px 8px;margin-bottom:6px;background:#0a0f14;"><div style="color:#38bdf8;font-size:0.74rem;"><strong>Layer ${i + 1}:</strong> ${esc(l.label)}</div><div style="color:#e2e8f0;">${esc(l.text)}</div></div>`).join("")
-      : `<span style="color:#94a3b8;">Nessun encoding offuscato rilevato.</span>`;
-  }
+        function shannonEntropy(bytes) {
+          if (!bytes.length) return 0;
+          const freq = new Uint32Array(256);
+          for (let i = 0; i < bytes.length; i++) freq[bytes[i]]++;
+          let ent = 0;
+          for (let i = 0; i < 256; i++) {
+            if (!freq[i]) continue;
+            const p = freq[i] / bytes.length;
+            ent -= p * Math.log2(p);
+          }
+          return ent;
+        }
 
-  document.getElementById("cc-input").addEventListener("input", run);
-  document.getElementById("cc-mode").addEventListener("change", run);
+        function parsePE(bytes) {
+          if (bytes.length < 64 || bytes[0] !== 0x4D || bytes[1] !== 0x5A) return null;
+          const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          const peOff = view.getUint32(0x3C, true);
+          if (peOff + 24 > bytes.length || view.getUint32(peOff, true) !== 0x00004550) return null;
 
-  const dz = document.getElementById("cc-dropzone"), fi = document.getElementById("cc-file");
-  const handleFile = async f => { if (f) renderHashes(new Uint8Array(await f.arrayBuffer()), `File: ${f.name}`); };
-  dz.addEventListener("click", () => fi.click());
-  fi.addEventListener("change", () => handleFile(fi.files[0]));
-  dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#0f2a3a"; });
-  dz.addEventListener("dragleave", () => { dz.style.background = "#030712"; });
-  dz.addEventListener("drop", e => { e.preventDefault(); dz.style.background = "#030712"; handleFile(e.dataTransfer.files[0]); });
+          const machine = view.getUint16(peOff + 4, true);
+          const numSections = view.getUint16(peOff + 6, true);
+          const timeStamp = view.getUint32(peOff + 8, true);
+          const optSize = view.getUint16(peOff + 20, true);
+          const arch = machine === 0x8664 ? "x64 (AMD64)" : machine === 0x014C ? "x86 (i386)" : `0x${machine.toString(16)}`;
+          const secStart = peOff + 24 + optSize;
+          const sections = [];
 
-  renderHashes(new Uint8Array(0), "Vuoto");
-})();
-</script>
+          for (let i = 0; i < Math.min(numSections, 32); i++) {
+            const off = secStart + i * 40;
+            if (off + 40 > bytes.length) break;
+            let name = "";
+            for (let k = 0; k < 8 && bytes[off + k] !== 0; k++) name += String.fromCharCode(bytes[off + k]);
+            const rawSize = view.getUint32(off + 16, true);
+            const rawPtr  = view.getUint32(off + 20, true);
+            const sliceEnd = Math.min(rawPtr + rawSize, bytes.length);
+            const secEnt = (rawSize > 0 && rawPtr < bytes.length) ? shannonEntropy(bytes.subarray(rawPtr, sliceEnd)) : 0;
+            sections.push({ name: name || "(unnamed)", size: rawSize, entropy: secEnt });
+          }
+
+          return {
+            arch,
+            compiled: timeStamp ? new Date(timeStamp * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC" : "Azzerato/Falsificato",
+            sections
+          };
+        }
+
+        function scanStrings(bytes) {
+          const sample = bytes.subarray(0, Math.min(bytes.length, 4 * 1024 * 1024));
+          const txt = new TextDecoder("latin1").decode(sample);
+          const suspiciousApis = ["VirtualAlloc","VirtualProtect","WriteProcessMemory","CreateRemoteThread","NtUnmapViewOfSection","IsDebuggerPresent","ShellExecute","WinExec","URLDownloadToFile","RegSetValue","CryptEncrypt","GetAsyncKeyState","SetWindowsHookEx"];
+          const foundApis = suspiciousApis.filter(api => txt.includes(api));
+          const urls = [...new Set(txt.match(/https?:\/\/[a-zA-Z0-9._:/?&=%-]{6,90}/g) || [])].slice(0, 12);
+          const ips  = [...new Set((txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))].slice(0, 12);
+          return { foundApis, urls, ips };
+        }
+
+        async function inspectFile(file) {
+          if (!file) return;
+          const out = document.getElementById("wmi-out");
+          out.innerHTML = `<div style="color:#38bdf8;font-family:ui-monospace,monospace;font-size:0.82rem;">⚙️ Analisi binaria WebAssembly in corso su <b>${esc(file.name)}</b>...</div>`;
+
+          const buf = await file.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          const ext = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+
+          let hashes = {};
+          let engineLabel = "WebAssembly (hash-wasm C->WASM)";
+          if (window.hashwasm) {
+            const [md5, sha1, sha256, blake3, crc32] = await Promise.all([
+              window.hashwasm.md5(bytes),
+              window.hashwasm.sha1(bytes),
+              window.hashwasm.sha256(bytes),
+              window.hashwasm.blake3(bytes),
+              window.hashwasm.crc32(bytes)
+            ]);
+            hashes = { MD5: md5, "SHA-1": sha1, "SHA-256": sha256, BLAKE3: blake3, CRC32: crc32 };
+          } else {
+            engineLabel = "Web Crypto API (Fallback)";
+            const toHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+            const [s1, s256] = await Promise.all([crypto.subtle.digest("SHA-1", bytes), crypto.subtle.digest("SHA-256", bytes)]);
+            hashes = { "SHA-1": toHex(s1), "SHA-256": toHex(s256) };
+          }
+
+          const magic = detectMagic(bytes);
+          const spoofing = magic.extMatch && !magic.extMatch.includes(ext);
+          const entropy = shannonEntropy(bytes);
+          const pe = parsePE(bytes);
+          const strings = scanStrings(bytes);
+
+          let riskScore = 0;
+          const reasons = [];
+          if (spoofing) { riskScore += 40; reasons.push(`Possibile Extension Spoofing (.${ext || "nessuna"} vs ${magic.type})`); }
+          if (entropy > 7.2) { riskScore += 30; reasons.push(`Entropia molto elevata (${entropy.toFixed(2)}/8.00 → possibile packing/cifratura)`); }
+          else if (entropy > 6.5) { riskScore += 12; reasons.push(`Entropia medio-alta (${entropy.toFixed(2)}/8.00)`); }
+          if (pe && pe.sections.some(s => /upx|packed|\.vmp|themida/i.test(s.name))) { riskScore += 25; reasons.push("Rilevata sezione PE tipica di packer/obfuscator"); }
+          if (strings.foundApis.length >= 3) { riskScore += 25; reasons.push(`${strings.foundApis.length} API Windows sensibili rilevate (injection/evasion)`); }
+          else if (strings.foundApis.length > 0) { riskScore += 10; reasons.push(`${strings.foundApis.length} API Windows sensibili rilevate`); }
+
+          const verdict = riskScore >= 60 ? { lbl: "ALTO RISCHIO / SOSPETTO", col: "#dc2626" }
+            : riskScore >= 25 ? { lbl: "ATTENZIONE / DA APPROFONDIRE", col: "#d97706" }
+            : { lbl: "BASSO RISCHIO STATICO", col: "#059669" };
+
+          out.innerHTML = `
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.78rem;line-height:1.7;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <strong style="color:#00eaff;">${esc(file.name)} (${bytes.length.toLocaleString()} byte)</strong>
+                <span style="background:${verdict.col};color:#fff;padding:2px 8px;border-radius:4px;font-weight:bold;">${verdict.lbl} (${Math.min(riskScore, 100)}/100)</span>
+              </div>
+              <div><strong style="color:#38bdf8;">Motore:</strong> ${esc(engineLabel)}</div>
+              <div><strong style="color:#38bdf8;">Magic Bytes (${esc(magic.hex)}):</strong> ${esc(magic.type)} ${spoofing ? `<span style="color:#f87171;font-weight:bold;">⚠ ESTENSIONE DIFFORME (.${esc(ext)})</span>` : ""}</div>
+              <div><strong style="color:#38bdf8;">Entropia Shannon Globale:</strong> <span style="color:${entropy > 7.2 ? "#f87171" : entropy > 6.5 ? "#fbbf24" : "#34d399"};font-weight:bold;">${entropy.toFixed(3)} / 8.000</span></div>
+              ${reasons.length ? `<div style="margin-top:6px;color:#fbbf24;">${reasons.map(r => `• ${esc(r)}`).join("<br>")}</div>` : ""}
+            </div>
+
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
+              <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Hash Crittografici (Calcolati in WebAssembly)</div>
+              ${Object.entries(hashes).map(([k, v]) => `<div><strong style="color:#38bdf8;">${k}:</strong> ${esc(v)}</div>`).join("")}
+              ${hashes["SHA-256"] ? `<div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="https://www.virustotal.com/gui/file/${hashes["SHA-256"]}" target="_blank" rel="noopener noreferrer" style="color:#00eaff;">Cerca solo Hash su VirusTotal ↗</a>
+                <a href="https://bazaar.abuse.ch/browse.php?search=sha256%3A${hashes["SHA-256"]}" target="_blank" rel="noopener noreferrer" style="color:#34d399;">MalwareBazaar ↗</a>
+              </div>` : ""}
+            </div>
+
+            ${pe ? `
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-family:ui-monospace,monospace;font-size:0.76rem;">
+              <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Struttura PE Windows (${esc(pe.arch)} • Compilato: ${esc(pe.compiled)})</div>
+              ${pe.sections.map(s => `
+                <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #1e293b;">
+                  <span><b>${esc(s.name)}</b> (${s.size} byte)</span>
+                  <span style="color:${s.entropy > 7.2 ? "#f87171" : "#34d399"};">Entropia: ${s.entropy.toFixed(2)}</span>
+                </div>`).join("")}
+            </div>` : ""}
+
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
+              <div style="color:#00eaff;font-weight:bold;margin-bottom:6px;">Indicatori &amp; Stringhe Estratte</div>
+              <div><strong style="color:#f87171;">API Sensibili:</strong> ${strings.foundApis.length ? esc(strings.foundApis.join(", ")) : `<span style="color:#64748b;">Nessuna</span>`}</div>
+              <div style="margin-top:4px;"><strong style="color:#38bdf8;">URL:</strong> ${strings.urls.length ? esc(strings.urls.join(" | ")) : `<span style="color:#64748b;">Nessuno</span>`}</div>
+              <div style="margin-top:4px;"><strong style="color:#38bdf8;">IPv4:</strong> ${strings.ips.length ? esc(strings.ips.join(", ")) : `<span style="color:#64748b;">Nessuno</span>`}</div>
+            </div>`;
+        }
+
+        const drop = document.getElementById("wmi-drop"), finp = document.getElementById("wmi-file");
+        drop.addEventListener("click", () => finp.click());
+        finp.addEventListener("change", () => inspectFile(finp.files[0]));
+        drop.addEventListener("dragover", e => { e.preventDefault(); drop.style.background = "#0f2a3a"; });
+        drop.addEventListener("dragleave", () => { drop.style.background = "#030712"; });
+        drop.addEventListener("drop", e => { e.preventDefault(); drop.style.background = "#030712"; inspectFile(e.dataTransfer.files[0]); });
+      })();
+      </script>
+
+      <!-- ============================================================
+           TOOL: DECODER & HASHING MULTI-STRATO (COPIA UNICA FUNZIONANTE)
+           ============================================================ -->
+      <div class="section" id="tool-cyberchef" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🔐 Obfuscation Decoder &amp; Hashing (Payload Triage)
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            WEB CRYPTO • ZERO UPLOAD
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Decodifica in locale command line offuscate (PowerShell <code>-EncodedCommand</code> UTF-16LE, Base64, Hex, URL, ROT13) e calcola all'istante gli hash MD5, SHA-1 e SHA-256 dei payload analizzati:
+        </p>
+
+        <div style="margin-bottom:10px;">
+          <select id="cc-mode" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:8px; font-family:ui-monospace, monospace; font-size:0.82rem;">
+            <option value="auto">Magic Decode (Rilevamento Automatico Multi-Strato)</option>
+            <option value="b64">Base64 (UTF-8 / PowerShell UTF-16LE)</option>
+            <option value="hex">Esadecimale → Testo</option>
+            <option value="url">URL Decode</option>
+            <option value="rot13">ROT13</option>
+          </select>
+        </div>
+
+        <textarea id="cc-input" rows="4" placeholder="Incolla qui comando PowerShell -enc, payload Base64, Hex o stringa offuscata..."
+          style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
+
+        <div id="cc-dropzone" style="border:1px dashed #00eaff88; background:#030712; border-radius:6px; padding:10px; text-align:center; color:#38bdf8; font-size:0.78rem; cursor:pointer; margin:8px 0 12px;">
+          📁 Trascina qui un file per calcolare MD5 / SHA-1 / SHA-256 in locale senza inviarlo in rete
+          <input type="file" id="cc-file" style="display:none;">
+        </div>
+
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; margin-bottom:10px;">
+          <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Risultato Decodifica:</div>
+          <div id="cc-decode-out" style="font-family:ui-monospace, monospace; font-size:0.78rem; max-height:160px; overflow:auto; word-break:break-all;">
+            <span style="color:#64748b;">In attesa di input...</span>
+          </div>
+        </div>
+
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px;">
+          <div id="cc-hash-label" style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Hash Input:</div>
+          <div id="cc-hash-out" style="font-family:ui-monospace, monospace; font-size:0.76rem;"></div>
+        </div>
+      </div>
+
+      <script>
+      (() => {
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+        function md5Bytes(bytes) {
+          const len = bytes.length, padLen = ((len + 8) >> 6 << 4) + 16, words = new Uint32Array(padLen);
+          for (let i = 0; i < len; i++) words[i >> 2] |= bytes[i] << ((i % 4) << 3);
+          words[len >> 2] |= 0x80 << ((len % 4) << 3);
+          const bitLen = len * 8;
+          words[padLen - 2] = bitLen >>> 0;
+          words[padLen - 1] = Math.floor(bitLen / 0x100000000) >>> 0;
+          const S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+          const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0);
+          let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+          for (let i = 0; i < padLen; i += 16) {
+            let A = a0, B = b0, C = c0, D = d0;
+            for (let j = 0; j < 64; j++) {
+              let f, g;
+              if (j < 16) { f = (B & C) | ((~B) & D); g = j; }
+              else if (j < 32) { f = (D & B) | ((~D) & C); g = (5 * j + 1) % 16; }
+              else if (j < 48) { f = B ^ C ^ D; g = (3 * j + 5) % 16; }
+              else { f = C ^ (B | (~D)); g = (7 * j) % 16; }
+              const sum = (A + f + K[j] + words[i + g]) >>> 0;
+              A = D; D = C; C = B;
+              B = (B + (((sum << S[j]) | (sum >>> (32 - S[j]))) >>> 0)) >>> 0;
+            }
+            a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+          }
+          return [a0, b0, c0, d0].map(n => [0,8,16,24].map(s => ((n >>> s) & 0xff).toString(16).padStart(2,"0")).join("")).join("");
+        }
+
+        async function renderHashes(uint8, label) {
+          const toHex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+          const [s1, s256] = await Promise.all([
+            crypto.subtle.digest("SHA-1", uint8),
+            crypto.subtle.digest("SHA-256", uint8)
+          ]);
+          const list = [["MD5", md5Bytes(uint8)], ["SHA-1", toHex(s1)], ["SHA-256", toHex(s256)]];
+          document.getElementById("cc-hash-label").textContent = `Hash (${label})`;
+          const out = document.getElementById("cc-hash-out");
+          out.innerHTML = list.map(([k, v]) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dashed #1e293b;word-break:break-all;">
+              <span><strong style="color:#38bdf8;">${k}:</strong> ${v}</span>
+              <span style="display:flex;gap:4px;flex-shrink:0;">
+                <button type="button" class="cc-cp" data-v="${v}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
+                <button type="button" class="cc-vt" data-v="${v}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">VirusTotal</button>
+              </span>
+            </div>`).join("");
+          out.querySelectorAll(".cc-cp").forEach(b => b.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(b.dataset.v);
+            const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
+          }));
+          out.querySelectorAll(".cc-vt").forEach(b => b.addEventListener("click", () => {
+            window.open(`https://www.virustotal.com/gui/search/${encodeURIComponent(b.dataset.v)}`, "_blank", "noopener noreferrer");
+          }));
+        }
+
+        const isPrintable = s => s && ([...s].filter(ch => { const c = ch.charCodeAt(0); return (c >= 32 && c <= 126) || c === 9 || c === 10 || c === 13; }).length / s.length) > 0.85;
+
+        function tryB64(str) {
+          const s = str.trim().replace(/\s+/g, "");
+          if (!/^[A-Za-z0-9+/=]+$/.test(s) || s.replace(/=/g, "").length < 4) return null;
+          try {
+            const bin = atob(s), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0) {
+              const u16 = new TextDecoder("utf-16le").decode(bytes);
+              if (isPrintable(u16)) return { label: "Base64 UTF-16LE (PowerShell)", text: u16 };
+            }
+            const u8 = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+            if (isPrintable(u8)) return { label: "Base64 UTF-8", text: u8 };
+          } catch {}
+          return null;
+        }
+
+        function tryHex(str) {
+          const c = str.trim().replace(/^0x/i, "").replace(/[\s:,-]/g, "");
+          if (c.length < 4 || c.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(c)) return null;
+          const t = new TextDecoder().decode(new Uint8Array(c.match(/.{2}/g).map(h => parseInt(h, 16))));
+          return isPrintable(t) ? t : null;
+        }
+
+        const rot13 = s => s.replace(/[a-zA-Z]/g, c => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
+
+        function run() {
+          const raw = document.getElementById("cc-input").value;
+          const mode = document.getElementById("cc-mode").value;
+          const out = document.getElementById("cc-decode-out");
+          if (!raw.trim()) {
+            out.innerHTML = `<span style="color:#64748b;">In attesa di input...</span>`;
+            renderHashes(new Uint8Array(0), "Vuoto");
+            return;
+          }
+          renderHashes(new TextEncoder().encode(raw), "Testo Input");
+
+          const layers = [];
+          if (mode === "auto") {
+            let cur = raw.trim();
+            for (let i = 0; i < 5; i++) {
+              let next = null;
+              if (/%[0-9a-fA-F]{2}/.test(cur)) {
+                try { const u = decodeURIComponent(cur); if (u !== cur) next = { label: "URL Decode", text: u }; } catch {}
+              }
+              if (!next) { const b = tryB64(cur); if (b && b.text !== cur) next = b; }
+              if (!next) { const h = tryHex(cur); if (h && h !== cur) next = { label: "Hex Decode", text: h }; }
+              if (!next) break;
+              layers.push(next); cur = next.text;
+            }
+          } else if (mode === "b64") { const b = tryB64(raw); if (b) layers.push(b); }
+          else if (mode === "hex") { const h = tryHex(raw); if (h) layers.push({ label: "Hex Decode", text: h }); }
+          else if (mode === "url") { try { layers.push({ label: "URL Decode", text: decodeURIComponent(raw) }); } catch {} }
+          else if (mode === "rot13") { layers.push({ label: "ROT13", text: rot13(raw) }); }
+
+          out.innerHTML = layers.length
+            ? layers.map((l, i) => `<div style="border-left:3px solid #00eaff;padding:4px 8px;margin-bottom:6px;background:#0a0f14;"><div style="color:#38bdf8;font-size:0.74rem;"><strong>Layer ${i + 1}:</strong> ${esc(l.label)}</div><div style="color:#e2e8f0;">${esc(l.text)}</div></div>`).join("")
+            : `<span style="color:#94a3b8;">Nessun encoding offuscato rilevato.</span>`;
+        }
+
+        document.getElementById("cc-input").addEventListener("input", run);
+        document.getElementById("cc-mode").addEventListener("change", run);
+
+        const dz = document.getElementById("cc-dropzone"), fi = document.getElementById("cc-file");
+        const handleFile = async f => { if (f) renderHashes(new Uint8Array(await f.arrayBuffer()), `File: ${f.name}`); };
+        dz.addEventListener("click", () => fi.click());
+        fi.addEventListener("change", () => handleFile(fi.files[0]));
+        dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#0f2a3a"; });
+        dz.addEventListener("dragleave", () => { dz.style.background = "#030712"; });
+        dz.addEventListener("drop", e => { e.preventDefault(); dz.style.background = "#030712"; handleFile(e.dataTransfer.files[0]); });
+
+        renderHashes(new Uint8Array(0), "Vuoto");
+      })();
+      </script>
 
       <div class="section">
         <h2>APT (Advanced Persistent Threat)</h2>
@@ -684,275 +756,85 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </div>
       </div>
 
-		<!-- ============================================================
-     SEZIONE 1: APT THREAT ACTOR MATRIX & PROFILER
-     ============================================================ -->
-<div class="section" id="tool-apt-matrix" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🕵️ APT &amp; Ransomware Threat Actor Profiler
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      MITRE ATT&amp;CK TTPs
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Filtra i principali gruppi APT sponsorizzati da stati o sindacati RaaS per visualizzare i vettori d'attacco primari, gli obiettivi tipici e le signature malware:
-  </p>
-
-  <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="apt-filter-btns">
-    <button type="button" class="apt-btn active" data-apt="all" style="background:#00eaff; color:#000; border:1px solid #00eaff; padding:5px 12px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.75rem;">Tutti i Gruppi</button>
-    <button type="button" class="apt-btn" data-apt="state" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:5px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Nation-State (Spionaggio)</button>
-    <button type="button" class="apt-btn" data-apt="raas" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:5px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">RaaS &amp; Cybercrime (Finanziario)</button>
-  </div>
-
-  <div id="apt-cards-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
-    <!-- Popolato da JS -->
-  </div>
-</div>
-
-<script>
-(() => {
-  const apts = [
-    { name: "Volt Typhoon (Vanguard Panda)", type: "state", nation: "Cina", target: "Infrastrutture Critiche / Utilities", ttp: "Living off the Land (LotL), furto credenziali router SOHO", cve: "CVE-2023-46805, CVE-2024-21887" },
-    { name: "Fancy Bear (APT28 / Strontium)", type: "state", nation: "Russia", target: "Governativo, Difesa, NATO", ttp: "Spearphishing, NTLM v1/v2 relay, Zerologon exploitation", cve: "CVE-2023-23397 (Outlook), CVE-2020-1472" },
-    { name: "Lazarus Group (Hidden Cobra)", type: "state", nation: "Nord Corea", target: "Finanziario, Criptovalute, Difesa", ttp: "Supply chain poisoning, Trojanized open-source PDF/Apps", cve: "CVE-2021-44228 (Log4Shell), FastCash" },
-    { name: "LockBit 3.0 / RansomHub", type: "raas", nation: "Sconosciuto / Est Europa", target: "Sanità, PA, Grandi Imprese", ttp: "Double extortion, StealBit exfiltration, PsExec propagation", cve: "CVE-2023-4966 (Citrix Bleed), CVE-2024-1709" }
-  ];
-
-  function renderApts(filter) {
-    const grid = document.getElementById("apt-cards-grid");
-    const filtered = filter === "all" ? apts : apts.filter(a => a.type === filter);
-    grid.innerHTML = filtered.map(a => `
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid ${a.type === 'state' ? '#00eaff' : '#ef4444'}; border-radius:6px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong style="color:#fff; font-size:0.85rem;">${a.name}</strong>
-          <span style="color:#94a3b8; font-size:0.7rem;">${a.nation}</span>
+      <!-- ============================================================
+           APT THREAT ACTOR MATRIX & PROFILER (GRIGLIA 2x2 ORDINATA)
+           ============================================================ -->
+      <div class="section" id="tool-apt-matrix" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🕵️ APT &amp; Ransomware Threat Actor Profiler
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            MITRE ATT&amp;CK TTPs
+          </span>
         </div>
-        <div style="color:#38bdf8; margin-bottom:4px;"><strong>Target:</strong> ${a.target}</div>
-        <div style="color:#cbd5e1; margin-bottom:4px;"><strong>TTPs:</strong> ${a.ttp}</div>
-        <div style="color:#fbbf24;"><strong>Vulnerabilità Note:</strong> ${a.cve}</div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Filtra i principali gruppi APT sponsorizzati da stati o sindacati RaaS per visualizzare i vettori d'attacco primari, gli obiettivi tipici e le signature malware:
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="apt-filter-btns">
+          <button type="button" class="apt-btn active" data-apt="all" style="background:#00eaff; color:#000; border:1px solid #00eaff; padding:5px 12px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.75rem;">Tutti i Gruppi</button>
+          <button type="button" class="apt-btn" data-apt="state" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:5px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Nation-State (Spionaggio)</button>
+          <button type="button" class="apt-btn" data-apt="raas" style="background:#030712; color:#94a3b8; border:1px solid #1e293b; padding:5px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">RaaS &amp; Cybercrime (Finanziario)</button>
+        </div>
+
+        <div id="apt-cards-grid" class="dm-grid-2x2" style="margin-bottom:0;">
+          <!-- Popolato da JS -->
+        </div>
       </div>
-    `).join("");
-  }
 
-  document.querySelectorAll(".apt-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".apt-btn").forEach(b => {
-        b.style.background = "#030712"; b.style.color = "#94a3b8"; b.style.borderColor = "#1e293b"; b.style.fontWeight = "normal";
-      });
-      btn.style.background = "#00eaff"; btn.style.color = "#000"; btn.style.borderColor = "#00eaff"; btn.style.fontWeight = "bold";
-      renderApts(btn.dataset.apt);
-    });
-  });
+      <script>
+      (() => {
+        const apts = [
+          { name: "Volt Typhoon (Vanguard Panda)", type: "state", nation: "Cina", target: "Infrastrutture Critiche / Utilities", ttp: "Living off the Land (LotL), furto credenziali router SOHO", cve: "CVE-2023-46805, CVE-2024-21887" },
+          { name: "Fancy Bear (APT28 / Strontium)", type: "state", nation: "Russia", target: "Governativo, Difesa, NATO", ttp: "Spearphishing, NTLM v1/v2 relay, Zerologon exploitation", cve: "CVE-2023-23397 (Outlook), CVE-2020-1472" },
+          { name: "Lazarus Group (Hidden Cobra)", type: "state", nation: "Nord Corea", target: "Finanziario, Criptovalute, Difesa", ttp: "Supply chain poisoning, Trojanized open-source PDF/Apps", cve: "CVE-2021-44228 (Log4Shell), FastCash" },
+          { name: "LockBit 3.0 / RansomHub", type: "raas", nation: "Est Europa", target: "Sanità, PA, Grandi Imprese", ttp: "Double extortion, StealBit exfiltration, PsExec propagation", cve: "CVE-2023-4966 (Citrix Bleed), CVE-2024-1709" }
+        ];
 
-  renderApts("all");
-})();
-</script>
-
-<!-- ============================================================
-     SEZIONE 2: DECODER & HASHING MULTI-STRATO (MINI-CYBERCHEF)
-     (Spostato da cybersecurity-basics qui dove analizziamo i payload CTI)
-     ============================================================ -->
-<div class="section" id="tool-cyberchef" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🔐 Obfuscation Decoder &amp; Hashing (Payload Triage)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      WEB CRYPTO • ZERO UPLOAD
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Decodifica in locale comandi PowerShell offuscati (<code>-EncodedCommand</code>), stringhe Base64, Hex o URL-encoded e calcola istantaneamente MD5, SHA-1 e SHA-256 dei campioni malevoli:
-  </p>
-
-  <div style="margin-bottom:10px;">
-    <select id="cc-mode" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:8px; font-family:ui-monospace, monospace; font-size:0.82rem;">
-      <option value="auto">Magic Decode (Rilevamento Automatico Multi-Strato)</option>
-      <option value="b64">Base64 (UTF-8 / PowerShell UTF-16LE)</option>
-      <option value="hex">Esadecimale → Testo</option>
-      <option value="url">URL Decode</option>
-      <option value="rot13">ROT13</option>
-    </select>
-  </div>
-
-  <textarea id="cc-input" rows="4" placeholder="Incolla qui stringa Base64, comando PowerShell -enc, Hex o URL-encoded..."
-    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
-
-  <div id="cc-dropzone" style="border:1px dashed #00eaff88; background:#030712; border-radius:6px; padding:10px; text-align:center; color:#38bdf8; font-size:0.78rem; cursor:pointer; margin:8px 0 12px;">
-    📁 Trascina qui un file per calcolare MD5 / SHA-1 / SHA-256 in locale senza caricarlo su server
-    <input type="file" id="cc-file" style="display:none;">
-  </div>
-
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px; margin-bottom:10px;">
-    <div style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Risultato Decodifica:</div>
-    <div id="cc-decode-out" style="font-family:ui-monospace, monospace; font-size:0.78rem; max-height:150px; overflow:auto; word-break:break-all;">
-      <span style="color:#64748b;">In attesa di input...</span>
-    </div>
-  </div>
-
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:10px;">
-    <div id="cc-hash-label" style="color:#00eaff; font-weight:bold; font-size:0.82rem; margin-bottom:6px;">Hash Input:</div>
-    <div id="cc-hash-out" style="font-family:ui-monospace, monospace; font-size:0.76rem;"></div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
-  function md5Bytes(bytes) {
-    const len = bytes.length, padLen = ((len + 8) >> 6 << 4) + 16, words = new Uint32Array(padLen);
-    for (let i = 0; i < len; i++) words[i >> 2] |= bytes[i] << ((i % 4) << 3);
-    words[len >> 2] |= 0x80 << ((len % 4) << 3);
-    const bitLen = len * 8;
-    words[padLen - 2] = bitLen >>> 0;
-    words[padLen - 1] = Math.floor(bitLen / 0x100000000) >>> 0;
-    const S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
-    const K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0);
-    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
-    for (let i = 0; i < padLen; i += 16) {
-      let A = a0, B = b0, C = c0, D = d0;
-      for (let j = 0; j < 64; j++) {
-        let f, g;
-        if (j < 16) { f = (B & C) | ((~B) & D); g = j; }
-        else if (j < 32) { f = (D & B) | ((~D) & C); g = (5 * j + 1) % 16; }
-        else if (j < 48) { f = B ^ C ^ D; g = (3 * j + 5) % 16; }
-        else { f = C ^ (B | (~D)); g = (7 * j) % 16; }
-        const sum = (A + f + K[j] + words[i + g]) >>> 0;
-        A = D; D = C; C = B;
-        B = (B + (((sum << S[j]) | (sum >>> (32 - S[j]))) >>> 0)) >>> 0;
-      }
-      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
-    }
-    return [a0, b0, c0, d0].map(n => [0,8,16,24].map(s => ((n >>> s) & 0xff).toString(16).padStart(2,"0")).join("")).join("");
-  }
-
-  async function renderHashes(uint8, label) {
-    const toHex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
-    const [s1, s256] = await Promise.all([
-      crypto.subtle.digest("SHA-1", uint8),
-      crypto.subtle.digest("SHA-256", uint8)
-    ]);
-    const list = [["MD5", md5Bytes(uint8)], ["SHA-1", toHex(s1)], ["SHA-256", toHex(s256)]];
-    document.getElementById("cc-hash-label").textContent = `Hash (${label})`;
-    const out = document.getElementById("cc-hash-out");
-    out.innerHTML = list.map(([k, v]) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dashed #1e293b;word-break:break-all;">
-        <span><strong style="color:#38bdf8;">${k}:</strong> ${v}</span>
-        <button type="button" class="cc-cp" data-v="${v}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
-      </div>`).join("");
-    out.querySelectorAll(".cc-cp").forEach(b => b.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(b.dataset.v);
-      const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
-    }));
-  }
-
-  const isPrintable = s => s && ([...s].filter(ch => { const c = ch.charCodeAt(0); return (c >= 32 && c <= 126) || c === 9 || c === 10 || c === 13; }).length / s.length) > 0.85;
-
-  function tryB64(str) {
-    const s = str.trim().replace(/\s+/g, "");
-    if (!/^[A-Za-z0-9+/=]+$/.test(s) || s.replace(/=/g, "").length < 4) return null;
-    try {
-      const bin = atob(s), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0) {
-        const u16 = new TextDecoder("utf-16le").decode(bytes);
-        if (isPrintable(u16)) return { label: "Base64 UTF-16LE (PowerShell)", text: u16 };
-      }
-      const u8 = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
-      if (isPrintable(u8)) return { label: "Base64 UTF-8", text: u8 };
-    } catch {}
-    return null;
-  }
-
-  function tryHex(str) {
-    const c = str.trim().replace(/^0x/i, "").replace(/[\s:,-]/g, "");
-    if (c.length < 4 || c.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(c)) return null;
-    const t = new TextDecoder().decode(new Uint8Array(c.match(/.{2}/g).map(h => parseInt(h, 16))));
-    return isPrintable(t) ? t : null;
-  }
-
-  const rot13 = s => s.replace(/[a-zA-Z]/g, c => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
-
-  function run() {
-    const raw = document.getElementById("cc-input").value;
-    const mode = document.getElementById("cc-mode").value;
-    const out = document.getElementById("cc-decode-out");
-    if (!raw.trim()) {
-      out.innerHTML = `<span style="color:#64748b;">In attesa di input...</span>`;
-      renderHashes(new Uint8Array(0), "Vuoto");
-      return;
-    }
-    renderHashes(new TextEncoder().encode(raw), "Testo Input");
-
-    const layers = [];
-    if (mode === "auto") {
-      let cur = raw.trim();
-      for (let i = 0; i < 5; i++) {
-        let next = null;
-        if (/%[0-9a-fA-F]{2}/.test(cur)) {
-          try { const u = decodeURIComponent(cur); if (u !== cur) next = { label: "URL Decode", text: u }; } catch {}
+        function renderApts(filter) {
+          const grid = document.getElementById("apt-cards-grid");
+          const filtered = filter === "all" ? apts : apts.filter(a => a.type === filter);
+          grid.innerHTML = filtered.map(a => `
+            <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid ${a.type === 'state' ? '#00eaff' : '#ef4444'}; border-radius:6px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+              <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                <strong style="color:#fff; font-size:0.84rem;">${a.name}</strong>
+                <span style="color:#94a3b8; font-size:0.7rem; white-space:nowrap;">${a.nation}</span>
+              </div>
+              <div style="color:#38bdf8; margin-bottom:4px;"><strong>Target:</strong> ${a.target}</div>
+              <div style="color:#cbd5e1; margin-bottom:4px;"><strong>TTPs:</strong> ${a.ttp}</div>
+              <div style="color:#fbbf24;"><strong>CVE Note:</strong> ${a.cve}</div>
+            </div>
+          `).join("");
         }
-        if (!next) { const b = tryB64(cur); if (b && b.text !== cur) next = b; }
-        if (!next) { const h = tryHex(cur); if (h && h !== cur) next = { label: "Hex Decode", text: h }; }
-        if (!next) break;
-        layers.push(next); cur = next.text;
-      }
-    } else if (mode === "b64") { const b = tryB64(raw); if (b) layers.push(b); }
-    else if (mode === "hex") { const h = tryHex(raw); if (h) layers.push({ label: "Hex Decode", text: h }); }
-    else if (mode === "url") { try { layers.push({ label: "URL Decode", text: decodeURIComponent(raw) }); } catch {} }
-    else if (mode === "rot13") { layers.push({ label: "ROT13", text: rot13(raw) }); }
 
-    out.innerHTML = layers.length
-      ? layers.map((l, i) => `<div style="border-left:3px solid #00eaff;padding:4px 8px;margin-bottom:6px;background:#0a0f14;"><div style="color:#38bdf8;font-size:0.74rem;"><strong>Layer ${i + 1}:</strong> ${esc(l.label)}</div><div style="color:#e2e8f0;">${esc(l.text)}</div></div>`).join("")
-      : `<span style="color:#94a3b8;">Nessun encoding offuscato rilevato.</span>`;
-  }
+        document.querySelectorAll(".apt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".apt-btn").forEach(b => {
+              b.style.background = "#030712"; b.style.color = "#94a3b8"; b.style.borderColor = "#1e293b"; b.style.fontWeight = "normal";
+            });
+            btn.style.background = "#00eaff"; btn.style.color = "#000"; btn.style.borderColor = "#00eaff"; btn.style.fontWeight = "bold";
+            renderApts(btn.dataset.apt);
+          });
+        });
 
-  document.getElementById("cc-input").addEventListener("input", run);
-  document.getElementById("cc-mode").addEventListener("change", run);
-
-  const dz = document.getElementById("cc-dropzone"), fi = document.getElementById("cc-file");
-  const handleFile = async f => { if (f) renderHashes(new Uint8Array(await f.arrayBuffer()), `File: ${f.name}`); };
-  dz.addEventListener("click", () => fi.click());
-  fi.addEventListener("change", () => handleFile(fi.files[0]));
-  dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#0f2a3a"; });
-  dz.addEventListener("dragleave", () => { dz.style.background = "#030712"; });
-  dz.addEventListener("drop", e => { e.preventDefault(); dz.style.background = "#030712"; handleFile(e.dataTransfer.files[0]); });
-
-  renderHashes(new Uint8Array(0), "Vuoto");
-})();
-</script>
-
-<!-- ============================================================
-     SEZIONE 3: DOWNLOAD CENTER — YARA RULES & CTI PACK
-     ============================================================ -->
-<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
-  <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Regole YARA &amp; Indicator Feed</h3>
-  <p style="font-size:0.88rem; color:#d1d5db;">
-    Risorse tecniche e firme pronte per l'ingestione all'interno di EDR, SIEM e sandbox di threat hunting:
-  </p>
-  <ul style="list-style:none; padding-left:0; line-height:2; font-size:0.85rem; font-family:ui-monospace, monospace;">
-    <li>📄 <a href="/docs/anonlab-ransomware-yara.yar" download style="color:#38bdf8; text-decoration:none;">[YARA] AnonLab Curated Ruleset 2026 (.yar)</a> — Firme comportamentali per packer e ransomware RaaS</li>
-    <li>📄 <a href="/docs/ioc-curated-threat-list.csv" download style="color:#38bdf8; text-decoration:none;">[CSV] Weekly IoC Threat Feed (Defanged)</a> — Database normalizzato di IP e hash malevoli</li>
-  </ul>
-</div>
+        renderApts("all");
+      })();
+      </script>
 
       <div class="section">
         <h2>Video: Comprendere le Advanced Persistent Threat</h2>
-
-        <iframe
-        src="https://www.youtube.com/embed/pL9q2lOZ1Fw"
-        title="Advanced Persistent Threat"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-
-        <p>
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/pL9q2lOZ1Fw"
+            title="Advanced Persistent Threat"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="margin:0;">
         Le APT rappresentano una delle minacce più sofisticate. In questo approfondimento
         vengono illustrate le tecniche utilizzate per mantenere la persistenza all'interno
         delle reti compromesse e le strategie di difesa proattiva.
@@ -967,7 +849,7 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         <li>RCE su firewall</li>
         <li>zero‑day su hypervisor</li>
         <li>autenticazione bypass su VPN</li>
-        <li>SQL injection sur CMS</li>
+        <li>SQL injection su CMS</li>
         </ul>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -1004,153 +886,150 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </p>
       </div>
 
-		<!-- ============================================================
-     TOOL 1: IOC EXTRACTOR & DEFANGER (100% CLIENT-SIDE)
-     ============================================================ -->
-<div class="section" id="tool-ioc-extractor" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🧪 IoC Extractor &amp; Defanger (Client-Side)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      100% LOCALE • PRIVACY SAFE
-    </span>
-  </div>
+      <!-- ============================================================
+           TOOL: IOC EXTRACTOR & DEFANGER (100% CLIENT-SIDE)
+           ============================================================ -->
+      <div class="section" id="tool-ioc-extractor" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🧪 IoC Extractor &amp; Defanger
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            100% LOCALE • PRIVACY SAFE
+          </span>
+        </div>
 
-  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
-    Incolla un report grezzo, un log o un bollettino APT: lo strumento estrae IPv4, domini, URL, hash (MD5/SHA-1/SHA-256) e CVE direttamente nel browser, neutralizzandoli (<em>defang</em>) per la condivisione sicura.
-  </p>
+        <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+          Incolla un report grezzo, un log o un bollettino APT: lo strumento estrae IPv4, domini, URL, hash (MD5/SHA-1/SHA-256) e CVE direttamente nel browser, neutralizzandoli (<em>defang</em>) per la condivisione sicura.
+        </p>
 
-  <textarea id="ioc-input" rows="6" placeholder="Incolla qui testo grezzo, log o report (riconosce anche indicatori già defangati es. hxxp://evil[.]com)..."
-    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.83rem;"></textarea>
+        <textarea id="ioc-input" rows="6" placeholder="Incolla qui testo grezzo, log o report (riconosce anche indicatori già defangati es. hxxp://evil[.]com)..."
+          style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.83rem;"></textarea>
 
-  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 16px;">
-    <button type="button" id="ioc-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Estrai IoC</button>
-    <label style="font-size:0.82rem; color:#cbd5e1; cursor:pointer; display:flex; align-items:center; gap:5px;">
-      <input type="checkbox" id="ioc-defang-chk" checked> Applica Defang (hxxp / [.])
-    </label>
-    <button type="button" id="ioc-btn-copy" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Copia Tutto</button>
-    <button type="button" id="ioc-btn-json" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica JSON</button>
-    <button type="button" id="ioc-btn-csv" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica CSV</button>
-  </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 16px;">
+          <button type="button" id="ioc-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 14px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Estrai IoC</button>
+          <label style="font-size:0.82rem; color:#cbd5e1; cursor:pointer; display:flex; align-items:center; gap:5px;">
+            <input type="checkbox" id="ioc-defang-chk" checked> Applica Defang (hxxp / [.])
+          </label>
+          <button type="button" id="ioc-btn-copy" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Copia Tutto</button>
+          <button type="button" id="ioc-btn-json" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica JSON</button>
+          <button type="button" id="ioc-btn-csv" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:6px 11px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Scarica CSV</button>
+        </div>
 
-  <div id="ioc-results" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
-</div>
+        <div id="ioc-results" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
+      </div>
 
-<script>
-(() => {
-  // Opzionale: inserisci qui la URL della tua pagina con il widget OSINT/CVE (es. "/dashboard.html").
-  // Se lasciato vuoto "", "Analizza" aprirà automaticamente NVD (per CVE), AbuseIPDB (per IP) o VirusTotal.
-  const OSINT_WIDGET_URL = "";
+      <script>
+      (() => {
+        const OSINT_WIDGET_URL = "";
+        let lastData = null;
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+        const refang = t => t.replace(/hxxps?:\/\//gi, m => m.toLowerCase().startsWith("hxxps") ? "https://" : "http://").replace(/\[\.\]/g,".").replace(/\(\.\)/g,".").replace(/\[@\]/g,"@");
+        const defang = (v, t) => (t === "cve" || t === "hash") ? v : v.replace(/^https:\/\//i,"hxxps://").replace(/^http:\/\//i,"hxxp://").replace(/\./g,"[.]").replace(/@/g,"[@]");
 
-  let lastData = null;
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-  const refang = t => t.replace(/hxxps?:\/\//gi, m => m.toLowerCase().startsWith("hxxps") ? "https://" : "http://").replace(/\[\.\]/g,".").replace(/\(\.\)/g,".").replace(/\[@\]/g,"@");
-  const defang = (v, t) => (t === "cve" || t === "hash") ? v : v.replace(/^https:\/\//i,"hxxps://").replace(/^http:\/\//i,"hxxp://").replace(/\./g,"[.]").replace(/@/g,"[@]");
+        function analyzeIoC(val, type) {
+          if (typeof window.runOsintLookup === "function") return window.runOsintLookup(val, type);
+          if (OSINT_WIDGET_URL) {
+            window.open(`${OSINT_WIDGET_URL}?ioc=${encodeURIComponent(val)}&type=${encodeURIComponent(type)}`, "_blank", "noopener");
+            return;
+          }
+          const url = type === "cve"
+            ? `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(val)}`
+            : type === "ip"
+            ? `https://www.abuseipdb.com/check/${encodeURIComponent(val)}`
+            : `https://www.virustotal.com/gui/search/${encodeURIComponent(val)}`;
+          window.open(url, "_blank", "noopener noreferrer");
+        }
 
-  function analyzeIoC(val, type) {
-    if (typeof window.runOsintLookup === "function") return window.runOsintLookup(val, type);
-    if (OSINT_WIDGET_URL) {
-      window.open(`${OSINT_WIDGET_URL}?ioc=${encodeURIComponent(val)}&type=${encodeURIComponent(type)}`, "_blank", "noopener");
-      return;
-    }
-    const url = type === "cve"
-      ? `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(val)}`
-      : type === "ip"
-      ? `https://www.abuseipdb.com/check/${encodeURIComponent(val)}`
-      : `https://www.virustotal.com/gui/search/${encodeURIComponent(val)}`;
-    window.open(url, "_blank", "noopener noreferrer");
-  }
+        function extract(raw) {
+          const clean = refang(raw);
+          const fileExts = new Set(["exe","dll","bat","cmd","ps1","vbs","js","ts","py","sh","php","asp","aspx","html","htm","css","json","xml","yml","yaml","txt","log","csv","pdf","doc","docx","xls","xlsx","zip","rar","7z","gz","png","jpg","jpeg","gif","svg","eml","msg"]);
+          const urls = [...new Set(clean.match(/https?:\/\/[^\s"'<>\]\)]+/gi) || [])];
+          const ipv4 = [...new Set((clean.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
+          const sha256 = [...new Set(clean.match(/\b[a-fA-F0-9]{64}\b/g) || [])];
+          const sha1   = [...new Set(clean.match(/\b[a-fA-F0-9]{40}\b/g) || [])];
+          const md5    = [...new Set(clean.match(/\b[a-fA-F0-9]{32}\b/g) || [])];
+          const cve    = [...new Set((clean.match(/\bCVE-\d{4}-\d{4,7}\b/gi) || []).map(c => c.toUpperCase()))];
+          const domains = [...new Set((clean.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}\b/gi) || [])
+            .map(d => d.toLowerCase()).filter(d => !fileExts.has(d.split(".").pop())))];
+          return { ipv4, domains, urls, sha256, sha1, md5, cve };
+        }
 
-  function extract(raw) {
-    const clean = refang(raw);
-    const fileExts = new Set(["exe","dll","bat","cmd","ps1","vbs","js","ts","py","sh","php","asp","aspx","html","htm","css","json","xml","yml","yaml","txt","log","csv","pdf","doc","docx","xls","xlsx","zip","rar","7z","gz","png","jpg","jpeg","gif","svg","eml","msg"]);
-    const urls = [...new Set(clean.match(/https?:\/\/[^\s"'<>\]\)]+/gi) || [])];
-    const ipv4 = [...new Set((clean.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
-    const sha256 = [...new Set(clean.match(/\b[a-fA-F0-9]{64}\b/g) || [])];
-    const sha1   = [...new Set(clean.match(/\b[a-fA-F0-9]{40}\b/g) || [])];
-    const md5    = [...new Set(clean.match(/\b[a-fA-F0-9]{32}\b/g) || [])];
-    const cve    = [...new Set((clean.match(/\bCVE-\d{4}-\d{4,7}\b/gi) || []).map(c => c.toUpperCase()))];
-    const domains = [...new Set((clean.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}\b/gi) || [])
-      .map(d => d.toLowerCase()).filter(d => !fileExts.has(d.split(".").pop())))];
-    return { ipv4, domains, urls, sha256, sha1, md5, cve };
-  }
+        function render() {
+          const raw = document.getElementById("ioc-input").value;
+          const useDef = document.getElementById("ioc-defang-chk").checked;
+          const box = document.getElementById("ioc-results");
+          if (!raw.trim()) { box.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla del testo e clicca "Estrai IoC".</div>`; lastData = null; return; }
 
-  function render() {
-    const raw = document.getElementById("ioc-input").value;
-    const useDef = document.getElementById("ioc-defang-chk").checked;
-    const box = document.getElementById("ioc-results");
-    if (!raw.trim()) { box.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla del testo e clicca "Estrai IoC".</div>`; lastData = null; return; }
+          lastData = extract(raw);
+          const cats = [
+            ["ipv4","IPv4","ip"], ["domains","Domini","domain"], ["urls","URL","url"],
+            ["sha256","SHA-256","hash"], ["sha1","SHA-1","hash"], ["md5","MD5","hash"], ["cve","CVE","cve"]
+          ];
+          box.innerHTML = "";
+          let count = 0;
 
-    lastData = extract(raw);
-    const cats = [
-      ["ipv4","IPv4","ip"], ["domains","Domini","domain"], ["urls","URL","url"],
-      ["sha256","SHA-256","hash"], ["sha1","SHA-1","hash"], ["md5","MD5","hash"], ["cve","CVE","cve"]
-    ];
-    box.innerHTML = "";
-    let count = 0;
+          cats.forEach(([k, label, t]) => {
+            const arr = lastData[k];
+            if (!arr.length) return;
+            count += arr.length;
+            const card = document.createElement("div");
+            card.style.cssText = "background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;";
+            card.innerHTML = `
+              <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;font-family:ui-monospace,monospace;">${label} (${arr.length})</div>
+              ${arr.map(v => {
+                const shown = useDef ? defang(v, t) : v;
+                return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
+                  <span>${esc(shown)}</span>
+                  <span style="display:flex;gap:4px;flex-shrink:0;">
+                    <button type="button" class="ioc-cp" data-v="${esc(shown)}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
+                    <button type="button" class="ioc-an" data-v="${esc(v)}" data-t="${t}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Analizza</button>
+                  </span>
+                </div>`;
+              }).join("")}`;
+            box.appendChild(card);
+          });
 
-    cats.forEach(([k, label, t]) => {
-      const arr = lastData[k];
-      if (!arr.length) return;
-      count += arr.length;
-      const card = document.createElement("div");
-      card.style.cssText = "background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;";
-      card.innerHTML = `
-        <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;font-family:ui-monospace,monospace;">${label} (${arr.length})</div>
-        ${arr.map(v => {
-          const shown = useDef ? defang(v, t) : v;
-          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
-            <span>${esc(shown)}</span>
-            <span style="display:flex;gap:4px;flex-shrink:0;">
-              <button type="button" class="ioc-cp" data-v="${esc(shown)}" style="background:#0f172a;color:#38bdf8;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Copia</button>
-              <button type="button" class="ioc-an" data-v="${esc(v)}" data-t="${t}" style="background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">Analizza</button>
-            </span>
-          </div>`;
-        }).join("")}`;
-      box.appendChild(card);
-    });
+          if (!count) box.innerHTML = `<div style="color:#94a3b8;font-size:0.82rem;">Nessun IoC riconosciuto nel testo.</div>`;
+          box.querySelectorAll(".ioc-cp").forEach(b => b.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(b.dataset.v);
+            const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
+          }));
+          box.querySelectorAll(".ioc-an").forEach(b => b.addEventListener("click", () => analyzeIoC(b.dataset.v, b.dataset.t)));
+        }
 
-    if (!count) box.innerHTML = `<div style="color:#94a3b8;font-size:0.82rem;">Nessun IoC riconosciuto nel testo.</div>`;
-    box.querySelectorAll(".ioc-cp").forEach(b => b.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(b.dataset.v);
-      const old = b.textContent; b.textContent = "OK"; setTimeout(() => b.textContent = old, 1000);
-    }));
-    box.querySelectorAll(".ioc-an").forEach(b => b.addEventListener("click", () => analyzeIoC(b.dataset.v, b.dataset.t)));
-  }
+        const dl = (name, content, mime) => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+          a.download = name; a.click(); URL.revokeObjectURL(a.href);
+        };
 
-  const dl = (name, content, mime) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
-    a.download = name; a.click(); URL.revokeObjectURL(a.href);
-  };
-
-  document.getElementById("ioc-btn-run").addEventListener("click", render);
-  document.getElementById("ioc-defang-chk").addEventListener("change", () => { if (document.getElementById("ioc-input").value.trim()) render(); });
-  document.getElementById("ioc-btn-copy").addEventListener("click", async (e) => {
-    if (!lastData) return;
-    const useDef = document.getElementById("ioc-defang-chk").checked;
-    const lines = [];
-    Object.entries(lastData).forEach(([k, arr]) => {
-      if (!arr.length) return;
-      const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
-      lines.push(`[${k.toUpperCase()}]`, ...arr.map(v => useDef ? defang(v, t) : v), "");
-    });
-    await navigator.clipboard.writeText(lines.join("\n"));
-    const old = e.target.textContent; e.target.textContent = "Copiato!"; setTimeout(() => e.target.textContent = old, 1200);
-  });
-  document.getElementById("ioc-btn-json").addEventListener("click", () => lastData && dl("iocs_anonlab.json", JSON.stringify(lastData, null, 2), "application/json"));
-  document.getElementById("ioc-btn-csv").addEventListener("click", () => {
-    if (!lastData) return;
-    const rows = ["type,raw,defanged"];
-    Object.entries(lastData).forEach(([k, arr]) => arr.forEach(v => {
-      const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
-      rows.push(`"${k}","${v.replace(/"/g,'""')}","${defang(v,t).replace(/"/g,'""')}"`);
-    }));
-    dl("iocs_anonlab.csv", rows.join("\n"), "text/csv;charset=utf-8");
-  });
-})();
-</script>
+        document.getElementById("ioc-btn-run").addEventListener("click", render);
+        document.getElementById("ioc-defang-chk").addEventListener("change", () => { if (document.getElementById("ioc-input").value.trim()) render(); });
+        document.getElementById("ioc-btn-copy").addEventListener("click", async (e) => {
+          if (!lastData) return;
+          const useDef = document.getElementById("ioc-defang-chk").checked;
+          const lines = [];
+          Object.entries(lastData).forEach(([k, arr]) => {
+            if (!arr.length) return;
+            const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
+            lines.push(`[${k.toUpperCase()}]`, ...arr.map(v => useDef ? defang(v, t) : v), "");
+          });
+          await navigator.clipboard.writeText(lines.join("\n"));
+          const old = e.target.textContent; e.target.textContent = "Copiato!"; setTimeout(() => e.target.textContent = old, 1200);
+        });
+        document.getElementById("ioc-btn-json").addEventListener("click", () => lastData && dl("iocs_anonlab.json", JSON.stringify(lastData, null, 2), "application/json"));
+        document.getElementById("ioc-btn-csv").addEventListener("click", () => {
+          if (!lastData) return;
+          const rows = ["type,raw,defanged"];
+          Object.entries(lastData).forEach(([k, arr]) => arr.forEach(v => {
+            const t = k === "cve" ? "cve" : (k === "md5" || k === "sha1" || k === "sha256") ? "hash" : k;
+            rows.push(`"${k}","${v.replace(/"/g,'""')}","${defang(v,t).replace(/"/g,'""')}"`);
+          }));
+          dl("iocs_anonlab.csv", rows.join("\n"), "text/csv;charset=utf-8");
+        });
+      })();
+      </script>
 
       <div class="section">
         <h2>Come una SOC Dashboard utilizza la Threat Intelligence</h2>
@@ -1177,192 +1056,193 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </p>
       </div>
 
-		<!-- ============================================================
-     SCENARIO REALE: DALL'INDICATORE ALLA RISPOSTA ATTIVA
-     ============================================================ -->
-<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:3px solid #00eaff;">
-  <h2 style="color:#00eaff; margin-top:0;">Scenario Reale: Threat Hunting in Azione</h2>
-  
-  <p style="color:#d1d5db; font-size:0.92rem; line-height:1.7;">
-    Durante un'attività di ricognizione proattiva, un sensore EDR rileva l'esecuzione del processo anomalo <code>powershell.exe</code> generato da un allegato Word (<strong>T1059.001</strong>). Il comando offuscato conteneva un indirizzo IP precedentemente segnalato nei feed di Threat Intelligence come nodo C2 di un gruppo RaaS.
-  </p>
-  
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px; margin-top:10px; font-family:ui-monospace,monospace; font-size:0.78rem;">
-    <div style="color:#38bdf8; font-weight:bold; margin-bottom:4px;">Workflow di Risposta Orchestrata:</div>
-    <ul style="margin:0; padding-left:18px; color:#cbd5e1; line-height:1.65;">
-      <li><strong>Triage:</strong> L'analista usa il <a href="#tool-cyberchef" style="color:#00eaff;">Decoder integrato</a> per decodificare il comando Base64 ed estrarre l'URL di download del payload.</li>
-      <li><strong>Neutralizzazione IoC:</strong> L'hash binario viene elaborato nell'<a href="#tool-ioc-extractor" style="color:#00eaff;">IoC Extractor</a> e distribuito via API al firewall perimetrale.</li>
-      <li><strong>Isolamento:</strong> L'endpoint viene confinato dalla rete locale interrompendo la catena di movimento laterale prima della propagazione ransomware.</li>
-    </ul>
-  </div>
-</div>
-
-		<!-- ============================================================
-     1. THREAT MODELING STUDIO (DIAMOND MODEL INTERATTIVO)
-     ============================================================ -->
-<div class="section" id="tool-diamond-model" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-        💎 Threat Modeling Studio (The Diamond Model of Intrusion)
-      </h2>
-      <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
-        Mappatura scientifica degli incidenti informatici lungo i quattro vertici fondamentali
+      <!-- ============================================================
+           SCENARIO REALE: DALL'INDICATORE ALLA RISPOSTA ATTIVA
+           ============================================================ -->
+      <div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:3px solid #00eaff;">
+        <h2 style="color:#00eaff; margin-top:0;">Scenario Reale: Threat Hunting in Azione</h2>
+        
+        <p style="color:#d1d5db; font-size:0.92rem; line-height:1.7;">
+          Durante un'attività di ricognizione proattiva, un sensore EDR rileva l'esecuzione del processo anomalo <code>powershell.exe</code> generato da un allegato Word (<strong>T1059.001</strong>). Il comando offuscato conteneva un indirizzo IP precedentemente segnalato nei feed di Threat Intelligence come nodo C2 di un gruppo RaaS.
+        </p>
+        
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px; margin-top:10px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+          <div style="color:#38bdf8; font-weight:bold; margin-bottom:4px;">Workflow di Risposta Orchestrata:</div>
+          <ul style="margin:0; padding-left:18px; color:#cbd5e1; line-height:1.65;">
+            <li><strong>Triage:</strong> L'analista usa il <a href="#tool-cyberchef" style="color:#00eaff;">Decoder integrato</a> per decodificare il comando Base64 ed estrarre l'URL di download del payload.</li>
+            <li><strong>Neutralizzazione IoC:</strong> L'hash binario viene elaborato nell'<a href="#tool-ioc-extractor" style="color:#00eaff;">IoC Extractor</a> e distribuito via API al firewall perimetrale.</li>
+            <li><strong>Isolamento:</strong> L'endpoint viene confinato dalla rete locale interrompendo la catena di movimento laterale prima della propagazione ransomware.</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      CTI FRAMEWORK
-    </span>
-  </div>
 
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Il <strong>Diamond Model</strong> (Sergio Caltagirone et al.) analizza ogni evento di compromissione correlando avversario, capacità, infrastruttura e vittima. Seleziona uno scenario reale per popolare il modello:
-  </p>
+      <!-- ============================================================
+           THREAT MODELING STUDIO (GRIGLIA 2x2 PULITA E SIMMETRICA)
+           ============================================================ -->
+      <div class="section" id="tool-diamond-model" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            💎 Threat Modeling: The Diamond Model
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            CTI FRAMEWORK • 2×2
+          </span>
+        </div>
 
-  <div style="margin-bottom:14px;">
-    <select id="dm-preset" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
-      <option value="ransom">Scenario 1: Attacco RaaS LockBit 3.0 (Doppia Estorsione Sanità)</option>
-      <option value="state">Scenario 2: Campagna APT Volt Typhoon (Infiltrazione Silenziosa Utilities)</option>
-      <option value="phish">Scenario 3: Campagna BEC Finanziaria con Reverse-Proxy Evilginx</option>
-    </select>
-  </div>
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Il <strong>Diamond Model</strong> (Sergio Caltagirone et al.) analizza ogni evento di compromissione correlando avversario, capacità, infrastruttura e vittima. Seleziona uno scenario reale per popolare i 4 vertici:
+        </p>
 
-  <!-- Vertici del Diamond Model disposti verticalmente -->
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:14px;">
-    
-    <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #ef4444; border-radius:8px; padding:12px;">
-      <div style="color:#f87171; font-weight:bold; font-size:0.85rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
-        👤 1. ADVERSARY (Chi conduce l'attacco)
+        <div style="margin-bottom:14px;">
+          <select id="dm-preset" style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+            <option value="ransom">Scenario 1: Attacco RaaS LockBit 3.0 (Doppia Estorsione Sanità)</option>
+            <option value="state">Scenario 2: Campagna APT Volt Typhoon (Infiltrazione Silenziosa Utilities)</option>
+            <option value="phish">Scenario 3: Campagna BEC Finanziaria con Reverse-Proxy Evilginx</option>
+          </select>
+        </div>
+
+        <!-- 2 box sopra + 2 box sotto -->
+        <div class="dm-grid-2x2">
+          
+          <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #ef4444; border-radius:8px; padding:12px;">
+            <div style="color:#f87171; font-weight:bold; font-size:0.84rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              👤 1. ADVERSARY (Attaccante)
+            </div>
+            <div id="dm-adv" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #38bdf8; border-radius:8px; padding:12px;">
+            <div style="color:#38bdf8; font-weight:bold; font-size:0.84rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              🛠️ 2. CAPABILITY (Armi &amp; Malware)
+            </div>
+            <div id="dm-cap" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #f59e0b; border-radius:8px; padding:12px;">
+            <div style="color:#fbbf24; font-weight:bold; font-size:0.84rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              🌐 3. INFRASTRUCTURE (C2 &amp; Relay)
+            </div>
+            <div id="dm-inf" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
+          </div>
+
+          <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #10b981; border-radius:8px; padding:12px;">
+            <div style="color:#34d399; font-weight:bold; font-size:0.84rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
+              🎯 4. VICTIM (Target &amp; Asset)
+            </div>
+            <div id="dm-vic" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
+          </div>
+
+        </div>
+
+        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+          <strong style="color:#00eaff;">Meta-Feature del Modello:</strong>
+          <span id="dm-meta" style="color:#94a3b8; margin-left:8px;">--</span>
+        </div>
       </div>
-      <div id="dm-adv" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
-    </div>
 
-    <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #38bdf8; border-radius:8px; padding:12px;">
-      <div style="color:#38bdf8; font-weight:bold; font-size:0.85rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
-        🛠️ 2. CAPABILITY (Quali armi e malware usano)
+      <script>
+      (() => {
+        const models = {
+          ransom: {
+            adv: "Affiliato RaaS LockBit 3.0 con movente finanziario. Coordinato tramite panel Tor privato.",
+            cap: "StealBit exfiltration tool, script PowerShell per disattivazione defender, locker compilato su misura.",
+            inf: "Hosting VPS anonimo in Bulgaria, server Mega.nz per staging dei dati, chat di negoziazione Tox.",
+            vic: "Azienda Ospedaliera: server NAS di backup, cartelle cliniche e 40 workstation Windows compromesse.",
+            meta: "Fase: Exfiltration / Extortion • Protocollo: TLP:AMBER+STRICT • Confidenza: A1"
+          },
+          state: {
+            adv: "Volt Typhoon (Threat Actor collegato alla RPC) specializzato in pre-posizionamento geopolitico.",
+            cap: "Living-off-the-Land (LotL), comandi nativi WMI e netsh, furto credenziali LSASS con comsvcs.dll.",
+            inf: "Mesh di router SOHO (Cisco/Netgear compromessi) usati come proxy per mascherare l'IP d'origine.",
+            vic: "Operatore di rete idrica ed elettrica: apparati OT/SCADA e controller di dominio Active Directory.",
+            meta: "Fase: Long-Term Persistence • Protocollo: TLP:GREEN • Confidenza: A2"
+          },
+          phish: {
+            adv: "Sindacato di criminalità informatica specializzato in Business Email Compromise (BEC).",
+            cap: "Reverse-proxy Evilginx2 configurato con phishlet personalizzati per il bypass del token MFA FIDO2.",
+            inf: "Domini typosquatting registrati con TLD .xyz e certificati Let's Encrypt emessi 12 ore prima.",
+            vic: "Direttore Amministrativo di una PMI: credenziali Microsoft 365 e session cookie intercettati.",
+            meta: "Fase: Credential Harvesting • Protocollo: TLP:CLEAR • Confidenza: B1"
+          }
+        };
+
+        function updateDiamond(key) {
+          const data = models[key];
+          document.getElementById("dm-adv").textContent = data.adv;
+          document.getElementById("dm-cap").textContent = data.cap;
+          document.getElementById("dm-inf").textContent = data.inf;
+          document.getElementById("dm-vic").textContent = data.vic;
+          document.getElementById("dm-meta").textContent = data.meta;
+        }
+
+        document.getElementById("dm-preset").addEventListener("change", e => updateDiamond(e.target.value));
+        updateDiamond("ransom");
+      })();
+      </script>
+
+      <!-- ============================================================
+           THREAT HUNTING HYPOTHESIS GENERATOR
+           ============================================================ -->
+      <div class="section" style="background:#090e17; border:1px solid #1e293b;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="color:#00eaff; margin:0; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.04em;">
+            🎯 Generatore Ipotesi di Threat Hunting
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            PROACTIVE DEFENSE
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Il Threat Hunting efficace non attende gli alert del SIEM, ma parte dalla formulazione di un'ipotesi investigativa basata sui TTP dei threat actor:
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; color:#00eaff; font-size:0.78rem; font-family:ui-monospace,monospace; margin-bottom:4px;">SELEZIONA TATTICA DA INVESTIGARE:</label>
+            <select id="th-tactic" style="width:100%; box-sizing:border-box; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+              <option value="cred">T1003 — Credential Dumping (LSASS Memory)</option>
+              <option value="persist">T1547 — Persistenza tramite Chiavi di Registro Run / Startup</option>
+              <option value="evasion">T1070 — Defense Evasion (Cancellazione Event Log Windows)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="th-box" style="background:#030712; border:1px solid #1e293b; border-left:4px solid #00eaff; border-radius:8px; padding:14px; font-family:ui-monospace,monospace; font-size:0.8rem; line-height:1.7;">
+          <div><strong style="color:#00eaff;">Ipotesi di Caccia:</strong> <span id="th-hypo" style="color:#cbd5e1;">Un avversario con privilegi elevati sta estraendo hash NTLM dalla memoria del processo LSASS utilizzando la DLL nativa comsvcs per evitare il rilevamento da parte dell'antivirus tradizionale.</span></div>
+          <div style="margin-top:8px;"><strong style="color:#38bdf8;">Telemetria Richiesta:</strong> <span id="th-telemetry" style="color:#cbd5e1;">Sysmon Event ID 10 (ProcessAccess con TargetImage=lsass.exe) o Event ID 1 con riga di comando contenente 'comsvcs.dll, MiniDump'.</span></div>
+          <div style="margin-top:8px;"><strong style="color:#34d399;">Query Splunk/Sigma di Verifica:</strong> <code id="th-query" style="color:#7fdfff;">EventCode=1 CommandLine="*comsvcs.dll*#24*" OR CommandLine="*MiniDump*"</code></div>
+        </div>
       </div>
-      <div id="dm-cap" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
-    </div>
 
-    <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #f59e0b; border-radius:8px; padding:12px;">
-      <div style="color:#fbbf24; font-weight:bold; font-size:0.85rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
-        🌐 3. INFRASTRUCTURE (C2, Domini e Relay)
-      </div>
-      <div id="dm-inf" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
-    </div>
+      <script>
+      (() => {
+        const hunters = {
+          cred: {
+            h: "Un attaccante con privilegi amministrativi locali sta leggendo la memoria del processo lsass.exe sfruttando librerie native (Living off the Land) come comsvcs.dll o procdump per non insospettire l'EDR.",
+            t: "Sysmon Event ID 10 (Accesso a LSASS con maschera di accesso 0x1010 o 0x1FFFFF) e Event ID 1 (Esecuzione di rundll32.exe con argomenti anomali).",
+            q: 'EventCode=1 (Image="*rundll32.exe" AND CommandLine="*comsvcs*" AND CommandLine="*#24*")'
+          },
+          persist: {
+            h: "Il malware ha creato una chiave di registro sotto HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run per garantire la sopravvivenza al riavvio della macchina senza creare un servizio di sistema visibile.",
+            t: "Sysmon Event ID 12 o 13 (Creazione/Modifica di valori nel registro di sistema) con TargetObject mirato alle chiavi Run o RunOnce.",
+            q: 'EventCode=13 TargetObject="*\\CurrentVersion\\Run\\*" NOT Image="*Program Files*"'
+          },
+          evasion: {
+            h: "L'attaccante ha eseguito il comando wevtutil per cancellare il log Security o Sysmon prima di esfiltrare i dati per ostacolare l'analisi forense.",
+            t: "Windows Security Event ID 1102 ('The audit log was cleared') o Event ID 104 ('System log cleared') generati dal servizio EventLog.",
+            q: 'EventCode=1102 OR (EventCode=1 AND CommandLine="*wevtutil*cl*Security*")'
+          }
+        };
 
-    <div style="background:#030712; border:1px solid #1e293b; border-top:3px solid #10b981; border-radius:8px; padding:12px;">
-      <div style="color:#34d399; font-weight:bold; font-size:0.85rem; font-family:ui-monospace,monospace; margin-bottom:6px;">
-        🎯 4. VICTIM (Bersaglio e Asset Colpito)
-      </div>
-      <div id="dm-vic" style="color:#cbd5e1; font-size:0.8rem; line-height:1.6;">--</div>
-    </div>
-
-  </div>
-
-  <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
-    <strong style="color:#00eaff;">Meta-Feature del Modello (Fasi &amp; TLP):</strong>
-    <span id="dm-meta" style="color:#94a3b8; margin-left:8px;">Fase: Persistence • Direzione: Attacker to Victim • Trust Level: Compromised</span>
-  </div>
-</div>
-
-<script>
-(() => {
-  const models = {
-    ransom: {
-      adv: "Affiliato RaaS LockBit 3.0 con movente finanziario. Coordinato tramite panel Tor privato.",
-      cap: "StealBit exfiltration tool, script PowerShell per disattivazione defender, locker compilato su misura.",
-      inf: "Hosting VPS anonimo in Bulgaria, server Mega.nz per staging dei dati, chat di negoziazione Tox.",
-      vic: "Azienda Ospedaliera: server NAS di backup, cartelle cliniche e 40 workstation Windows compromesse.",
-      meta: "Fase: Exfiltration / Extortion • Protocollo TLP: AMBER+STRICT • Confidenza CTI: A1"
-    },
-    state: {
-      adv: "Volt Typhoon (Threat Actor collegato alla RPC) specializzato in pre-posizionamento geopolitico.",
-      cap: "Living-off-the-Land (LotL), comandi nativi WMI e netsh, furto credenziali LSASS con comsvcs.dll.",
-      inf: "Mesh di router SOHO (Cisco/Netgear compromessi) usati come proxy per mascherare l'IP d'origine.",
-      vic: "Operatore di rete idrica ed elettrica: apparati OT/SCADA e controller di dominio Active Directory.",
-      meta: "Fase: Long-Term Persistence • Protocollo TLP: GREEN • Confidenza CTI: A2"
-    },
-    phish: {
-      adv: "Sindacato di criminalità informatica specializzato in Business Email Compromise (BEC).",
-      cap: "Reverse-proxy Evilginx2 configurato con phishlet personalizzati per il bypass del token MFA FIDO2.",
-      inf: "Domini typosquatting registrati con TLD .xyz e certificati Let's Encrypt emessi 12 ore prima.",
-      vic: "Direttore Amministrativo di una PMI: credenziali Microsoft 365 e session cookie intercettati.",
-      meta: "Fase: Credential Harvesting • Protocollo TLP: CLEAR • Confidenza CTI: B1"
-    }
-  };
-
-  function updateDiamond(key) {
-    const data = models[key];
-    document.getElementById("dm-adv").textContent = data.adv;
-    document.getElementById("dm-cap").textContent = data.cap;
-    document.getElementById("dm-inf").textContent = data.inf;
-    document.getElementById("dm-vic").textContent = data.vic;
-    document.getElementById("dm-meta").textContent = data.meta;
-  }
-
-  document.getElementById("dm-preset").addEventListener("change", e => updateDiamond(e.target.value));
-  updateDiamond("ransom");
-})();
-</script>
-
-<!-- ============================================================
-     2. THREAT HUNTING HYPOTHESIS GENERATOR
-     ============================================================ -->
-<div class="section" style="background:#090e17; border:1px solid #1e293b;">
-  <h2 style="color:#00eaff; margin-top:0; font-size:1.15rem; text-transform:uppercase; letter-spacing:0.04em;">
-    🎯 Generatore di Ipotesi di Threat Hunting (Proactive Defense)
-  </h2>
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Il Threat Hunting efficace non attende gli alert del SIEM, ma parte dalla formulazione di un'ipotesi investigativa basata sui TTP dei threat actor:
-  </p>
-
-  <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-    <div>
-      <label style="display:block; color:#00eaff; font-size:0.78rem; font-family:ui-monospace,monospace; margin-bottom:4px;">SELEZIONA TATTICA DA INVESTIGARE:</label>
-      <select id="th-tactic" style="width:100%; box-sizing:border-box; background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
-        <option value="cred">T1003 — Credential Dumping (LSASS Memory)</option>
-        <option value="persist">T1547 — Persistenza tramite Chiavi di Registro Run / Startup</option>
-        <option value="evasion">T1070 — Defense Evasion (Cancellazione Event Log Windows)</option>
-      </select>
-    </div>
-  </div>
-
-  <div id="th-box" style="background:#030712; border:1px solid #1e293b; border-left:4px solid #00eaff; border-radius:8px; padding:14px; font-family:ui-monospace,monospace; font-size:0.8rem; line-height:1.7;">
-    <div><strong style="color:#00eaff;">Ipotesi di Caccia:</strong> <span id="th-hypo" style="color:#cbd5e1;">Un avversario con privilegi elevati sta estraendo hash NTLM dalla memoria del processo LSASS utilizzando la DLL nativa comsvcs per evitare il rilevamento da parte dell'antivirus tradizionale.</span></div>
-    <div style="margin-top:8px;"><strong style="color:#38bdf8;">Telemetria Richiesta:</strong> <span id="th-telemetry" style="color:#cbd5e1;">Sysmon Event ID 10 (ProcessAccess con TargetImage=lsass.exe) o Event ID 1 con riga di comando contenente 'comsvcs.dll, MiniDump'.</span></div>
-    <div style="margin-top:8px;"><strong style="color:#34d399;">Query Splunk/Sigma di Verifica:</strong> <code id="th-query" style="color:#7fdfff;">EventCode=1 CommandLine="*comsvcs.dll*#24*" OR CommandLine="*MiniDump*"</code></div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const hunters = {
-    cred: {
-      h: "Un attaccante con privilegi amministrativi locali sta leggendo la memoria del processo lsass.exe sfruttando librerie native (Living off the Land) come comsvcs.dll o procdump per non insospettire l'EDR.",
-      t: "Sysmon Event ID 10 (Accesso a LSASS con maschera di accesso 0x1010 o 0x1FFFFF) e Event ID 1 (Esecuzione di rundll32.exe con argomenti anomali).",
-      q: 'EventCode=1 (Image="*rundll32.exe" AND CommandLine="*comsvcs*" AND CommandLine="*#24*")'
-    },
-    persist: {
-      h: "Il malware ha creato una chiave di registro sotto HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run per garantire la sopravvivenza al riavvio della macchina senza creare un servizio di sistema visibile.",
-      t: "Sysmon Event ID 12 o 13 (Creazione/Modifica di valori nel registro di sistema) con TargetObject mirato alle chiavi Run o RunOnce.",
-      q: 'EventCode=13 TargetObject="*\\CurrentVersion\\Run\\*" NOT Image="*Program Files*"'
-    },
-    evasion: {
-      h: "L'attaccante ha eseguito il comando wevtutil per cancellare il log Security o Sysmon prima di esfiltrare i dati per ostacolare l'analisi forense.",
-      t: "Windows Security Event ID 1102 ('The audit log was cleared') o Event ID 104 ('System log cleared') generati dal servizio EventLog.",
-      q: 'EventCode=1102 OR (EventCode=1 AND CommandLine="*wevtutil*cl*Security*")'
-    }
-  };
-
-  document.getElementById("th-tactic").addEventListener("change", e => {
-    const d = hunters[e.target.value];
-    document.getElementById("th-hypo").textContent = d.h;
-    document.getElementById("th-telemetry").textContent = d.t;
-    document.getElementById("th-query").textContent = d.q;
-  });
-})();
-</script>
+        document.getElementById("th-tactic").addEventListener("change", e => {
+          const d = hunters[e.target.value];
+          document.getElementById("th-hypo").textContent = d.h;
+          document.getElementById("th-telemetry").textContent = d.t;
+          document.getElementById("th-query").textContent = d.q;
+        });
+      })();
+      </script>
 
       <div class="section">
         <h2>Previsioni</h2>
@@ -1383,37 +1263,37 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </div>
       </div>
 
-		<!-- ============================================================
-     GLOSSARIO ESSENZIALE DI CYBER THREAT INTELLIGENCE
-     ============================================================ -->
-<div class="section">
-  <h2>Glossario Tecnico CTI</h2>
-  <p style="font-size:0.9rem; color:#94a3b8; margin-top:0;">
-    Terminologia standard impiegata nei report di intelligence e nelle operazioni di difesa attiva:
-  </p>
+      <!-- ============================================================
+           GLOSSARIO ESSENZIALE DI CYBER THREAT INTELLIGENCE (2x2)
+           ============================================================ -->
+      <div class="section">
+        <h2>Glossario Tecnico CTI</h2>
+        <p style="font-size:0.9rem; color:#94a3b8; margin-top:0;">
+          Terminologia standard impiegata nei report di intelligence e nelle operazioni di difesa attiva:
+        </p>
 
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-top:12px;">
-    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:6px; padding:10px; font-size:0.83rem;">
-      <strong style="color:#00eaff;">IOC (Indicator of Compromise):</strong>
-      <span style="color:#cbd5e1; display:block; margin-top:2px;">Artefatto forense che comprova una violazione già avvenuta (es. hash MD5/SHA-256, IP C2 o dominio phishing).</span>
-    </div>
+        <div class="dm-grid-2x2" style="margin-top:12px; margin-bottom:0;">
+          <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:6px; padding:10px; font-size:0.83rem;">
+            <strong style="color:#00eaff;">IOC (Indicator of Compromise):</strong>
+            <span style="color:#cbd5e1; display:block; margin-top:2px;">Artefatto forense che comprova una violazione già avvenuta (es. hash MD5/SHA-256, IP C2 o dominio phishing).</span>
+          </div>
 
-    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; border-radius:6px; padding:10px; font-size:0.83rem;">
-      <strong style="color:#38bdf8;">IOA (Indicator of Attack):</strong>
-      <span style="color:#cbd5e1; display:block; margin-top:2px;">Comportamento in tempo reale che indica un attacco in corso (es. iniezione memoria, esecuzione script non firmati).</span>
-    </div>
+          <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; border-radius:6px; padding:10px; font-size:0.83rem;">
+            <strong style="color:#38bdf8;">IOA (Indicator of Attack):</strong>
+            <span style="color:#cbd5e1; display:block; margin-top:2px;">Comportamento in tempo reale che indica un attacco in corso (es. iniezione memoria, esecuzione script non firmati).</span>
+          </div>
 
-    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:6px; padding:10px; font-size:0.83rem;">
-      <strong style="color:#fbbf24;">TTP (Tactics, Techniques &amp; Procedures):</strong>
-      <span style="color:#cbd5e1; display:block; margin-top:2px;">Il pattern operativo e comportamentale dell'avversario mappato sul framework globale MITRE ATT&amp;CK.</span>
-    </div>
+          <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:6px; padding:10px; font-size:0.83rem;">
+            <strong style="color:#fbbf24;">TTP (Tactics, Techniques &amp; Procedures):</strong>
+            <span style="color:#cbd5e1; display:block; margin-top:2px;">Il pattern operativo e comportamentale dell'avversario mappato sul framework globale MITRE ATT&amp;CK.</span>
+          </div>
 
-    <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; border-radius:6px; padding:10px; font-size:0.83rem;">
-      <strong style="color:#34d399;">STIX / TAXII:</strong>
-      <span style="color:#cbd5e1; display:block; margin-top:2px;">Linguaggio strutturato (STIX) e protocollo di trasporto applicativo (TAXII) per lo scambio automatico di threat feeds.</span>
-    </div>
-  </div>
-</div>
+          <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; border-radius:6px; padding:10px; font-size:0.83rem;">
+            <strong style="color:#34d399;">STIX / TAXII:</strong>
+            <span style="color:#cbd5e1; display:block; margin-top:2px;">Linguaggio strutturato (STIX) e protocollo di trasporto applicativo (TAXII) per lo scambio automatico di threat feeds.</span>
+          </div>
+        </div>
+      </div>
 
       <div class="section">
         <h2>Domande Frequenti sulla Threat Intelligence</h2>
@@ -1443,8 +1323,223 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
         </p>
       </div>
 
+      <!-- ============================================================
+           YARA & CTI FEED STUDIO (EXPORT REALE + CARICA DA PC/COPIA)
+           ============================================================ -->
+      <div class="section" id="tool-yara-studio" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 24px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.05rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            📁 YARA &amp; CTI Feed Studio (Export Reale)
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.70rem; color:#34d399; background:#030712; border:1px solid #1e293b; padding:3px 8px; border-radius:4px;">
+            YARA • CSV • STIX 2.1
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Genera, modifica o carica dal tuo PC regole <strong>YARA</strong>, feed <strong>IoC CSV</strong> e bundle <strong>STIX 2.1</strong> pronti per l'importazione diretta in SIEM, EDR, MISP o OpenCTI:
+        </p>
+
+        <div style="margin-bottom:12px;">
+          <label for="ys-template" style="display:block; color:#00eaff; font-size:0.76rem; font-family:ui-monospace,monospace; font-weight:bold; margin-bottom:5px;">
+            SELEZIONA IL FORMATO / TEMPLATE OPERATIVO:
+          </label>
+          <select id="ys-template" style="width:100%; box-sizing:border-box; background:#030712; color:#38bdf8; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+            <option value="yara">Regola YARA: Ransomware &amp; Packer Detection (.yar)</option>
+            <option value="csv">Feed IoC Normalizzato &amp; Defanged per SIEM/Firewall (.csv)</option>
+            <option value="stix">Bundle STIX 2.1 Indicator Object per MISP / OpenCTI (.json)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span style="color:#00eaff; font-family:ui-monospace,monospace; font-size:0.78rem; font-weight:bold;">
+            EDITOR &amp; ANTEPRIMA FILE:
+          </span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <input type="file" id="ys-file-in" accept=".yar,.yara,.csv,.json,.txt" style="display:none;">
+            <button type="button" id="ys-btn-up" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace;">📂 Carica da PC</button>
+            <button type="button" id="ys-btn-paste" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace;">📥 Incolla</button>
+            <button type="button" id="ys-btn-copy" style="background:#0f172a; color:#00eaff; border:1px solid #00eaff66; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace;">📋 Copia</button>
+            <button type="button" id="ys-btn-reset" style="background:#0f172a; color:#fbbf24; border:1px solid #1e293b; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.73rem; font-family:ui-monospace,monospace;">↺ Ripristina</button>
+          </div>
+        </div>
+
+        <textarea id="ys-editor" rows="12" style="width:100%; box-sizing:border-box; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:6px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.55; margin-bottom:12px; resize:vertical;"></textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px dashed #1e293b; padding-top:12px;">
+          <span style="font-size:0.74rem; color:#64748b;">File generati 100% in locale tramite Web Blob API.</span>
+          <button type="button" id="ys-btn-download" style="background:#00eaff; color:#000; border:none; padding:9px 18px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">
+            ⬇ Scarica Regola YARA (.yar)
+          </button>
+        </div>
+      </div>
+
+      <script>
+      (() => {
+        const today = new Date().toISOString().slice(0, 10);
+        const nowIso = new Date().toISOString();
+
+        const TEMPLATES = {
+          yara: {
+            ext: "yar",
+            mime: "text/plain;charset=utf-8",
+            btnLabel: "⬇ Scarica Regola YARA (.yar)",
+            filename: `anonlab_ransomware_hunter_${today}.yar`,
+            content: `/*
+  AnonLab Cyber Threat Intelligence - Curated YARA Ruleset
+  Data: ${today} | TLP:CLEAR
+*/
+rule AnonLab_Ransomware_ShadowCopy_Wiper {
+    meta:
+        author = "AnonLab Threat Research"
+        date = "${today}"
+        description = "Rileva comandi tipici di eliminazione Shadow Copy e disabilitazione recovery usati da gruppi RaaS"
+        mitre_attack = "T1490 - Inhibit System Recovery"
+        severity = "high"
+
+    strings:
+        $vss1 = "vssadmin.exe Delete Shadows /All /Quiet" ascii wide nocase
+        $vss2 = "wmic shadowcopy delete" ascii wide nocase
+        $bcd1 = "bcdedit /set {default} bootstatuspolicy ignoreallfailures" ascii wide nocase
+        $bcd2 = "bcdedit /set {default} recoveryenabled No" ascii wide nocase
+        $wb1  = "wbadmin delete catalog -quiet" ascii wide nocase
+
+    condition:
+        uint16(0) == 0x5A4D and (1 of ($vss*) or 1 of ($bcd*) or $wb1)
+}
+
+rule AnonLab_Packed_PE_Loader_Suspicious_APIs {
+    meta:
+        author = "AnonLab Threat Research"
+        date = "${today}"
+        description = "Combinazione di API Windows tipica di Process Injection e Loader in memoria"
+        mitre_attack = "T1055 - Process Injection"
+
+    strings:
+        $api1 = "VirtualAllocEx" ascii
+        $api2 = "WriteProcessMemory" ascii
+        $api3 = "CreateRemoteThread" ascii
+        $api4 = "NtUnmapViewOfSection" ascii
+
+    condition:
+        uint16(0) == 0x5A4D and 3 of ($api*)
+}`
+          },
+          csv: {
+            ext: "csv",
+            mime: "text/csv;charset=utf-8",
+            btnLabel: "⬇ Scarica Feed IoC (.csv)",
+            filename: `anonlab_curated_iocs_${today}.csv`,
+            content: `indicator_defanged,type,threat_category,mitre_ttp,tlp,confidence,first_seen
+"hxxps://login-secure-verification[.]xyz",url,"AiTM Phishing Proxy (Evilginx)",T1539,TLP:CLEAR,95,"${today}"
+"185[.]220[.]101[.]44",ipv4,"C2 / Phishing Relay",T1071.001,TLP:CLEAR,90,"${today}"
+"9b8a7c2d1e4f3a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b",sha256,"Ransomware Dropper Sample",T1486,TLP:GREEN,98,"${today}"
+"mail-verify-alert[.]xyz",domain,"Spearphishing Infrastructure",T1566.002,TLP:CLEAR,88,"${today}"`
+          },
+          stix: {
+            ext: "json",
+            mime: "application/json;charset=utf-8",
+            btnLabel: "⬇ Scarica Bundle STIX 2.1 (.json)",
+            filename: `anonlab_stix21_bundle_${today}.json`,
+            content: JSON.stringify({
+              type: "bundle",
+              id: "bundle--anonlab-cti-" + today,
+              objects: [
+                {
+                  type: "indicator",
+                  spec_version: "2.1",
+                  id: "indicator--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd3f",
+                  created: nowIso,
+                  modified: nowIso,
+                  name: "Evilginx AiTM Phishing Infrastructure IP",
+                  description: "Indirizzo IPv4 osservato come nodo relay per intercettazione cookie di sessione MFA.",
+                  indicator_types: ["malicious-activity"],
+                  pattern: "[ipv4-addr:value = '185.220.101.44']",
+                  pattern_type: "stix",
+                  valid_from: nowIso
+                },
+                {
+                  type: "indicator",
+                  spec_version: "2.1",
+                  id: "indicator--a4c8f110-29b1-4b11-8f2a-112233445566",
+                  created: nowIso,
+                  modified: nowIso,
+                  name: "Ransomware Dropper Hash SHA-256",
+                  indicator_types: ["malicious-activity"],
+                  pattern: "[file:hashes.'SHA-256' = '9b8a7c2d1e4f3a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b']",
+                  pattern_type: "stix",
+                  valid_from: nowIso
+                }
+              ]
+            }, null, 2)
+          }
+        };
+
+        const sel = document.getElementById("ys-template");
+        const ed = document.getElementById("ys-editor");
+        const dlBtn = document.getElementById("ys-btn-download");
+
+        function loadTemplate() {
+          const t = TEMPLATES[sel.value];
+          ed.value = t.content;
+          dlBtn.textContent = t.btnLabel;
+        }
+
+        sel.addEventListener("change", loadTemplate);
+        document.getElementById("ys-btn-reset").addEventListener("click", loadTemplate);
+
+        const fIn = document.getElementById("ys-file-in");
+        const upBtn = document.getElementById("ys-btn-up");
+        upBtn.addEventListener("click", () => fIn.click());
+        fIn.addEventListener("change", async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          ed.value = await f.text();
+          const old = upBtn.textContent; upBtn.textContent = "✔ Caricato!";
+          setTimeout(() => upBtn.textContent = old, 1500);
+        });
+
+        const pasteBtn = document.getElementById("ys-btn-paste");
+        pasteBtn.addEventListener("click", async () => {
+          try {
+            const txt = await navigator.clipboard.readText();
+            if (txt) {
+              ed.value = txt;
+              const old = pasteBtn.textContent; pasteBtn.textContent = "✔ Incollato!";
+              setTimeout(() => pasteBtn.textContent = old, 1500);
+            }
+          } catch {
+            alert("Permesso appunti negato dal browser: usa Ctrl+V direttamente nell'editor.");
+          }
+        });
+
+        const copyBtn = document.getElementById("ys-btn-copy");
+        copyBtn.addEventListener("click", async () => {
+          if (!ed.value) return;
+          await navigator.clipboard.writeText(ed.value);
+          const old = copyBtn.textContent; copyBtn.textContent = "✔ Copiato!";
+          setTimeout(() => copyBtn.textContent = old, 1500);
+        });
+
+        dlBtn.addEventListener("click", () => {
+          const t = TEMPLATES[sel.value];
+          const blob = new Blob([ed.value], { type: t.mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = t.filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        loadTemplate();
+      })();
+      </script>
+
       <!-- LINK INTERNI -->
-      <nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px;">
+      <nav class="anonlab-explorer" aria-label="Esplora altre sezioni AnonLab" style="margin-top: 25px; margin-bottom: 30px;">
         <h4 style="color: #00eaff; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600;">
           Esplora altre sezioni AnonLab
         </h4>
@@ -1467,28 +1562,10 @@ h1, h2, h3 { color:#00eaff; margin-top:40px; }
           </li>
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
-          </li>
-          <li style="margin-bottom: 8px;">
-            <span role="img" aria-label="Libro">📘</span> 
             <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità &amp; CVE Analysis</a>
           </li>
         </ul>
       </nav>
-
-		<!-- ============================================================
-     DOWNLOAD CENTER: REGOLE YARA & BOLLETTINI CTI
-     ============================================================ -->
-<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
-  <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Firme YARA &amp; Indicator Feed</h3>
-  <p style="font-size:0.88rem; color:#d1d5db;">
-    Scarica le firme comportamentali e gli elenchi di indicatori compilati dal team per l'ingestione nei tuoi sistemi SIEM ed EDR:
-  </p>
-  <ul style="list-style:none; padding-left:0; line-height:2; font-size:0.84rem; font-family:ui-monospace, monospace;">
-    <li>📄 <a href="/docs/anonlab-ransomware-yara.yar" download style="color:#38bdf8; text-decoration:none;">[YARA] AnonLab Ransomware Detection Ruleset (.yar)</a> — Firme per l'individuazione di packer ed evasioni</li>
-    <li>📄 <a href="/docs/ioc-curated-threat-list.csv" download style="color:#38bdf8; text-decoration:none;">[CSV] Curated IOC Threat Intelligence Feed (.csv)</a> — Database normalizzato di hash e IP malevoli attivi</li>
-  </ul>
-</div>
               
       <div class="section">
         <h2>Conclusione</h2>
