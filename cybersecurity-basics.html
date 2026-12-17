@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Cybersecurity Basics — Fondamenti, Minacce e Difesa Digitale | AnonLab</title>
+<h1>
+  Cybersecurity Basics
+  <span class="h1-sub">Fondamenti, Minacce e Difesa Digitale</span>
+</h1>
 
 <meta name="description" content="Impara i fondamenti della cybersecurity con una guida alle minacce informatiche, alla difesa digitale, ai SOC, alla threat intelligence e alle best practice.">
 <link rel="canonical" href="https://anonlab.it/cybersecurity-basics.html">
@@ -37,11 +40,34 @@ body {
     line-height:1.7;
     padding:20px;
 }
-h1, h2, h3 {
+
+/* Titolo H1 principale con gestione del sottotitolo */
+h1 {
+    color:#00eaff;
+    font-size:clamp(1.35rem, 2.3vw, 1.75rem);
+    line-height:1.25;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+/* Sottotitolo elegante che va a capo da solo */
+.h1-sub {
+    display:block;
+    font-size:0.68em;
+    font-weight:500;
+    color:#7fdfff;
+    margin-top:6px;
+    letter-spacing:0.02em;
+}
+
+/* H2 e H3 della pagina */
+h2, h3 {
     color:#00eaff;
     margin-top:40px;
 }
+
 a { color:#00eaff; }
+
 .section {
     background:#111;
     padding:25px;
@@ -49,6 +75,7 @@ a { color:#00eaff; }
     border:1px solid #00eaff33;
     margin-bottom:40px;
 }
+
 table {
     width:100%;
     border-collapse:collapse;
@@ -62,7 +89,8 @@ table th, table td {
 table th {
     background:#0f1a20;
 }
-    .soc-stack {
+
+.soc-stack {
     display:flex;
     flex-direction:column;
     gap:14px;
