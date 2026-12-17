@@ -12,7 +12,7 @@
 <meta name="author" content="AnonLab">
 
 <meta property="og:title" content="OSINT Investigation Case Study — AnonLab">
-<meta property="og:description" content="Caso di studio OSINT completo e professionale.">
+<meta property="og:description" content="Caso di studio OSINT completo e professionale con ricostruzione della catena d'attacco.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://anonlab.it/osint-investigation-case-study.html">
 <meta property="og:image" content="https://anonlab.it/img/eyes.png">
@@ -30,13 +30,49 @@
 
 <style>
 body { background:#0a0a0a; color:#e0e0e0; font-family:Arial, sans-serif; line-height:1.7; padding:20px; }
-h1, h2, h3 { color:#00eaff; margin-top:40px; }
+h1, h2, h3 { color:#00eaff; margin-top:35px; }
 a { color:#00eaff; }
-.section { background:#111; padding:25px; border-radius:12px; border:1px solid #00eaff33; margin-bottom:40px; }
-pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff33; overflow:auto; }
+.section { background:#111; padding:24px; border-radius:12px; border:1px solid #00eaff33; margin-bottom:30px; box-sizing:border-box; }
+pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff33; overflow-wrap:anywhere; word-break:break-word; }
+
+/* Evita qualsiasi overflow orizzontale nella colonna principale */
+.main-column {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Timeline verticale dei reperti (Zero Scroll Orizzontale) */
+.evidence-timeline-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+}
+.evidence-card-v {
+    background: #030712;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+code {
+    background:#050a12;
+    color:#7fdfff;
+    padding:2px 5px;
+    border-radius:4px;
+    font-family:ui-monospace, monospace;
+    font-size:0.87em;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
 </style>
 
-<!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+<!-- SCRIPT GLOBALI -->
 <script defer src="/js/ui.js"></script>
 <script defer src="/js/main.js"></script>
 
@@ -124,7 +160,7 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
 
   <div id="header"></div>
 
-  <!-- TICKER (popolato automaticamente da ui.js) -->
+  <!-- TICKER -->
   <div id="ticker" aria-label="Ticker informazioni"></div>
 
   <main class="page">
@@ -134,8 +170,8 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
 
       <div class="section">
         <p>
-        Questo caso di studio OSINT mostra come raccogliere, analizzare, verificare e correlare informazioni pubbliche per ricostruire attività sospette.  
-        L’indagine è completamente legale e basata su fonti pubbliche.
+        Questo caso di studio OSINT mostra come raccogliere, analizzare, verificare e correlare informazioni pubbliche per ricostruire attività sospette lungo l'intera catena di attacco.  
+        L’indagine è completamente legale, condotta su fonti aperte e non richiede intrusioni informatiche.
         </p>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -153,10 +189,10 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
       <div class="section">
-        <h2>Scenario</h2>
+        <h2>Scenario Investigativo</h2>
         <p>
-        Un dominio sospetto viene segnalato da un feed di threat intelligence.  
-        Obiettivo: determinare se il dominio è parte di un’infrastruttura malevola.
+        Un dominio sospetto viene segnalato all'interno di un feed di threat intelligence durante una campagna di credential harvesting mirata a professionisti italiani.  
+        <strong>Obiettivo:</strong> determinare se il dominio fa parte di un’infrastruttura fraudolenta distribuita, individuare il server di atterraggio reale, ricostruire i reperti e interrompere la Kill Chain.
         </p>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -170,23 +206,14 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
       </div>
 
       <div class="section">
-        <h2>Fase 1 — Raccolta</h2>
-        <p>Strumenti utilizzati:</p>
+        <h2>Fase 1 — Raccolta e Footprinting</h2>
+        <p>Gli strumenti passivi impiegati per la mappatura iniziale:</p>
 
         <ul>
-        <li>WHOIS</li>
-        <li>DNSDumpster</li>
-        <li>SecurityTrails</li>
-        <li>Google Dorking</li>
-        <li>Shodan</li>
-        </ul>
-
-        <p>Risultati:</p>
-
-        <ul>
-        <li>registrazione recente</li>
-        <li>IP condiviso con altri domini sospetti</li>
-        <li>server con porte aperte non standard</li>
+        <li><strong>WHOIS &amp; RDAP:</strong> registrazione avvenuta meno di 72 ore prima su registrar privacy-shield.</li>
+        <li><strong>DNSDumpster &amp; SecurityTrails:</strong> assenza di record storici, presenza di record MX puntati a un relay usa e getta.</li>
+        <li><strong>Google Dorking:</strong> nessun'indicizzazione legittima, file robots impostato per impedire il crawling dei crawler standard.</li>
+        <li><strong>Shodan:</strong> porta 443 esposta con certificato TLS gratuito e fingerprint di reverse-proxy.</li>
         </ul>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -199,156 +226,147 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
         </div>
       </div>
 
-		<!-- ============================================================
-     TOOL 3: PHISHING INFRASTRUCTURE & SAFE REDIRECT CORRELATOR
-     ============================================================ -->
-<div class="section" id="tool-phish-correlator" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:35px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🎣 Phishing Infrastructure &amp; Safe Redirect Correlator
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      SAFE SANDBOX • ZERO EXPOSURE
-    </span>
-  </div>
-
-  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
-    Ispeziona un URL o dominio sospetto senza aprirlo dal tuo browser: il backend traccia in sicurezza l'intera <strong>catena di redirect HTTP</strong>, identifica l'IP di destinazione e l'età del certificato SSL, calcolando il punteggio euristico di rischio.
-  </p>
-
-  <!-- MICRO-WORKFLOW VISIVO -->
-  <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
-      <strong style="color:#00eaff;">Fase 1:</strong> Incolla Link Sospetto
-    </span>
-    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
-      <strong style="color:#00eaff;">Fase 2:</strong> Traccia Hop HTTP
-    </span>
-    <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
-      <strong style="color:#00eaff;">Fase 3:</strong> Isola l'Infrastruttura
-    </span>
-  </div>
-
-  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-    <input type="text" id="phish-input" placeholder="Es. http://login-secure-account-verification.xyz o bit.ly/..."
-      style="flex:1; min-width:240px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
-    <button type="button" id="phish-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Infrastruttura</button>
-  </div>
-
-  <div id="phish-results"></div>
-
-  <!-- GUIDA PASSO-PASSO AL PHISHING TRIAGE (SEO & DWELL TIME) -->
-  <div class="tool-guide-steps" style="margin-top:16px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:16px;">
-    <h3 style="color:#00eaff; margin:0 0 10px 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em;">
-      📖 Guida di Triage: Come investigare un'infrastruttura di phishing
-    </h3>
-    
-    <ol style="margin:0; padding-left:18px; line-height:1.75; font-size:0.82rem; color:#cbd5e1;">
-      <li style="margin-bottom:8px;">
-        <strong style="color:#fff;">Protezione dell'analista (Zero Exposure):</strong> Non aprire mai link sospetti ricevuti via email, SMS o chat direttamente nel browser principale. Il tool esegue una serie di richieste <code>HEAD</code> server-side senza eseguire JavaScript malevolo, prevenendo attacchi Drive-by Download o fingerprinting del tuo dispositivo.
-      </li>
-      <li style="margin-bottom:8px;">
-        <strong style="color:#fff;">Decostruzione della catena di Redirect:</strong> Molti attacchi sfruttano URL shortener (es. bit.ly, tinyurl) o redirect intermedi (HTTP <code>301 Moved Permanently</code> / <code>302 Found</code>) per aggirare i filtri antispam aziendali. Lo strumento srotola tutti i passaggi fino a rivelare la landing page reale.
-      </li>
-      <li style="margin-bottom:8px;">
-        <strong style="color:#fff;">Analisi euristica del Certificato SSL:</strong> I criminali informatici attivano quasi sempre certificati gratuiti automatizzati (es. Let's Encrypt o ZeroSSL) poche ore prima di lanciare la campagna fraudolenta. Un certificato emesso da meno di 14 giorni combinato con parole chiave come <em>login</em>, <em>verify</em> o <em>security</em> è indice quasi certo di attività malevola.
-      </li>
-      <li>
-        <strong style="color:#fff;">Pivoting finale:</strong> Una volta individuato l'IP di atterraggio finale, correlalo con il database di <strong>AbuseIPDB</strong> per controllare se la subnet o l'hosting provider sono già stati segnalati per botnet o distribuzione ransomware.
-      </li>
-    </ol>
-  </div>
-</div>
-
-<script>
-(() => {
-  // Configura l'endpoint del file PHP su AlterVista:
-  const PHP_ENDPOINT = "https://angelonline.altervista.org/newsops/phish_triage.php";
-
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
-  async function runTriage() {
-    const raw = document.getElementById("phish-input").value.trim();
-    const out = document.getElementById("phish-results");
-    if (!raw) { out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Inserisci un URL o hostname.</span>`; return; }
-
-    out.innerHTML = `<span style="color:#38bdf8;font-size:0.82rem;">Tracciamento sicuro della catena di redirect in corso per ${esc(raw)}...</span>`;
-    try {
-      const res = await fetch(`${PHP_ENDPOINT}?url=${encodeURIComponent(raw)}`);
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error || "Errore HTTP " + res.status);
-
-      const verdictCol = data.verdict === "HIGH RISK" ? "#ef4444" : (data.verdict === "SUSPICIOUS" ? "#f59e0b" : "#10b981");
-
-      out.innerHTML = `
-        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="color:#fff; font-weight:bold; font-size:0.95rem;">Target: ${esc(data.target_host)}</div>
-            <div style="color:#94a3b8; font-size:0.75rem;">Landing Finale IP: <code>${esc(data.final_ip)}</code></div>
-          </div>
-          <div style="text-align:right;">
-            <span style="background:${verdictCol}; color:#fff; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:0.82rem;">${esc(data.verdict)} (${data.risk_score}/100)</span>
-          </div>
+      <!-- TOOL: PHISHING INFRASTRUCTURE & SAFE REDIRECT CORRELATOR -->
+      <div class="section" id="tool-phish-correlator" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:25px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🎣 Phishing Infrastructure &amp; Safe Redirect Correlator
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            SAFE SANDBOX • ZERO EXPOSURE
+          </span>
         </div>
 
-        <!-- CATENA REDIRECT -->
-        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
-          <div style="color:#00eaff; font-weight:bold; margin-bottom:8px;">🔁 Catena Redirect Tracciata (${data.redirects.length} step)</div>
-          ${data.redirects.map(r => `
-            <div style="padding:5px 0; border-bottom:1px dashed #1e293b; word-break:break-all;">
-              <span style="color:#38bdf8;">Hop ${r.hop} [HTTP ${r.http_code}]:</span> ${esc(r.url)}
-              <span style="color:#64748b;">(IP: ${esc(r.ip)})</span>
-            </div>
-          `).join("")}
+        <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+          Ispeziona un URL sospetto in sicurezza: il backend esegue richieste <code>HEAD</code> server-side tracciando ogni hop <code>301/302</code>, l'IP di destinazione e l'età del certificato SSL senza esporre il tuo browser.
+        </p>
+
+        <!-- MICRO-WORKFLOW VISIVO VERTICALE / FLESSIBILE -->
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:4px 9px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+            <strong style="color:#00eaff;">1.</strong> Incolla Link
+          </span>
+          <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:4px 9px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+            <strong style="color:#00eaff;">2.</strong> Traccia Hop HTTP
+          </span>
+          <span style="background:#0a1416; border:1px solid #00eaff44; color:#38bdf8; padding:4px 9px; border-radius:4px; font-size:0.75rem; font-family:ui-monospace,monospace;">
+            <strong style="color:#00eaff;">3.</strong> Isola l'Infrastruttura
+          </span>
         </div>
 
-        <!-- CERTIFICATO & SEGNALI EURISTICI -->
-        <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
-          <div style="color:#00eaff; font-weight:bold; margin-bottom:6px;">🔒 Certificato SSL Destinazione Finale</div>
-          <div><strong style="color:#38bdf8;">Emittente (CA):</strong> ${esc(data.certificate.issuer)}</div>
-          <div><strong style="color:#38bdf8;">Data Emissione:</strong> ${esc(data.certificate.issued_date)} ${data.certificate.days_old !== null ? `(${data.certificate.days_old} giorni fa)` : ""}</div>
-          ${data.reasons.length ? `
-            <div style="margin-top:8px; border-top:1px dashed #1e293b; padding-top:6px;">
-              <strong style="color:#f87171;">Indicatori di Rischio:</strong>
-              ${data.reasons.map(m => `<div style="color:#fbbf24;">⚠ ${esc(m)}</div>`).join("")}
-            </div>` : ""}
-        </div>`;
-    } catch (err) {
-      out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Errore analisi redirect: ${esc(err.message)}</span>`;
-    }
-  }
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <input type="text" id="phish-input" placeholder="Es. http://login-secure-account-verification.xyz o bit.ly/..."
+            style="flex:1; min-width:220px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:9px 10px; font-family:ui-monospace, monospace; font-size:0.83rem;">
+          <button type="button" id="phish-btn-run" style="background:#00eaff; color:#000; border:none; padding:9px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Infrastruttura</button>
+        </div>
 
-  document.getElementById("phish-btn-run").addEventListener("click", runTriage);
-})();
-</script>
+        <div id="phish-results"></div>
+
+        <div class="tool-guide-steps" style="margin-top:16px; background:#020617; border:1px solid #1e293b; border-radius:8px; padding:16px;">
+          <h3 style="color:#00eaff; margin:0 0 10px 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.04em;">
+            📖 Guida di Triage: Come investigare un'infrastruttura di phishing
+          </h3>
+          <ol style="margin:0; padding-left:18px; line-height:1.75; font-size:0.82rem; color:#cbd5e1;">
+            <li style="margin-bottom:8px;">
+              <strong style="color:#fff;">Protezione dell'analista (Zero Exposure):</strong> Non aprire mai link sospetti nel browser. Il tool non scarica né esegue JavaScript dannoso, prevenendo fingerprinting o exploit drive-by.
+            </li>
+            <li style="margin-bottom:8px;">
+              <strong style="color:#fff;">Decostruzione dei Redirect:</strong> Gli aggressori sfruttano shortener e redirect multipli per eludere i filtri gateway. Lo strumento ricostruisce la landing finale.
+            </li>
+            <li style="margin-bottom:8px;">
+              <strong style="color:#fff;">Certificati SSL &lt; 14 giorni:</strong> La combinazione tra certificato recentissimo e nomi a dominio con parole come <em>verify</em>, <em>login</em> o <em>security</em> indica con altissima confidenza una campagna fraudolenta attiva.
+            </li>
+            <li>
+              <strong style="color:#fff;">Pivoting su AbuseIPDB:</strong> Una volta estratto l'IP finale, verificalo sui database reputazionali per identificare botnet o subnet precedentemente segnalate.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <script>
+      (() => {
+        const PHP_ENDPOINT = "https://angelonline.altervista.org/newsops/phish_triage.php";
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+        async function runTriage() {
+          const raw = document.getElementById("phish-input").value.trim();
+          const out = document.getElementById("phish-results");
+          if (!raw) { out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Inserisci un URL o hostname.</span>`; return; }
+
+          out.innerHTML = `<span style="color:#38bdf8;font-size:0.82rem;">Tracciamento sicuro della catena di redirect in corso per ${esc(raw)}...</span>`;
+          try {
+            const res = await fetch(`${PHP_ENDPOINT}?url=${encodeURIComponent(raw)}`);
+            const data = await res.json();
+            if (!res.ok || data.error) throw new Error(data.error || "Errore HTTP " + res.status);
+
+            const verdictCol = data.verdict === "HIGH RISK" ? "#ef4444" : (data.verdict === "SUSPICIOUS" ? "#f59e0b" : "#10b981");
+
+            out.innerHTML = `
+              <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <div style="color:#fff; font-weight:bold; font-size:0.95rem;">Target: ${esc(data.target_host)}</div>
+                  <div style="color:#94a3b8; font-size:0.75rem;">Landing Finale IP: <code>${esc(data.final_ip)}</code></div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="background:${verdictCol}; color:#fff; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:0.82rem;">${esc(data.verdict)} (${data.risk_score}/100)</span>
+                </div>
+              </div>
+
+              <!-- CATENA REDIRECT SVILUPPATA IN VERTICALE -->
+              <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+                <div style="color:#00eaff; font-weight:bold; margin-bottom:8px;">🔁 Catena Redirect Tracciata (${data.redirects.length} step)</div>
+                ${data.redirects.map(r => `
+                  <div style="padding:6px 0; border-bottom:1px dashed #1e293b; word-break:break-word; overflow-wrap:anywhere;">
+                    <span style="color:#38bdf8; font-weight:bold;">Hop ${r.hop} [HTTP ${r.http_code}]:</span> ${esc(r.url)}
+                    <span style="color:#64748b; display:block; margin-top:2px;">↳ IP del Server: <code>${esc(r.ip)}</code></span>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- CERTIFICATO & INDICATORI -->
+              <div style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.78rem; line-height:1.7;">
+                <div style="color:#00eaff; font-weight:bold; margin-bottom:6px;">🔒 Certificato SSL Destinazione Finale</div>
+                <div><strong style="color:#38bdf8;">Emittente (CA):</strong> ${esc(data.certificate.issuer)}</div>
+                <div><strong style="color:#38bdf8;">Data Emissione:</strong> ${esc(data.certificate.issued_date)} ${data.certificate.days_old !== null ? `(${data.certificate.days_old} giorni fa)` : ""}</div>
+                ${data.reasons.length ? `
+                  <div style="margin-top:8px; border-top:1px dashed #1e293b; padding-top:6px;">
+                    <strong style="color:#f87171;">Indicatori di Rischio:</strong>
+                    ${data.reasons.map(m => `<div style="color:#fbbf24;">⚠ ${esc(m)}</div>`).join("")}
+                  </div>` : ""}
+              </div>`;
+          } catch (err) {
+            out.innerHTML = `<span style="color:#f87171;font-size:0.82rem;">Errore analisi redirect: ${esc(err.message)}</span>`;
+          }
+        }
+
+        document.getElementById("phish-btn-run").addEventListener("click", runTriage);
+      })();
+      </script>
 
       <div class="section">
         <h2>Video: Tecniche di Raccolta Informazioni OSINT</h2>
-         
-        <iframe
-        src="https://www.youtube-nocookie.com/embed/2fbVvyMqV2Y"
-        title="OSINT Collection Techniques"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-         
-        <p>
-        La fase di raccolta rappresenta il punto di partenza di ogni attività OSINT.
-        Strumenti come WHOIS, DNSDumpster, SecurityTrails e Shodan consentono di ottenere
-        informazioni preliminari su domini, infrastrutture e asset esposti.
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/2fbVvyMqV2Y"
+            title="OSINT Collection Techniques"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="font-size:0.88rem; color:#cbd5e1; margin:0;">
+        La fase di raccolta rappresenta il punto di partenza: strumenti passivi consentono di aggregare informazioni preliminari su domini, infrastrutture e asset esposti senza inviare pacchetti direttamente verso l'obiettivo.
         </p>
       </div>
 
       <div class="section">
-        <h2>Fase 2 — Analisi</h2>
-        <p>Correlazione dei dati:</p>
+        <h2>Fase 2 — Analisi e Correlazione</h2>
+        <p>Correlazione incrociata dei dati raccolti:</p>
 
         <ul>
-        <li>IP utilizzato in precedenti campagne phishing</li>
-        <li>certificato SSL self‑signed</li>
-        <li>hosting su VPS low‑cost</li>
+        <li><strong>Reputazione IP:</strong> l'indirizzo IP è associato a precedenti campagne malevole e catalogato su AbuseIPDB con confidence score dell'88%.</li>
+        <li><strong>Certificato SSL:</strong> certificato emesso per il dominio e condiviso con altri tre sottodomini usati come esche.</li>
+        <li><strong>Hosting Bulletproof:</strong> server allocato presso provider a basso costo noto per la scarsa reattività alle notifiche di abuso (DMCA/Abuse).</li>
         </ul>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -361,679 +379,528 @@ pre { background:#000; padding:15px; border-radius:8px; border:1px solid #00eaff
         </div>
       </div>
 
-		<!-- ============================================================
-     TOOL: ATTACK PATH & LATERAL MOVEMENT RECONSTRUCTOR (CASE STUDY)
-     ============================================================ -->
-<div class="section" id="tool-attack-path" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12); margin-top:25px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-        🕸️ Ricostruzione Kill Chain &amp; Movimento Laterale (Attack Path)
-      </h2>
-      <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
-        Correlazione visiva: dall'accesso iniziale (phishing) all'obiettivo critico
+      <!-- ============================================================
+           TOOL: ATTACK PATH & LATERAL MOVEMENT (SVILUPPATO IN VERTICALE)
+           ============================================================ -->
+      <div class="section" id="tool-attack-path" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+              🕸️ Ricostruzione Kill Chain &amp; Movimento Laterale
+            </h2>
+            <div style="font-size:0.75rem; color:#94a3b8; font-family:ui-monospace, monospace; margin-top:2px;">
+              Correlazione visiva: dall'accesso iniziale (phishing) all'obiettivo critico
+            </div>
+          </div>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            CYTOSCAPE GRAPH • INTERACTIVE
+          </span>
+        </div>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Nel nostro caso di studio, una volta identificato il dominio di spearphishing, l'indagine ricostruisce come l'attaccante sfrutterebbe l'accesso iniziale per muoversi lateralmente. Clicca sui nodi per ispezionare le tecniche <strong>MITRE ATT&amp;CK</strong> e usa <em>"Simula Mitigazione"</em> per verificare l'interruzione della Kill Chain:
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <select id="apv-scenario" style="width:100%; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+            <option value="ad">Scenario Caso di Studio: Phishing → Kerberoasting → Domain Controller</option>
+            <option value="cloud">Scenario Cloud: SSRF Web App → IAM Role → S3 &amp; DB Prod</option>
+            <option value="supply">Scenario Supply Chain: CI/CD Compromesso → Bastion → Ransomware</option>
+          </select>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="apv-fit" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:8px 14px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Centra Grafo</button>
+            <button type="button" id="apv-reset" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; padding:8px 14px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Reset Mitigazioni</button>
+            <button type="button" id="apv-export" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:8px 14px; border-radius:5px; cursor:pointer; font-size:0.78rem; margin-left:auto;">Esporta Grafo JSON</button>
+          </div>
+        </div>
+
+        <div id="apv-status" style="margin-bottom:10px; padding:9px 12px; border-radius:6px; font-family:ui-monospace,monospace; font-size:0.8rem; background:#030712; border:1px solid #1e293b;"></div>
+
+        <!-- Altezza portata a 460px per valorizzare la pagina in verticale -->
+        <div id="apv-cy" style="width:100%; height:460px; background:#020617; border:1px solid #1e293b; border-radius:8px; margin-bottom:12px; box-sizing:border-box;"></div>
+
+        <div id="apv-inspector" style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:14px; font-size:0.83rem; line-height:1.7;">
+          <span style="color:#64748b;">Clicca su un nodo o una freccia per analizzare comandi, TTP MITRE e contromisure DFIR.</span>
+        </div>
       </div>
-    </div>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      CYTOSCAPE GRAPH • INTERACTIVE
-    </span>
-  </div>
 
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Nel nostro caso di studio, una volta identificato il dominio di spearphishing, l'indagine ricostruisce come l'attaccante sfrutterebbe l'accesso iniziale per muoversi lateralmente. Clicca sui nodi per ispezionare le tecniche <strong>MITRE ATT&amp;CK</strong> e usa <em>"Simula Mitigazione"</em> per verificare l'interruzione della Kill Chain:
-  </p>
+      <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"></script>
+      <script>
+      (() => {
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
-    <select id="apv-scenario" style="flex:1; min-width:220px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:8px; font-family:ui-monospace,monospace; font-size:0.82rem;">
-      <option value="ad">Scenario Caso di Studio: Phishing → Kerberoasting → Domain Controller</option>
-      <option value="cloud">Scenario Cloud: SSRF Web App → IAM Role → S3 &amp; DB Prod</option>
-      <option value="supply">Scenario Supply Chain: CI/CD Compromesso → Bastion → Ransomware</option>
-    </select>
-    <button type="button" id="apv-fit" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Centra Grafo</button>
-    <button type="button" id="apv-reset" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Reset Mitigazioni</button>
-    <button type="button" id="apv-export" style="background:#030712; color:#00eaff; border:1px solid #00eaff66; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.78rem;">Esporta Grafo JSON</button>
-  </div>
+        const SCENARIOS = {
+          ad: {
+            nodes: [
+              { data: { id: "entry", label: "Phishing Domain (Target)", role: "entry", mitre: "TA0001 Initial Access", detail: "Email con allegato malevolo o link a finto portale SSO bancario.", defense: "Email Gateway + DMARC p=reject + Disattivazione macro." } },
+              { data: { id: "ws01", label: "Workstation Dipendente", role: "pivot", mitre: "T1566.001 / T1059.001", detail: "Esecuzione payload PowerShell ed estrazione token Kerberos.", defense: "EDR comportamentale + Regole Attack Surface Reduction (ASR)." } },
+              { data: { id: "jump", label: "IT Jump Host", role: "pivot", mitre: "T1558.003 Kerberoasting", detail: "Richiesta ticket TGS di account di servizio con password debole.", defense: "Uso obbligatorio di gMSA e Kerberos con cifratura AES-only." } },
+              { data: { id: "srv02", label: "File Server / Backup", role: "pivot", mitre: "T1021.002 SMB Lateral", detail: "Movimento laterale tramite riutilizzo credenziali memorizzate in LSASS.", defense: "Attivazione Windows Credential Guard e disattivazione NTLM." } },
+              { data: { id: "dc01", label: "Domain Controller (DC01)", role: "target", mitre: "T1003.006 DCSync", detail: "Esfiltrazione database NTDS.dit e persistenza totale su Active Directory.", defense: "Tiering Model AD + Monitoraggio Event ID 4662 (Replication)." } }
+            ],
+            edges: [
+              { data: { id: "e1", source: "entry", target: "ws01", label: "Infiltrazione Link", mitre: "T1566", cmd: "powershell -enc ..." } },
+              { data: { id: "e2", source: "ws01", target: "jump", label: "Kerberoasting", mitre: "T1558.003", cmd: "Rubeus.exe kerberoast" } },
+              { data: { id: "e3", source: "ws01", target: "srv02", label: "Pass-the-Hash", mitre: "T1550.002", cmd: "impacket-smbexec" } },
+              { data: { id: "e4", source: "jump", target: "dc01", label: "DCSync Privilege", mitre: "T1003.006", cmd: "mimikatz lsadump::dcsync" } },
+              { data: { id: "e5", source: "srv02", target: "dc01", label: "GPO Abuse", mitre: "T1484.001", cmd: "SharpGPOAbuse" } }
+            ]
+          },
+          cloud: {
+            nodes: [
+              { data: { id: "entry", label: "WAF / Public Endpoint", role: "entry", mitre: "T1190 Exploit Public App", detail: "Vulnerabilità SSRF su applicativo web esposto.", defense: "Validazione URL lato server + WAF ruleset." } },
+              { data: { id: "ec2", label: "EC2 Web App Container", role: "pivot", mitre: "T1552.005 IMDSv1", detail: "Query verso 169.254.169.254 per intercettare credenziali IAM temporanee.", defense: "Migrazione obbligatoria a IMDSv2." } },
+              { data: { id: "iam", label: "IAM Role Sovra-Privilegiato", role: "pivot", mitre: "T1078.004 Cloud Accounts", detail: "Ruolo con permessi amministrativi eccessivi su storage e database.", defense: "Applicazione rigida del principio Least Privilege." } },
+              { data: { id: "db", label: "Bucket S3 & Database Prod", role: "target", mitre: "T1530 Data from Cloud", detail: "Esfiltrazione di snapshot e dati confidenziali dei clienti.", defense: "Cifratura KMS + Notifiche anomalie GuardDuty/CloudTrail." } }
+            ],
+            edges: [
+              { data: { id: "c1", source: "entry", target: "ec2", label: "SSRF Injection", mitre: "T1190", cmd: "GET /proxy?url=http://169.254.169.254/" } },
+              { data: { id: "c2", source: "ec2", target: "iam", label: "Token Theft", mitre: "T1552.005", cmd: "aws sts get-caller-identity" } },
+              { data: { id: "c3", source: "iam", target: "db", label: "Data Exfiltration", mitre: "T1530", cmd: "aws s3 sync s3://customer-db ." } }
+            ]
+          },
+          supply: {
+            nodes: [
+              { data: { id: "entry", label: "Pacchetto Typosquat", role: "entry", mitre: "T1195.002 Supply Chain", detail: "Iniezione di codice malevolo tramite script di installazione nella build.", defense: "Verifica integrità lockfile + scansione SBOM con OSV.dev." } },
+              { data: { id: "cicd", label: "CI/CD Pipeline Runner", role: "pivot", mitre: "T1552.001 Secrets in Env", detail: "Sottrazione di token e chiavi di deploy archiviate nelle variabili d'ambiente.", defense: "Token OIDC temporanei ed effimeri." } },
+              { data: { id: "vpn", label: "Container Registry Aziendale", role: "pivot", mitre: "T1525 Implant Internal Image", detail: "Compromissione dell'immagine di produzione distribuita sul cluster.", defense: "Firma crittografica delle immagini (Cosign) e policy gating." } },
+              { data: { id: "prod", label: "Cluster Kubernetes Prod", role: "target", mitre: "T1486 Data Encryption", detail: "Cifratura dei volumi persistenti e richiesta di riscatto.", defense: "NetworkPolicies Zero Trust e monitoraggio runtime (Falco)." } }
+            ],
+            edges: [
+              { data: { id: "s1", source: "entry", target: "cicd", label: "Malicious npm install", mitre: "T1195", cmd: "node install.js -> curl C2" } },
+              { data: { id: "s2", source: "cicd", target: "vpn", label: "Deploy Key Poison", mitre: "T1078", cmd: "docker push registry/app:latest" } },
+              { data: { id: "s3", source: "vpn", target: "prod", label: "Cluster Encryption", mitre: "T1486", cmd: "kubectl exec -- encrypt_all" } }
+            ]
+          }
+        };
 
-  <div id="apv-status" style="margin-bottom:10px; padding:8px 12px; border-radius:6px; font-family:ui-monospace,monospace; font-size:0.8rem; background:#030712; border:1px solid #1e293b;"></div>
+        let cy = null;
 
-  <div id="apv-cy" style="width:100%; height:380px; background:#020617; border:1px solid #1e293b; border-radius:8px; margin-bottom:12px;"></div>
+        function computeReachability() {
+          if (!cy) return;
+          const entry = cy.nodes('[role = "entry"]')[0];
+          const target = cy.nodes('[role = "target"]')[0];
+          if (!entry || !target) return;
 
-  <div id="apv-inspector" style="background:#030712; border:1px solid #1e293b; border-radius:8px; padding:12px; margin-bottom:12px; font-size:0.83rem;">
-    <span style="color:#64748b;">Clicca su un nodo o una freccia per analizzare comandi, TTP MITRE e difese Blue Team.</span>
-  </div>
-</div>
+          cy.edges().removeClass("active-path blocked-path");
 
-<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"></script>
-<script>
-(() => {
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+          const visited = new Set();
+          const queue = [entry];
+          if (!entry.data("mitigated")) visited.add(entry.id());
 
-  const SCENARIOS = {
-    ad: {
-      nodes: [
-        { data: { id: "entry", label: "Phishing Domain (Case Study Target)", role: "entry", mitre: "TA0001 Initial Access", detail: "Email con allegato malevolo o link a finto portale SSO.", defense: "Email Gateway + DMARC p=reject + Disattivazione macro." } },
-        { data: { id: "ws01", label: "Workstation Dipendente", role: "pivot", mitre: "T1566.001 / T1059.001", detail: "Esecuzione payload PowerShell ed estrazione token Kerberos.", defense: "EDR comportamentale + Regole Attack Surface Reduction (ASR)." } },
-        { data: { id: "jump", label: "IT Jump Host", role: "pivot", mitre: "T1558.003 Kerberoasting", detail: "Richiesta ticket TGS di account di servizio con password debole.", defense: "Uso obbligatorio di gMSA e Kerberos con cifratura AES-only." } },
-        { data: { id: "srv02", label: "File Server / Backup", role: "pivot", mitre: "T1021.002 SMB Lateral", detail: "Movimento laterale tramite riutilizzo credenziali memorizzate in LSASS.", defense: "Attivazione Windows Credential Guard e disattivazione NTLM." } },
-        { data: { id: "dc01", label: "Domain Controller (DC01)", role: "target", mitre: "T1003.006 DCSync", detail: "Esfiltrazione database NTDS.dit e persistenza totale su Active Directory.", defense: "Tiering Model AD + Monitoraggio Event ID 4662 (Replication)." } }
-      ],
-      edges: [
-        { data: { id: "e1", source: "entry", target: "ws01", label: "Infiltrazione Link", mitre: "T1566", cmd: "powershell -enc ..." } },
-        { data: { id: "e2", source: "ws01", target: "jump", label: "Kerberoasting", mitre: "T1558.003", cmd: "Rubeus.exe kerberoast" } },
-        { data: { id: "e3", source: "ws01", target: "srv02", label: "Pass-the-Hash", mitre: "T1550.002", cmd: "impacket-smbexec" } },
-        { data: { id: "e4", source: "jump", target: "dc01", label: "DCSync Privilege", mitre: "T1003.006", cmd: "mimikatz lsadump::dcsync" } },
-        { data: { id: "e5", source: "srv02", target: "dc01", label: "GPO Abuse", mitre: "T1484.001", cmd: "SharpGPOAbuse" } }
-      ]
-    },
-    cloud: {
-      nodes: [
-        { data: { id: "entry", label: "WAF / Public Endpoint", role: "entry", mitre: "T1190 Exploit Public App", detail: "Vulnerabilità SSRF su applicativo web esposto.", defense: "Validazione URL lato server + WAF ruleset." } },
-        { data: { id: "ec2", label: "EC2 Web App Container", role: "pivot", mitre: "T1552.005 IMDSv1", detail: "Query verso 169.254.169.254 per intercettare credenziali IAM temporanee.", defense: "Migrazione obbligatoria a IMDSv2." } },
-        { data: { id: "iam", label: "IAM Role Sovra-Privilegiato", role: "pivot", mitre: "T1078.004 Cloud Accounts", detail: "Ruolo con permessi amministrativi eccessivi su storage e database.", defense: "Applicazione rigida del principio Least Privilege." } },
-        { data: { id: "db", label: "Bucket S3 & Database Prod", role: "target", mitre: "T1530 Data from Cloud", detail: "Esfiltrazione di snapshot e dati confidenziali dei clienti.", defense: "Cifratura KMS + Notifiche anomalie GuardDuty/CloudTrail." } }
-      ],
-      edges: [
-        { data: { id: "c1", source: "entry", target: "ec2", label: "SSRF Injection", mitre: "T1190", cmd: "GET /proxy?url=http://169.254.169.254/" } },
-        { data: { id: "c2", source: "ec2", target: "iam", label: "Token Theft", mitre: "T1552.005", cmd: "aws sts get-caller-identity" } },
-        { data: { id: "c3", source: "iam", target: "db", label: "Data Exfiltration", mitre: "T1530", cmd: "aws s3 sync s3://customer-db ." } }
-      ]
-    },
-    supply: {
-      nodes: [
-        { data: { id: "entry", label: "Pacchetto Dipendenza Typosquat", role: "entry", mitre: "T1195.002 Supply Chain", detail: "Iniezione di codice malevolo tramite script di installazione nella build.", defense: "Verifica integrità lockfile + scansione SBOM con OSV.dev." } },
-        { data: { id: "cicd", label: "CI/CD Pipeline Runner", role: "pivot", mitre: "T1552.001 Secrets in Env", detail: "Sottrazione di token e chiavi di deploy archiviate nelle variabili d'ambiente.", defense: "Token OIDC temporanei ed effimeri." } },
-        { data: { id: "vpn", label: "Container Registry Aziendale", role: "pivot", mitre: "T1525 Implant Internal Image", detail: "Compromissione dell'immagine di produzione distribuita sul cluster.", defense: "Firma crittografica delle immagini (Cosign) e policy gating." } },
-        { data: { id: "prod", label: "Cluster Kubernetes Prod", role: "target", mitre: "T1486 Data Encryption", detail: "Cifratura dei volumi persistenti e richiesta di riscatto.", defense: "NetworkPolicies Zero Trust e monitoraggio runtime (Falco)." } }
-      ],
-      edges: [
-        { data: { id: "s1", source: "entry", target: "cicd", label: "Malicious npm install", mitre: "T1195", cmd: "node install.js -> curl C2" } },
-        { data: { id: "s2", source: "cicd", target: "vpn", label: "Deploy Key Poison", mitre: "T1078", cmd: "docker push registry/app:latest" } },
-        { data: { id: "s3", source: "vpn", target: "prod", label: "Cluster Encryption", mitre: "T1486", cmd: "kubectl exec -- encrypt_all" } }
-      ]
-    }
-  };
+          while (queue.length) {
+            const cur = queue.shift();
+            cur.outgoers("edge").forEach(edge => {
+              const dst = edge.target();
+              if (cur.data("mitigated") || dst.data("mitigated")) {
+                edge.addClass("blocked-path");
+              } else {
+                edge.addClass("active-path");
+                if (!visited.has(dst.id())) {
+                  visited.add(dst.id());
+                  queue.push(dst);
+                }
+              }
+            });
+          }
 
-  let cy = null;
-
-  function computeReachability() {
-    if (!cy) return;
-    const entry = cy.nodes('[role = "entry"]')[0];
-    const target = cy.nodes('[role = "target"]')[0];
-    if (!entry || !target) return;
-
-    cy.edges().removeClass("active-path blocked-path");
-
-    const visited = new Set();
-    const queue = [entry];
-    if (!entry.data("mitigated")) visited.add(entry.id());
-
-    while (queue.length) {
-      const cur = queue.shift();
-      cur.outgoers("edge").forEach(edge => {
-        const dst = edge.target();
-        if (cur.data("mitigated") || dst.data("mitigated")) {
-          edge.addClass("blocked-path");
-        } else {
-          edge.addClass("active-path");
-          if (!visited.has(dst.id())) {
-            visited.add(dst.id());
-            queue.push(dst);
+          const compromised = visited.has(target.id());
+          const st = document.getElementById("apv-status");
+          if (compromised) {
+            st.style.borderColor = "#dc2626";
+            st.innerHTML = `<span style="color:#f87171;font-weight:bold;">🚨 PERCORSO ATTIVO IDENTIFICATO NEL CASO:</span> L'attaccante raggiunge <b>${esc(target.data("label"))}</b>. Clicca sui nodi intermedi e seleziona <i>"Simula Mitigazione"</i> per interrompere la catena.`;
+          } else {
+            st.style.borderColor = "#059669";
+            st.innerHTML = `<span style="color:#34d399;font-weight:bold;">🛡️ CATENA D'ATTACCO INTERROTTA:</span> Nessun percorso attivo verso l'asset critico grazie alle contromisure applicate.`;
           }
         }
-      });
-    }
 
-    const compromised = visited.has(target.id());
-    const st = document.getElementById("apv-status");
-    if (compromised) {
-      st.style.borderColor = "#dc2626";
-      st.innerHTML = `<span style="color:#f87171;font-weight:bold;">🚨 PERCORSO ATTIVO IDENTIFICATO NEL CASO:</span> L'attaccante raggiunge <b>${esc(target.data("label"))}</b>. Clicca sui nodi intermedi e seleziona <i>"Simula Mitigazione"</i> per interrompere la catena.`;
-    } else {
-      st.style.borderColor = "#059669";
-      st.innerHTML = `<span style="color:#34d399;font-weight:bold;">🛡️ CATENA D'ATTACCO INTERROTTA:</span> Nessun percorso attivo verso l'asset critico grazie alle contromisure applicate.`;
-    }
-  }
+        function loadScenario(key) {
+          if (typeof cytoscape !== "function") return;
+          const sc = JSON.parse(JSON.stringify(SCENARIOS[key]));
+          if (cy) cy.destroy();
 
-  function loadScenario(key) {
-    if (typeof cytoscape !== "function") return;
-    const sc = JSON.parse(JSON.stringify(SCENARIOS[key]));
-    if (cy) cy.destroy();
+          cy = cytoscape({
+            container: document.getElementById("apv-cy"),
+            elements: [...sc.nodes, ...sc.edges],
+            layout: { name: "breadthfirst", directed: true, spacingFactor: 1.4, padding: 25 },
+            style: [
+              {
+                selector: "node",
+                style: {
+                  "background-color": "#0f172a",
+                  "border-width": 2,
+                  "border-color": "#38bdf8",
+                  "label": "data(label)",
+                  "color": "#e2e8f0",
+                  "font-size": "11px",
+                  "font-family": "monospace",
+                  "text-valign": "bottom",
+                  "text-margin-y": 5,
+                  "text-wrap": "wrap",
+                  "text-max-width": "120px",
+                  "width": 38, "height": 38
+                }
+              },
+              { selector: 'node[role="entry"]', style: { "border-color": "#f59e0b", "background-color": "#451a03" } },
+              { selector: 'node[role="target"]', style: { "border-color": "#ef4444", "background-color": "#450a0a", "shape": "diamond", "width": 44, "height": 44 } },
+              { selector: "node[?mitigated]", style: { "border-color": "#10b981", "background-color": "#064e3b", "border-style": "dashed" } },
+              {
+                selector: "edge",
+                style: {
+                  "width": 2.5,
+                  "line-color": "#ef4444",
+                  "target-arrow-color": "#ef4444",
+                  "target-arrow-shape": "triangle",
+                  "curve-style": "bezier",
+                  "label": "data(label)",
+                  "font-size": "9px",
+                  "font-family": "monospace",
+                  "color": "#94a3b8",
+                  "text-background-color": "#020617",
+                  "text-background-opacity": 0.85,
+                  "text-background-padding": "2px"
+                }
+              },
+              { selector: "edge.blocked-path", style: { "line-color": "#334155", "target-arrow-color": "#334155", "line-style": "dashed", "opacity": 0.45 } }
+            ]
+          });
 
-    cy = cytoscape({
-      container: document.getElementById("apv-cy"),
-      elements: [...sc.nodes, ...sc.edges],
-      layout: { name: "breadthfirst", directed: true, spacingFactor: 1.35, padding: 20 },
-      style: [
-        {
-          selector: "node",
-          style: {
-            "background-color": "#0f172a",
-            "border-width": 2,
-            "border-color": "#38bdf8",
-            "label": "data(label)",
-            "color": "#e2e8f0",
-            "font-size": "10px",
-            "font-family": "monospace",
-            "text-valign": "bottom",
-            "text-margin-y": 5,
-            "text-wrap": "wrap",
-            "text-max-width": "110px",
-            "width": 36, "height": 36
-          }
-        },
-        { selector: 'node[role="entry"]', style: { "border-color": "#f59e0b", "background-color": "#451a03" } },
-        { selector: 'node[role="target"]', style: { "border-color": "#ef4444", "background-color": "#450a0a", "shape": "diamond", "width": 42, "height": 42 } },
-        { selector: "node[?mitigated]", style: { "border-color": "#10b981", "background-color": "#064e3b", "border-style": "dashed" } },
-        {
-          selector: "edge",
-          style: {
-            "width": 2.5,
-            "line-color": "#ef4444",
-            "target-arrow-color": "#ef4444",
-            "target-arrow-shape": "triangle",
-            "curve-style": "bezier",
-            "label": "data(label)",
-            "font-size": "9px",
-            "font-family": "monospace",
-            "color": "#94a3b8",
-            "text-background-color": "#020617",
-            "text-background-opacity": 0.85,
-            "text-background-padding": "2px"
-          }
-        },
-        { selector: "edge.blocked-path", style: { "line-color": "#334155", "target-arrow-color": "#334155", "line-style": "dashed", "opacity": 0.45 } }
-      ]
-    });
+          cy.on("tap", "node", (evt) => {
+            const n = evt.target, d = n.data();
+            const canMitigate = d.role === "pivot";
+            const box = document.getElementById("apv-inspector");
+            box.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <strong style="color:#00eaff;">Reperto / Nodo: ${esc(d.label)}</strong>
+                ${canMitigate
+                  ? `<button type="button" id="apv-toggle-mit" style="background:${d.mitigated ? "#059669" : "#dc2626"};color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:0.75rem;font-weight:bold;">
+                       ${d.mitigated ? "✔ Mitigato (Ripristina Nodo)" : "🛡️ Simula Mitigazione / Isola Asset"}
+                     </button>`
+                  : `<span style="font-size:0.75rem;color:#fbbf24;">${d.role === "entry" ? "Punto di Ingresso Iniziale" : "Crown Jewel (Obiettivo dell'Attacco)"}</span>`}
+              </div>
+              <div><strong style="color:#38bdf8;">Tecnica MITRE:</strong> ${esc(d.mitre)}</div>
+              <div><strong style="color:#f87171;">Vettore Evidenziato:</strong> ${esc(d.detail)}</div>
+              <div><strong style="color:#34d399;">Contromisura DFIR:</strong> ${esc(d.defense)}</div>`;
 
-    cy.on("tap", "node", (evt) => {
-      const n = evt.target, d = n.data();
-      const canMitigate = d.role === "pivot";
-      const box = document.getElementById("apv-inspector");
-      box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-          <strong style="color:#00eaff;">Reperto / Nodo: ${esc(d.label)}</strong>
-          ${canMitigate
-            ? `<button type="button" id="apv-toggle-mit" style="background:${d.mitigated ? "#059669" : "#dc2626"};color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;font-weight:bold;">
-                 ${d.mitigated ? "✔ Mitigato (Ripristina Nodo)" : "🛡️ Simula Mitigazione / Isola Asset"}
-               </button>`
-            : `<span style="font-size:0.75rem;color:#fbbf24;">${d.role === "entry" ? "Punto di Ingresso Iniziale" : "Crown Jewel (Obiettivo dell'Attacco)"}</span>`}
+            const btn = document.getElementById("apv-toggle-mit");
+            if (btn) btn.addEventListener("click", () => {
+              n.data("mitigated", !n.data("mitigated"));
+              computeReachability();
+              n.emit("tap");
+            });
+          });
+
+          cy.on("tap", "edge", (evt) => {
+            const d = evt.target.data();
+            document.getElementById("apv-inspector").innerHTML = `
+              <div><strong style="color:#00eaff;">Hop di Movimento Laterale:</strong> ${esc(d.label)}</div>
+              <div><strong style="color:#38bdf8;">TTP MITRE:</strong> ${esc(d.mitre)}</div>
+              <div><strong style="color:#f87171;">Comando Rilevato nei Log:</strong> <code>${esc(d.cmd)}</code></div>`;
+          });
+
+          computeReachability();
+        }
+
+        document.getElementById("apv-scenario").addEventListener("change", e => loadScenario(e.target.value));
+        document.getElementById("apv-fit").addEventListener("click", () => cy && cy.fit(undefined, 25));
+        document.getElementById("apv-reset").addEventListener("click", () => loadScenario(document.getElementById("apv-scenario").value));
+        document.getElementById("apv-export").addEventListener("click", () => {
+          if (!cy) return;
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(cy.json().elements, null, 2)], { type: "application/json" }));
+          a.download = "attack_path_case_study.json"; a.click(); URL.revokeObjectURL(a.href);
+        });
+
+        window.addEventListener("DOMContentLoaded", () => loadScenario("ad"));
+      })();
+      </script>
+
+      <!-- ============================================================
+           SEZIONE: REPERTI ACQUISITI — SVILUPPATA IN VERTICALE
+           ============================================================ -->
+      <div class="section" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            🛰️ Reperti &amp; Evidenze Acquisite (Timeline Forense)
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            VERTICAL FORENSIC FEED
+          </span>
         </div>
-        <div><strong style="color:#38bdf8;">Tecnica MITRE:</strong> ${esc(d.mitre)}</div>
-        <div><strong style="color:#f87171;">Vettore Evidenziato:</strong> ${esc(d.detail)}</div>
-        <div><strong style="color:#34d399;">Contromisura DFIR:</strong> ${esc(d.defense)}</div>`;
 
-      const btn = document.getElementById("apv-toggle-mit");
-      if (btn) btn.addEventListener("click", () => {
-        n.data("mitigated", !n.data("mitigated"));
-        computeReachability();
-        n.emit("tap");
-      });
-    });
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Dettaglio cronologico delle evidenze tecniche acquisite durante l'indagine prima dell'oscuramento dei record DNS:
+        </p>
 
-    cy.on("tap", "edge", (evt) => {
-      const d = evt.target.data();
-      document.getElementById("apv-inspector").innerHTML = `
-        <div><strong style="color:#00eaff;">Hop di Movimento Laterale:</strong> ${esc(d.label)}</div>
-        <div><strong style="color:#38bdf8;">TTP MITRE:</strong> ${esc(d.mitre)}</div>
-        <div><strong style="color:#f87171;">Comando Rilevato nei Log:</strong> <code>${esc(d.cmd)}</code></div>`;
-    });
+        <!-- STACK VERTICALE: ZERO SCROLLBAR ORIZZONTALE -->
+        <div class="evidence-timeline-vertical">
+          
+          <div class="evidence-card-v" style="border-left:4px solid #00eaff;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#00eaff; font-size:0.75rem; font-family:ui-monospace,monospace; font-weight:bold;">REPERTO #01 • PASSIVE DNS HISTORY</span>
+              <span style="background:#0a1420; color:#38bdf8; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Admiralty: A1 (Confermato)</span>
+            </div>
+            <div style="color:#fff; font-weight:bold; font-size:0.92rem;">Record Storico A / CNAME Risolto su Hosting Bulletproof</div>
+            <p style="color:#94a3b8; font-size:0.82rem; line-height:1.6; margin:0;">
+              Interrogazione incrociata tramite Farsight e CIRCL: l'FQDN puntava all'indirizzo IP <code>185.220.101.44</code> (AS208294) prima di essere nascosto dietro il proxy di mitigazione Cloudflare. Questo IP è condiviso con altri due domini malevoli noti.
+            </p>
+            <div style="font-size:0.75rem; color:#64748b; font-family:ui-monospace,monospace;">Riferimento Hash SHA-256: <code>9b8a7c2d1e4f...</code></div>
+          </div>
 
-    computeReachability();
-  }
+          <div class="evidence-card-v" style="border-left:4px solid #f59e0b;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#fbbf24; font-size:0.75rem; font-family:ui-monospace,monospace; font-weight:bold;">REPERTO #02 • CERTIFICATE TRANSPARENCY (CRT.SH)</span>
+              <span style="background:#0a1420; color:#fbbf24; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Admiralty: B2 (Molto Probabile)</span>
+            </div>
+            <div style="color:#fff; font-weight:bold; font-size:0.92rem;">Certificato SSL Wildcard con Subject Alternative Names (SAN) Gemelli</div>
+            <p style="color:#94a3b8; font-size:0.82rem; line-height:1.6; margin:0;">
+              Emesso da Let's Encrypt 14 ore prima della diffusione dell'email di phishing. Il certificato elenca 4 domini distinti accomunati dalla stessa radice semantica bancaria (<code>*-secure-auth.xyz</code>), dimostrando la preparazione coordinata di una campagna su larga scala.
+            </p>
+            <div style="font-size:0.75rem; color:#64748b; font-family:ui-monospace,monospace;">Serial: <code>03:fa:88:12:bc:...</code></div>
+          </div>
 
-  document.getElementById("apv-scenario").addEventListener("change", e => loadScenario(e.target.value));
-  document.getElementById("apv-fit").addEventListener("click", () => cy && cy.fit(undefined, 20));
-  document.getElementById("apv-reset").addEventListener("click", () => loadScenario(document.getElementById("apv-scenario").value));
-  document.getElementById("apv-export").addEventListener("click", () => {
-    if (!cy) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(cy.json().elements, null, 2)], { type: "application/json" }));
-    a.download = "attack_path_case_study.json"; a.click(); URL.revokeObjectURL(a.href);
-  });
+          <div class="evidence-card-v" style="border-left:4px solid #ef4444;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#f87171; font-size:0.75rem; font-family:ui-monospace,monospace; font-weight:bold;">REPERTO #03 • SHODAN JARM &amp; BANNER FINGERPRINT</span>
+              <span style="background:#0a1420; color:#f87171; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Admiralty: A2 (Affidabile)</span>
+            </div>
+            <div style="color:#fff; font-weight:bold; font-size:0.92rem;">Fingerprint JARM Tipico del Reverse Proxy Evilginx (Bypass 2FA)</div>
+            <p style="color:#94a3b8; font-size:0.82rem; line-height:1.6; margin:0;">
+              L'impronta crittografica TLS JARM <code>2ad2ad16d2ad2ad22c...</code> corrisponde a un deployment standard di Evilginx, utilizzato dagli aggressori per intercettare non solo password, ma i cookie di sessione autenticati (token MFA bypass).
+            </p>
+            <div style="font-size:0.75rem; color:#64748b; font-family:ui-monospace,monospace;">Porte aperte: <code>80/TCP, 443/TCP</code></div>
+          </div>
 
-  window.addEventListener("DOMContentLoaded", () => loadScenario("ad"));
-})();
-</script>		
+          <div class="evidence-card-v" style="border-left:4px solid #10b981;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="color:#34d399; font-size:0.75rem; font-family:ui-monospace,monospace; font-weight:bold;">REPERTO #04 • SNAPSHOT ARCHIVIO FORENSE</span>
+              <span style="background:#0a1420; color:#34d399; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 7px; border-radius:3px;">Admiralty: A1 (Integrale)</span>
+            </div>
+            <div style="color:#fff; font-weight:bold; font-size:0.92rem;">Copia Cache Integrale della Landing Page Clonata</div>
+            <p style="color:#94a3b8; font-size:0.82rem; line-height:1.6; margin:0;">
+              Salvataggio forense su Archive.today prima del blocco dei registrar. L'ispezione del DOM ha rivelato l'indirizzo Telegram a cui un webhook PHP inviava le credenziali rubate in tempo reale.
+            </p>
+            <div style="font-size:0.75rem; color:#64748b; font-family:ui-monospace,monospace;">Data Acquisizione: <code>2026-12-15 08:42 UTC</code></div>
+          </div>
 
-		<!-- ============================================================
-     SEZIONE 1: CAROSELLO VISIVO DEI REPERTI INVESTIGATIVI (EVIDENCE SLIDER)
-     ============================================================ -->
-<div class="section" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🛰️ Reperti &amp; Evidenze Acquisite (Interactive Evidence Reel)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      FORENSIC TIMELINE
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Scorri le evidenze grezze acquisite durante la deanonimizzazione dell'infrastruttura fraudolenta prima dell'oscuramento dei record DNS:
-  </p>
-
-  <!-- Slider a scorrimento orizzontale Cyber-Neon -->
-  <div id="osint-evidence-slider" style="display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory;">
-    
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#00eaff; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #01 • PASSIVE DNS</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Record Storico A / CNAME</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Puntatore storico verso IP bulletproof <code>185.220.101.44</code> rilevato da CIRCL e Farsight prima della rotazione Cloudflare.
-      </p>
-      <span style="background:#0a1420; color:#38bdf8; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A1 (Confermato)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#fbbf24; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #02 • CRT.SH SAN</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Certificato Wildcard Gemello</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Emesso da Let's Encrypt 14 ore prima della campagna. Copre 4 domini spoofing bancari italiani identici.
-      </p>
-      <span style="background:#0a1420; color:#fbbf24; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: B2 (Molto Probabile)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #ef4444; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#f87171; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #03 • SHODAN JARM</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Fingerprint C2 Evilginx</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Firma JARM specifica per reverse-proxy phishing per il bypass del 2FA (session cookie interceptor).
-      </p>
-      <span style="background:#0a1420; color:#f87171; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A2 (Affidabile)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#34d399; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #04 • WAYBACK SNAP</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Landing Clonata in Cache</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Archiviazione forense su Archive.today con form di cattura credenziali e script WebRTC malevolo.
-      </p>
-      <span style="background:#0a1420; color:#34d399; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A1 (Integrale)</span>
-    </div>
-
-  </div>
-</div>
-
-<!-- ============================================================
-     SEZIONE 2: DIGITAL EVIDENCE VAULT & INVESTIGATION NOTEBOOK
-     ============================================================ -->
-<div class="section" id="tool-case-notebook" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      📝 Digital Evidence Vault &amp; Live Case Logger
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      LOCALSTORAGE SAFE • CLIENT-SIDE
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Registra i reperti del tuo caso di studio: assegna la classe di affidabilità (<strong>Admiralty Scale</strong>), aggiungi note tecniche e scarica il report investigativo conforme in JSON o CSV.
-  </p>
-
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:10px;">
-    <input type="text" id="cl-ioc" placeholder="Indicatore (es. 185.220.101.44 o target.xyz)" style="background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-    <select id="cl-type" style="background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-      <option value="Dominio Phishing">Dominio Phishing</option>
-      <option value="IP C2 / Proxy">IP C2 / Proxy</option>
-      <option value="Certificato TLS">Certificato TLS</option>
-      <option value="Email Dropzone">Email Dropzone</option>
-    </select>
-    <select id="cl-adm" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-      <option value="A1 - Fonte Certa / Confermato">A1 - Fonte Certa / Confermato</option>
-      <option value="B2 - Affidabile / Probabile">B2 - Affidabile / Probabile</option>
-      <option value="C3 - Abbastanza Affidabile / Possibile">C3 - Abbastanza Affidabile / Possibile</option>
-      <option value="F6 - Non Valutabile">F6 - Non Valutabile</option>
-    </select>
-    <button type="button" id="cl-btn-add" style="background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:4px; padding:8px 14px; cursor:pointer; font-size:0.8rem;">+ Registra Reperto</button>
-  </div>
-
-  <div id="cl-table-out" style="max-height:220px; overflow-y:auto; margin-bottom:12px; border:1px solid #1e293b; border-radius:6px; background:#030712; font-family:ui-monospace,monospace; font-size:0.78rem;">
-    <!-- Popolato da JS -->
-  </div>
-
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-    <div style="font-size:0.75rem; color:#64748b;">I dati restano cifrati nel tuo browser.</div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" id="cl-btn-json" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Scarica JSON Dossier</button>
-      <button type="button" id="cl-btn-clear" style="background:#0f172a; color:#f87171; border:1px solid #1e293b; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Azzera Registro</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const STORAGE_KEY = "anonlab_osint_case_log";
-  let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-  if (!entries.length) {
-    entries = [
-      { ioc: "login-secure-verification[.]xyz", type: "Dominio Phishing", adm: "A1 - Fonte Certa / Confermato", date: "2026-12-16 10:14" },
-      { ioc: "185.220.101.44", type: "IP C2 / Proxy", adm: "B2 - Affidabile / Probabile", date: "2026-12-16 10:30" }
-    ];
-  }
-
-  function renderLog() {
-    const box = document.getElementById("cl-table-out");
-    if (!entries.length) {
-      box.innerHTML = `<div style="padding:12px; color:#64748b;">Nessun reperto nel registro investigativo. Inserisci il primo indicatore.</div>`;
-      return;
-    }
-    box.innerHTML = entries.map((e, idx) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid #1e293b; gap:8px;">
-        <div>
-          <span style="color:#00eaff; font-weight:bold;">${e.ioc}</span>
-          <span style="color:#94a3b8; margin-left:8px;">[${e.type}]</span>
-          <span style="color:#fbbf24; margin-left:8px;">${e.adm}</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="color:#64748b; font-size:0.7rem;">${e.date}</span>
-          <button type="button" onclick="deleteCaseEntry(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:0.8rem;">✖</button>
         </div>
       </div>
-    `).join("");
-  }
 
-  window.deleteCaseEntry = (idx) => {
-    entries.splice(idx, 1);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    renderLog();
-  };
-
-  document.getElementById("cl-btn-add").addEventListener("click", () => {
-    const ioc = document.getElementById("cl-ioc").value.trim();
-    if (!ioc) return;
-    const type = document.getElementById("cl-type").value;
-    const adm = document.getElementById("cl-adm").value;
-    const now = new Date().toISOString().replace("T", " ").slice(0, 16);
-    entries.unshift({ ioc, type, adm, date: now });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    document.getElementById("cl-ioc").value = "";
-    renderLog();
-  });
-
-  document.getElementById("cl-btn-clear").addEventListener("click", () => {
-    if (confirm("Vuoi cancellare i reperti registrati in locale?")) {
-      entries = [];
-      localStorage.removeItem(STORAGE_KEY);
-      renderLog();
-    }
-  });
-
-  document.getElementById("cl-btn-json").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" }));
-    a.download = "anonlab_osint_case_evidence.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
-  renderLog();
-})();
-</script>
-
-<!-- ============================================================
-     SEZIONE 1: CAROSELLO VISIVO DEI REPERTI INVESTIGATIVI (EVIDENCE SLIDER)
-     ============================================================ -->
-<div class="section" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      🛰️ Reperti &amp; Evidenze Acquisite (Interactive Evidence Reel)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      FORENSIC TIMELINE
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Scorri le evidenze grezze acquisite durante la deanonimizzazione dell'infrastruttura fraudolenta prima dell'oscuramento dei record DNS:
-  </p>
-
-  <!-- Slider a scorrimento orizzontale Cyber-Neon -->
-  <div id="osint-evidence-slider" style="display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory;">
-    
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #00eaff; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#00eaff; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #01 • PASSIVE DNS</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Record Storico A / CNAME</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Puntatore storico verso IP bulletproof <code>185.220.101.44</code> rilevato da CIRCL e Farsight prima della rotazione Cloudflare.
-      </p>
-      <span style="background:#0a1420; color:#38bdf8; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A1 (Confermato)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #f59e0b; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#fbbf24; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #02 • CRT.SH SAN</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Certificato Wildcard Gemello</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Emesso da Let's Encrypt 14 ore prima della campagna. Copre 4 domini spoofing bancari italiani identici.
-      </p>
-      <span style="background:#0a1420; color:#fbbf24; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: B2 (Molto Probabile)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #ef4444; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#f87171; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #03 • SHODAN JARM</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Fingerprint C2 Evilginx</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Firma JARM specifica per reverse-proxy phishing per il bypass del 2FA (session cookie interceptor).
-      </p>
-      <span style="background:#0a1420; color:#f87171; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A2 (Affidabile)</span>
-    </div>
-
-    <div style="min-width:270px; max-width:270px; background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; border-radius:8px; padding:12px; scroll-snap-align:start;">
-      <div style="color:#34d399; font-size:0.75rem; font-family:ui-monospace,monospace; margin-bottom:4px;">REPERTO #04 • WAYBACK SNAP</div>
-      <div style="color:#fff; font-weight:bold; font-size:0.88rem; margin-bottom:6px;">Landing Clonata in Cache</div>
-      <p style="color:#94a3b8; font-size:0.78rem; line-height:1.5; margin:0 0 8px 0;">
-        Archiviazione forense su Archive.today con form di cattura credenziali e script WebRTC malevolo.
-      </p>
-      <span style="background:#0a1420; color:#34d399; font-size:0.7rem; font-family:ui-monospace,monospace; padding:2px 6px; border-radius:3px;">Admiralty: A1 (Integrale)</span>
-    </div>
-
-  </div>
-</div>
-
-<!-- ============================================================
-     SEZIONE 2: DIGITAL EVIDENCE VAULT & INVESTIGATION NOTEBOOK
-     ============================================================ -->
-<div class="section" id="tool-case-notebook" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      📝 Digital Evidence Vault &amp; Live Case Logger
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      LOCALSTORAGE SAFE • CLIENT-SIDE
-    </span>
-  </div>
-
-  <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
-    Registra i reperti del tuo caso di studio: assegna la classe di affidabilità (<strong>Admiralty Scale</strong>), aggiungi note tecniche e scarica il report investigativo conforme in JSON o CSV.
-  </p>
-
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:10px;">
-    <input type="text" id="cl-ioc" placeholder="Indicatore (es. 185.220.101.44 o target.xyz)" style="background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-    <select id="cl-type" style="background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-      <option value="Dominio Phishing">Dominio Phishing</option>
-      <option value="IP C2 / Proxy">IP C2 / Proxy</option>
-      <option value="Certificato TLS">Certificato TLS</option>
-      <option value="Email Dropzone">Email Dropzone</option>
-    </select>
-    <select id="cl-adm" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; border-radius:4px; padding:8px; font-family:ui-monospace,monospace; font-size:0.8rem;">
-      <option value="A1 - Fonte Certa / Confermato">A1 - Fonte Certa / Confermato</option>
-      <option value="B2 - Affidabile / Probabile">B2 - Affidabile / Probabile</option>
-      <option value="C3 - Abbastanza Affidabile / Possibile">C3 - Abbastanza Affidabile / Possibile</option>
-      <option value="F6 - Non Valutabile">F6 - Non Valutabile</option>
-    </select>
-    <button type="button" id="cl-btn-add" style="background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:4px; padding:8px 14px; cursor:pointer; font-size:0.8rem;">+ Registra Reperto</button>
-  </div>
-
-  <div id="cl-table-out" style="max-height:220px; overflow-y:auto; margin-bottom:12px; border:1px solid #1e293b; border-radius:6px; background:#030712; font-family:ui-monospace,monospace; font-size:0.78rem;">
-    <!-- Popolato da JS -->
-  </div>
-
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-    <div style="font-size:0.75rem; color:#64748b;">I dati restano cifrati nel tuo browser.</div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" id="cl-btn-json" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Scarica JSON Dossier</button>
-      <button type="button" id="cl-btn-clear" style="background:#0f172a; color:#f87171; border:1px solid #1e293b; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Azzera Registro</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const STORAGE_KEY = "anonlab_osint_case_log";
-  let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-  if (!entries.length) {
-    entries = [
-      { ioc: "login-secure-verification[.]xyz", type: "Dominio Phishing", adm: "A1 - Fonte Certa / Confermato", date: "2026-12-16 10:14" },
-      { ioc: "185.220.101.44", type: "IP C2 / Proxy", adm: "B2 - Affidabile / Probabile", date: "2026-12-16 10:30" }
-    ];
-  }
-
-  function renderLog() {
-    const box = document.getElementById("cl-table-out");
-    if (!entries.length) {
-      box.innerHTML = `<div style="padding:12px; color:#64748b;">Nessun reperto nel registro investigativo. Inserisci il primo indicatore.</div>`;
-      return;
-    }
-    box.innerHTML = entries.map((e, idx) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid #1e293b; gap:8px;">
-        <div>
-          <span style="color:#00eaff; font-weight:bold;">${e.ioc}</span>
-          <span style="color:#94a3b8; margin-left:8px;">[${e.type}]</span>
-          <span style="color:#fbbf24; margin-left:8px;">${e.adm}</span>
+      <!-- ============================================================
+           SEZIONE: DIGITAL EVIDENCE VAULT (SVILUPPATA IN VERTICALE)
+           ============================================================ -->
+      <div class="section" id="tool-case-notebook" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.12rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            📝 Digital Evidence Vault &amp; Live Case Logger
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#38bdf8; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            LOCALSTORAGE • EXPANDED VERTICAL
+          </span>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="color:#64748b; font-size:0.7rem;">${e.date}</span>
-          <button type="button" onclick="deleteCaseEntry(${idx})" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:0.8rem;">✖</button>
+
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0;">
+          Registra i reperti del tuo caso di studio: assegna la classe di affidabilità (<strong>Admiralty Scale</strong>), aggiungi note tecniche e scarica il report investigativo conforme in formato JSON.
+        </p>
+
+        <!-- Form a campi verticali / flessibili senza scroll orizzontale -->
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+          <input type="text" id="cl-ioc" placeholder="Indicatore (es. login-secure-verification.xyz o 185.220.101.44)"
+            style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:5px; padding:10px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+            <select id="cl-type" style="background:#030712; color:#e2e8f0; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+              <option value="Dominio Phishing">Dominio Phishing</option>
+              <option value="IP C2 / Proxy">IP C2 / Proxy</option>
+              <option value="Certificato TLS">Certificato TLS</option>
+              <option value="Email Dropzone">Email Dropzone</option>
+            </select>
+
+            <select id="cl-adm" style="background:#030712; color:#fbbf24; border:1px solid #1e293b; border-radius:5px; padding:9px; font-family:ui-monospace,monospace; font-size:0.82rem;">
+              <option value="A1 - Fonte Certa / Confermato">A1 - Fonte Certa / Confermato</option>
+              <option value="B2 - Affidabile / Probabile">B2 - Affidabile / Probabile</option>
+              <option value="C3 - Abbastanza Affidabile / Possibile">C3 - Abbastanza Affidabile / Possibile</option>
+              <option value="F6 - Non Valutabile">F6 - Non Valutabile</option>
+            </select>
+          </div>
+
+          <button type="button" id="cl-btn-add" style="background:#00eaff; color:#000; font-weight:bold; border:none; border-radius:5px; padding:10px 16px; cursor:pointer; font-size:0.84rem;">
+            + Registra Reperto nel Fascicolo
+          </button>
+        </div>
+
+        <!-- Lista reperti aperta in verticale (nessun max-height artificiale) -->
+        <div id="cl-table-out" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px; font-family:ui-monospace,monospace; font-size:0.78rem;">
+          <!-- Popolato dinamicamente da JS -->
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px dashed #1e293b; padding-top:10px;">
+          <div style="font-size:0.75rem; color:#64748b;">I dati restano salvati nel browser locale.</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="cl-btn-json" style="background:#0f172a; color:#38bdf8; border:1px solid #1e293b; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:0.78rem;">Scarica JSON Dossier</button>
+            <button type="button" id="cl-btn-clear" style="background:#0f172a; color:#f87171; border:1px solid #1e293b; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:0.78rem;">Azzera Registro</button>
+          </div>
         </div>
       </div>
-    `).join("");
-  }
 
-  window.deleteCaseEntry = (idx) => {
-    entries.splice(idx, 1);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    renderLog();
-  };
+      <script>
+      (() => {
+        const STORAGE_KEY = "anonlab_osint_case_log";
+        let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-  document.getElementById("cl-btn-add").addEventListener("click", () => {
-    const ioc = document.getElementById("cl-ioc").value.trim();
-    if (!ioc) return;
-    const type = document.getElementById("cl-type").value;
-    const adm = document.getElementById("cl-adm").value;
-    const now = new Date().toISOString().replace("T", " ").slice(0, 16);
-    entries.unshift({ ioc, type, adm, date: now });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    document.getElementById("cl-ioc").value = "";
-    renderLog();
-  });
+        if (!entries.length) {
+          entries = [
+            { ioc: "login-secure-verification[.]xyz", type: "Dominio Phishing", adm: "A1 - Fonte Certa / Confermato", date: "2026-12-16 10:14" },
+            { ioc: "185.220.101.44", type: "IP C2 / Proxy", adm: "B2 - Affidabile / Probabile", date: "2026-12-16 10:30" },
+            { ioc: "evilginx-cookie-intercept[.]ru", type: "Email Dropzone", adm: "A2 - Affidabile", date: "2026-12-16 11:05" }
+          ];
+        }
 
-  document.getElementById("cl-btn-clear").addEventListener("click", () => {
-    if (confirm("Vuoi cancellare i reperti registrati in locale?")) {
-      entries = [];
-      localStorage.removeItem(STORAGE_KEY);
-      renderLog();
-    }
-  });
+        function renderLog() {
+          const box = document.getElementById("cl-table-out");
+          if (!entries.length) {
+            box.innerHTML = `<div style="padding:14px; color:#64748b; background:#030712; border-radius:6px; border:1px solid #1e293b;">Nessun reperto nel registro investigativo. Inserisci il primo indicatore sopra.</div>`;
+            return;
+          }
+          box.innerHTML = entries.map((e, idx) => `
+            <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:12px; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+              <div style="min-width:200px; flex:1;">
+                <div style="color:#00eaff; font-weight:bold; font-size:0.86rem; word-break:break-word; overflow-wrap:anywhere;">${e.ioc}</div>
+                <div style="color:#94a3b8; font-size:0.75rem; margin-top:3px;">
+                  Categoria: <strong style="color:#e2e8f0;">${e.type}</strong> • Grado: <span style="color:#fbbf24;">${e.adm}</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="color:#64748b; font-size:0.72rem;">${e.date}</span>
+                <button type="button" onclick="deleteCaseEntry(${idx})" style="background:#1e293b; border:none; color:#f87171; border-radius:3px; padding:3px 7px; cursor:pointer; font-size:0.75rem;">Elimina</button>
+              </div>
+            </div>
+          `).join("");
+        }
 
-  document.getElementById("cl-btn-json").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" }));
-    a.download = "anonlab_osint_case_evidence.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
+        window.deleteCaseEntry = (idx) => {
+          entries.splice(idx, 1);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          renderLog();
+        };
 
-  renderLog();
-})();
-</script>
+        document.getElementById("cl-btn-add").addEventListener("click", () => {
+          const ioc = document.getElementById("cl-ioc").value.trim();
+          if (!ioc) return;
+          const type = document.getElementById("cl-type").value;
+          const adm = document.getElementById("cl-adm").value;
+          const now = new Date().toISOString().replace("T", " ").slice(0, 16);
+          entries.unshift({ ioc, type, adm, date: now });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          document.getElementById("cl-ioc").value = "";
+          renderLog();
+        });
 
-<!-- ============================================================
-     SEZIONE 3: DOWNLOAD CENTER — DOSSIER & CHEATSHEET FORENSE
-     ============================================================ -->
-<div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
-  <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Modelli e Linee Guida di Reporting</h3>
-  <p style="font-size:0.88rem; color:#d1d5db;">
-    Scarica i template operativi standardizzati adottati dagli analisti per la protocollazione e la catena di custodia delle indagini digitali:
-  </p>
-  <ul style="list-style:none; padding-left:0; line-height:2; font-size:0.85rem; font-family:ui-monospace, monospace;">
-    <li>📄 <a href="/docs/osint-investigation-template.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] OSINT Case Briefing &amp; Chain-of-Custody Template</a> — Modulo standard per la verbalizzazione delle prove</li>
-    <li>📄 <a href="/docs/admiralty-scale-quickref.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] Admiralty Code Matrix (A1–F6) Cheat Sheet</a> — Tabella rapida di valutazione delle sorgenti aperte</li>
-  </ul>
-</div>
+        document.getElementById("cl-btn-clear").addEventListener("click", () => {
+          if (confirm("Vuoi cancellare i reperti registrati in locale?")) {
+            entries = [];
+            localStorage.removeItem(STORAGE_KEY);
+            renderLog();
+          }
+        });
 
-		<!-- ============================================================
-     TOOL 3: ANALIZZATORE HEADER EMAIL (PHISHING TRIAGE)
-     ============================================================ -->
-<div class="section" id="tool-email-triage" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
-      📧 Analizzatore Header Email (Phishing Triage)
-    </h2>
-    <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
-      CLIENT-SIDE OSINT
-    </span>
-  </div>
+        document.getElementById("cl-btn-json").addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(entries, null, 2)], { type: "application/json" }));
+          a.download = "anonlab_osint_case_evidence.json";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
 
-  <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
-    Incolla gli header grezzi (<em>Show Original</em>) di un'email sospetta per ricostruire gli hop <code>Received</code>, verificare l'allineamento SPF/DKIM/DMARC e individuare l'IP pubblico reale del mittente.
-  </p>
+        renderLog();
+      })();
+      </script>
 
-  <textarea id="et-input" rows="7" placeholder="Incolla qui il sorgente grezzo degli header email..."
-    style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
+      <!-- ============================================================
+           SEZIONE: DOWNLOAD CENTER
+           ============================================================ -->
+      <div class="section" style="background:#0a0f18; border:1px solid #1e293b; border-left:4px solid #00eaff;">
+        <h3 style="color:#00eaff; margin-top:0;">📁 Download Center: Modelli e Linee Guida di Reporting</h3>
+        <p style="font-size:0.88rem; color:#d1d5db;">
+          Scarica i template operativi standardizzati adottati dagli analisti per la protocollazione e la catena di custodia delle indagini digitali:
+        </p>
+        <ul style="list-style:none; padding-left:0; line-height:2.1; font-size:0.85rem; font-family:ui-monospace, monospace; margin:0;">
+          <li>📄 <a href="/docs/osint-investigation-template.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] OSINT Case Briefing &amp; Chain-of-Custody Template</a> — Modulo standard per la verbalizzazione delle prove</li>
+          <li>📄 <a href="/docs/admiralty-scale-quickref.pdf" download style="color:#38bdf8; text-decoration:none;">[PDF] Admiralty Code Matrix (A1–F6) Cheat Sheet</a> — Tabella rapida di valutazione delle sorgenti aperte</li>
+        </ul>
+      </div>
 
-  <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px;">
-    <button type="button" id="et-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Header</button>
-    <button type="button" id="et-btn-sample" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Carica Esempio Phishing</button>
-  </div>
+      <!-- TOOL: ANALIZZATORE HEADER EMAIL -->
+      <div class="section" id="tool-email-triage" style="background:#090e17; border:1px solid #00eaff55; box-shadow:0 4px 20px rgba(0,234,255,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:1.15rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em;">
+            📧 Analizzatore Header Email (Phishing Triage)
+          </h2>
+          <span style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#34d399; background:#030712; padding:3px 8px; border:1px solid #1e293b; border-radius:4px;">
+            CLIENT-SIDE OSINT
+          </span>
+        </div>
 
-  <div id="et-results"></div>
-</div>
+        <p style="font-size:0.88rem; color:#94a3b8; margin-top:0;">
+          Incolla gli header grezzi (<em>Show Original</em>) di un'email sospetta per ricostruire gli hop <code>Received</code>, verificare l'allineamento SPF/DKIM/DMARC e individuare l'IP pubblico reale del mittente.
+        </p>
 
-<script>
-(() => {
-  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const getDomain = s => (String(s || "").match(/@([a-z0-9.-]+\.[a-z]{2,})/i) || [])[1]?.toLowerCase() || "";
-  const isPriv = ip => /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip);
+        <textarea id="et-input" rows="7" placeholder="Incolla qui il sorgente grezzo degli header email..."
+          style="width:100%; box-sizing:border-box; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:ui-monospace, monospace; font-size:0.82rem;"></textarea>
 
-  function parseHeaders(raw) {
-    const lines = raw.replace(/\r?\n[ \t]+/g, " ").split(/\r?\n/);
-    const map = {}, rec = [];
-    lines.forEach(l => {
-      const i = l.indexOf(":");
-      if (i === -1) return;
-      const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim();
-      if (k === "received") rec.push(v);
-      else (map[k] ||= []).push(v);
-    });
-    const first = k => (map[k] && map[k][0]) || "";
-    const authStr = (map["authentication-results"] || []).concat(map["received-spf"] || []).join(" | ");
-    const checkAuth = p => {
-      const m = authStr.match(new RegExp(p + "\\s*=\\s*(pass|fail|softfail|neutral|none|temperror|permerror)", "i"));
-      if (m) return m[1].toLowerCase();
-      if (p === "spf") { const m2 = first("received-spf").match(/^(pass|fail|softfail|neutral|none)/i); if (m2) return m2[1].toLowerCase(); }
-      return "n/d";
-    };
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px;">
+          <button type="button" id="et-btn-run" style="background:#00eaff; color:#000; border:none; padding:8px 16px; border-radius:5px; font-weight:bold; cursor:pointer; font-size:0.82rem;">Analizza Header</button>
+          <button type="button" id="et-btn-sample" style="background:#030712; color:#38bdf8; border:1px solid #1e293b; padding:7px 12px; border-radius:5px; cursor:pointer; font-size:0.8rem;">Carica Esempio Phishing</button>
+        </div>
 
-    const hops = rec.slice().reverse().map((r, idx) => {
-      const ips = [...new Set((r.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
-      return { hop: idx + 1, raw: r, pubIps: ips.filter(ip => !isPriv(ip)) };
-    });
+        <div id="et-results"></div>
+      </div>
 
-    const xOrig = (first("x-originating-ip") || first("x-sender-ip")).match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
-    const originIp = xOrig ? xOrig[0] : (hops.find(h => h.pubIps.length)?.pubIps[0] || "");
+      <script>
+      (() => {
+        const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        const getDomain = s => (String(s || "").match(/@([a-z0-9.-]+\.[a-z]{2,})/i) || [])[1]?.toLowerCase() || "";
+        const isPriv = ip => /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip);
 
-    return {
-      subject: first("subject"), from: first("from"), returnPath: first("return-path"), replyTo: first("reply-to"),
-      fromDom: getDomain(first("from")), retDom: getDomain(first("return-path")), repDom: getDomain(first("reply-to")),
-      spf: checkAuth("spf"), dkim: checkAuth("dkim"), dmarc: checkAuth("dmarc"),
-      originIp, hops
-    };
-  }
+        function parseHeaders(raw) {
+          const lines = raw.replace(/\r?\n[ \t]+/g, " ").split(/\r?\n/);
+          const map = {}, rec = [];
+          lines.forEach(l => {
+            const i = l.indexOf(":");
+            if (i === -1) return;
+            const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim();
+            if (k === "received") rec.push(v);
+            else (map[k] ||= []).push(v);
+          });
+          const first = k => (map[k] && map[k][0]) || "";
+          const authStr = (map["authentication-results"] || []).concat(map["received-spf"] || []).join(" | ");
+          const checkAuth = p => {
+            const m = authStr.match(new RegExp(p + "\\s*=\\s*(pass|fail|softfail|neutral|none|temperror|permerror)", "i"));
+            if (m) return m[1].toLowerCase();
+            if (p === "spf") { const m2 = first("received-spf").match(/^(pass|fail|softfail|neutral|none)/i); if (m2) return m2[1].toLowerCase(); }
+            return "n/d";
+          };
 
-  document.getElementById("et-btn-sample").addEventListener("click", () => {
-    document.getElementById("et-input").value =
+          const hops = rec.slice().reverse().map((r, idx) => {
+            const ips = [...new Set((r.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || []).filter(ip => ip.split(".").every(o => +o <= 255)))];
+            return { hop: idx + 1, raw: r, pubIps: ips.filter(ip => !isPriv(ip)) };
+          });
+
+          const xOrig = (first("x-originating-ip") || first("x-sender-ip")).match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+          const originIp = xOrig ? xOrig[0] : (hops.find(h => h.pubIps.length)?.pubIps[0] || "");
+
+          return {
+            subject: first("subject"), from: first("from"), returnPath: first("return-path"), replyTo: first("reply-to"),
+            fromDom: getDomain(first("from")), retDom: getDomain(first("return-path")), repDom: getDomain(first("reply-to")),
+            spf: checkAuth("spf"), dkim: checkAuth("dkim"), dmarc: checkAuth("dmarc"),
+            originIp, hops
+          };
+        }
+
+        document.getElementById("et-btn-sample").addEventListener("click", () => {
+          document.getElementById("et-input").value =
 `Return-Path: <bounce-441@mail-verify-alert.xyz>
 Authentication-Results: mx.anonlab.it;
  spf=softfail (domain does not designate 185.220.101.44);
@@ -1044,84 +911,85 @@ Received: from unknown (185.220.101.44) by mx.anonlab.it with ESMTP; Tue, 15 Dec
 From: "PayPal Support" <service@paypal.com>
 Reply-To: <support@fast-check-login.ru>
 Subject: [URGENT] Account limited - action required`;
-  });
+        });
 
-  document.getElementById("et-btn-run").addEventListener("click", () => {
-    const raw = document.getElementById("et-input").value.trim();
-    const out = document.getElementById("et-results");
-    if (!raw) { out.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla gli header email per iniziare.</div>`; return; }
+        document.getElementById("et-btn-run").addEventListener("click", () => {
+          const raw = document.getElementById("et-input").value.trim();
+          const out = document.getElementById("et-results");
+          if (!raw) { out.innerHTML = `<div style="color:#64748b;font-size:0.82rem;">Incolla gli header email per iniziare.</div>`; return; }
 
-    const r = parseHeaders(raw);
-    const badgeColor = v => v === "pass" ? "#059669" : (v === "softfail" || v === "neutral") ? "#b45309" : v === "n/d" ? "#1d4ed8" : "#dc2626";
-    const alerts = [];
-    if (r.fromDom && r.retDom && r.fromDom !== r.retDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Return-Path (<b>${esc(r.retDom)}</b>)`);
-    if (r.fromDom && r.repDom && r.fromDom !== r.repDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Reply-To (<b>${esc(r.repDom)}</b>)`);
+          const r = parseHeaders(raw);
+          const badgeColor = v => v === "pass" ? "#059669" : (v === "softfail" || v === "neutral") ? "#b45309" : v === "n/d" ? "#1d4ed8" : "#dc2626";
+          const alerts = [];
+          if (r.fromDom && r.retDom && r.fromDom !== r.retDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Return-Path (<b>${esc(r.retDom)}</b>)`);
+          if (r.fromDom && r.repDom && r.fromDom !== r.repDom) alerts.push(`Discrepanza dominio From (<b>${esc(r.fromDom)}</b>) vs Reply-To (<b>${esc(r.repDom)}</b>)`);
 
-    out.innerHTML = `
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.84rem;line-height:1.7;">
-        <div><strong style="color:#00eaff;">Subject:</strong> ${esc(r.subject || "N/D")}</div>
-        <div><strong style="color:#00eaff;">From:</strong> ${esc(r.from || "N/D")}</div>
-        <div><strong style="color:#00eaff;">Return-Path:</strong> ${esc(r.returnPath || "N/D")}</div>
-        <div><strong style="color:#00eaff;">Reply-To:</strong> ${esc(r.replyTo || "N/D")}</div>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-family:ui-monospace,monospace;">
-          <span style="background:${badgeColor(r.spf)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">SPF: ${esc(r.spf.toUpperCase())}</span>
-          <span style="background:${badgeColor(r.dkim)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DKIM: ${esc(r.dkim.toUpperCase())}</span>
-          <span style="background:${badgeColor(r.dmarc)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DMARC: ${esc(r.dmarc.toUpperCase())}</span>
-        </div>
-        <div style="margin-top:10px;border-top:1px dashed #1e293b;padding-top:8px;">
-          ${alerts.length ? alerts.map(a => `<div style="color:#f87171;">⚠️ ${a}</div>`).join("") : `<div style="color:#34d399;">✅ Allineamento domini From / Return-Path / Reply-To coerente.</div>`}
-          <div style="margin-top:6px;">
-            <strong style="color:#00eaff;">IP Pubblico Origine:</strong>
-            ${r.originIp
-              ? `<code style="color:#38bdf8;">${esc(r.originIp)}</code>
-                 <button type="button" class="et-ip-btn" data-ip="${esc(r.originIp)}" style="margin-left:8px;background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:0.75rem;">Verifica su AbuseIPDB ↗</button>`
-              : `<span style="color:#64748b;">Non rilevato</span>`}
-          </div>
-        </div>
-      </div>
+          out.innerHTML = `
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.84rem;line-height:1.7;">
+              <div><strong style="color:#00eaff;">Subject:</strong> ${esc(r.subject || "N/D")}</div>
+              <div><strong style="color:#00eaff;">From:</strong> ${esc(r.from || "N/D")}</div>
+              <div><strong style="color:#00eaff;">Return-Path:</strong> ${esc(r.returnPath || "N/D")}</div>
+              <div><strong style="color:#00eaff;">Reply-To:</strong> ${esc(r.replyTo || "N/D")}</div>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-family:ui-monospace,monospace;">
+                <span style="background:${badgeColor(r.spf)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">SPF: ${esc(r.spf.toUpperCase())}</span>
+                <span style="background:${badgeColor(r.dkim)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DKIM: ${esc(r.dkim.toUpperCase())}</span>
+                <span style="background:${badgeColor(r.dmarc)};color:#fff;padding:2px 8px;border-radius:4px;font-size:0.75rem;">DMARC: ${esc(r.dmarc.toUpperCase())}</span>
+              </div>
+              <div style="margin-top:10px;border-top:1px dashed #1e293b;padding-top:8px;">
+                ${alerts.length ? alerts.map(a => `<div style="color:#f87171;">⚠️ ${a}</div>`).join("") : `<div style="color:#34d399;">✅ Allineamento domini From / Return-Path / Reply-To coerente.</div>`}
+                <div style="margin-top:6px;">
+                  <strong style="color:#00eaff;">IP Pubblico Origine:</strong>
+                  ${r.originIp
+                    ? `<code style="color:#38bdf8;">${esc(r.originIp)}</code>
+                       <button type="button" class="et-ip-btn" data-ip="${esc(r.originIp)}" style="margin-left:8px;background:#00eaff22;color:#00eaff;border:1px solid #00eaff66;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:0.75rem;">Verifica su AbuseIPDB ↗</button>`
+                    : `<span style="color:#64748b;">Non rilevato</span>`}
+                </div>
+              </div>
+            </div>
 
-      <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;">
-        <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;">Catena Server Received (${r.hops.length} hop)</div>
-        ${r.hops.length ? r.hops.map(h => `
-          <div style="padding:6px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-all;">
-            <strong style="color:#38bdf8;">Hop ${h.hop}:</strong> ${esc(h.raw)}
-            ${h.pubIps.map(ip => ` <button type="button" class="et-ip-btn" data-ip="${esc(ip)}" style="background:#0f172a;color:#00eaff;border:1px solid #1e293b;padding:1px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;">AbuseIPDB: ${esc(ip)}</button>`).join("")}
-          </div>`).join("") : `<div style="color:#64748b;font-size:0.8rem;">Nessun header Received trovato.</div>`}
-      </div>`;
+            <!-- SERVER HOPS SVILUPPATI IN VERTICALE SENZA SCROLL -->
+            <div style="background:#030712;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+              <div style="color:#00eaff;font-weight:bold;font-size:0.85rem;margin-bottom:8px;">Catena Server Received (${r.hops.length} hop)</div>
+              ${r.hops.length ? r.hops.map(h => `
+                <div style="padding:6px 0;border-bottom:1px dashed #1e293b;font-family:ui-monospace,monospace;font-size:0.76rem;word-break:break-word;overflow-wrap:anywhere;">
+                  <strong style="color:#38bdf8;">Hop ${h.hop}:</strong> ${esc(h.raw)}
+                  <div style="margin-top:3px;">
+                    ${h.pubIps.map(ip => `<button type="button" class="et-ip-btn" data-ip="${esc(ip)}" style="background:#0f172a;color:#00eaff;border:1px solid #1e293b;padding:2px 6px;border-radius:4px;cursor:pointer;font-size:0.7rem;margin-right:4px;">AbuseIPDB: ${esc(ip)}</button>`).join("")}
+                  </div>
+                </div>`).join("") : `<div style="color:#64748b;font-size:0.8rem;">Nessun header Received trovato.</div>`}
+            </div>`;
 
-    out.querySelectorAll(".et-ip-btn").forEach(b => b.addEventListener("click", () => {
-      window.open(`https://www.abuseipdb.com/check/${encodeURIComponent(b.dataset.ip)}`, "_blank", "noopener noreferrer");
-    }));
-  });
-})();
-</script>
+          out.querySelectorAll(".et-ip-btn").forEach(b => b.addEventListener("click", () => {
+            window.open(`https://www.abuseipdb.com/check/${encodeURIComponent(b.dataset.ip)}`, "_blank", "noopener noreferrer");
+          }));
+        });
+      })();
+      </script>
 
       <div class="section">
         <h2>Video: Correlazione degli Indicatori di Compromissione</h2>
-
-        <iframe
-        src="https://www.youtube-nocookie.com/embed/jSI4Tu10Szg"
-        title="Threat Intelligence Analysis"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-
-        <p>
-        In questa fase vengono correlati indirizzi IP, certificati SSL,
-        domini associati e indicatori di compromissione provenienti da differenti fonti per tracciare il profilo dell'infrastruttura ostile.
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/jSI4Tu10Szg"
+            title="Threat Intelligence Analysis"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="font-size:0.88rem; color:#cbd5e1; margin:0;">
+        La correlazione tra indirizzi IP, certificati SSL e record passivi consente di smascherare l'intera rete infrastrutturale anche quando l'attaccante registra più domini di appoggio.
         </p>
       </div>
 
       <div class="section">
-        <h2>Fase 3 — Verifica</h2>
-        <p>Verifica tramite fonti indipendenti:</p>
+        <h2>Fase 3 — Verifica e Validazione</h2>
+        <p>Verifica incrociata tramite fonti indipendenti:</p>
 
         <ul>
-        <li>feed OSINT pubblici</li>
-        <li>report di sicurezza</li>
-        <li>analisi passive DNS</li>
+        <li><strong>Feed Anti-Phishing:</strong> segnalazione attiva su PhishTank e OpenPhish.</li>
+        <li><strong>Analisi DNS Dinamica:</strong> OpenINTEL e CIRCL confermano la presenza di query anomale originate da crawler di ricognizione.</li>
+        <li><strong>Verifica Certificati:</strong> nessuna Certification Authority aziendale riconosciuta; certificato rilasciato con validazione automatica del dominio (DV).</li>
         </ul>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -1136,32 +1004,28 @@ Subject: [URGENT] Account limited - action required`;
 
       <div class="section">
         <h2>Video: OSINT Investigation Workflow</h2>
-
-        <iframe
-        src="https://www.youtube-nocookie.com/embed/ISHjfsr07Tg"
-        title="OSINT Investigation Workflow"
-        width="100%"
-        height="450"
-        loading="lazy"
-        allowfullscreen>
-        </iframe>
-
-        <p>
-        Le informazioni raccolte e correlate devono sempre essere validate mediante
-        fonti indipendenti. Questo approccio riduce i falsi positivi e aumenta
-        l'affidabilità del reporting finale. La verifica incrociata delle evidenze
-        rappresenta una delle fasi più importanti di qualsiasi investigazione OSINT.
+        <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px; background:#020617; border:1px solid #1e293b; margin-bottom:12px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/ISHjfsr07Tg"
+            title="OSINT Investigation Workflow"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="font-size:0.88rem; color:#cbd5e1; margin:0;">
+        La validazione mediante fonti indipendenti riduce i falsi positivi e garantisce che ogni evidenza documentata rispetti i criteri della scala Admiralty prima della stesura del rapporto conclusivo.
         </p>
       </div>
 
       <div class="section">
-        <h2>Fase 4 — Reporting</h2>
-        <p>Il dominio viene classificato come:</p>
+        <h2>Fase 4 — Reporting e Takedown</h2>
+        <p>Il dominio viene classificato e gestito con le seguenti contromisure:</p>
 
         <ul>
-        <li><strong>High Risk</strong></li>
-        <li>probabile infrastruttura phishing</li>
-        <li>correlato a campagne precedenti</li>
+        <li><strong>Classificazione:</strong> <code>HIGH RISK</code> (Infrastruttura attiva di Phishing con reverse-proxy Evilginx).</li>
+        <li><strong>Blocco Perimetrale:</strong> inserimento immediato degli hash, domini e IP nel firewall aziendale e nella blocklist WAF/DNS.</li>
+        <li><strong>Notifica Registrar &amp; Hosting:</strong> invio del dossier con evidenze forensi (Admiralty A1) per la revoca della delega DNS e la sospensione della VPS.</li>
         </ul>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -1175,20 +1039,13 @@ Subject: [URGENT] Account limited - action required`;
 
       <div class="section">
         <h2>Best Practices per le Investigazioni OSINT</h2>
-
         <ul>
-        <li>Verificare sempre le informazioni con fonti indipendenti</li>
-        <li>Documentare ogni passaggio dell'indagine</li>
-        <li>Conservare evidenze e screenshot</li>
-        <li>Correlare indicatori provenienti da fonti differenti</li>
-        <li>Monitorare eventuali cambiamenti nel tempo</li>
-        <li>Utilizzare strumenti aggiornati e riconosciuti</li>
+        <li>Verificare sempre le informazioni su almeno due sorgenti tecniche indipendenti</li>
+        <li>Documentare ogni passaggio salvando l'hash crittografico (SHA-256) delle prove digitali</li>
+        <li>Conservare copie cache certificate su archivi pubblici (Archive.today / Wayback Machine)</li>
+        <li>Neutralizzare (defang) tutti gli URL e gli indirizzi IP prima della condivisione interna</li>
+        <li>Mantenere una rigida igiene OPSEC utilizzando ambienti isolati per evitare intercettazioni</li>
         </ul>
-
-        <p>
-        Un'indagine OSINT efficace non si basa su una singola fonte ma sulla
-        correlazione di più elementi verificabili e documentati.
-        </p>
       </div>
 
       <!-- LINK INTERNI -->
@@ -1199,27 +1056,23 @@ Subject: [URGENT] Account limited - action required`;
         <ul style="list-style: none; padding-left: 0; margin: 0; line-height: 1.8;">
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Cybersecurity Basics</a>
+            <a href="/cybersecurity-basics.html" style="text-decoration: underline; color: inherit;">Cybersecurity Basics</a>
           </li>
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Tools Explained</a>
+            <a href="/osint-tools-explained.html" style="text-decoration: underline; color: inherit;">OSINT Tools Explained</a>
           </li>
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/osint-investigation-case-study.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">OSINT Case Study</a>
+            <a href="/soc-dashboard.html" style="text-decoration: underline; color: inherit;">AnonLab SOC Dashboard</a>
           </li>
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/soc-dashboard.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">AnonLab SOC Dashboard</a>
+            <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit;">Threat Intelligence Report</a>
           </li>
           <li style="margin-bottom: 8px;">
             <span role="img" aria-label="Libro">📘</span> 
-            <a href="/threat-intelligence-report.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Threat Intelligence Report</a>
-          </li>
-          <li style="margin-bottom: 8px;">
-            <span role="img" aria-label="Libro">📘</span> 
-            <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit; transition: opacity 0.2s;">Vulnerabilità &amp; CVE Analysis</a>
+            <a href="/vulnerabilities-cve-analysis.html" style="text-decoration: underline; color: inherit;">Vulnerabilità &amp; CVE Analysis</a>
           </li>
         </ul>
       </nav>
@@ -1227,8 +1080,8 @@ Subject: [URGENT] Account limited - action required`;
       <div class="section">
         <h2>Conclusione</h2>
         <p>
-        Questo caso di studio mostra come l’OSINT possa identificare infrastrutture malevole senza violare alcun sistema.  
-        AnonLab integra tecniche OSINT nella dashboard SOC per migliorare la threat intelligence.
+        Questo caso di studio dimostra come l’intelligence su fonti aperte permetta di smontare un'infrastruttura di attacco prima che generi compromissioni interne.  
+        AnonLab integra queste metodologie direttamente nelle dashboard SOC e nei feed di threat intelligence.
         </p>
 
         <div style="margin-top:15px; padding:12px; background:#0a0f14; border:1px solid #0f2a3a; border-radius:8px;">
@@ -1242,12 +1095,12 @@ Subject: [URGENT] Account limited - action required`;
 
     </section> <!-- /main-column -->
 
-    <!-- SIDEBAR (iniettata e inizializzata da ui.js) -->
+    <!-- SIDEBAR -->
     <div id="sidebar" class="sidebar"></div>
 
   </main> <!-- /page -->
 
-  <!-- FOOTER (iniettato da ui.js) -->
+  <!-- FOOTER -->
   <div id="footer"></div>
 
   <!-- ⭐ BACK TO TOP -->
@@ -1294,7 +1147,7 @@ Subject: [URGENT] Account limited - action required`;
   });
   </script>
 
-  <!-- TRACKING CLARITY SOTTO CONSENSO (Purpose 4: Statistica) -->
+  <!-- TRACKING CLARITY -->
   <script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
