@@ -643,31 +643,44 @@ Questa pagina spiega nel dettaglio come funziona la dashboard, quali componenti 
 </div>
 
 <h3>Endpoint Telemetria Principali</h3>
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:28px; margin-bottom:8px;">
+  <h3 style="margin:0; font-size:1.03rem; color:#00eaff;">Endpoint Telemetria (Specifiche Architetturali di Riferimento)</h3>
+  <span class="soc-badge" style="color:#fbbf24; border-color:#d9770655; background:#451a0344;">
+    MOCKUP DIMOSTRATIVO • REFERENCE SPEC
+  </span>
+</div>
+
+<p style="font-size:0.86rem; color:#94a3b8; margin:0 0 12px 0; line-height:1.6;">
+  <em>Nota didattica:</em> Gli URI e i metodi illustrati di seguito rappresentano lo <strong>schema concettuale e contrattuale delle API REST</strong> impiegate nella simulazione del SOC di AnonLab. Fungono da modello di studio per comprendere come disaccoppiare la raccolta dati del backend dalla visualizzazione del frontend:
+</p>
+
 <div class="soc-stack">
   <div class="soc-endpoint-item">
     <div class="soc-endpoint-top">
       <span class="soc-method">GET</span>
       <span class="soc-url">https://angelonline.altervista.org/api/get-threats.php</span>
+      <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#64748b; margin-left:auto;">[Schema: CTI Feed]</span>
     </div>
-    <p class="soc-endpoint-desc">Feed di vulnerabilità CISA KEV e indicatori phishing OpenPhish.</p>
+    <p class="soc-endpoint-desc">Modello di payload per l'aggregazione di vulnerabilità CISA KEV e indicatori phishing OpenPhish.</p>
   </div>
 
   <div class="soc-endpoint-item">
     <div class="soc-endpoint-top">
       <span class="soc-method">GET</span>
       <span class="soc-url">https://angelonline.altervista.org/api/system-status.php</span>
+      <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#64748b; margin-left:auto;">[Schema: Health Check]</span>
     </div>
-    <p class="soc-endpoint-desc">Stato operativo dei nodi sensore, uptime, latenza e filtri attivi.</p>
+    <p class="soc-endpoint-desc">Specifiche per il polling dello stato operativo dei nodi sensore, uptime e latenza del network.</p>
   </div>
 
   <div class="soc-endpoint-item">
     <div class="soc-endpoint-top">
       <span class="soc-method">GET</span>
       <span class="soc-url">https://angelonline.altervista.org/api/radar-data.php</span>
+      <span style="font-family:ui-monospace, monospace; font-size:0.68rem; color:#64748b; margin-left:auto;">[Schema: Vector Data]</span>
     </div>
-    <p class="soc-endpoint-desc">Dati vettoriali e categorie di rischio elaborati da <code>radar.js</code>.</p>
+    <p class="soc-endpoint-desc">Formato dati JSON per il rendering delle coordinate e categorie di rischio su <code>radar.js</code>.</p>
   </div>
-</div>
 </div>
 
 <!-- Annuncio AdSense -->
