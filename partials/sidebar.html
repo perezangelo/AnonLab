@@ -440,16 +440,29 @@
     <div id="anon-moon-times" style="color:#64748b; font-size:10px; margin-top:2px;">Sorge: --:-- • Tramonta: --:--</div>
   </div>
 
-  <!-- 5) SATELLITE EUMETSAT METEOSAT-12 LIVE (A COMPARSA) -->
-  <details style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:8px; margin-bottom:10px; font-size:11px;">
-    <summary style="color:#00eaff; cursor:pointer; font-weight:bold;">🛰️ Satellite Meteosat-12 Live</summary>
+  <!-- 5) SATELLITE EUMETSAT METEOSAT-12 LIVE (COMPATTO & MONO-RIGA) -->
+  <details style="background:#050b12; border:1px solid #132a3e; border-radius:6px; padding:6px 8px; margin-bottom:10px; font-size:10px;">
+    <summary style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; list-style:none; outline:none; user-select:none;">
+      <span style="color:#00eaff; font-weight:bold; letter-spacing:0.5px; white-space:nowrap; text-transform:uppercase; display:flex; align-items:center; gap:5px;">
+        🛰️ Satellite Meteosat-12
+      </span>
+      <span style="color:#38bdf8; font-size:9px; border:1px solid #132a3e; padding:1px 5px; border-radius:3px; background:#061420; white-space:nowrap;">
+        LIVE ▾
+      </span>
+    </summary>
+
     <div style="margin-top:8px; text-align:center;">
       <img id="anon-eumetsat-img"
            src="https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000"
            alt="Meteosat-12 MTG GeoColour Live"
            loading="lazy"
-           style="width:100%; border-radius:4px; border:1px solid #1e3a4c; display:block;">
-      <div style="font-size:9px; color:#64748b; margin-top:4px;">EUMETSAT Meteosat-12 MTG-I GeoColour</div>
+           style="width:100%; border-radius:4px; border:1px solid #1e3a4c; display:block; aspect-ratio:1/1; object-fit:cover;">
+      
+      <!-- Micro-didascalia mono-riga HUD -->
+      <div style="display:flex; justify-content:space-between; font-size:9px; color:#64748b; margin-top:4px; padding:0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        <span>EUMETSAT MTG-I</span>
+        <span style="color:#00ff99;">GeoColour 0°E</span>
+      </div>
     </div>
   </details>
 
