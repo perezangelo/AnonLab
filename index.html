@@ -2681,7 +2681,7 @@ async function loadCyberAlerts() {
       "
     ></div>
 
-    <!-- FONTE E DATA -->
+    <!-- FONTE, BADGE E LINK (con padding-right per fare spazio al pulsante lingua) -->
     <div
       id="soc-tv-source"
       style="
@@ -2692,13 +2692,34 @@ async function loadCyberAlerts() {
         align-items: center;
         gap: 6px;
         font-weight: 500;
+        padding-right: 75px;
+        flex-wrap: wrap;
       "
     ></div>
   </a>
 
+  <!-- PULSANTE TOGGLE LINGUA IT / EN (Fuori dal link <a>) -->
+  <button id="soc-tv-lang-btn" type="button" aria-label="Cambia lingua titolo" style="
+    display: none;
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    z-index: 5;
+    background: rgba(0, 234, 255, 0.1);
+    border: 1px solid rgba(0, 234, 255, 0.35);
+    color: #00eaff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, border-color 0.2s;
+  ">🌐 EN</button>
+
 </div>
 
-<!-- JAVASCRIPT SOC-TV CON PRECARICAMENTO FLUIDO -->
+<!-- JAVASCRIPT SOC-TV CON PRECARICAMENTO FLUIDO E GESTIONE LINGUA -->
 <script>
 async function loadSocTV() {
   const img = document.getElementById("soc-tv-img");
@@ -2706,6 +2727,7 @@ async function loadSocTV() {
   const source = document.getElementById("soc-tv-source");
   const link = document.getElementById("soc-tv-link");
   const loading = document.getElementById("soc-tv-loading");
+  const langBtn = document.getElementById("soc-tv-lang-btn");
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
@@ -2724,6 +2746,38 @@ async function loadSocTV() {
     }
 
     let index = 0;
+    let currentItem = null;
+    let showOriginal = false;
+
+    // Gestione render del titolo e stato del bottone lingua
+    function renderTitle() {
+      if (!currentItem) return;
+
+      if (showOriginal && currentItem.title_orig) {
+        title.textContent = currentItem.title_orig;
+      } else {
+        title.textContent = currentItem.title;
+      }
+
+      if (langBtn) {
+        if (currentItem.translated && currentItem.title_orig) {
+          langBtn.style.display = "inline-block";
+          langBtn.textContent = showOriginal ? "🇮🇹 IT" : "🌐 EN";
+        } else {
+          langBtn.style.display = "none";
+        }
+      }
+    }
+
+    // Listener del bottone lingua (non fa scattare il link all'articolo)
+    if (langBtn) {
+      langBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showOriginal = !showOriginal;
+        renderTitle();
+      });
+    }
 
     function optimizeSocImage(url) {
       if (!url || url.trim() === "" || url.length < 5) {
@@ -2745,15 +2799,25 @@ async function loadSocTV() {
       // 1. Dissolvenza in uscita
       img.style.opacity = "0.2";
 
-      // 2. Pre-caricamento in memoria dell'immagine prima di mostrarla (zero scatti)
+      // 2. Pre-caricamento in memoria dell'immagine prima di mostrarla
       const preloader = new Image();
       preloader.referrerPolicy = "no-referrer";
       preloader.src = targetUrl;
 
       const applyData = () => {
         img.src = targetUrl;
-        title.textContent = item.title;
-        source.innerHTML = `🛰️ <span style="color:#00eaff;">${item.source}</span> • Clicca per leggere l'articolo ↗`;
+
+        // Impostazione dati articolo e reset su traduzione italiana
+        currentItem = item;
+        showOriginal = false;
+        renderTitle();
+
+        // Badge: azzurro se tradotto da Groq, verde se nativo IT (ACN)
+        const langBadge = item.translated
+          ? `<span style="font-size:0.7rem; padding:1px 5px; border-radius:4px; background:rgba(0,234,255,0.12); color:#00eaff; border:1px solid rgba(0,234,255,0.3);">Tradotto</span>`
+          : `<span style="font-size:0.7rem; padding:1px 5px; border-radius:4px; background:rgba(0,255,136,0.12); color:#00ff88; border:1px solid rgba(0,255,136,0.3);">IT</span>`;
+
+        source.innerHTML = `🛰️ <span style="color:#00eaff;">${item.source}</span> ${langBadge} • Clicca per leggere l'articolo ↗`;
         link.href = item.link;
 
         img.onerror = () => {
