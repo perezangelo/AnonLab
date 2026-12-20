@@ -334,7 +334,7 @@
         </p>
     </div>
 
-    <!-- 1. GRIGLIA: ARCHITETTURA DI ISOLAMENTO & SANDBOX -->
+    <!-- 1. GRIGLIA: ARCHITETTURA DI ISOLAMENTO & SANDBOX (2x2 BILANCIATA) -->
     <div class="section-box" style="background: linear-gradient(135deg, #020b18, #00192b); border: 1px solid rgba(0,234,255,0.4); box-shadow: 0 0 16px rgba(0,234,255,0.1); margin-bottom: 20px;">
         <h3 style="color: #00eaff; font-size: 1.15rem; margin-top: 0; display: flex; align-items: center; gap: 8px;">
             <span>🛡️</span> 1. Architettura di Isolamento: Mai testare sull'host principale
@@ -343,25 +343,41 @@
             La maggior parte dei software di questa raccolta (in particolare i framework di pentesting, scanner di vulnerabilità e tool di triage) interagisce a basso livello con lo stack TCP/IP, il kernel di sistema e le firme antivirus. Per operare in sicurezza è fondamentale adottare un modello a strati:
         </p>
 
+        <!-- Griglia 2x2 simmetrica -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; font-size: 0.85rem;">
+            
+            <!-- 1. Hypervisor (Cyan) -->
             <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #00eaff;">
                 <strong style="color: #00eaff;">Hypervisor Dedicato (Type-2):</strong><br>
                 <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
                     Utilizzare sempre macchine virtuali isolate (VirtualBox, VMware Workstation) per eseguire test di rete, script e manipolazione di campioni sospetti.
                 </span>
             </div>
+
+            <!-- 2. Segmentazione Rete (Verde) -->
             <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #00ff99;">
                 <strong style="color: #00ff99;">Segmentazione di Rete (Host-Only / NAT):</strong><br>
                 <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
                     Configurare le schede virtuali in modalità <em>Host-Only</em> o su una VLAN separata per impedire che traffico di scansione o exploit propaghi accidentalmente sulla LAN di casa o dell'ufficio.
                 </span>
             </div>
+
+            <!-- 3. Snapshot (Arancione) -->
             <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #ffaa00;">
                 <strong style="color: #ffaa00;">Snapshot e Rollback Immediato:</strong><br>
                 <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
                     Creare un'istantanea (snapshot) pulita del sistema operativo prima di ogni sessione di test. In caso di instabilità o corruzione del registro, il ripristino richiede pochi secondi.
                 </span>
             </div>
+
+            <!-- 4. Anti VM-Escape (Viola Neon - COMPLETA IL VUOTO) -->
+            <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #b366ff;">
+                <strong style="color: #b366ff;">Zero Condivisioni (Anti VM-Escape):</strong><br>
+                <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
+                    Disabilitare sempre il copia-incolla bidirezionale (clipboard sharing), il drag-and-drop e le cartelle condivise per scongiurare fughe di payload o infezioni verso il disco host reale.
+                </span>
+            </div>
+
         </div>
     </div>
 
