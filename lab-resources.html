@@ -472,6 +472,27 @@
             </div>
             <a href="https://nmap.org/dist/nmap-7.94.tar.bz2" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00ff66; color:#00ff66;">Scarica TAR →</a>
         </div>
+		<div class="tool-card" style="border:1px solid #00ff6644;">
+            <div>
+                <h3 style="color:#00ff66;">Wireshark</h3>
+                <p>Sniffer e analizzatore di pacchetti di rete in tempo reale con filtri di cattura avanzati.</p>
+            </div>
+            <a href="https://www.wireshark.org/download.html" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00ff66; color:#00ff66;">Download →</a>
+        </div>
+        <div class="tool-card" style="border:1px solid #00ff6644;">
+            <div>
+                <h3 style="color:#00ff66;">Lynis</h3>
+                <p>Scanner open-source di sicurezza e auditing per hardening e conformità su Linux/Unix.</p>
+            </div>
+            <a href="https://cisofy.com/lynis/" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00ff66; color:#00ff66;">Download →</a>
+        </div>
+        <div class="tool-card" style="border:1px solid #00ff6644;">
+            <div>
+                <h3 style="color:#00ff66;">btop</h3>
+                <p>Monitor interattivo da terminale per CPU, RAM, dischi, processi e traffico di rete.</p>
+            </div>
+            <a href="https://github.com/aristocratos/btop" target="_blank" rel="noopener noreferrer" class="tool-btn" style="border:1px solid #00ff66; color:#00ff66;">Repository →</a>
+        </div>
     </div>
 </div>
 </section>
@@ -1407,6 +1428,148 @@
         </div>
     </div>
 </div>
+</section>
+
+			<!-- ============================================== -->
+<!-- 📖 MANUALE OPERATIVO & GUIDA ARCHITETTURA LAB   -->
+<!-- ============================================== -->
+<section class="widget-large" style="margin-top: 35px; margin-bottom: 30px;">
+    
+    <!-- TITOLO SEZIONE EDITORIALE -->
+    <div style="border-bottom: 2px solid #00eaff; padding-bottom: 12px; margin-bottom: 22px;">
+        <span style="font-family: monospace; font-size: 11px; color: #00eaff; letter-spacing: 2px; text-transform: uppercase;">
+            ANONLAB // OPERATIONAL FRAMEWORK &amp; BEST PRACTICES
+        </span>
+        <h2 style="color: #fff; font-size: 1.6rem; margin: 6px 0 0; text-shadow: 0 0 10px rgba(0,234,255,0.3);">
+            📘 Guida Metodologica: Come allestire e usare il Cyber Lab
+        </h2>
+        <p style="color: #94a3b8; font-size: 0.92rem; margin-top: 6px; line-height: 1.5;">
+            L'installazione e l'impiego dei software catalogati in questo archivio richiedono una metodologia rigorosa per evitare compromissioni della propria rete e garantire conformità etico-legale.
+        </p>
+    </div>
+
+    <!-- 1. GRIGLIA: ARCHITETTURA DI ISOLAMENTO & SANDBOX -->
+    <div class="section-box" style="background: linear-gradient(135deg, #020b18, #00192b); border: 1px solid rgba(0,234,255,0.4); box-shadow: 0 0 16px rgba(0,234,255,0.1); margin-bottom: 20px;">
+        <h3 style="color: #00eaff; font-size: 1.15rem; margin-top: 0; display: flex; align-items: center; gap: 8px;">
+            <span>🛡️</span> 1. Architettura di Isolamento: Mai testare sull'host principale
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6; margin-bottom: 14px;">
+            La maggior parte dei software di questa raccolta (in particolare i framework di pentesting, scanner di vulnerabilità e tool di triage) interagisce a basso livello con lo stack TCP/IP, il kernel di sistema e le firme antivirus. Per operare in sicurezza è fondamentale adottare un modello a strati:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; font-size: 0.85rem;">
+            <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #00eaff;">
+                <strong style="color: #00eaff;">Hypervisor Dedicato (Type-2):</strong><br>
+                <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
+                    Utilizzare sempre macchine virtuali isolate (VirtualBox, VMware Workstation) per eseguire test di rete, script e manipolazione di campioni sospetti.
+                </span>
+            </div>
+            <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #00ff99;">
+                <strong style="color: #00ff99;">Segmentazione di Rete (Host-Only / NAT):</strong><br>
+                <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
+                    Configurare le schede virtuali in modalità <em>Host-Only</em> o su una VLAN separata per impedire che traffico di scansione o exploit propaghi accidentalmente sulla LAN di casa o dell'ufficio.
+                </span>
+            </div>
+            <div style="background: #010e1f; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #ffaa00;">
+                <strong style="color: #ffaa00;">Snapshot e Rollback Immediato:</strong><br>
+                <span style="color: #94a3b8; line-height: 1.5; display: inline-block; margin-top: 4px;">
+                    Creare un'istantanea (snapshot) pulita del sistema operativo prima di ogni sessione di test. In caso di instabilità o corruzione del registro, il ripristino richiede pochi secondi.
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. FLUSSO METODOLOGICO: DALLA RICOGNIZIONE ALLA FORENSE -->
+    <div class="section-box" style="background: linear-gradient(135deg, #11051f, #22083b); border: 1px solid rgba(213,0,249,0.4); box-shadow: 0 0 16px rgba(213,0,249,0.1); margin-bottom: 20px;">
+        <h3 style="color: #d500f9; font-size: 1.15rem; margin-top: 0; display: flex; align-items: center; gap: 8px;">
+            <span>🔄</span> 2. Il Ciclo Operativo della Sicurezza: Come collegare i Tool
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6; margin-bottom: 14px;">
+            I 21 moduli presenti in questa pagina non sono elementi isolati, ma tasselli che compongono il framework standard di <strong>Cyber Threat Intelligence e Incident Response</strong>:
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+            <div style="background: rgba(0,0,0,0.5); padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(213,0,249,0.2);">
+                <strong style="color: #d500f9;">FASE 1: Ricognizione e Intelligence (OSINT &amp; Passive Recon)</strong><br>
+                <span style="color: #94a3b8;">
+                    Si utilizzano strumenti come <strong>theHarvester</strong>, <strong>SpiderFoot</strong> e <strong>Maltego</strong> per mappare perimetri, sottodomini esposti e credenziali compromesse senza interagire direttamente con i server target.
+                </span>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(255,0,51,0.2);">
+                <strong style="color: #ff0033;">FASE 2: Verifica Vulnerabilità e Scansione Attiva (Pentesting)</strong><br>
+                <span style="color: #94a3b8;">
+                    Con <strong>Nmap</strong>, <strong>Burp Suite</strong> e <strong>OWASP ZAP</strong> si verificano porte aperte, configurazioni errate e vulnerabilità web note (SQLi, XSS), incrociando i dati con il database del <strong>CISA KEV</strong>.
+                </span>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(0,234,255,0.2);">
+                <strong style="color: #00eaff;">FASE 3: Hardening e Monitoraggio Endpoint (Sysinternals)</strong><br>
+                <span style="color: #94a3b8;">
+                    In fase difensiva, <strong>Process Explorer</strong>, <strong>Autoruns</strong> e <strong>TCPView</strong> consentono agli analisti SOC di verificare l'avvio di processi anomali, socket nascosti e meccanismi di persistenza nel registro.
+                </span>
+            </div>
+            <div style="background: rgba(0,0,0,0.5); padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(181,23,158,0.2);">
+                <strong style="color: #b5179e;">FASE 4: Triage Forense e Analisi Post-Incidente (DFIR)</strong><br>
+                <span style="color: #94a3b8;">
+                    In caso di compromissione, <strong>FTK Imager</strong> acquisisce l'immagine bit-stream del disco, <strong>Volatility</strong> estrae il dump della memoria volatile (RAM) e <strong>Ghidra</strong> disassembla il binario per capire la logica del malware.
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. OPSEC & CONFORMITÀ ETICO-LEGALE -->
+    <div class="section-box" style="background: linear-gradient(135deg, #1c0a00, #381500); border: 1px solid rgba(255,107,0,0.4); box-shadow: 0 0 16px rgba(255,107,0,0.1); margin-bottom: 20px;">
+        <h3 style="color: #ff6b00; font-size: 1.15rem; margin-top: 0; display: flex; align-items: center; gap: 8px;">
+            <span>⚖️</span> 3. OpSec (Operational Security) e Principi Etici
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6; margin-bottom: 12px;">
+            La linea che separa l'auditing di sicurezza autorizzato dall'attività illecita è definita dal <strong>consenso scritto del proprietario dell'infrastruttura</strong> e dalle modalità con cui vengono condotti i test:
+        </p>
+        <ul style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0 0 12px 18px; padding: 0;">
+            <li><strong>Regole di Ingaggio (RoE):</strong> Non eseguire mai scansioni aggressive, test di intrusione o estrazione di dati senza una delega formale firmata dal cliente o dall'organizzazione.</li>
+            <li><strong>Privacy nelle indagini OSINT:</strong> Raccogliere unicamente informazioni accessibili pubblicamente da fonti lecite, evitando l'acquisizione o la divulgazione di dati personali protetti da GDPR.</li>
+            <li><strong>Isolamento dell'identità:</strong> Per attività investigative e threat hunting, utilizzare sempre canali schermati (VPN senza log, relay Tor e identità operative separate/Sock Puppet) per non esporre l'IP del proprio laboratorio.</li>
+        </ul>
+        <div style="font-size: 0.78rem; color: #ffaa00; background: rgba(0,0,0,0.4); padding: 8px 12px; border-radius: 4px; border: 1px solid rgba(255,170,0,0.2);">
+            ⚠️ <em>Nota di Conformità:</em> Gli strumenti catalogati in questo archivio hanno natura "Dual-Use" (utilizzabili sia per attacco sia per difesa). AnonLab ne promuove l'uso rigorosamente etico, formativo e volto alla protezione del patrimonio digitale.
+        </div>
+    </div>
+
+    <!-- 4. FAQ TECNICHE DELL'ANALISTA -->
+    <div class="section-box" style="background: linear-gradient(135deg, #021217, #00252b); border: 1px solid rgba(0,255,242,0.3); box-shadow: 0 0 16px rgba(0,255,242,0.08);">
+        <h3 style="color: #00fff2; font-size: 1.15rem; margin-top: 0; display: flex; align-items: center; gap: 8px;">
+            <span>💬</span> 4. Domande Frequenti sull'Utilizzo dei Tool
+        </h3>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px; font-size: 0.85rem;">
+            <div>
+                <strong style="color: #00fff2; display: block; margin-bottom: 3px;">
+                    Q: Perché l'antivirus o Windows Defender blocca alcuni tool scaricati (es. Mimikatz, Nmap, NirSoft)?
+                </strong>
+                <span style="color: #94a3b8; line-height: 1.5; display: block;">
+                    È un comportamento normale: molti software di diagnostica avanzata o audit includono firme di codice classificate come "HackTool" o "PUP" (Potentially Unwanted Program). Vanno eseguiti all'interno di una VM isolata, inserendo l'eseguibile nella lista delle esclusioni dell'antivirus.
+                </span>
+            </div>
+
+            <div style="border-top: 1px dashed rgba(0,255,242,0.15); padding-top: 10px;">
+                <strong style="color: #00fff2; display: block; margin-bottom: 3px;">
+                    Q: Come posso essere sicuro dell'integrità del software che scarico?
+                </strong>
+                <span style="color: #94a3b8; line-height: 1.5; display: block;">
+                    Verifica sempre l'impronta crittografica (hash SHA-256) dell'archivio o del file eseguibile confrontandola con quella pubblicata dallo sviluppatore ufficiale su GitHub o sul portale del vendor.
+                </span>
+            </div>
+
+            <div style="border-top: 1px dashed rgba(0,255,242,0.15); padding-top: 10px;">
+                <strong style="color: #00fff2; display: block; margin-bottom: 3px;">
+                    Q: Da dove deve iniziare un principiante della cybersecurity?
+                </strong>
+                <span style="color: #94a3b8; line-height: 1.5; display: block;">
+                    Il percorso consigliato parte dalla comprensione dei protocolli di rete (utilizzando <strong>Wireshark</strong> e <strong>Nmap</strong>), per poi passare all'analisi del sistema operativo tramite la suite <strong>Sysinternals</strong> e alle sfide guidate su macchine vulnerabili legali (come TryHackMe o Hack The Box).
+                </span>
+            </div>
+        </div>
+    </div>
+
 </section>
 
 </div> <!-- chiusura .main-column -->
