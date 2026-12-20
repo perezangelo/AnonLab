@@ -1788,7 +1788,7 @@ fetch("/partials/footer.html")
   });
 </script>
 
-<!-- SCRIPT RICERCA GLOBALE DEI TOOL (ZERO-CLS COMPATIBILE) -->
+<!-- SCRIPT RICERCA GLOBALE DEI TOOL CON CONTEGGIO DINAMICO (ZERO-CLS) -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('labSearchInput');
@@ -1798,6 +1798,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cards = Array.from(document.querySelectorAll('.tool-card'));
     const sections = Array.from(document.querySelectorAll('.main-column > section[id^="sec-"]'));
+
+    // AGGIORNAMENTO DINAMICO DEL CONTEGGIO NEL PLACEHOLDER
+    if (searchInput && cards.length > 0) {
+        searchInput.placeholder = `⚡ Cerca tra tutti i ${cards.length} tool (es: Nmap, Volatility, WireGuard, Ollama, Burp...)`;
+    }
 
     searchInput.addEventListener('input', () => {
         const query = searchInput.value.toLowerCase().trim();
