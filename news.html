@@ -287,7 +287,7 @@
         </div>
       </section>
 
-      <!-- CYBER THREAT BAROMETER -->
+      <!-- CYBER THREAT BAROMETER (CON GUIDA ANALISTA E METODOLOGIA) -->
       <div class="news-box" style="
           background:#000814;
           border:1px solid #ff7b00aa;
@@ -296,12 +296,13 @@
           border-radius:8px;
           box-shadow:0 0 12px #ff7b00aa;
       ">
-          <h3 style="color:#ff7b00;">Cyber Threat Barometer</h3>
+          <h3 style="color:#ff7b00; margin:0 0 6px 0;">Cyber Threat Barometer</h3>
 
-          <p style="color:#ccc; margin-bottom:15px;">
-              Indicatore sintetico del livello di minaccia globale basato esclusivamente sui dati CISA KEV.
+          <p style="color:#ccc; font-size:13.5px; margin-bottom:15px; line-height:1.5;">
+              Indicatore sintetico del livello di minaccia globale basato esclusivamente sui dati <strong>CISA KEV</strong> (Known Exploited Vulnerabilities).
           </p>
 
+          <!-- Barra di avanzamento grafica -->
           <div style="
               width:100%;
               height:22px;
@@ -318,35 +319,76 @@
               "></div>
           </div>
 
-          <p id="threat-label" style="color:#ff7b00; margin-top:10px; font-weight:bold;">
+          <!-- Label di stato e metadati dinamici -->
+          <p id="threat-label" style="color:#ff7b00; margin-top:12px; font-weight:bold; font-size:15px;">
               Caricamento…
           </p>
 
-          <p id="threat-meta" style="color:#aaa; margin-top:6px; font-size:13px;"></p>
+          <p id="threat-meta" style="color:#aaa; margin-top:4px; font-size:13px; line-height:1.4;"></p>
 
           <a href="https://angelonline.altervista.org/newsops/threat-monitor.php" id="open-threat-monitor" style="
               display:inline-block;
-              margin-top:15px;
-              padding:8px 14px;
+              margin-top:14px;
+              padding:8px 16px;
               background:#ff7b00;
               color:#000;
               font-weight:bold;
               border-radius:6px;
               text-decoration:none;
+              font-size:13px;
               box-shadow:0 0 10px #ff7b00aa;
               transition:background .3s ease, box-shadow .3s ease;
           ">
               Apri Threat Monitor →
           </a>
+
+          <!-- SCHEDA METODOLOGICA & GUIDA OPERATIVA -->
+          <div style="
+              margin-top:22px;
+              padding:15px;
+              background:#010e1f;
+              border:1px dashed #ff7b0066;
+              border-left:4px solid #ff7b00;
+              border-radius:6px;
+              font-size:12.5px;
+              line-height:1.6;
+              color:#cbd5e1;
+          ">
+              <div style="color:#ff7b00; font-weight:bold; font-size:11.5px; letter-spacing:1px; margin-bottom:8px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+                  <span>📋</span> Guida Analista: Come interpretare l'indice
+              </div>
+
+              <p style="margin:0 0 10px 0;">
+                  A differenza del tradizionale punteggio CVSS (che quantifica solo la gravità teorica di un bug), questo barometro monitora esclusivamente le vulnerabilità con <strong>codice exploit armato e attivamente impiegato in attacchi reali</strong> documentati da CISA.
+              </p>
+
+              <!-- Griglia delle soglie di rischio -->
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:12px; font-size:12px;">
+                  <div style="background:#000814; padding:10px; border-radius:5px; border:1px solid #ff7b0033;">
+                      <span style="color:#00ff99; font-weight:bold; letter-spacing:0.5px;">● 0% - 39% (NORMALE)</span><br>
+                      <span style="color:#94a3b8; font-size:11px;">Minacce sotto controllo. Attività di attacco limitata a target generici. Applicare il ciclo di patch ordinario.</span>
+                  </div>
+
+                  <div style="background:#000814; padding:10px; border-radius:5px; border:1px solid #ff7b0033;">
+                      <span style="color:#ffaa00; font-weight:bold; letter-spacing:0.5px;">● 40% - 69% (ELEVATO)</span><br>
+                      <span style="color:#94a3b8; font-size:11px;">Rilevati exploit attivi su apparati perimetrali (VPN, Firewall, Web Server). Patch prioritario entro 48 ore.</span>
+                  </div>
+
+                  <div style="background:#000814; padding:10px; border-radius:5px; border:1px solid #ff7b0033;">
+                      <span style="color:#ff0044; font-weight:bold; letter-spacing:0.5px;">● 70% - 100% (CRITICO)</span><br>
+                      <span style="color:#94a3b8; font-size:11px;">Campagne massive ransomware o APT in corso con armamento Zero-Day. Audit immediato dei log e verifica backup offline.</span>
+                  </div>
+              </div>
+          </div>
       </div>
 		
-      <!-- CYBER INCIDENT MAP (CANVAS) -->
+      <!-- CYBER INCIDENT MAP (CANVAS CON GUIDA TELEMETRICA INTEGRATA) -->
       <div class="news-box incident-map" id="incidentMap">
         <div class="im-header">
           <div>
             <div class="im-kicker">ANONLAB // THREAT INTELLIGENCE</div>
             <h3>Cyber Incident Map</h3>
-            <p>Global network telemetry · Regional threat overview *-* Tracciamento vettoriale globale dei flussi di minaccia e incidenti di perimetro rilevati negli ultimi nodi operativi.</p>
+            <p>Global network telemetry · Regional threat overview — Tracciamento vettoriale globale dei flussi di minaccia e incidenti di perimetro rilevati negli ultimi nodi operativi.</p>
           </div>
           <div class="im-live">
             <span class="im-live-dot"></span>
@@ -469,8 +511,51 @@
           schematiche e non indicano necessariamente la geolocalizzazione
           degli incidenti reali.
         </p>
-      </div>
 
+        <!-- SCHEDA EDITORIALE: CHIAVE DI LETTURA TELEMETRICA -->
+        <div style="
+            margin-top:18px;
+            padding:14px 16px;
+            background:rgba(0, 234, 255, 0.03);
+            border:1px dashed rgba(0, 234, 255, 0.25);
+            border-left:3px solid #00eaff;
+            border-radius:6px;
+            font-size:12px;
+            line-height:1.6;
+            color:#cbd5e1;
+        ">
+            <div style="color:#00eaff; font-weight:bold; font-size:11px; letter-spacing:1px; margin-bottom:8px; text-transform:uppercase;">
+                🔍 Analisi Telemetrica: Come leggere i vettori della mappa
+            </div>
+
+            <p style="margin:0 0 10px 0; color:#94a3b8;">
+                I punti interattivi sul reticolo mondiale non rappresentano semplici indirizzi IP casuali, ma <strong>concentratori di attività perimetrale e infrastrutture C2 (Command &amp; Control)</strong> intercettate dai nodi di telemetria OSINT nelle ultime ore.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:8px;">
+                <div style="background:#011423; padding:8px 10px; border-radius:4px; border:1px solid rgba(0, 234, 255, 0.15);">
+                    <strong style="color:#00eaff;">● MODERATE (Cyan):</strong><br>
+                    <span style="color:#7f9bad; font-size:11px;">Scansioni massive di ricognizione automatizzata (Shodan/Censys-like) e probing delle porte.</span>
+                </div>
+
+                <div style="background:#011423; padding:8px 10px; border-radius:4px; border:1px solid rgba(255, 157, 46, 0.2);">
+                    <strong style="color:#ff9d2e;">● HIGH (Orange):</strong><br>
+                    <span style="color:#7f9bad; font-size:11px;">Attività brute-force coordinata e tentativi di sfruttamento attivo su apparati edge.</span>
+                </div>
+
+                <div style="background:#011423; padding:8px 10px; border-radius:4px; border:1px solid rgba(255, 49, 90, 0.25);">
+                    <strong style="color:#ff315a;">● CRITICAL (Red):</strong><br>
+                    <span style="color:#7f9bad; font-size:11px;">Infrastrutture C2 attive, relay di botnet note o server di distribuzione payload confermati.</span>
+                </div>
+            </div>
+
+            <div style="margin-top:10px; font-size:11px; color:#6eafc2; border-top:1px dashed rgba(0, 234, 255, 0.15); padding-top:8px;">
+                ⚡ <em>Linee vettoriali tratteggiate:</em> indicano correlazioni d'infrastruttura condivisa (stesso ASN, medesimo subnet range o pattern di attacco convergente).
+            </div>
+        </div>
+
+      </div>
+		
       <style>
       .incident-map {
         --im-cyan: #00eaff;
