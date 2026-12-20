@@ -1833,6 +1833,192 @@ function generateReverseShell() {
     `;
 }
 </script>
+
+	<!-- ==========================================
+     31. CALCOLATORE ENTROPIA & TEMPO DI BRUTE-FORCE GPU
+     ========================================== -->
+<div class="cyber-box" style="
+    background:#000814;
+    border:1px solid #00ff99aa;
+    padding:25px;
+    margin-top:40px;
+    border-radius:8px;
+    box-shadow:0 0 12px #00ff99aa;
+">
+  <h3 style="color:#00ff99; margin-top:0;">Calcolatore Entropia &amp; Resilienza Brute-Force GPU</h3>
+
+  <!-- LEGENDA TECNICA -->
+  <div style="background:rgba(0, 255, 153, 0.03); border:1px solid rgba(0, 255, 153, 0.2); border-left:3px solid #00ff99; border-radius:6px; padding:12px 14px; margin-bottom:15px; font-size:0.82rem; line-height:1.5; color:#b0b8c4;">
+    <strong style="color:#00ff99; font-size:0.85rem; display:block; margin-bottom:6px;">📘 LEGENDA: SPAZIO DELLE CHIAVI, BIT DI ENTROPIA E CLUSTER HASHCAT</strong>
+    <p style="margin:0 0 6px 0;">
+      <strong>📌 Cos'è l'Entropia di Shannon:</strong> Misura il disordine matematico e l'imprevedibilità di una stringa o chiave segreta (espressa in <em>bit</em>). Ogni bit aggiunto raddoppia lo sforzo computazionale necessario per violarla ($2^N$).
+    </p>
+    <p style="margin:0 0 6px 0;">
+      <strong>⚡ Potenza Brute-Force Hardware:</strong> Un moderno rig da cracking dotato di GPU di classe enterprise (o cluster RTX 4090/5090) può testare oltre <strong>100 miliardi di hash NTLM/MD5 al secondo</strong>.
+    </p>
+    <p style="margin:0;">
+      <strong>🛡️ Best Practice:</strong> Una password o passphrase sicura contro attacchi offline deve superare almeno i <strong>75-80 bit di entropia</strong> ed essere protetta con algoritmi lenti a derivazione di chiave (es. <em>Argon2id</em> o <em>bcrypt</em>).
+    </p>
+  </div>
+
+  <p style="color:#ccc; margin-bottom:15px;">
+    Inserisci una password o chiave crittografica per analizzarne la complessità e stimare i tempi di forzatura:
+  </p>
+
+  <div style="position:relative; margin-bottom:12px;">
+    <input id="entropyInput" type="text" placeholder="Digita una password o stringa (es: Tr0ub4dor&3 o passphrase complessa)..." oninput="analyzeEntropy()"
+           style="width:100%; padding:11px 14px; background:#111; color:#00ff99; border:1px solid #00ff99; font-family:monospace; box-sizing:border-box; border-radius:4px; font-size:13px; outline:none;">
+  </div>
+
+  <div id="entropyResult" style="display:none; background:#000; padding:15px; border:1px solid #00ff99; border-radius:6px; font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.6;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:1px dashed #222; padding-bottom:8px;">
+      <span>Entropia Calcolata: <strong id="entropyBits" style="font-size:1.15rem; color:#00ff99;">0 bit</strong></span>
+      <span id="entropyBadge" style="padding:2px 8px; border-radius:4px; font-weight:bold; font-size:11px;">VALUTAZIONE</span>
+    </div>
+    <div id="entropyCharset" style="color:#888; font-size:0.78rem; margin-bottom:8px;">Set di caratteri rilevato: --</div>
+    <div style="color:#ccc; margin-bottom:4px;">⏱️ Tempo stimato di cracking offline (Singola GPU ~20 GH/s NTLM): <strong id="singleGpuTime" style="color:#fff;">--</strong></div>
+    <div style="color:#ccc;">⚡ Tempo stimato su Cluster Dedicato (Rig 8x GPU ~160 GH/s): <strong id="clusterGpuTime" style="color:#ffaa00;">--</strong></div>
+  </div>
+
+  <script>
+    function analyzeEntropy() {
+      const pwd = document.getElementById("entropyInput").value;
+      const box = document.getElementById("entropyResult");
+
+      if (!pwd) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+
+      let poolSize = 0;
+      let hasLower = /[a-z]/.test(pwd);
+      let hasUpper = /[A-Z]/.test(pwd);
+      let hasDigits = /[0-9]/.test(pwd);
+      let hasSpecial = /[^a-zA-Z0-9]/.test(pwd);
+
+      let charsetDesc = [];
+      if (hasLower) { poolSize += 26; charsetDesc.push("Minuscole (26)"); }
+      if (hasUpper) { poolSize += 26; charsetDesc.push("Maiuscole (26)"); }
+      if (hasDigits) { poolSize += 10; charsetDesc.push("Numeri (10)"); }
+      if (hasSpecial) { poolSize += 33; charsetDesc.push("Simboli Speciali (33)"); }
+
+      if (poolSize === 0) poolSize = 1;
+
+      // Formula Entropia Shannon: L * log2(R)
+      const bits = Math.round(pwd.length * (Math.log(poolSize) / Math.log(2)));
+      const combinations = Math.pow(poolSize, pwd.length);
+
+      document.getElementById("entropyBits").textContent = bits + " bit";
+      document.getElementById("entropyCharset").textContent = "Set caratteri: " + charsetDesc.join(" + ") + " (Pool: " + poolSize + " caratteri)";
+
+      const badge = document.getElementById("entropyBadge");
+      if (bits < 40) {
+        badge.textContent = "MOLTO DEBOLE";
+        badge.style.background = "rgba(255, 49, 90, 0.2)";
+        badge.style.color = "#ff315a";
+        badge.style.border = "1px solid #ff315a";
+      } else if (bits < 60) {
+        badge.textContent = "MODERATA";
+        badge.style.background = "rgba(255, 170, 0, 0.2)";
+        badge.style.color = "#ffaa00";
+        badge.style.border = "1px solid #ffaa00";
+      } else if (bits < 80) {
+        badge.textContent = "FORTE";
+        badge.style.background = "rgba(0, 234, 255, 0.2)";
+        badge.style.color = "#00eaff";
+        badge.style.border = "1px solid #00eaff";
+      } else {
+        badge.textContent = "INVIOLABILE BRUTE-FORCE";
+        badge.style.background = "rgba(0, 255, 153, 0.2)";
+        badge.style.color = "#00ff99";
+        badge.style.border = "1px solid #00ff99";
+      }
+
+      function formatCrackTime(seconds) {
+        if (!isFinite(seconds) || seconds > 3.15e16) return "Centinaia di secoli (Impraticabile)";
+        if (seconds < 1) return "Istantaneo (< 1 secondo)";
+        if (seconds < 60) return Math.round(seconds) + " secondi";
+        if (seconds < 3600) return Math.round(seconds / 60) + " minuti";
+        if (seconds < 86400) return Math.round(seconds / 3600) + " ore";
+        if (seconds < 31536000) return Math.round(seconds / 86400) + " giorni";
+        const anni = Math.round(seconds / 31536000);
+        if (anni < 1000) return anni + " anni";
+        return anni.toLocaleString("it-IT") + " anni";
+      }
+
+      // Stima Single GPU: 20x10^9 hash/sec (20 GH/s)
+      // Stima Cluster: 160x10^9 hash/sec (160 GH/s)
+      const singleSpeed = 20e9;
+      const clusterSpeed = 160e9;
+
+      document.getElementById("singleGpuTime").textContent = formatCrackTime(combinations / 2 / singleSpeed);
+      document.getElementById("clusterGpuTime").textContent = formatCrackTime(combinations / 2 / clusterSpeed);
+    }
+  </script>
+</div>
+
+
+<!-- ==========================================
+     32. TECH ROADMAP 2026: HARDWARE & STANDARD EMERGENTI
+     ========================================== -->
+<div class="cyber-box" style="
+    background:#000814;
+    border:1px solid #00eaffaa;
+    padding:25px;
+    margin-top:40px;
+    margin-bottom:45px;
+    border-radius:8px;
+    box-shadow:0 0 14px rgba(0,234,255,0.15);
+">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; border-bottom:1px solid rgba(0,234,255,0.25); padding-bottom:10px;">
+    <h3 style="color:#00eaff; margin:0; font-size:1.25rem;">🔬 Tech Deep-Dive: Semiconduttori, Nodi GAAFET &amp; Wi-Fi 7</h3>
+    <span style="font-family:monospace; font-size:11px; color:#00ff99; background:rgba(0,255,153,0.08); border:1px solid #00ff9955; padding:2px 8px; border-radius:4px;">
+      ANALISI ARCHITETTURALE
+    </span>
+  </div>
+
+  <p style="color:#94a3b8; font-size:13px; line-height:1.6; margin-bottom:16px;">
+    La convergenza tra carichi computazionali AI e microelettronica sta guidando la più grande rivoluzione hardware del decennio. Ecco i pilastri ingegneristici che definiscono i sistemi moderni:
+  </p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; font-size:12.5px; line-height:1.5;">
+    
+    <!-- CARD 1 -->
+    <div style="background:#011423; padding:12px 14px; border-radius:6px; border:1px solid rgba(0,234,255,0.2);">
+      <strong style="color:#00eaff; display:block; margin-bottom:4px;">⚡ Nodi a 2nm e Transistor GAAFET</strong>
+      <span style="color:#8ba2b5;">
+        Il superamento dell'architettura FinFET in favore dei transistor <em>Gate-All-Around (GAA/Nanosheet)</em> permette di avvolgere completamente il canale di conduzione, riducendo le correnti parassite (leakage) e aumentando l'efficienza energetica del 30% a parità di clock.
+      </span>
+    </div>
+
+    <!-- CARD 2 -->
+    <div style="background:#011423; padding:12px 14px; border-radius:6px; border:1px solid rgba(0,255,153,0.2);">
+      <strong style="color:#00ff99; display:block; margin-bottom:4px;">🧠 Memorie HBM3e &amp; Standard CXL 3.0</strong>
+      <span style="color:#8ba2b5;">
+        Per superare il collo di bottiglia della banda passante (<em>Memory Wall</em>) nei modelli LLM, le memorie ad alta densità HBM3e impilate verticalmente (3D stacking) superano 1,2 TB/s per stack, coordinate dal bus coerente PCIe 6.0 e CXL.
+      </span>
+    </div>
+
+    <!-- CARD 3 -->
+    <div style="background:#011423; padding:12px 14px; border-radius:6px; border:1px solid rgba(255,170,0,0.2);">
+      <strong style="color:#ffaa00; display:block; margin-bottom:4px;">📶 Wi-Fi 7 (802.11be) &amp; Canali a 320 MHz</strong>
+      <span style="color:#8ba2b5;">
+        Con una velocità teorica di picco oltre i 46 Gbps e la modulazione 4096-QAM, la tecnologia <em>Multi-Link Operation (MLO)</em> consente di aggregare contemporaneamente le bande 2.4 GHz, 5 GHz e 6 GHz, abbattendo la latenza per gaming e cloud computing.
+      </span>
+    </div>
+
+    <!-- CARD 4 -->
+    <div style="background:#011423; padding:12px 14px; border-radius:6px; border:1px solid rgba(179,102,255,0.2);">
+      <strong style="color:#b366ff; display:block; margin-bottom:4px;">🔐 Standard Crittografici Post-Quantum (PQC)</strong>
+      <span style="color:#8ba2b5;">
+        In vista della transizione quantistica, il NIST ha formalizzato i primi standard reticolari (es. <em>ML-KEM / Kyber</em> e <em>ML-DSA / Dilithium</em>), progettati per resistere all'algoritmo quantistico di Shor e proteggere le comunicazioni TLS del futuro.
+      </span>
+    </div>
+
+  </div>
+</div>
         </section>
 
     <!-- SIDEBAR -->
