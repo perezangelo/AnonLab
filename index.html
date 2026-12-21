@@ -1779,7 +1779,7 @@
         </div>
       </section>
 
-      <!-- VULNERABILITÀ DEL GIORNO (ISOLATO E PULITO) -->
+<!-- VULNERABILITÀ DEL GIORNO (CON TRADUZIONE IT + TOGGLE EN + AUTO-FALLBACK) -->
       <section class="widget-large">
         <div class="box-title-row">
           <img src="/img/cyber-grid.webp" class="box-title-icon" alt="Cyber Grid" width="46" height="46" loading="lazy" decoding="async">
@@ -1794,6 +1794,7 @@
         (function() {
           let list = [];
           let index = 0;
+          let isEnglish = false;
 
           const esc = (s) => String(s ?? "")
             .replace(/&/g, "&amp;")
@@ -1803,26 +1804,45 @@
             .replace(/'/g, "&#39;");
 
           async function loadCVE() {
+            const box = document.getElementById("cve-today");
+
+            // 1. Prova a caricare la versione con traduzione italiana da AlterVista
             try {
-              const res = await fetch("/data/cve-today.json?t=" + Date.now());
-              list = await res.json();
-
-              if (!Array.isArray(list) || list.length === 0) {
-                document.getElementById("cve-today").innerHTML = "<p>Nessuna vulnerabilità disponibile.</p>";
-                return;
-              }
-
-              render();
-
-              setInterval(function () {
-                if (!document.hidden && list.length > 0) {
-                  window.nextCVE();
+              const res = await fetch("https://angelonline.altervista.org/api/cve-today.php?t=" + Date.now(), { cache: "no-store" });
+              if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                  list = data;
                 }
-              }, 15000);
-
+              }
             } catch (e) {
-              document.getElementById("cve-today").innerHTML = "<p>Impossibile caricare la CVE.</p>";
+              // Fallback silenzioso
             }
+
+            // 2. RETE DI SICUREZZA: se AlterVista non è pronto, carica subito il file locale originale
+            if (!list || list.length === 0) {
+              try {
+                const resLocal = await fetch("/data/cve-today.json?t=" + Date.now(), { cache: "no-store" });
+                if (resLocal.ok) {
+                  list = await resLocal.json();
+                }
+              } catch (eLocal) {
+                console.warn("Impossibile caricare il feed locale:", eLocal);
+              }
+            }
+
+            if (!Array.isArray(list) || list.length === 0) {
+              if (box) box.innerHTML = "<p>Nessuna vulnerabilità disponibile.</p>";
+              return;
+            }
+
+            render();
+
+            setInterval(function () {
+              if (!document.hidden && list.length > 0) {
+                window.nextCVE();
+              }
+            }, 15000);
           }
 
           function render() {
@@ -1830,7 +1850,11 @@
             if (!cve) return;
 
             const id = cve.id || "CVE sconosciuta";
-            const desc = cve.description || "Nessuna descrizione disponibile.";
+            const hasTranslation = Boolean(cve.description_en && cve.description_en !== cve.description);
+            const desc = isEnglish 
+              ? (cve.description_en || cve.description) 
+              : (cve.description || "Nessuna descrizione disponibile.");
+
             const link = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}`;
             const acnLink = (cve.acn_url && /^https?:\/\//i.test(cve.acn_url))
               ? cve.acn_url
@@ -1841,8 +1865,16 @@
 
             container.innerHTML = `
               <div style="opacity:0; transition:opacity 0.4s;" id="cve-fade">
-                <p><strong>${esc(id)}</strong></p>
-                <p>${esc(desc)}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <p style="margin:0;"><strong>${esc(id)}</strong></p>
+                  ${hasTranslation ? `
+                    <span id="cve-badge" style="font-size:0.68rem; color:${isEnglish ? '#94a3b8' : '#00eaff'}; border:1px solid ${isEnglish ? '#475569' : '#00eaff'}; border-radius:4px; padding:1px 6px; background:${isEnglish ? 'transparent' : 'rgba(0,234,255,0.06)'};">
+                      ${isEnglish ? 'Originale' : 'Tradotto'}
+                    </span>
+                  ` : ''}
+                </div>
+
+                <p id="cve-desc" style="margin:8px 0 14px 0; line-height:1.5;">${esc(desc)}</p>
 
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                   <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
@@ -1854,7 +1886,7 @@
                   </a>
                 </div>
 
-                <div style="margin-top:12px;">
+                <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
                   <button type="button" onclick="window.nextCVE()" style="
                     background:#111;
                     border:1px solid #ff7b00;
@@ -1864,6 +1896,15 @@
                     cursor:pointer;
                     font-weight:600;
                   ">Prossima CVE →</button>
+
+                  ${hasTranslation ? `
+                    <button type="button" 
+                            onclick="window.toggleCVELang()" 
+                            id="cve-lang-btn"
+                            style="background:#030f1d; color:#00eaff; border:1px solid #00eaff; border-radius:4px; padding:3px 8px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s ease;">
+                      ${isEnglish ? '🌐 IT' : '🌐 EN'}
+                    </button>
+                  ` : ''}
                 </div>
               </div>
             `;
@@ -1873,6 +1914,11 @@
               if (fade) fade.style.opacity = "1";
             });
           }
+
+          window.toggleCVELang = function() {
+            isEnglish = !isEnglish;
+            render();
+          };
 
           window.nextCVE = function() {
             if (list.length === 0) return;
@@ -1911,7 +1957,7 @@
         </script>
       </section>
 
-      <!-- CYBER ALERT LIVE -->
+      <!-- CYBER ALERT LIVE (CON TRADUZIONE IT, TOGGLE EN E METRICHE THREAT LEVEL) -->
       <section class="widget-large">
         <div class="box-title-row">
           <img src="/img/cyber-circuit.webp" class="box-title-icon" alt="Cyber Circuit" width="46" height="46" loading="lazy" decoding="async">
@@ -2024,14 +2070,34 @@
             return /^https?:\/\//i.test(v) ? v : fallback;
           };
 
-          try {
-            const [ghsaRes, acnRes] = await Promise.allSettled([
-              fetch("/data/cyber-alerts.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []),
-              fetch("https://angelonline.altervista.org/api/acn-alerts.php?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : [])
-            ]);
+          // 1. Recupero GHSA con auto-fallback: prova prima la versione tradotta, poi il file locale
+          const fetchGhsa = async () => {
+            try {
+              const r = await fetch("https://angelonline.altervista.org/api/ghsa-alerts.php?t=" + Date.now(), { cache: "no-store" });
+              if (r.ok) {
+                const d = await r.json();
+                if (Array.isArray(d) && d.length > 0) return d;
+              }
+            } catch (e) {}
 
-            const ghsaData = (ghsaRes.status === "fulfilled" && Array.isArray(ghsaRes.value)) ? ghsaRes.value : [];
-            const acnData  = (acnRes.status === "fulfilled" && Array.isArray(acnRes.value)) ? acnRes.value : [];
+            try {
+              const rLocal = await fetch("/data/cyber-alerts.json", { cache: "no-store" });
+              if (rLocal.ok) return await rLocal.json();
+            } catch (e) {}
+            return [];
+          };
+
+          // 2. Recupero bollettini ACN (CSIRT Italia)
+          const fetchAcn = async () => {
+            try {
+              const r = await fetch("https://angelonline.altervista.org/api/acn-alerts.php?t=" + Date.now(), { cache: "no-store" });
+              if (r.ok) return await r.json();
+            } catch (e) {}
+            return [];
+          };
+
+          try {
+            const [ghsaData, acnData] = await Promise.all([fetchGhsa(), fetchAcn()]);
 
             const combined = [...acnData.slice(0, 3), ...ghsaData.slice(0, 5)].sort((a, b) => {
               return (Date.parse(b.published || "") || 0) - (Date.parse(a.published || "") || 0);
@@ -2045,11 +2111,12 @@
 
             container.innerHTML = "";
 
-            combined.forEach(alert => {
+            combined.forEach((alert, index) => {
               const li = document.createElement("li");
               li.style.marginBottom = "15px";
 
               const isAcn = Boolean(alert.link);
+              const hasTranslation = Boolean(alert.summary_en && alert.summary_en !== alert.summary);
               const alertRef = alert.ghsa || alert.id || "";
               const targetHref = isAcn
                 ? safeHref(alert.link, "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini")
@@ -2058,6 +2125,13 @@
 
               const pubTime = Date.parse(alert.published || "");
               const formattedDate = !isNaN(pubTime) ? new Date(pubTime).toLocaleDateString("it-IT") : "Recente";
+
+              // Badge: verde per IT nativo (ACN), ciano se tradotto (GHSA)
+              const badgeHTML = isAcn
+                ? `<span style="font-size:0.68rem; color:#00ff88; border:1px solid #00ff88; border-radius:4px; padding:1px 6px; background:rgba(0,255,136,0.06); line-height:1.2;">IT</span>`
+                : (hasTranslation 
+                    ? `<span id="alert-badge-${index}" style="font-size:0.68rem; color:#00eaff; border:1px solid #00eaff; border-radius:4px; padding:1px 6px; background:rgba(0,234,255,0.06); line-height:1.2;">Tradotto</span>` 
+                    : '');
 
               li.innerHTML = `
                 <div style="
@@ -2069,31 +2143,44 @@
                   box-shadow:0 0 12px rgba(0,255,255,0.08);
                   transition:transform .2s ease, box-shadow .2s ease;
                 ">
-                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-                    <svg width="22" height="22" fill="#00eaff" aria-hidden="true" focusable="false">
-                      <circle cx="11" cy="11" r="9"/>
-                    </svg>
-
-                    <strong style="color:#ffffff;font-size:1rem;">
-                      ${esc(alert.id)}
-                    </strong>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <svg width="22" height="22" fill="#00eaff" aria-hidden="true" focusable="false">
+                        <circle cx="11" cy="11" r="9"/>
+                      </svg>
+                      <strong style="color:#ffffff;font-size:1rem;">
+                        ${esc(alert.id)}
+                      </strong>
+                    </div>
+                    ${badgeHTML}
                   </div>
 
-                  <p style="color:#ffffff;margin:0 0 10px 0;font-size:0.95rem;">
+                  <p class="alert-summary-text" style="color:#ffffff;margin:0 0 10px 0;font-size:0.95rem;line-height:1.5;">
                     ${esc(alert.summary)}
                   </p>
 
                   <span style="color:#ff7b00;font-size:0.85rem;">
                     ${formattedDate}
-                  </span><br><br>
+                  </span>
 
-                  <a href="${esc(targetHref)}" 
-                     target="_blank" 
-                     rel="noopener noreferrer"
-                     aria-label="Apri Advisory ${esc(alertRef)} (si apre in una nuova scheda)"
-                     style="color:#ffffff;text-decoration:underline;font-size:0.9rem;">
-                    ${linkLabel}
-                  </a>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:8px;">
+                    <a href="${esc(targetHref)}" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       aria-label="Apri Advisory ${esc(alertRef)} (si apre in una nuova scheda)"
+                       style="color:#ffffff;text-decoration:underline;font-size:0.9rem;">
+                      ${linkLabel}
+                    </a>
+
+                    ${hasTranslation ? `
+                      <button type="button" 
+                              class="alert-lang-btn" 
+                              data-index="${index}"
+                              style="background:#030f1d; color:#00eaff; border:1px solid #00eaff; border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s ease;">
+                        🌐 EN
+                      </button>
+                    ` : ''}
+                  </div>
                 </div>
               `;
 
@@ -2110,6 +2197,42 @@
               container.appendChild(li);
             });
 
+            // Gestione click sul tasto 🌐 EN / 🌐 IT per ogni singolo alert
+            container.querySelectorAll('.alert-lang-btn').forEach(btn => {
+              btn.addEventListener('click', function() {
+                const idx = parseInt(this.getAttribute('data-index'), 10);
+                const alertItem = combined[idx];
+                if (!alertItem) return;
+
+                const card = this.closest('li');
+                const summaryEl = card ? card.querySelector('.alert-summary-text') : null;
+                const badgeEl   = card ? card.querySelector(`#alert-badge-${idx}`) : null;
+
+                const isItalian = this.textContent.includes('EN');
+
+                if (isItalian) {
+                  if (summaryEl) summaryEl.textContent = alertItem.summary_en || alertItem.summary;
+                  this.innerHTML = '🌐 IT';
+                  if (badgeEl) {
+                    badgeEl.textContent = 'Originale';
+                    badgeEl.style.color = '#94a3b8';
+                    badgeEl.style.borderColor = '#475569';
+                    badgeEl.style.background = 'transparent';
+                  }
+                } else {
+                  if (summaryEl) summaryEl.textContent = alertItem.summary;
+                  this.innerHTML = '🌐 EN';
+                  if (badgeEl) {
+                    badgeEl.textContent = 'Tradotto';
+                    badgeEl.style.color = '#00eaff';
+                    badgeEl.style.borderColor = '#00eaff';
+                    badgeEl.style.background = 'rgba(0,234,255,0.06)';
+                  }
+                }
+              });
+            });
+
+            // Aggiorna la barra Cyber Threat Level sopra
             updateThreatLevelFromAlerts([...acnData, ...ghsaData]);
 
           } catch (e) {
