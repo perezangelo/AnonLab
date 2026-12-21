@@ -7,6 +7,21 @@ fetch('https://angelonline.altervista.org/api/ai-trends.php')
     let html = "";
 
     data.slice(0, 6).forEach((item, index) => {
+      // Formattazione data italiana pulita senza +0000
+      let displayDate = item.date;
+      const ts = Date.parse(item.date);
+      if (!isNaN(ts)) {
+        const d = new Date(ts);
+        displayDate = d.toLocaleDateString("it-IT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        }) + " " + d.toLocaleTimeString("it-IT", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
       html += `
         <div class="widget-mini" style="display:flex;align-items:flex-start;gap:15px;margin-bottom:20px;">
           
@@ -37,15 +52,14 @@ fetch('https://angelonline.altervista.org/api/ai-trends.php')
                    Leggi su Wired →
                 </a>
                 
-                <!-- BADGE STATO TRADUZIONE (Stile SOC-TV) -->
                 <span id="ai-badge-${index}" style="font-size:0.68rem;color:#00eaff;border:1px solid #00eaff;border-radius:4px;padding:1px 6px;background:rgba(0,234,255,0.06);">
                   Tradotto
                 </span>
 
-                <small style="color:#888;">${item.date}</small>
+                <small style="color:#888;">${displayDate}</small>
               </div>
 
-              <!-- PULSANTE TOGGLE EN / IT (Stile SOC-TV) -->
+              <!-- PULSANTE TOGGLE EN / IT -->
               <button type="button" 
                       class="ai-lang-btn" 
                       data-index="${index}"
@@ -62,7 +76,7 @@ fetch('https://angelonline.altervista.org/api/ai-trends.php')
 
     box.innerHTML = html;
 
-    // Gestione interattiva click sul tasto lingua EN / IT
+    // Gestione click su 🌐 EN / 🌐 IT
     box.querySelectorAll('.ai-lang-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         const idx = this.getAttribute('data-index');
@@ -74,7 +88,6 @@ fetch('https://angelonline.altervista.org/api/ai-trends.php')
         const isItalian = this.textContent.includes('EN');
 
         if (isItalian) {
-          // Passa all'Inglese Originale
           titleEl.textContent = item.title_en || item.title;
           descEl.textContent  = item.description_en || item.description;
           this.innerHTML = '🌐 IT';
@@ -85,7 +98,6 @@ fetch('https://angelonline.altervista.org/api/ai-trends.php')
             badgeEl.style.background = 'transparent';
           }
         } else {
-          // Torna alla Traduzione Italiana
           titleEl.textContent = item.title;
           descEl.textContent  = item.description;
           this.innerHTML = '🌐 EN';
