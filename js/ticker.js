@@ -101,7 +101,7 @@ function buildTickerTrain() {
 
     let html = "";
 
-    tickerNews.forEach((item, idx) => {
+tickerNews.forEach((item, idx) => {
         const neon = colors[idx % colors.length];
         const icon = icons[idx % icons.length];
 
@@ -114,16 +114,17 @@ function buildTickerTrain() {
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
 
+        // Miniatura proporzionata al testo più grande (26x26)
         const imgTag = img
             ? `<img src="${img}"
-                    width="20"
-                    height="20"
+                    width="26"
+                    height="26"
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
                     onerror="this.style.display='none'"
-                    style="width:20px;height:20px;object-fit:cover;border-radius:4px;margin-right:6px;flex-shrink:0;">`
+                    style="width:26px;height:26px;object-fit:cover;border-radius:5px;margin-right:8px;flex-shrink:0;">`
             : "";
 
         html += `
@@ -132,14 +133,15 @@ function buildTickerTrain() {
                 text-decoration:none;
                 font-weight:600;
                 font-family:inherit;
+                font-size:1.12rem;
                 display:inline-flex;
                 align-items:center;
                 white-space:nowrap;
-                margin-right:40px;
+                margin-right:50px;
                 text-shadow:0 0 8px ${neon};
             ">
                 ${imgTag}
-                <span style="margin-right:6px;">${icon}</span>
+                <span style="margin-right:8px; font-size:1rem;">${icon}</span>
                 <span>${cleanTitle}</span>
             </a>
         `;
