@@ -24,7 +24,7 @@ function optimizeTickerImage(rawImg) {
 async function loadTickerNews() {
     let data = null;
 
-    // 1. Prova prima a caricare la versione con titoli tradotti da AlterVista
+    // 1. Chiede prima i titoli in italiano ad AlterVista
     try {
         const res = await fetch("https://angelonline.altervista.org/api/ticker.php?t=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
@@ -34,10 +34,10 @@ async function loadTickerNews() {
             }
         }
     } catch (e) {
-        // Fallback silenzioso
+        // Fallback
     }
 
-    // 2. RETE DI SICUREZZA: se AlterVista non è pronto, carica il file originale di GitHub
+    // 2. Se AlterVista non risponde, usa il backup originale di GitHub
     if (!data) {
         try {
             const url = "https://raw.githubusercontent.com/perezangelo/AnonLab/refs/heads/main/data/news.json?cache=" + Date.now();
