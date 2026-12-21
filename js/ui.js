@@ -789,77 +789,111 @@ function anonlabPulse() {
     }, 800);
 }
 
-function initUpdateNotification() {
-    const currentUpdateId = "upd_2026_11_07_v2"; 
-    const lastSeenUpdate = localStorage.getItem("anonlab_last_update_id");
+// ============================================================================
+// ANONLAB - SISTEMA NOTIFICHE AGGIORNAMENTI LIVE (GitHub Commit Tracker)
+// Mostra SEMPRE l'ultimo aggiornamento disponibile
+// ============================================================================
+(function() {
+    async function checkSiteUpdates() {
+        const API_URL = "https://angelonline.altervista.org/backend/update-check.php";
 
-    if (lastSeenUpdate === currentUpdateId) return;
-    if (document.getElementById("anonlab-update-toast")) return;
+        try {
+            const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
+            if (!res.ok) return;
+            const data = await res.json();
 
-    const toastContainer = document.createElement("div");
-    toastContainer.id = "anonlab-update-toast";
-    toastContainer.innerHTML = `
-        <div style="
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 9990;
-            max-width: 320px;
-            background: #030712;
-            border: 1px solid #00eaff;
-            border-radius: 8px;
-            padding: 14px 16px;
-            box-shadow: 0 0 20px rgba(0, 234, 255, 0.25);
-            font-family: Arial, sans-serif;
-            animation: fadeInLeft 0.4s ease;
-        ">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span style="font-family: ui-monospace, monospace; font-size: 0.70rem; color: #34d399; background: #0a0f14; padding: 2px 6px; border-radius: 4px; border: 1px solid #1e293b;">
-                    ● SYSTEM REVISION
-                </span>
-                <button id="close-toast-btn" style="background: none; border: none; color: #64748b; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 4px;" aria-label="Chiudi notifica">✕</button>
-            </div>
-            <p style="margin: 0 0 6px 0; color: #fff; font-size: 0.85rem; font-weight: 600;">
-                Nuovo aggiornamento rilasciato
-            </p>
-            <p style="margin: 0 0 10px 0; color: #ccc; font-size: 0.78rem; line-height: 1.4;">
-                Abbiamo aggiornato le sezioni in <strong>tech</strong>, <strong>lab-resources</strong> e <strong>MODULE: KNOWLEDGE BASE</strong>.
-            </p>
-            <a href="/lab-resources.html" style="display: inline-block; color: #030712; background: #00eaff; text-decoration: none; font-size: 0.75rem; font-weight: bold; padding: 6px 12px; border-radius: 4px; transition: opacity 0.2s;">
-                Scopri le novità →
-            </a>
-        </div>
-    `;
+            // Verifica presenza dati validi
+            if (!data || !data.update_id) return;
 
-    document.body.appendChild(toastContainer);
+            // Se il popup è già visibile a schermo, non duplicarlo
+            if (document.getElementById("anonlab-update-toast")) return;
 
-    const removeToast = () => {
-        const el = document.getElementById("anonlab-update-toast");
-        if (el && el.parentNode) {
-            el.parentNode.removeChild(el);
+            // Inietta l'animazione CSS solo se non già presente
+            if (!document.getElementById("anonlab-toast-keyframes")) {
+                const style = document.createElement("style");
+                style.id = "anonlab-toast-keyframes";
+                style.textContent = `
+                    @keyframes anonlabFadeInUp {
+                        from { opacity: 0; transform: translateY(20px); }
+                        to   { opacity: 1; transform: translateY(0); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            // Costruzione del Toast
+            const toastContainer = document.createElement("div");
+            toastContainer.id = "anonlab-update-toast";
+            toastContainer.innerHTML = `
+                <div style="
+                    position: fixed;
+                    bottom: 20px;
+                    left: 20px;
+                    z-index: 99999;
+                    max-width: 320px;
+                    width: calc(100vw - 40px);
+                    background: #030712;
+                    border: 1px solid #00eaff;
+                    border-radius: 8px;
+                    padding: 14px 16px;
+                    box-shadow: 0 0 25px rgba(0, 234, 255, 0.25);
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                    animation: anonlabFadeInUp 0.4s ease forwards;
+                ">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.70rem; color: #34d399; background: #0a0f14; padding: 2px 6px; border-radius: 4px; border: 1px solid #1e293b;">
+                            ● REVISIONE [${data.updated_at}]
+                        </span>
+                        <button id="close-toast-btn" style="background: none; border: none; color: #64748b; cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 6px;" aria-label="Chiudi notifica">✕</button>
+                    </div>
+                    <p style="margin: 0 0 6px 0; color: #ffffff; font-size: 0.85rem; font-weight: 600; letter-spacing: -0.01em;">
+                        Sezione "${data.page_name}" aggiornata
+                    </p>
+                    <p style="margin: 0 0 12px 0; color: #94a3b8; font-size: 0.78rem; line-height: 1.45;">
+                        ${data.description}
+                    </p>
+                    <div style="display: flex; justify-content: flex-end;">
+                        <a href="${data.url}" id="toast-cta-btn" style="display: inline-block; color: #030712; background: #00eaff; text-decoration: none; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 4px; transition: opacity 0.15s;">
+                            Scopri le novità →
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(toastContainer);
+
+            const removeToast = () => {
+                const el = document.getElementById("anonlab-update-toast");
+                if (el && el.parentNode) {
+                    el.parentNode.removeChild(el);
+                }
+            };
+
+            // Chiudi solo per questa visualizzazione se si clicca sulla X
+            const closeBtn = document.getElementById("close-toast-btn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", removeToast);
+            }
+
+            // Dissolvenza automatica dopo 14 secondi
+            setTimeout(() => {
+                removeToast();
+            }, 14000);
+
+        } catch (e) {
+            console.warn("Update check bypassato.");
         }
-    };
-
-    const closeBtn = document.getElementById("close-toast-btn");
-    if (closeBtn) {
-        closeBtn.addEventListener("click", () => {
-            removeToast();
-            localStorage.setItem("anonlab_last_update_id", currentUpdateId);
-        });
     }
 
-    setTimeout(() => {
-        removeToast();
-    }, 12000);
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-        setTimeout(initUpdateNotification, 2500);
-    });
-} else {
-    setTimeout(initUpdateNotification, 2500);
-}
+    // Esegui dopo 2 secondi dal caricamento della pagina
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(checkSiteUpdates, 2000);
+        });
+    } else {
+        setTimeout(checkSiteUpdates, 2000);
+    }
+})();
 
 /* ============================================================
    ⭐ CALCOLATRICE SIDEBAR — GESTIONE EVENTI IMMEDIATA
