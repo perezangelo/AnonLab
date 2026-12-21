@@ -389,76 +389,89 @@
   .dropdown-menu a:hover { background: rgba(0, 234, 255, 0.12) !important; color: #00faff !important; }
   .dropdown-news.open .dropdown-menu { display: block !important; }
   
-	  /* TICKER */
+	/* TICKER PERFETTAMENTE ALLINEATO CON DISSOLVENZA */
   .ticker {
     display: flex !important;
     align-items: center !important;
     width: 100% !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    background: rgba(4, 9, 16, 0.75) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    background: rgba(2, 6, 14, 0.85) !important;
     border: 1px solid rgba(0, 234, 255, 0.35) !important;
     border-radius: 8px !important;
-    padding: 0 4px !important;
-    overflow: hidden;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 0 16px rgba(0, 234, 255, 0.22);
-    backdrop-filter: blur(8px);
+    padding: 0 10px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    z-index: 2 !important;
+    box-shadow: 0 0 14px rgba(0, 234, 255, 0.18) !important;
+    backdrop-filter: blur(8px) !important;
   }
+
+  /* PULSANTE "BREAKING" PROPORZIONATO E CENTRATO */
   .ticker-title {
     flex-shrink: 0 !important;
     font-weight: 800 !important;
-    font-size: 1.05rem !important;
-    letter-spacing: 0.5px;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
     color: #00eaff !important;
-    padding: 6px 14px !important;
+    padding: 5px 12px !important;
     border-radius: 6px !important;
-    background: rgba(0, 234, 255, 0.15) !important;
-    border: 1px solid rgba(0, 234, 255, 0.4) !important;
-    text-shadow: 0 0 8px rgba(0, 234, 255, 0.7);
-    margin-left: 8px !important;
-    white-space: nowrap;
+    background: rgba(0, 234, 255, 0.12) !important;
+    border: 1px solid rgba(0, 234, 255, 0.5) !important;
+    text-shadow: 0 0 8px rgba(0, 234, 255, 0.7) !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
   }
+
+  /* AREA SCORRIMENTO CON SFUMATURA (Evita il testo tagliato come "ds") */
   .ticker-content {
     flex-grow: 1 !important;
     overflow: hidden !important;
     position: relative !important;
     min-width: 0 !important;
-    margin-left: 12px !important;
+    margin-left: 14px !important;
+    
+    /* Dissolvenza laser ai bordi */
+    mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 22px), transparent 100%) !important;
   }
+
+  /* TESTO IN SCORRIMENTO PIÙ GRANDE E LEGGIBILE */
   #ticker-text,
   #ticker-text a {
     display: inline-block;
     white-space: nowrap;
-    font-size: 1.12rem !important;
+    font-size: 1.05rem !important;
     font-weight: 600 !important;
     color: #ffffff;
-    text-shadow: 0 0 6px rgba(0, 255, 255, 0.45);
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.4);
     text-decoration: none;
-    transition: color 0.2s ease, text-shadow 0.2s ease;
   }
+
   #ticker-text a:hover {
     color: #00faff !important;
     text-shadow: 0 0 12px rgba(0, 255, 255, 0.9) !important;
   }
+
   @media (max-width: 480px) {
     .ticker {
-      height: 42px !important;
-      min-height: 42px !important;
-      padding: 0 !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 6px !important;
     }
     .ticker-title {
-      font-size: 0.82rem !important;
+      font-size: 0.75rem !important;
       padding: 4px 8px !important;
-      margin-left: 6px !important;
     }
     .ticker-content {
       margin-left: 8px !important;
     }
     #ticker-text,
     #ticker-text a {
-      font-size: 0.95rem !important;
+      font-size: 0.90rem !important;
     }
   }
 	  
