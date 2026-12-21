@@ -76,7 +76,7 @@
 
   /* ANTI-CLS */
   #header { min-height: 80px; width: 100%; }
-  #ticker { min-height: 44px; max-width: 1200px; margin: 0 auto 14px; }
+  #ticker { min-height: 52px; max-width: 1200px; margin: 0 auto 14px; }
   @media (max-width: 768px) {
     #header { min-height: 64px; }
     #ticker { min-height: 38px; margin-bottom: 10px; }
@@ -388,33 +388,80 @@
   .dropdown-menu a { display: block !important; padding: 10px 16px !important; color: var(--accent) !important; text-decoration: none !important; font-weight: 600 !important; }
   .dropdown-menu a:hover { background: rgba(0, 234, 255, 0.12) !important; color: #00faff !important; }
   .dropdown-news.open .dropdown-menu { display: block !important; }
-
-  /* TICKER */
+  
+	  /* TICKER */
   .ticker {
-    display: flex !important; align-items: center !important; width: 100% !important;
-    height: 38px !important; min-height: 38px !important; background: rgba(0, 0, 0, 0.55);
-    border-bottom: 1px solid rgba(0, 255, 255, 0.25); padding: 0; overflow: hidden;
-    position: relative; z-index: 2; box-shadow: 0 0 12px rgba(0, 255, 255, 0.18); backdrop-filter: blur(4px);
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    background: rgba(4, 9, 16, 0.75) !important;
+    border: 1px solid rgba(0, 234, 255, 0.35) !important;
+    border-radius: 8px !important;
+    padding: 0 4px !important;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 16px rgba(0, 234, 255, 0.22);
+    backdrop-filter: blur(8px);
   }
   .ticker-title {
-    flex-shrink: 0 !important; font-weight: 800; font-size: 0.95rem; color: #00eaff; padding: 4px 10px;
-    border-radius: 4px; background: rgba(0, 255, 255, 0.12); text-shadow: 0 0 6px rgba(0,255,255,0.6);
-    margin-left: 12px; white-space: nowrap;
+    flex-shrink: 0 !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem !important;
+    letter-spacing: 0.5px;
+    color: #00eaff !important;
+    padding: 6px 14px !important;
+    border-radius: 6px !important;
+    background: rgba(0, 234, 255, 0.15) !important;
+    border: 1px solid rgba(0, 234, 255, 0.4) !important;
+    text-shadow: 0 0 8px rgba(0, 234, 255, 0.7);
+    margin-left: 8px !important;
+    white-space: nowrap;
   }
-  .ticker-content { flex-grow: 1 !important; overflow: hidden !important; position: relative !important; min-width: 0 !important; margin-left: 8px; }
-  #ticker-text {
-    display: inline-block; white-space: nowrap; font-size: 0.95rem; font-weight: 600; color: #ffffff;
-    text-shadow: 0 0 6px rgba(0,255,255,0.6); text-decoration: none; transition: opacity 0.4s ease;
+  .ticker-content {
+    flex-grow: 1 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    min-width: 0 !important;
+    margin-left: 12px !important;
   }
-  #ticker-text:hover { color: #00faff; text-shadow: 0 0 10px rgba(0,255,255,0.9); }
+  #ticker-text,
+  #ticker-text a {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 1.12rem !important;
+    font-weight: 600 !important;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.45);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+  }
+  #ticker-text a:hover {
+    color: #00faff !important;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.9) !important;
+  }
   @media (max-width: 480px) {
-    .ticker { padding: 6px 0; gap: 8px; }
-    .ticker-title { font-size: 0.75rem; padding: 2px 6px; margin-left: 8px; }
-    .ticker-content { overflow: hidden; position: relative; }
-    #ticker-text { font-size: 0.80rem; white-space: nowrap; display: inline-block; will-change: transform; transform: translateX(0); }
-    #ticker-text img { height: 16px; width: 16px; margin-right: 4px; border-radius: 3px; }
+    .ticker {
+      height: 42px !important;
+      min-height: 42px !important;
+      padding: 0 !important;
+    }
+    .ticker-title {
+      font-size: 0.82rem !important;
+      padding: 4px 8px !important;
+      margin-left: 6px !important;
+    }
+    .ticker-content {
+      margin-left: 8px !important;
+    }
+    #ticker-text,
+    #ticker-text a {
+      font-size: 0.95rem !important;
+    }
   }
-
+	  
   /* WIDGETS & NEWS */
   .widget-large {
     background: var(--bg-card); border: 1px solid var(--border-subtle);
