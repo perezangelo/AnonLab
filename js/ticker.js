@@ -1,5 +1,6 @@
 /* ============================================================
-   TICKER — VERSIONE "TRENO DI NEWS" (ZERO FORCED REFLOW)
+   TICKER — VERSIONE "TRENO DI NEWS" CON TRADUZIONE ITALIANA
+   (ZERO FORCED REFLOW + AUTO-FALLBACK)
 ============================================================ */
 
 let tickerNews = [];
@@ -14,35 +15,70 @@ function optimizeTickerImage(rawImg) {
     if (/^https?:\/\/(www\.)?anonlab\.it\//i.test(rawImg) || rawImg.startsWith("/")) {
         return rawImg;
     }
-return `https://wsrv.nl/?url=${encodeURIComponent(rawImg)}&w=40&h=40&fit=cover&output=webp`;
+    return `https://wsrv.nl/?url=${encodeURIComponent(rawImg)}&w=40&h=40&fit=cover&output=webp`;
 }
 
 /* ============================================================
-   CARICAMENTO NEWS
+   CARICAMENTO NEWS CON AUTO-FALLBACK
 ============================================================ */
 async function loadTickerNews() {
+    let data = null;
+
+    // 1. Prova prima a caricare la versione con titoli tradotti da AlterVista
     try {
-        const url = "https://raw.githubusercontent.com/perezangelo/AnonLab/refs/heads/main/data/news.json?cache=" + Date.now();
-        const res = await fetch(url);
-        const data = await res.json();
-
-        tickerNews = Array.isArray(data) && data.length > 0
-            ? data
-            : [{ title: "Nessuna notizia disponibile", link: "#", image: "" }];
-
-        buildTickerTrain();
+        const res = await fetch("https://angelonline.altervista.org/api/ticker.php?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+            const json = await res.json();
+            if (Array.isArray(json) && json.length > 0) {
+                data = json;
+            }
+        }
     } catch (e) {
-        console.warn("Errore ticker:", e);
-        tickerNews = [{ title: "Errore nel caricamento delle news", link: "#", image: "" }];
-        buildTickerTrain();
+        // Fallback silenzioso
     }
+
+    // 2. RETE DI SICUREZZA: se AlterVista non è pronto, carica il file originale di GitHub
+    if (!data) {
+        try {
+            const url = "https://raw.githubusercontent.com/perezangelo/AnonLab/refs/heads/main/data/news.json?cache=" + Date.now();
+            const resLocal = await fetch(url);
+            if (resLocal.ok) {
+                data = await resLocal.json();
+            }
+        } catch (e) {
+            console.warn("Errore fallback ticker:", e);
+        }
+    }
+
+    tickerNews = Array.isArray(data) && data.length > 0
+        ? data
+        : [{ title: "Nessuna notizia disponibile", link: "#", image: "" }];
+
+    buildTickerTrain();
 }
 
 /* ============================================================
    COSTRUZIONE "TRENO" DI NEWS
 ============================================================ */
 function buildTickerTrain() {
-    const el = document.getElementById("ticker-text");
+    let el = document.getElementById("ticker-text");
+
+    // Se il contenitore interno non esiste ancora dentro #ticker, lo creiamo al volo
+    if (!el) {
+        const container = document.getElementById("ticker");
+        if (container) {
+            container.innerHTML = `
+                <div class="ticker">
+                    <div class="ticker-title">⚡ BREAKING</div>
+                    <div class="ticker-content">
+                        <span id="ticker-text"></span>
+                    </div>
+                </div>
+            `;
+            el = document.getElementById("ticker-text");
+        }
+    }
+
     if (!el) return;
 
     const wrapper = el.parentElement;
@@ -114,7 +150,7 @@ function buildTickerTrain() {
     el.style.whiteSpace = "nowrap";
     el.style.willChange = "transform";
 
-    // Durata proporzionale al numero di caratteri (nessuna lettura di scrollWidth -> zero reflow!)
+    // Calcolo durata fluida proporzionale ai caratteri (zero reflow!)
     const totalChars = tickerNews.reduce((sum, item) => sum + String(item.title || "").length + 14, 0);
     const durationSec = Math.max(25, Math.round((totalChars * 8.5) / 80));
 
@@ -124,3 +160,9 @@ function buildTickerTrain() {
     });
 }
 
+// Avvio automatico al caricamento del DOM
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadTickerNews);
+} else {
+    loadTickerNews();
+}
