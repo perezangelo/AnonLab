@@ -2366,17 +2366,17 @@
   animationFrame = requestAnimationFrame(drawMap);
 })();
 </script>
-  
-<script>
+
+	<script>
 function startLawTimeline() {
     const box = document.getElementById("law-timeline");
     if (!box) return setTimeout(startLawTimeline, 200);
 
     const statusMap = {
-        "ATTIVO":    { icon: "🟢", color: "#00b894" },
-        "IN VIGORE": { icon: "🟡", color: "#fdcb6e" },
-        "AGGIORNATO":{ icon: "🟠", color: "#e17055" },
-        "APPROVATO": { icon: "🔵", color: "#0984e3" }
+        "ATTIVO":     { icon: "🟢", color: "#00b894" },
+        "IN VIGORE":  { icon: "🟡", color: "#fdcb6e" },
+        "AGGIORNATO": { icon: "🟠", color: "#e17055" },
+        "APPROVATO":  { icon: "🔵", color: "#0984e3" }
     };
 
     const iconMap = {
@@ -2388,18 +2388,35 @@ function startLawTimeline() {
         "italia": "🇮🇹"
     };
 
+    const safe = typeof window.escHtml === "function"
+        ? window.escHtml
+        : (s => String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;"));
+
     async function loadLaw() {
         try {
-            const res = await fetch("https://angelonline.altervista.org/newsops/lawindex.php");
+            const res = await fetch("https://angelonline.altervista.org/newsops/lawindex.php", {
+                cache: "no-store"
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+
             const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) {
+                box.innerHTML = "<div style='color:#888;'>Nessuna normativa disponibile al momento.</div>";
+                return;
+            }
 
-            box.innerHTML = "";
-
-            data.forEach(l => {
+            box.innerHTML = data.map(l => {
                 const st = statusMap[l.status] || statusMap["ATTIVO"];
                 const ic = iconMap[l.icon] || "📘";
+                const rawUrl = String(l.source || "");
+                const safeUrl = /^https?:\/\//i.test(rawUrl) ? safe(rawUrl) : "#";
 
-                box.innerHTML += `
+                return `
                     <div style="
                         display:flex;
                         flex-direction:column;
@@ -2423,27 +2440,27 @@ function startLawTimeline() {
                                 margin-right:12px;
                             ">
                                 <span style="font-size:18px; margin-right:6px;">${st.icon}</span>
-                                ${l.status}
+                                ${safe(l.status)}
                             </span>
 
                             <strong style="font-size:16px;">
-                                ${ic} ${l.name}
+                                ${ic} ${safe(l.name)}
                             </strong>
                         </div>
 
                         <div style="opacity:0.9; margin-bottom:4px;">
-                            ${l.desc}
+                            ${safe(l.desc)}
                         </div>
 
                         <div style="font-size:13px; opacity:0.8; margin-bottom:4px;">
-                            🗂️ Categoria: <strong>${l.category}</strong>
+                            🗂️ Categoria: <strong>${safe(l.category)}</strong>
                         </div>
 
                         <div style="font-size:13px; opacity:0.8;">
-                            📅 <strong>${l.date}</strong>
+                            📅 <strong>${safe(l.date)}</strong>
                         </div>
 
-                        <a href="${l.source}" target="_blank" rel="noopener noreferrer" style="
+                        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="
                             font-size:13px;
                             margin-top:6px;
                             color:#74b9ff;
@@ -2453,7 +2470,7 @@ function startLawTimeline() {
                         </a>
                     </div>
                 `;
-            });
+            }).join("");
 
         } catch (e) {
             console.error("Errore Normative UE:", e);
@@ -2467,7 +2484,7 @@ function startLawTimeline() {
 
 startLawTimeline();
 </script>
-	
+  	
 <script>
 function startThreatBarometer() {
     const bar   = document.getElementById("threat-bar");
