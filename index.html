@@ -2071,50 +2071,30 @@ async function sendNewsletter(e) {
   </div>
 </section>
 
-<!-- VULNERABILITÀ DEL GIORNO (VERSIONE ULTRA CON TRADUZIONE + TOGGLE EN) -->
+<!-- VULNERABILITÀ DEL GIORNO (VERSIONE ULTRA) -->
 <section class="widget-large">
   <div class="box-title-row">
     <img src="/img/cyber-grid.webp" class="box-title-icon" alt="Cyber Grid" width="46" height="46" loading="lazy" decoding="async">
     <h2>Vulnerabilità del Giorno</h2>
   </div>
 
-  <div id="cve-today">
-    <p>Caricamento bollettino CVE in corso...</p>
-  </div>
-</section>
+<div id="cve-today">
+  <p>Caricamento bollettino CVE in corso...</p>
+</div>
 
 <script>
-let cveList = [];
-let cveIndex = 0;
-let cveIsEnglish = false;
-
-const esc = (s) => String(s ?? "")
-  .replace(/&/g, "&amp;")
-  .replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;")
-  .replace(/"/g, "&quot;")
-  .replace(/'/g, "&#39;");
-
 async function loadCVE() {
   try {
-    // Puntiamo all'endpoint AlterVista con cache e traduzione
-    const res = await fetch("https://angelonline.altervista.org/api/cve-today.php?t=" + Date.now());
-    cveList = await res.json();
+    const res = await fetch("/data/cve-today.json?t=" + Date.now());
+    const list = await res.json();
 
-    if (!Array.isArray(cveList) || cveList.length === 0) {
+    if (!Array.isArray(list) || list.length === 0) {
       document.getElementById("cve-today").innerHTML =
         "<p>Nessuna vulnerabilità disponibile.</p>";
       return;
     }
 
-    renderCurrentCVE();
-
-    // Rotazione automatica ogni 15 secondi
-    setInterval(function () {
-      if (!document.hidden && cveList.length > 0) {
-        window.nextCVE();
-      }
-    }, 15000);
+    renderList(list);
 
   } catch (e) {
     document.getElementById("cve-today").innerHTML =
@@ -2122,86 +2102,71 @@ async function loadCVE() {
   }
 }
 
-function renderCurrentCVE() {
-  const cve = cveList[cveIndex];
-  if (!cve) return;
+function renderList(list) {
+  let index = 0;
 
-  const id = cve.id || "CVE sconosciuta";
-  const desc = cveIsEnglish ? (cve.description_en || cve.description) : (cve.description || "Nessuna descrizione disponibile.");
-  const link = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}`;
-  const acnLink = (cve.acn_url && /^https?:\/\//i.test(cve.acn_url))
-    ? cve.acn_url
-    : "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini";
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
-  document.getElementById("cve-today").innerHTML = `
-    <div style="opacity:0; transition:opacity 0.4s;" id="cve-fade">
-      
-      <!-- INTESTAZIONE: ID CVE + BADGE TRADOTTO -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <p style="margin:0;"><strong>${esc(id)}</strong></p>
-        <span id="cve-badge" style="font-size:0.68rem; color:${cveIsEnglish ? '#94a3b8' : '#00eaff'}; border:1px solid ${cveIsEnglish ? '#475569' : '#00eaff'}; border-radius:4px; padding:1px 6px; background:${cveIsEnglish ? 'transparent' : 'rgba(0,234,255,0.06)'};">
-          ${cveIsEnglish ? 'Originale' : 'Tradotto'}
-        </span>
+  function render() {
+    const cve = list[index];
+
+    const id = cve.id || "CVE sconosciuta";
+    const desc = cve.description || "Nessuna descrizione disponibile.";
+    const link = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}`;
+    const acnLink = (cve.acn_url && /^https?:\/\//i.test(cve.acn_url))
+      ? cve.acn_url
+      : "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini";
+
+    document.getElementById("cve-today").innerHTML = `
+      <div style="opacity:0; transition:opacity 0.4s;" id="cve-fade">
+        <p><strong>${esc(id)}</strong></p>
+        <p>${esc(desc)}</p>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
+            Vai alla scheda NVD →
+          </a>
+
+          <a href="${esc(acnLink)}" target="_blank" rel="noopener noreferrer" style="color:#c77dff; font-weight:bold;">
+            🇮🇹 Avvisi ACN (CSIRT Italia) →
+          </a>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button onclick="nextCVE()" style="
+            background:#111;
+            border:1px solid #ff7b00;
+            color:#ff7b00;
+            padding:6px 12px;
+            border-radius:6px;
+            cursor:pointer;
+          ">Prossima CVE →</button>
+        </div>
       </div>
+    `;
 
-      <!-- DESCRIZIONE (DINAMICA IT / EN) -->
-      <p id="cve-desc-text" style="margin:8px 0 14px 0; line-height:1.5;">${esc(desc)}</p>
+    requestAnimationFrame(() => {
+      const fade = document.getElementById("cve-fade");
+      if (fade) fade.style.opacity = "1";
+    });
+  }
 
-      <!-- LINK ADVISORY -->
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="color:#ff7b00; font-weight:bold;">
-          Vai alla scheda NVD →
-        </a>
+  window.nextCVE = function() {
+    index = (index + 1) % list.length;
+    render();
+  };
 
-        <a href="${esc(acnLink)}" target="_blank" rel="noopener noreferrer" style="color:#c77dff; font-weight:bold;">
-          🇮🇹 Avvisi ACN (CSIRT Italia) →
-        </a>
-      </div>
-
-      <!-- PULSANTI: PROSSIMA CVE + TOGGLE LINGUA -->
-      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
-        <button onclick="nextCVE()" style="
-          background:#111;
-          border:1px solid #ff7b00;
-          color:#ff7b00;
-          padding:6px 12px;
-          border-radius:6px;
-          cursor:pointer;
-          font-weight:600;
-        ">Prossima CVE →</button>
-
-        <!-- TASTO TOGGLE EN/IT (Stile SOC-TV) -->
-        <button type="button" 
-                onclick="toggleCVELang()" 
-                id="cve-lang-btn"
-                style="background:#030f1d; color:#00eaff; border:1px solid #00eaff; border-radius:4px; padding:3px 8px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s ease;">
-          ${cveIsEnglish ? '🌐 IT' : '🌐 EN'}
-        </button>
-      </div>
-
-    </div>
-  `;
-
-  requestAnimationFrame(() => {
-    const fade = document.getElementById("cve-fade");
-    if (fade) fade.style.opacity = "1";
-  });
+  render();
+  setInterval(function () {
+    if (!document.hidden) window.nextCVE();
+  }, 15000);
 }
 
-// Funzione cambio lingua al volo
-window.toggleCVELang = function() {
-  cveIsEnglish = !cveIsEnglish;
-  renderCurrentCVE();
-};
-
-// Funzione cambio CVE
-window.nextCVE = function() {
-  if (cveList.length === 0) return;
-  cveIndex = (cveIndex + 1) % cveList.length;
-  renderCurrentCVE();
-};
-
-// Avvio con IntersectionObserver
 (function () {
   var started = false;
   function startCVE() {
