@@ -1543,12 +1543,13 @@ setInterval(loadHeatmap, 30000);
 
 <!-- Timeline attacchi recenti -->
 <div class="ti-section" style="margin-top:25px;">
-  <h4 style="color:#ff7b00;">Timeline attacchi recenti</h4>
-  <ul id="timelineList" style="color:#ccc; line-height:1.7;">
+  <h4 class="ti-title" style="color:#ff7b00;">Timeline attacchi recenti</h4>
+  <!-- Aggiunta class="ti-list" per evitare che invada la sidebar -->
+  <ul id="timelineList" class="ti-list" style="color:#ccc; line-height:1.7;">
     <li>Caricamento...</li>
   </ul>
 </div>
-
+	
 <script>
 async function loadTimeline() {
   const el = document.getElementById("timelineList");
