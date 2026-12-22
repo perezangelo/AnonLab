@@ -1633,3 +1633,77 @@ html, body {
     transform: scale(0.65) !important;
     transform-origin: top left !important;
 }
+
+/* ============================================================
+   WIDGET THREAT INTELLIGENCE (TI) — FIX ANTI-SBORDAMENTO
+============================================================ */
+
+/* 1. Contenitore della sezione */
+.ti-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-bottom: 22px;
+    box-sizing: border-box !important;
+}
+
+/* 2. Titoli delle sezioni TI (Neon in stile AnonLab) */
+.ti-title {
+    color: #00eaff !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+    text-shadow: 0 0 8px rgba(0, 234, 255, 0.6) !important;
+}
+
+/* 3. La lista non deve mai uscire dalla colonna */
+.ti-list {
+    list-style-type: disc !important;
+    padding-left: 20px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 4. ⭐ LA REGOLA CHIAVE: costringe gli URL lunghi ad andare a capo */
+.ti-list li {
+    color: #baf7ff !important;
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 8px !important;
+    
+    /* Impedisce lo sbordamento orizzontale */
+    overflow-wrap: anywhere !important;       /* Spezza l'URL al millimetro sul bordo */
+    word-break: break-word !important;
+    word-wrap: break-word !important;
+    white-space: normal !important;
+    min-width: 0 !important;
+}
+
+/* 5. Colori per tag forti ed enfasi coerenti con il tema */
+.ti-list li strong {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.ti-list li em {
+    color: #00eaff !important;
+    font-style: italic !important;
+    font-size: 0.88em !important;
+    opacity: 0.85;
+}
+
+/* 6. Link agli URL malevoli o risorse */
+.ti-list li a {
+    color: #00eaff !important;
+    text-decoration: underline !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-all !important;
+}
+
+.ti-list li a:hover {
+    color: #00faff !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.9) !important;
+}
