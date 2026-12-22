@@ -1541,35 +1541,81 @@ loadHeatmap();
 setInterval(loadHeatmap, 30000);
 </script>
 
-<!-- Timeline attacchi recenti -->
+<!-- Timeline attacchi recenti con Tasto Lingua -->
 <div class="ti-section" style="margin-top:25px;">
-  <h4 class="ti-title" style="color:#ff7b00;">Timeline attacchi recenti</h4>
-  <!-- Aggiunta class="ti-list" per evitare che invada la sidebar -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <h4 class="ti-title" style="color:#ff7b00; margin:0;">Timeline attacchi recenti</h4>
+    
+    <!-- TASTO GLOBO LINGUA -->
+    <button id="timelineLangBtn" onclick="toggleTimelineLang()" style="
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid #ff7b00;
+        color: #ff7b00;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 0.78rem;
+        font-weight: bold;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 0 6px rgba(255, 123, 0, 0.3);
+        transition: 0.2s ease;
+    " onmouseover="this.style.background='#ff7b00'; this.style.color='#000';" onmouseout="this.style.background='rgba(0,0,0,0.6)'; this.style.color='#ff7b00';">
+      🌐 EN
+    </button>
+  </div>
+
   <ul id="timelineList" class="ti-list" style="color:#ccc; line-height:1.7;">
     <li>Caricamento...</li>
   </ul>
 </div>
-	
+
 <script>
+let timelineData = [];
+let currentTimelineLang = "it"; // 'it' oppure 'en'
+
+function renderTimeline() {
+  const el = document.getElementById("timelineList");
+  if (!el || !timelineData.length) return;
+
+  el.innerHTML = timelineData.map(ev => {
+    // Seleziona la lingua attiva
+    const textDesc = (currentTimelineLang === "en" && ev.desc_en) ? ev.desc_en : ev.desc;
+    return `<li><span class="time-tag">${escHtml(ev.date)}</span> ${escHtml(textDesc)} (CVE: ${escHtml(ev.cve)})</li>`;
+  }).join("");
+
+  // Aggiorna l'etichetta del tasto
+  const btn = document.getElementById("timelineLangBtn");
+  if (btn) {
+    btn.innerHTML = (currentTimelineLang === "it") ? "🌐 EN" : "🌐 IT";
+    btn.title = (currentTimelineLang === "it") ? "Mostra originale in Inglese" : "Mostra traduzione in Italiano";
+  }
+}
+
 async function loadTimeline() {
   const el = document.getElementById("timelineList");
   try {
     const res = await fetch("https://angelonline.altervista.org/soc/attack-timeline.php", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const d = await res.json();
+    timelineData = await res.json();
 
-    if (!Array.isArray(d) || !d.length) {
+    if (!Array.isArray(timelineData) || !timelineData.length) {
       el.innerHTML = `<li>Nessun attacco recente segnalato.</li>`;
       return;
     }
 
-    el.innerHTML = d.map(ev =>
-      `<li><span class="time-tag">${escHtml(ev.date)}</span> ${escHtml(ev.desc)} (CVE: ${escHtml(ev.cve)})</li>`
-    ).join("");
+    renderTimeline();
   } catch (e) {
     console.error("Timeline error:", e);
     el.innerHTML = `<li style="color:#f66;">Errore nel caricamento timeline attacchi.</li>`;
   }
+}
+
+// Funzione chiamata al clic del tasto
+function toggleTimelineLang() {
+  currentTimelineLang = (currentTimelineLang === "it") ? "en" : "it";
+  renderTimeline();
 }
 
 loadTimeline();
