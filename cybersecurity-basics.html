@@ -274,19 +274,6 @@ table th {
 
 <script src="/js/ticker.js"></script>
 
-<script>
-fetch("/partials/ticker.html")
-  .then(response => {
-    if (!response.ok) throw new Error("Ticker non caricato");
-    return response.text();
-  })
-  .then(html => {
-    document.getElementById("ticker").innerHTML = html;
-    if (typeof loadTickerNews === "function") loadTickerNews();
-  })
-  .catch(error => console.error("Errore caricamento ticker:", error));
-</script>
-
 <main class="page">
 <section class="main-column">
 
