@@ -1,9 +1,9 @@
 /* ============================================================
-   TICKER — VERSIONE "TRENO DI NEWS" CON TRADUZIONE ITALIANA
-   (ZERO FORCED REFLOW + AUTO-FALLBACK)
+   ANONLAB — TICKER NOTIZIE CYBER (TRADOTTO IN ITALIANO)
+   Architettura: Backend AlterVista -> Fallback GitHub
 ============================================================ */
 
-let tickerNews = [];
+window.tickerNews = window.tickerNews || [];
 
 function optimizeTickerImage(rawImg) {
     if (!rawImg) return "";
@@ -19,14 +19,22 @@ function optimizeTickerImage(rawImg) {
 }
 
 /* ============================================================
-   CARICAMENTO NEWS CON AUTO-FALLBACK
+   CARICAMENTO NOTIZIE (CON FALLBACK RESILIENTE)
 ============================================================ */
 async function loadTickerNews() {
     let data = null;
 
-    // 1. Chiede prima i titoli in italiano ad AlterVista
+    // 1. Chiedi prima i titoli tradotti in italiano al backend PHP
     try {
-        const res = await fetch("https://angelonline.altervista.org/api/ticker.php?t=" + Date.now(), { cache: "no-store" });
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+
+        const res = await fetch("https://angelonline.altervista.org/api/ticker.php?t=" + Date.now(), {
+            cache: "no-store",
+            signal: controller.signal
+        });
+        clearTimeout(timeout);
+
         if (res.ok) {
             const json = await res.json();
             if (Array.isArray(json) && json.length > 0) {
@@ -34,10 +42,10 @@ async function loadTickerNews() {
             }
         }
     } catch (e) {
-        // Fallback
+        // Timeout o offline: passa al fallback
     }
 
-    // 2. Se AlterVista non risponde, usa il backup originale di GitHub
+    // 2. Fallback su GitHub se AlterVista è irraggiungibile
     if (!data) {
         try {
             const url = "https://raw.githubusercontent.com/perezangelo/AnonLab/refs/heads/main/data/news.json?cache=" + Date.now();
@@ -50,26 +58,26 @@ async function loadTickerNews() {
         }
     }
 
-    tickerNews = Array.isArray(data) && data.length > 0
+    window.tickerNews = Array.isArray(data) && data.length > 0
         ? data
-        : [{ title: "Nessuna notizia disponibile", link: "#", image: "" }];
+        : [{ title: "Nessun aggiornamento di sicurezza disponibile", link: "#", image: "" }];
 
     buildTickerTrain();
 }
 
 /* ============================================================
-   COSTRUZIONE "TRENO" DI NEWS
+   RENDER DEL "TRENO DI NOTIZIE"
 ============================================================ */
 function buildTickerTrain() {
     let el = document.getElementById("ticker-text");
 
-    // Se il contenitore interno non esiste ancora dentro #ticker, lo creiamo al volo
+    // Se l'HTML parziale non fosse ancora iniettato dentro #ticker, creiamo la struttura
     if (!el) {
         const container = document.getElementById("ticker");
         if (container) {
             container.innerHTML = `
                 <div class="ticker">
-                    <div class="ticker-title">⚡ BREAKING</div>
+                    <div class="ticker-title">⚡ ULTIM'ORA</div>
                     <div class="ticker-content">
                         <span id="ticker-text"></span>
                     </div>
@@ -84,6 +92,7 @@ function buildTickerTrain() {
     const wrapper = el.parentElement;
     if (wrapper) wrapper.style.overflow = "hidden";
 
+    // Iniezione keyframes CSS se non presenti
     if (!document.getElementById("anonlab-ticker-keyframes")) {
         const style = document.createElement("style");
         style.id = "anonlab-ticker-keyframes";
@@ -101,10 +110,9 @@ function buildTickerTrain() {
 
     let html = "";
 
-tickerNews.forEach((item, idx) => {
+    window.tickerNews.forEach((item, idx) => {
         const neon = colors[idx % colors.length];
         const icon = icons[idx % icons.length];
-
         const rawImg = item.image && item.image.trim() !== "" ? item.image.trim() : "";
         const img = optimizeTickerImage(rawImg);
 
@@ -114,7 +122,6 @@ tickerNews.forEach((item, idx) => {
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
 
-        // Miniatura proporzionata al testo più grande (26x26)
         const imgTag = img
             ? `<img src="${img}"
                     width="26"
@@ -128,12 +135,12 @@ tickerNews.forEach((item, idx) => {
             : "";
 
         html += `
-            <a href="${item.link || "#"}" style="
+            <a href="${item.link || "#"}" target="_blank" rel="noopener noreferrer" style="
                 color:#ffffff;
                 text-decoration:none;
                 font-weight:600;
                 font-family:inherit;
-                font-size:1.12rem;
+                font-size:1.05rem;
                 display:inline-flex;
                 align-items:center;
                 white-space:nowrap;
@@ -141,28 +148,29 @@ tickerNews.forEach((item, idx) => {
                 text-shadow:0 0 8px ${neon};
             ">
                 ${imgTag}
-                <span style="margin-right:8px; font-size:1rem;">${icon}</span>
+                <span style="margin-right:8px; font-size:0.95rem;">${icon}</span>
                 <span>${cleanTitle}</span>
             </a>
         `;
     });
 
+    // Duplicato per garantire lo scorrimento continuo infinito senza vuoti
     el.innerHTML = html + html;
     el.style.display = "inline-block";
     el.style.whiteSpace = "nowrap";
     el.style.willChange = "transform";
 
-    // Calcolo durata fluida proporzionale ai caratteri (zero reflow!)
-    const totalChars = tickerNews.reduce((sum, item) => sum + String(item.title || "").length + 14, 0);
-    const durationSec = Math.max(25, Math.round((totalChars * 8.5) / 80));
+    // Durata dell'animazione proporzionata al volume di caratteri
+    const totalChars = window.tickerNews.reduce((sum, item) => sum + String(item.title || "").length + 14, 0);
+    const durationSec = Math.max(30, Math.round((totalChars * 8.5) / 80));
 
     el.style.animation = "none";
     requestAnimationFrame(() => {
-        el.style.animation = "anonlabTickerScroll " + durationSec + "s linear infinite";
+        el.style.animation = `anonlabTickerScroll ${durationSec}s linear infinite`;
     });
 }
 
-// Avvio automatico al caricamento del DOM
+// Avvio automatico al caricamento
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", loadTickerNews);
 } else {
