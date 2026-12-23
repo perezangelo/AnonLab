@@ -2062,17 +2062,6 @@ setInterval(loadThreatLevel, 60000);
 setInterval(loadThreatDistribution, 60000);
 </script>
 	
-<!-- ========================= -->
-<!-- CONTENITORI RICHIESTI DAGLI SCRIPT -->
-<!-- ========================= -->
-<!-- Threat Intelligence Feed -->
-<div id="ti-container" style="margin-top:25px;">
-  <div id="ti-feed"></div>
-</div>
-
-<!-- Calculator Widget -->
-<div id="calculator" style="margin-top:25px;"></div>
-
 <!-- INTELLIGENCE NOTES (DINAMICO) -->
 <div class="ti-section" style="margin-top:25px; margin-bottom:20px;">
   <h4 class="ti-title">Intelligence Notes</h4>
@@ -2603,7 +2592,7 @@ loadThreatLandscape();
 setInterval(loadThreatLandscape, 60000);
 </script>
 
-      <!-- Global Attack Heat Index -->
+      <!-- Global Attack Heat Index (100% Dinamico & Reattivo) -->
 <div class="cyber-box" style="
     background:#000814;
     border:1px solid #00eaffaa;
@@ -2612,31 +2601,66 @@ setInterval(loadThreatLandscape, 60000);
     border-radius:8px;
     box-shadow:0 0 12px #00eaffaa;
 ">
-    <h3 style="color:#00eaff;">Global Attack Heat Index</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <h3 style="color:#00eaff; margin:0;">Global Attack Heat Index</h3>
+        <p style="color:#ccc; margin:4px 0 0 0; font-size:13.5px;">
+          Intensità globale degli attacchi e pressione sulle infrastrutture (ultime 24 ore).
+        </p>
+      </div>
+      <span id="heatStatusBadge" style="font-family:monospace; font-size:12px; font-weight:bold; padding:3px 10px; border-radius:4px; background:rgba(0,234,255,0.1); border:1px solid #00eaff; color:#00eaff;">
+        CALCOLO IN CORSO...
+      </span>
+    </div>
 
-    <p style="color:#ccc; margin-bottom:15px;">
-        Intensità degli attacchi informatici nelle ultime 24 ore.
-    </p>
+    <!-- MISURATORE GRAFICO REALE E DINAMICO -->
+    <div style="margin:20px 0 15px 0;">
+      <!-- Barra graduata di sfondo -->
+      <div style="position:relative; width:100%; height:34px; background:#020b16; border:1px solid #142a42; border-radius:6px; overflow:hidden; box-shadow:inset 0 0 14px rgba(0,0,0,0.9);">
+        
+        <!-- Riempimento dinamico controllato via JS -->
+        <div id="heatMeterFill" style="
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ff99 0%, #00eaff 35%, #ffaa00 70%, #ff0044 100%);
+            box-shadow: 0 0 18px rgba(0, 234, 255, 0.6);
+            transition: width 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        "></div>
 
-    <div style="
-        width:100%;
-        height:180px;
-        background:linear-gradient(180deg, #ff0000 0%, #ff7b00 40%, #ffaa00 70%, #00eaff 100%);
-        border-radius:6px;
-        box-shadow:0 0 20px #00eaff88 inset;
-    "></div>
+        <!-- Valore testuale sovrapposto centrato -->
+        <div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+          <span id="heatMeterText" style="font-family:monospace; font-weight:bold; font-size:14px; color:#ffffff; text-shadow:0 0 8px #000, 0 0 3px #000;">
+            -- / 100
+          </span>
+        </div>
+      </div>
 
-    <p id="heatIndexValue" style="color:#00eaff; margin-top:10px; font-weight:bold;">
-        Caricamento...
-    </p>
+      <!-- Scala di riferimento visiva -->
+      <div style="display:flex; justify-content:space-between; margin-top:6px; font-family:monospace; font-size:11px; color:#5c7080;">
+        <span>0 (Basso)</span>
+        <span>25</span>
+        <span>50 (Medio)</span>
+        <span>75</span>
+        <span style="color:#ff4444;">100 (Critico)</span>
+      </div>
+    </div>
+
+    <!-- DETTAGLI TELEMETRIA LIVE -->
+    <div style="background:#030a14; border:1px solid #0f2236; border-left:3px solid #00eaff; padding:12px; border-radius:5px;">
+      <p id="heatIndexValue" style="color:#cbd5e1; margin:0; font-size:13px; font-family:monospace; line-height:1.6;">
+        Sincronizzazione dati telemetrici con il SOC...
+      </p>
+    </div>
 </div>
 
 <script>
 async function loadHeatIndex() {
-  const el    = document.getElementById("heatIndexValue");
-  const tiExp = document.getElementById("ti-exploits");
-  const tiUpd = document.getElementById("ti-last-update");
-  if (!el && !tiExp && !tiUpd) return;
+  const el         = document.getElementById("heatIndexValue");
+  const meterFill  = document.getElementById("heatMeterFill");
+  const meterText  = document.getElementById("heatMeterText");
+  const badge      = document.getElementById("heatStatusBadge");
+  const tiExp      = document.getElementById("ti-exploits");
+  const tiUpd      = document.getElementById("ti-last-update");
 
   try {
     const res = await fetch("https://angelonline.altervista.org/soc/heat-index.php", { cache: "no-store" });
@@ -2647,24 +2671,64 @@ async function loadHeatIndex() {
       throw new Error("Dati non disponibili");
     }
 
-    const stato = d.status === "stale" ? " — dati precedenti in cache" : "";
+    const peak = Math.max(0, Math.min(100, Number(d.peak) || 0));
 
-    if (el) {
-      el.textContent =
-        `Indice: ${d.peak}/100 — ${d.note}${stato} | ` +
-        `CVE ultime 24h: ${d.cve_24h} (considerate: ${d.cve_considered}) | ` +
-        `KEV ultimi 7 giorni: ${d.kev_7d} (considerate: ${d.kev_considered}) | ` +
-        `Aggiornato: ${d.updated_at}`;
+    // 1. Aggiorna fisicamente la barra graduata
+    if (meterFill) {
+      meterFill.style.width = `${peak}%`;
     }
 
+    // 2. Aggiorna il testo centrato
+    if (meterText) {
+      meterText.textContent = `${peak} / 100 — INDICE PRESSIONE CYBER`;
+    }
+
+    // 3. Aggiorna il Badge di severità e i colori
+    if (badge) {
+      if (peak >= 85) {
+        badge.textContent = "LIVELLO: CRITICO";
+        badge.style.color = "#ff4444";
+        badge.style.borderColor = "#ff4444";
+        badge.style.background = "rgba(255, 68, 68, 0.15)";
+      } else if (peak >= 60) {
+        badge.textContent = "LIVELLO: ELEVATO";
+        badge.style.color = "#ffaa00";
+        badge.style.borderColor = "#ffaa00";
+        badge.style.background = "rgba(255, 170, 0, 0.15)";
+      } else {
+        badge.textContent = "LIVELLO: NORMALE";
+        badge.style.color = "#00ff99";
+        badge.style.borderColor = "#00ff99";
+        badge.style.background = "rgba(0, 255, 153, 0.15)";
+      }
+    }
+
+    // 4. Aggiorna i dettagli operativi testuali
+    const stato = d.status === "stale" ? " (cache)" : "";
+    if (el) {
+      el.innerHTML = `
+        <strong>Stato:</strong> ${escHtml(d.note ?? "Attivo")}${stato} &nbsp;|&nbsp; 
+        <strong>CVE (24h):</strong> ${escHtml(d.cve_24h ?? 0)} &nbsp;|&nbsp; 
+        <strong>KEV (7gg):</strong> ${escHtml(d.kev_7d ?? 0)} &nbsp;|&nbsp; 
+        <span style="color:#7fa8bc;">Sync: ${escHtml(d.updated_at ?? "--:--")}</span>
+      `;
+    }
+
+    // 5. Aggiorna le statistiche collegate in alto
     if (tiExp && d.kev_7d != null) {
       tiExp.textContent = `${d.kev_7d} (KEV ultimi 7g)`;
     }
     if (tiUpd) {
       tiUpd.textContent = new Date().toLocaleTimeString("it-IT", { hour12: false });
     }
+
   } catch (error) {
-    if (el) el.textContent = "Indice temporaneamente non disponibile";
+    if (el) el.textContent = "Indice di telemetria temporaneamente non disponibile.";
+    if (meterText) meterText.textContent = "OFFLINE";
+    if (badge) {
+      badge.textContent = "FEED NON DISPONIBILE";
+      badge.style.color = "#ff4444";
+    }
     console.error("Errore Heat Index:", error);
   }
 }
