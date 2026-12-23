@@ -1085,6 +1085,7 @@ loadIncidentTimeline();
 setInterval(loadIncidentTimeline, 60000);
 </script>
 
+<!-- Live Exploited Vulnerabilities Feed (Allungato a piena visibilità, senza scrollbar) -->
 <div class="cyber-box" style="
     background:#000814;
     border:1px solid #ff0044aa;
@@ -1092,23 +1093,31 @@ setInterval(loadIncidentTimeline, 60000);
     margin-top:30px;
     border-radius:8px;
     box-shadow:0 0 12px #ff0044aa;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 ">
-  <h3 style="color:#ff0044;">Live Exploited Vulnerabilities Feed</h3>
-  <p style="color:#999; font-size:13px; margin-top:6px; margin-bottom:12px;">
-    Vulnerabilità critiche realmente sfruttate in rete sincronizzate dal catalogo ufficiale CISA KEV. Nessun dato simulato.
-  </p>
-  <ul id="siemList" style="
-  color:#fff;
-  line-height:1.8;
-  list-style:none;
-  padding:0;
-  margin:0;
-  max-height:360px;
-  overflow-y:auto;
-  scrollbar-width:thin;
-">
-</ul>
-  <p id="siemStatus" style="color:#777; font-size:11.5px; margin-top:10px; margin-bottom:0;">
+  <div>
+    <h3 style="color:#ff0044; margin-top:0;">Live Exploited Vulnerabilities Feed</h3>
+    <p style="color:#999; font-size:13px; margin-top:6px; margin-bottom:14px; line-height:1.5;">
+      Vulnerabilità critiche realmente sfruttate in rete sincronizzate dal catalogo ufficiale CISA KEV. Nessun dato simulato.
+    </p>
+
+    <!-- ELIMINATO max-height e overflow-y: ora le voci si espandono liberamente -->
+    <ul id="siemList" style="
+      color:#fff;
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    ">
+      <li style="color:#888;">Caricamento feed CISA KEV...</li>
+    </ul>
+  </div>
+
+  <p id="siemStatus" style="color:#777; font-size:11.5px; margin-top:16px; margin-bottom:0; border-top:1px dashed #22050e; padding-top:10px;">
     Controllo automatico ogni 10s · Fonte: CISA KEV (cache 30 min)
   </p>
 </div>
@@ -1117,6 +1126,8 @@ setInterval(loadIncidentTimeline, 60000);
 async function loadSIEM() {
   const box = document.getElementById("siemList");
   const statusEl = document.getElementById("siemStatus");
+  if (!box) return;
+
   try {
     const res = await fetch("https://angelonline.altervista.org/soc/siem-alerts.php", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1132,10 +1143,27 @@ async function loadSIEM() {
       return;
     }
 
-    box.innerHTML = data.map(a => {
-      const sevColor = (a.sev === "CRIT") ? "#ff3b5c" : "#ffaa00";
-      return `<li><strong style="color:${sevColor};">[${escHtml(a.sev)}]</strong> ${escHtml(a.msg)}</li>`;
+    // Mostra le prime 6-7 vulnerabilità (quantità perfetta per pareggiare la colonna destra)
+    box.innerHTML = data.slice(0, 7).map(a => {
+      const isCrit = a.sev === "CRIT";
+      const isHigh = a.sev === "HIGH";
+      const sevColor = isCrit ? "#ff3b5c" : isHigh ? "#ff7b00" : "#ffaa00";
+      const sevBg = isCrit ? "rgba(255, 59, 92, 0.08)" : "rgba(255, 170, 0, 0.06)";
+
+      return `
+        <li style="
+          background:${sevBg}; 
+          border-left:3px solid ${sevColor}; 
+          padding:8px 12px; 
+          border-radius:4px; 
+          font-size:13px; 
+          line-height:1.5;
+        ">
+          <strong style="color:${sevColor}; font-family:monospace; margin-right:6px;">[${escHtml(a.sev)}]</strong>
+          <span style="color:#e2e8f0;">${escHtml(a.msg)}</span>
+        </li>`;
     }).join("");
+
   } catch (e) {
     console.error("CISA KEV feed error:", e);
     box.innerHTML = `<li style="color:#f66;">Errore nel caricamento del feed CISA KEV.</li>`;
