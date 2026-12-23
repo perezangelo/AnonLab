@@ -2007,7 +2007,6 @@ async function loadThreatLevel() {
 
     if (fill) fill.style.width = `${level}%`;
     if (text) text.textContent = `${data.status ?? "N/D"} — ${level}%`;
-    if (tiLvl) tiLvl.textContent = level;
   } catch (e) {
     console.error("Errore nel caricamento del Threat Level:", e);
     if (text) text.textContent = "Errore nel caricamento del Threat Level";
@@ -2783,7 +2782,6 @@ async function loadZeroDay() {
 
     if (zdVal) zdVal.textContent = data.zeroDay ?? "--";
     if (zdUpd) zdUpd.textContent = "Aggiornamento: " + (data.updated ?? "--");
-    if (tiZd)  tiZd.textContent  = data.zeroDay ?? "--";
   } catch {
     if (zdVal) zdVal.textContent = "ERR";
     if (tiZd)  tiZd.textContent  = "--";
