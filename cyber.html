@@ -2244,101 +2244,6 @@ async function loadTtps(phase = currentTtpPhase) {
   }
 }
 </script>
-
-	<!-- DEFENSE & DETECTION ENGINEERING MATRIX (COMPLETA A 7 VOCI) -->
-<div class="ti-section" style="margin-top:25px; padding:18px; background:#020b16; border:1px solid #00eaff44; border-left:3px solid #00ff99; border-radius:6px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-    <h4 style="color:#00ff99; font-size:14px; margin:0; text-transform:uppercase; letter-spacing:0.5px;">
-      🛡️ Matrice Difensiva &amp; Detection (D3FEND)
-    </h4>
-    <span style="font-size:11px; color:#00ff99; border:1px solid rgba(0,255,153,0.3); background:rgba(0,255,153,0.06); padding:2px 6px; border-radius:4px; font-family:monospace;">
-      SOC PLAYBOOK
-    </span>
-  </div>
-
-  <p style="color:#8ca3b8; font-size:12px; line-height:1.5; margin:0 0 12px 0;">
-    Contromisure tecniche immediate raccomandate per mitigare le TTPs e i vettori di compromissione attivi.
-  </p>
-
-  <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
-    <!-- Misura 1 -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-EAC — EDR Credential Isolation</span>
-        <span style="color:#00ff99;">Attivo</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Protezione LSASS via Credential Guard e blocco dumping ticket Kerberos (anti-PtT).
-      </span>
-    </div>
-
-    <!-- Misura 2 -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-ITF — Inbound Traffic Filtering</span>
-        <span style="color:#ffaa00;">Priorità Alta</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Restrizione ACL e geo-fencing su gateway VPN, interfacce SSH e appliance esposte.
-      </span>
-    </div>
-
-    <!-- Misura 3 -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-MFA — Phishing-Resistant MFA</span>
-        <span style="color:#00ff99;">Enforced</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Adozione chiavi FIDO2/WebAuthn per neutralizzare campagne AiTM e session hijacking.
-      </span>
-    </div>
-
-    <!-- Misura 4 -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-PSA — Process Spawn Analysis</span>
-        <span style="color:#00eaff;">Monitoring</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Regole Sigma per rilevare figli anomali da WMI, PowerShell e LOLBins di sistema.
-      </span>
-    </div>
-
-    <!-- ⭐ NUOVA Misura 5: Anti-Ransomware & Shadow Copy Protection -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-VSS — Shadow Copy &amp; Volume Shield</span>
-        <span style="color:#00ff99;">Enforced</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Blocco anti-tampering su vssadmin, backup immutabili WORM e monitoraggio cifratura massiva.
-      </span>
-    </div>
-
-    <!-- ⭐ NUOVA Misura 6: Outbound Exfiltration & C2 Tunneling Guard -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-NTA — Exfiltration &amp; DNS Tunnel Guard</span>
-        <span style="color:#ffaa00;">Priorità Alta</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        Ispezione traffico uscente verso IP non censiti, rate-limiting Rclone e blocco query DNS anomale.
-      </span>
-    </div>
-
-    <!-- ⭐ NUOVA Misura 7: Deception & Canary Tokens -->
-    <div style="background:#061322; border:1px solid #0d2744; padding:8px 10px; border-radius:4px;">
-      <div style="display:flex; justify-content:space-between; color:#00eaff; font-family:monospace; font-weight:600;">
-        <span>D3-DEC — Decoy Assets &amp; Canary Tokens</span>
-        <span style="color:#00eaff;">Tripwire Attivo</span>
-      </div>
-      <span style="color:#94a3b8; font-size:11.5px; display:block; margin-top:3px;">
-        File civetta e token esca in Active Directory per generare alert immediati su movimenti laterali.
-      </span>
-    </div>
-  </div>
-</div>
 	
 <!-- ========================= -->
 <!-- SCRIPT PRINCIPALE CORRETTO -->
@@ -2434,6 +2339,142 @@ function renderList(el, arr, emptyMsg) {
        
               <!-- fine cyber-grid -->
       <!-- 🔥 BLOCCHI GRANDI SOTTO LA GRID -->
+
+		<!-- ============================================================== -->
+<!-- MITRE D3FEND MATRIX FULL-WIDTH — LIVE SOC DEFENSE & DETECTION -->
+<!-- ============================================================== -->
+<div class="cyber-box" style="
+    background:#000814;
+    border:1px solid #00ff99aa;
+    padding:25px;
+    margin-top:40px;
+    border-radius:8px;
+    box-shadow:0 0 14px rgba(0, 255, 153, 0.25);
+">
+  <!-- INTESTAZIONE FULL-WIDTH CON METADATI SOC -->
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid #0d2744; padding-bottom:16px; margin-bottom:20px;">
+    <div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h3 style="color:#00ff99; margin:0; font-size:1.3rem; text-transform:uppercase; letter-spacing:0.8px; display:flex; align-items:center; gap:8px;">
+          🛡️ Matrice Difensiva &amp; Detection Engineering (MITRE D3FEND)
+        </h3>
+        <span style="font-size:11px; color:#00eaff; border:1px solid #00eaff66; background:rgba(0,234,255,0.08); padding:2px 8px; border-radius:4px; font-family:monospace; font-weight:bold;">
+          SOC PLAYBOOK LIVE
+        </span>
+      </div>
+      <p style="color:#8ca3b8; font-size:13px; line-height:1.5; margin:8px 0 0 0;">
+        Contromisure attive e regole di detection applicate in tempo reale per neutralizzare le TTPs e i vettori d'attacco correlati dal SOC.
+      </p>
+    </div>
+
+    <div style="font-family:monospace; font-size:12px; color:#7fa8bc; background:#020b16; border:1px solid #142a42; padding:6px 12px; border-radius:4px;">
+      Nodi D3FEND: <strong id="d3-count" style="color:#00ff99;">7/7</strong> |
+      Sync: <span id="d3-sync" style="color:#fff;">--:--:--</span>
+    </div>
+  </div>
+
+  <!-- GRIGLIA AD ALTA VISIBILITÀ (RESPONSIVE SU 1, 2 O 3 COLONNE) -->
+  <div id="d3fend-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px;">
+    <!-- SKELETON LOADER -->
+    <div style="background:#030a14; border:1px solid #12263a; padding:15px; border-radius:6px; color:#888; font-family:monospace; font-size:13px;">
+      Sincronizzazione misure MITRE D3FEND con Altervista SOC...
+    </div>
+  </div>
+
+  <!-- PIEDINO TECNICO CON SPIEGAZIONE OPERATIVA -->
+  <div style="margin-top:16px; padding:10px 14px; background:#020b16; border:1px dashed #173859; border-radius:4px; font-size:12px; color:#7e97aa; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <span>
+      Framework: <strong style="color:#00eaff;">MITRE D3FEND™ v0.15</strong> correlato con TTPs MITRE ATT&amp;CK e telemetria C2.
+    </span>
+    <span style="color:#00ff99; font-family:monospace;">
+      ● Aggiornamento automatico ogni 60s
+    </span>
+  </div>
+</div>
+
+<script>
+async function loadD3fendMatrix() {
+  const grid = document.getElementById("d3fend-grid");
+  const countEl = document.getElementById("d3-count");
+  const syncEl = document.getElementById("d3-sync");
+  if (!grid) return;
+
+  const esc = window.escHtml || (s => String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;"));
+
+  try {
+    const res = await fetch("https://angelonline.altervista.org/soc/d3fend-matrix.php?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    if (!data.items || !Array.isArray(data.items) || !data.items.length) {
+      grid.innerHTML = `<div style="color:#888; padding:15px;">Nessuna contromisura disponibile al momento.</div>`;
+      return;
+    }
+
+    if (countEl) countEl.textContent = `${data.items.length}/${data.items.length}`;
+    if (syncEl) syncEl.textContent = data.timestamp || new Date().toLocaleTimeString("it-IT");
+
+    grid.innerHTML = data.items.map(item => {
+      // Configurazione cromatica in base al livello di severità/stato
+      let badgeBg = "rgba(0, 255, 153, 0.1)";
+      let badgeBorder = "#00ff99";
+      let badgeColor = "#00ff99";
+
+      if (item.severity === "critical") {
+        badgeBg = "rgba(255, 40, 40, 0.15)";
+        badgeBorder = "#ff2828";
+        badgeColor = "#ff4a4a";
+      } else if (item.severity === "warning") {
+        badgeBg = "rgba(255, 170, 0, 0.12)";
+        badgeBorder = "#ffaa00";
+        badgeColor = "#ffaa00";
+      } else if (item.severity === "info") {
+        badgeBg = "rgba(0, 234, 255, 0.1)";
+        badgeBorder = "#00eaff";
+        badgeColor = "#00eaff";
+      }
+
+      return `
+        <div style="background:#030c18; border:1px solid #0e2439; border-left:3px solid ${badgeBorder}; padding:14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.2s ease, border-color 0.2s ease;" onmouseover="this.style.borderColor='${badgeBorder}'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#0e2439'; this.style.transform='none';">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <strong style="color:#00eaff; font-family:monospace; font-size:13.5px;">${esc(item.code)} — ${esc(item.name)}</strong>
+              <span style="font-size:11px; font-family:monospace; font-weight:bold; padding:2px 7px; border-radius:3px; background:${badgeBg}; border:1px solid ${badgeBorder}; color:${badgeColor};">
+                ${esc(item.status)}
+              </span>
+            </div>
+
+            <div style="font-size:11.5px; color:#608ba6; margin-bottom:8px; font-family:monospace;">
+              Target TTP: <span style="color:#e2e8f0;">${esc(item.target_ttp)}</span>
+            </div>
+
+            <p style="margin:0 0 10px 0; color:#cbd5e1; font-size:12.5px; line-height:1.5;">
+              ${esc(item.details)}
+            </p>
+          </div>
+
+          <div style="border-top:1px dashed #142a42; padding-top:8px; margin-top:6px; font-size:11.5px; color:#00ff99; font-family:monospace; background:rgba(0,255,153,0.03); padding:5px 8px; border-radius:4px;">
+            ⚡ Telemetria SOC: <span style="color:#94a3b8;">${esc(item.telemetry)}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  } catch (err) {
+    console.warn("Errore caricamento D3FEND matrix:", err);
+    grid.innerHTML = `<div style="color:#ff6666; padding:15px; grid-column: 1 / -1;">Impossibile recuperare i dati live della matrice D3FEND dal SOC Altervista. Riprovo...</div>`;
+  }
+}
+
+// Avvio automatico al caricamento e polling ogni 60 secondi
+loadD3fendMatrix();
+setInterval(loadD3fendMatrix, 60000);
+</script>
 
 		<!-- INCIDENT RESPONSE PANEL -->
 <div class="cyber-box" style="
