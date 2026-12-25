@@ -100,10 +100,10 @@ def analyze_with_groq(raw_news):
     """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"}
-    )
+            model="llama-3.1-8b-instant",
+            messages=[{"role": "user", "content": prompt}],
+            response_format={"type": "json_object"}
+        )
     
     return json.loads(response.choices[0].message.content)
 
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     print("[1/3] Recupero notizie reali da fonti Tier-1...")
     raw_content = fetch_feed_articles()
     
-    print("[2/3] Elaborazione report intelligence AnonLab con Groq Llama 3.3...")
+    print("[2/3] Elaborazione report intelligence AnonLab con Groq llama-3.1-8b-instant...")
     data = analyze_with_groq(raw_content)
     
     # Aggiunge timestamp e settimana di riferimento
