@@ -31,31 +31,29 @@ def fetch_feed_articles():
     return "\n---\n".join(articles)
 
 def analyze_with_groq(raw_news):
-    """Elabora le notizie usando Llama 3.3 70B su Groq con il tono analitico di AnonLab."""
+    """Elabora le notizie con Groq ed estrae il JSON in modo robusto."""
     client = OpenAI(
         base_url="https://api.groq.com/openai/v1",
         api_key=GROQ_API_KEY
     )
     
+    system_instruction = (
+        "Sei il Lead Threat Intelligence & SOC Analyst di AnonLab (anonlab.it). "
+        "Rispondi ESCLUSIVAMENTE con un oggetto JSON valido. Non aggiungere introduzioni, saluti o spiegazioni."
+    )
+    
     prompt = f"""
-    Sei il Lead Threat Intelligence & SOC Analyst di AnonLab (anonlab.it).
     Analizza i seguenti fatti cyber accaduti recentemente:
 
     {raw_news}
 
-    Elabora un bollettino di Threat Intelligence ad altissima caratura tecnica. 
-    NON fare una rassegna stampa generica: analizza vettori di attacco, protocolli, TTPs MITRE e azioni di difesa/mitigazione raccomandate.
-    
-    Restituisci ESCLUSIVAMENTE un JSON valido con questa esatta struttura compatibile:
+    Elabora un bollettino di Threat Intelligence ad altissima caratura tecnica.
+    Restituisci RIGOROSAMENTE un JSON conforme a questo schema:
     {{
       "cve": [
         {{
           "id": "CVE-XXXX-XXXXX",
           "description": "Componente target: Vettore d'attacco ed exploit analysis. Azione di mitigazione o patch richiesta da AnonLab."
-        }},
-        {{
-          "id": "CVE-XXXX-XXXXX",
-          "description": "Componente target: Vettore d'attacco e impatto analizzato."
         }},
         {{
           "id": "CVE-XXXX-XXXXX",
@@ -69,21 +67,15 @@ def analyze_with_groq(raw_news):
       "ioc": [
         {{
           "type": "IP / Domain / Hash",
-          "value": "stringa ioc reale citata o estratta",
+          "value": "194.26.29.112",
           "source": "AnonLab Radar",
           "risk": "HIGH"
-        }},
-        {{
-          "type": "IP / C2",
-          "value": "stringa ioc reale citata",
-          "source": "AnonLab Radar",
-          "risk": "CRITICAL"
         }}
       ],
       "osint": [
         {{
           "name": "Nome tool OSINT o script di difesa/hunting",
-          "url": "https://link-reale-a-github-o-sito"
+          "url": "https://github.com"
         }}
       ],
       "resources": [
@@ -100,13 +92,26 @@ def analyze_with_groq(raw_news):
     """
 
     response = client.chat.completions.create(
-            model="openai/gpt-oss-20b",
-            messages=[{"role": "user", "content": prompt}],
-            response_format={"type": "json_object"}
-        )
+        model="openai/gpt-oss-20b",
+        messages=[
+            {"role": "system", "content": system_instruction},
+            {"role": "user", "content": prompt}
+        ],
+        temperature=0.2,
+        max_tokens=3000
+    )
     
-    return json.loads(response.choices[0].message.content)
+    content = response.choices[0].message.content.strip()
 
+    # Estrazione sicura: isola il blocco JSON tra la prima { e l'ultima }
+    start = content.find("{")
+    end = content.rfind("}")
+    if start != -1 and end != -1:
+        json_clean = content[start:end+1]
+        return json.loads(json_clean)
+        
+    return json.loads(content)
+    
 if __name__ == "__main__":
     print("[1/3] Recupero notizie reali da fonti Tier-1...")
     raw_content = fetch_feed_articles()
