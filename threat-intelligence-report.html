@@ -128,10 +128,8 @@ code { overflow-wrap:anywhere; word-break:break-word; }
 <!-- META ADSENSE -->
 <meta name="google-adsense-account" content="ca-pub-1655066977213725">
 
-<!-- GOOGLE ADSENSE (unico loader globale) -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
-
-<!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+<!-- SCRIPT GLOBALI -->
+<script defer src="/js/ticker.js"></script>
 <script defer src="/js/ui.js"></script>
 <script defer src="/js/main.js"></script>
 
@@ -182,7 +180,7 @@ code { overflow-wrap:anywhere; word-break:break-word; }
   <div id="header"></div>
 
   <!-- TICKER (popolato automaticamente da ui.js) -->
-  <div id="ticker" aria-label="Ticker informazioni"></div>
+  <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
 
   <main class="page">
     <section class="main-column">
@@ -2234,6 +2232,9 @@ rule AnonLab_Packed_PE_Loader_Suspicious_APIs {
         analytics_Storage: "granted"
     });
   </script> 
+
+	<!-- GOOGLE ADSENSE (unico loader globale) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
 
 </body>
 </html>
