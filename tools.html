@@ -369,87 +369,6 @@
                 </div>
             </section>
 
-            <!-- =========================================================
-                 APPROFONDIMENTI TECNICI & MANUALE DI SICUREZZA INFORMATICA
-                 (Aumenta il rapporto testo/codice e copre le linee guida AdSense)
-                 ========================================================= -->
-            <section class="tools-box" style="background:#060a0e; border:1px solid rgba(0, 234, 255, 0.3); padding:26px;">
-                <h2 style="color:#00eaff; font-size:1.4rem; border-bottom:1px solid rgba(0,234,255,0.2); padding-bottom:8px; margin-top:0;">
-                    Manuale Tecnico &amp; Principi di Analisi della Sicurezza Perimetrale
-                </h2>
-
-                <article style="color:#cbd5e1; font-size:0.88rem; line-height:1.7;">
-                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:16px;">1. Importanza della Risoluzione DNS e della Threat Intelligence Passiva</h3>
-                    <p>
-                        La ricognizione passiva (Passive Reconnaissance) rappresenta la prima fase di qualsiasi valutazione della postura di sicurezza informatica. A differenza delle scansioni di rete intrusive — che possono saturare le risorse di un host o innescare gli allarmi di un sistema IDS/IPS (Intrusion Detection/Prevention System) — l'interrogazione delle fonti aperte e dei registri pubblici consente di ottenere informazioni critiche in modo del tutto trasparente.
-                    </p>
-                    <p>
-                        L'analisi dei record <strong>DNS (Domain Name System)</strong> permette di identificare i server incaricati dell'instradamento della posta elettronica (record <code>MX</code>), la delega delle zone di controllo (record <code>NS</code>) e le verifiche crittografiche (record <code>TXT</code>). Tramite i registri di trasparenza dei certificati (<em>Certificate Transparency Logs</em>), è possibile censire i sottodomini rilasciati nel tempo, rivelando spesso ambienti di staging o portali di gestione dimenticati che ampliano la superficie di attacco dell'organizzazione.
-                    </p>
-
-                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">2. Prevenzione dell'Email Spoofing con SPF, DKIM e DMARC</h3>
-                    <p>
-                        La posta elettronica rimane il vettore primario per la distribuzione di minacce informatiche, attacchi di Business Email Compromise (BEC) e campagne di phishing mirato. L'assenza di rigorosi meccanismi di autenticazione DNS consente ai threat actor di inviare comunicazioni contraffatte a nome del dominio target.
-                    </p>
-                    <ul>
-                        <li><strong>SPF (Sender Policy Framework - RFC 7208):</strong> Definisce quali host o indirizzi IP pubblici sono autorizzati a inviare posta per conto del dominio mittente.</li>
-                        <li><strong>DKIM (DomainKeys Identified Mail - RFC 6376):</strong> Appone una firma crittografica con chiave asimmetrica nell'intestazione del messaggio, garantendo l'integrità del corpo e dell'oggetto durante il transito.</li>
-                        <li><strong>DMARC (RFC 7489):</strong> Lega le verifiche SPF e DKIM imponendo un criterio di allineamento e specificando quale azione intraprendere in caso di violazione: <em>none</em> (semplice monitoraggio e telemetria), <em>quarantine</em> (instradamento verso la cartella spam) o <em>reject</em> (rifiuto totale del messaggio da parte del mail server ricevente).</li>
-                    </ul>
-
-                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">3. Gestione e Trattamento Sicuro degli Indicatori di Compromissione (IoC)</h3>
-                    <p>
-                        Durante le attività di Incident Response e la redazione di bollettini di sicurezza, la condivisione di IoC (come URL di phishing o server di comando e controllo C2) comporta il rischio di aperture accidentali da parte degli utenti. Il processo di <strong>Defanging</strong> neutralizza la risoluzione del puntatore sostituendo schemi come <code>http://</code> con <code>hxxp://</code> e delimitando i separatori con parentesi quadre (es. <code>192[.]168[.]1[.]1</code>). In questo modo le stringhe mantengono la loro leggibilità forense per gli analisti, ma non vengono riconosciute come link interattivi dalle applicazioni di messaggistica e posta.
-                    </p>
-
-                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">4. Crittografia Applicata ed Entropia delle Password</h3>
-                    <p>
-                        La robustezza di una chiave di autenticazione non dipende unicamente dalla combinazione casuale di simboli, ma dall'entropia di informazione misurata in bit secondo la teoria di Shannon. Un'entropia pari o superiore a 64 bit garantisce che il numero di combinazioni possibili sia tale da rendere impraticabile qualsiasi tentativo di attacco a dizionario o forza bruta, persino a fronte di hash memorizzati con algoritmi deboli (come NTLM o MD5) ed elaborati su cluster di elaborazione GPU parallela. Per la conservazione sicura delle credenziali a livello server, gli standard di settore raccomandano l'uso di funzioni di derivazione della chiave resistenti all'hardware dedicato (ASIC), quali <em>bcrypt</em> o <em>Argon2id</em>.
-                    </p>
-                </article>
-
-                <!-- ACCORDION / FAQ TECNICHE -->
-                <div style="margin-top:25px; border-top:1px solid rgba(0, 234, 255, 0.2); padding-top:16px;">
-                    <h3 style="color:#00eaff; font-size:1.15rem; margin-bottom:12px;">Domande Frequenti (FAQ Tecniche)</h3>
-
-                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
-                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
-                            I dati inseriti nei form (es. chiavi, hash o token) vengono salvati su AnonLab?
-                        </summary>
-                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
-                            No. La maggioranza delle elaborazioni (calcolo hash crittografici, decodifica JWT, calcolo di sottoreti CIDR, deoffuscamento PowerShell e misurazione dell'entropia) viene eseguita integralmente nel browser dell'utente (lato client) mediante API native JavaScript e Web Crypto API. Le sole interrogazioni di rete (DNS, WHOIS e GeoIP) interrogano endpoint pubblici senza memorizzare i dati di sessione.
-                        </p>
-                    </details>
-
-                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
-                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
-                            Cosa differenzia una ricerca KEV da una ricerca generica nel database CVE/NVD?
-                        </summary>
-                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
-                            Il database NVD cataloga tutte le vulnerabilità note assegnando loro un punteggio di gravità teorica (CVSS). Il catalogo KEV (Known Exploited Vulnerabilities) dell'agenzia federale CISA include invece esclusivamente le falle per le quali esistono prove confermate di attacchi attivi condotti nel mondo reale da threat actor o ransomware. Una vulnerabilità presente nel KEV esige priorità massima di mitigazione a prescindere dal suo punteggio CVSS.
-                        </p>
-                    </details>
-
-                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
-                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
-                            Come rilevare se un indirizzo IP appartiene a un nodo Tor o a un proxy?
-                        </summary>
-                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
-                            Il Tor Project pubblica regolarmente l'elenco ufficiale dei router di uscita (Tor Exit Nodes). Il tool di controllo interroga questi registri verificando la corrispondenza dell'IP target. Inoltre, l'analisi ASN (Autonomous System Number) evidenzia se l'indirizzo appartiene a provider residenziali o a infrastrutture di datacenter/hosting, spesso utilizzate per incapsulare traffico VPN o bot automatizzati.
-                        </p>
-                    </details>
-
-                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px;">
-                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
-                            Cosa comporta la mancata configurazione degli header HTTP OWASP?
-                        </summary>
-                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
-                            L'assenza di header difensivi come <code>Content-Security-Policy (CSP)</code>, <code>Strict-Transport-Security (HSTS)</code> e <code>X-Content-Type-Options</code> espone le applicazioni web a rischi di Cross-Site Scripting (XSS), attacchi di downgrade del protocollo HTTPS e MIME-sniffing da parte dei browser dei visitatori.
-                        </p>
-                    </details>
-                </div>
-            </section>
-
             <!-- GUIDA OPERATIVA: METODOLOGIA DI AUDIT E OSINT -->
 <section class="tools-box" style="background:#080e14; border:1px solid rgba(0, 234, 255, 0.25);">
     <div class="box-title-row" style="margin-bottom: 10px;">
@@ -601,6 +520,87 @@
                     </div>
                 </div>
             </div>
+
+            <!-- =========================================================
+                 APPROFONDIMENTI TECNICI & MANUALE DI SICUREZZA INFORMATICA
+                 (Aumenta il rapporto testo/codice e copre le linee guida AdSense)
+                 ========================================================= -->
+            <section class="tools-box" style="background:#060a0e; border:1px solid rgba(0, 234, 255, 0.3); padding:26px;">
+                <h2 style="color:#00eaff; font-size:1.4rem; border-bottom:1px solid rgba(0,234,255,0.2); padding-bottom:8px; margin-top:0;">
+                    Manuale Tecnico &amp; Principi di Analisi della Sicurezza Perimetrale
+                </h2>
+
+                <article style="color:#cbd5e1; font-size:0.88rem; line-height:1.7;">
+                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:16px;">1. Importanza della Risoluzione DNS e della Threat Intelligence Passiva</h3>
+                    <p>
+                        La ricognizione passiva (Passive Reconnaissance) rappresenta la prima fase di qualsiasi valutazione della postura di sicurezza informatica. A differenza delle scansioni di rete intrusive — che possono saturare le risorse di un host o innescare gli allarmi di un sistema IDS/IPS (Intrusion Detection/Prevention System) — l'interrogazione delle fonti aperte e dei registri pubblici consente di ottenere informazioni critiche in modo del tutto trasparente.
+                    </p>
+                    <p>
+                        L'analisi dei record <strong>DNS (Domain Name System)</strong> permette di identificare i server incaricati dell'instradamento della posta elettronica (record <code>MX</code>), la delega delle zone di controllo (record <code>NS</code>) e le verifiche crittografiche (record <code>TXT</code>). Tramite i registri di trasparenza dei certificati (<em>Certificate Transparency Logs</em>), è possibile censire i sottodomini rilasciati nel tempo, rivelando spesso ambienti di staging o portali di gestione dimenticati che ampliano la superficie di attacco dell'organizzazione.
+                    </p>
+
+                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">2. Prevenzione dell'Email Spoofing con SPF, DKIM e DMARC</h3>
+                    <p>
+                        La posta elettronica rimane il vettore primario per la distribuzione di minacce informatiche, attacchi di Business Email Compromise (BEC) e campagne di phishing mirato. L'assenza di rigorosi meccanismi di autenticazione DNS consente ai threat actor di inviare comunicazioni contraffatte a nome del dominio target.
+                    </p>
+                    <ul>
+                        <li><strong>SPF (Sender Policy Framework - RFC 7208):</strong> Definisce quali host o indirizzi IP pubblici sono autorizzati a inviare posta per conto del dominio mittente.</li>
+                        <li><strong>DKIM (DomainKeys Identified Mail - RFC 6376):</strong> Appone una firma crittografica con chiave asimmetrica nell'intestazione del messaggio, garantendo l'integrità del corpo e dell'oggetto durante il transito.</li>
+                        <li><strong>DMARC (RFC 7489):</strong> Lega le verifiche SPF e DKIM imponendo un criterio di allineamento e specificando quale azione intraprendere in caso di violazione: <em>none</em> (semplice monitoraggio e telemetria), <em>quarantine</em> (instradamento verso la cartella spam) o <em>reject</em> (rifiuto totale del messaggio da parte del mail server ricevente).</li>
+                    </ul>
+
+                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">3. Gestione e Trattamento Sicuro degli Indicatori di Compromissione (IoC)</h3>
+                    <p>
+                        Durante le attività di Incident Response e la redazione di bollettini di sicurezza, la condivisione di IoC (come URL di phishing o server di comando e controllo C2) comporta il rischio di aperture accidentali da parte degli utenti. Il processo di <strong>Defanging</strong> neutralizza la risoluzione del puntatore sostituendo schemi come <code>http://</code> con <code>hxxp://</code> e delimitando i separatori con parentesi quadre (es. <code>192[.]168[.]1[.]1</code>). In questo modo le stringhe mantengono la loro leggibilità forense per gli analisti, ma non vengono riconosciute come link interattivi dalle applicazioni di messaggistica e posta.
+                    </p>
+
+                    <h3 style="color:#00ff88; font-size:1.1rem; margin-top:20px;">4. Crittografia Applicata ed Entropia delle Password</h3>
+                    <p>
+                        La robustezza di una chiave di autenticazione non dipende unicamente dalla combinazione casuale di simboli, ma dall'entropia di informazione misurata in bit secondo la teoria di Shannon. Un'entropia pari o superiore a 64 bit garantisce che il numero di combinazioni possibili sia tale da rendere impraticabile qualsiasi tentativo di attacco a dizionario o forza bruta, persino a fronte di hash memorizzati con algoritmi deboli (come NTLM o MD5) ed elaborati su cluster di elaborazione GPU parallela. Per la conservazione sicura delle credenziali a livello server, gli standard di settore raccomandano l'uso di funzioni di derivazione della chiave resistenti all'hardware dedicato (ASIC), quali <em>bcrypt</em> o <em>Argon2id</em>.
+                    </p>
+                </article>
+
+                <!-- ACCORDION / FAQ TECNICHE -->
+                <div style="margin-top:25px; border-top:1px solid rgba(0, 234, 255, 0.2); padding-top:16px;">
+                    <h3 style="color:#00eaff; font-size:1.15rem; margin-bottom:12px;">Domande Frequenti (FAQ Tecniche)</h3>
+
+                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
+                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
+                            I dati inseriti nei form (es. chiavi, hash o token) vengono salvati su AnonLab?
+                        </summary>
+                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
+                            No. La maggioranza delle elaborazioni (calcolo hash crittografici, decodifica JWT, calcolo di sottoreti CIDR, deoffuscamento PowerShell e misurazione dell'entropia) viene eseguita integralmente nel browser dell'utente (lato client) mediante API native JavaScript e Web Crypto API. Le sole interrogazioni di rete (DNS, WHOIS e GeoIP) interrogano endpoint pubblici senza memorizzare i dati di sessione.
+                        </p>
+                    </details>
+
+                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
+                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
+                            Cosa differenzia una ricerca KEV da una ricerca generica nel database CVE/NVD?
+                        </summary>
+                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
+                            Il database NVD cataloga tutte le vulnerabilità note assegnando loro un punteggio di gravità teorica (CVSS). Il catalogo KEV (Known Exploited Vulnerabilities) dell'agenzia federale CISA include invece esclusivamente le falle per le quali esistono prove confermate di attacchi attivi condotti nel mondo reale da threat actor o ransomware. Una vulnerabilità presente nel KEV esige priorità massima di mitigazione a prescindere dal suo punteggio CVSS.
+                        </p>
+                    </details>
+
+                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px; margin-bottom:8px;">
+                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
+                            Come rilevare se un indirizzo IP appartiene a un nodo Tor o a un proxy?
+                        </summary>
+                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
+                            Il Tor Project pubblica regolarmente l'elenco ufficiale dei router di uscita (Tor Exit Nodes). Il tool di controllo interroga questi registri verificando la corrispondenza dell'IP target. Inoltre, l'analisi ASN (Autonomous System Number) evidenzia se l'indirizzo appartiene a provider residenziali o a infrastrutture di datacenter/hosting, spesso utilizzate per incapsulare traffico VPN o bot automatizzati.
+                        </p>
+                    </details>
+
+                    <details style="background:#050c14; border:1px solid #1e293b; border-radius:4px; padding:10px 14px;">
+                        <summary style="color:#00ff88; font-weight:bold; cursor:pointer; font-size:0.88rem;">
+                            Cosa comporta la mancata configurazione degli header HTTP OWASP?
+                        </summary>
+                        <p style="color:#94a3b8; font-size:0.83rem; margin:8px 0 0 0; line-height:1.5;">
+                            L'assenza di header difensivi come <code>Content-Security-Policy (CSP)</code>, <code>Strict-Transport-Security (HSTS)</code> e <code>X-Content-Type-Options</code> espone le applicazioni web a rischi di Cross-Site Scripting (XSS), attacchi di downgrade del protocollo HTTPS e MIME-sniffing da parte dei browser dei visitatori.
+                        </p>
+                    </details>
+                </div>
+            </section>
             
             <!-- WHOIS Lookup -->
             <div class="widget-large tools-box" id="whoislookup" aria-label="WHOIS Lookup">
