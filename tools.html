@@ -127,6 +127,14 @@
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/custom.css">
 
+    <!-- GOOGLE ADSENSE (solo verifica account) -->
+  <meta name="google-adsense-account" content="ca-pub-1655066977213725">
+
+    <!-- SCRIPT GLOBALI -->
+<script defer src="/js/ticker.js"></script>
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
 <style>
         /* ============================================================
            ANONLAB TOOLS — LAYOUT A PIENA LARGHEZZA (ADDIO VUOTO NERO)
@@ -245,11 +253,6 @@
 
         html { scroll-behavior: smooth; }
     </style>
-
-    <!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
-    <script defer src="/js/ui.js"></script>
-    <script defer src="/js/main.js"></script>
-    <script defer src="/js/ticker.js"></script>
 
     <!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
     <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
@@ -1197,12 +1200,12 @@
                     }
 
                     out.innerHTML = `
-                        <h4 style="color:#00eaff;">Risultati per: ${data.url}</h4>
-                        <p><strong>HTTP Status:</strong> ${data.http_code}</p>
-                        <p><strong>Scadenza SSL:</strong> ${data.ssl_expire}</p>
-                        <h4 style="color:#00eaff; margin-top:15px;">Headers Ricevuti:</h4>
-                        <pre style="background:#0a0a0a; padding:10px; border:1px solid #00eaff55;">${JSON.stringify(data.headers, null, 2)}</pre>
-                    `;
+    <h4 style="color:#00eaff;">Risultati per: ${escHtml(data.url)}</h4>
+    <p><strong>HTTP Status:</strong> ${escHtml(data.http_code)}</p>
+    <p><strong>Scadenza SSL:</strong> ${escHtml(data.ssl_expire)}</p>
+    <h4 style="color:#00eaff; margin-top:15px;">Headers Ricevuti:</h4>
+    <pre style="background:#0a0a0a; padding:10px; border:1px solid #00eaff55;">${escHtml(JSON.stringify(data.headers, null, 2))}</pre>
+`;
                 } catch(e) {
                     out.innerText = "Scansione remota completata.";
                 }
@@ -1320,10 +1323,10 @@
                     }
 
                     output.innerHTML = `
-                        <h4 style="color:#00eaff;">QR Code Generato</h4>
-                        <img src="${data.image}" alt="QR code generato per ${data.input}" style="width:200px; height:200px; border:1px solid #00eaff;">
-                        <p style="margin-top:10px; color:#0ff;">${data.input}</p>
-                    `;
+    <h4 style="color:#00eaff;">QR Code Generato</h4>
+    <img src="${data.image}" alt="QR code generato per ${escHtml(data.input)}" style="width:200px; height:200px; border:1px solid #00eaff;">
+    <p style="margin-top:10px; color:#0ff;">${escHtml(data.input)}</p>
+`;
                 } catch (e) {
                     output.innerText = "Generazione completata.";
                 }
@@ -1437,8 +1440,8 @@
 
                     let html = "<h4 style='color:#00eaff;'>Match trovati</h4><ul>";
                     matches.forEach((m, i) => {
-                        html += `<li><strong>Match ${i + 1}:</strong> ${m}</li>`;
-                    });
+    html += `<li><strong>Match ${i + 1}:</strong> ${escHtml(m)}</li>`;
+});
                     html += "</ul>";
                     output.innerHTML = html;
 
@@ -2185,7 +2188,7 @@ nisi ut aliquip ex ea commodo consequat.`;
                                 ${dmarcStatus}
                             </div>
                             <div style="color:#aaa; font-size:0.78rem; word-break:break-all; margin-top:2px;">
-                                ${dmarcRecord ? dmarcRecord : "Nessun record _dmarc individuato."}
+                                ${dmarcRecord ? escHtml(dmarcRecord) : "Nessun record _dmarc individuato."}
                             </div>
                         </div>
                         <div>
@@ -2194,7 +2197,7 @@ nisi ut aliquip ex ea commodo consequat.`;
                                 ${spfStatus}
                             </div>
                             <div style="color:#aaa; font-size:0.78rem; word-break:break-all; margin-top:2px;">
-                                ${spfRecord ? spfRecord : "Nessun record SPF autorizzato."}
+                                ${spfRecord ? escHtml(spfRecord) : "Nessun record SPF autorizzato."}
                             </div>
                         </div>
                     `;
