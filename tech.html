@@ -73,13 +73,13 @@
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/custom.css">
 
-  <!-- GOOGLE ADSENSE (unico loader globale per la pagina) -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
+	<!-- GOOGLE ADSENSE (solo verifica account) -->
+  <meta name="google-adsense-account" content="ca-pub-1655066977213725">
 
-  <!-- SCRIPT GLOBALI (ui.js crea i componenti DOM, main.js le logiche) -->
+	<!-- SCRIPT GLOBALI -->
+  <script defer src="/js/ticker.js"></script>
   <script defer src="/js/ui.js"></script>
   <script defer src="/js/main.js"></script>
-  <script defer src="/js/ticker.js"></script>
 
   <!-- IUBENDA COOKIE SOLUTION + TCF V2 -->
   <link rel="preload" as="script" href="https://cdn.iubenda.com/cs/iubenda_cs.js"/>
@@ -130,7 +130,7 @@
   <div id="header"></div>
 
   <!-- TICKER (popolato in automatico da ui.js) -->
-  <div id="ticker" aria-label="Ticker informazioni"></div>
+  <div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
   
   <main class="page">
     <section class="main-column">
@@ -1356,6 +1356,7 @@ function generaCF() {
       style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;">
   </iframe>
 </div>
+</div>
 
 <!-- ==========================================
      2. CALCOLATORE WATTAGGIO & ALIMENTATORE PC (PSU ESTIMATOR)
@@ -2023,7 +2024,7 @@ function generateReverseShell() {
         </section>
 
     <!-- SIDEBAR -->
-    <div id="sidebar"></div>
+<aside id="sidebar" class="sidebar" data-nosnippet></aside>
 
   </main>
 
@@ -2072,6 +2073,9 @@ function generateReverseShell() {
       analytics_Storage: "granted"
   });
 </script>
+
+	<!-- GOOGLE ADSENSE (unico loader globale per la pagina) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1655066977213725" crossorigin="anonymous"></script>
 
 </body>
 </html>
