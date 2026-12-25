@@ -197,92 +197,80 @@
 }
 
 /* ============================================================
-   TICKER — VERSIONE COMPATIBILE CON ticker.js
+   TICKER UNIFICATO ANONLAB (LOOK FOTO 1 PER TUTTE LE PAGINE)
 ============================================================ */
 .ticker {
     display: flex !important;
     align-items: center !important;
     width: 100% !important;
-    height: 38px !important;       /* ⭐ Fissa l'altezza: la pagina sotto non scende */
-    min-height: 38px !important;
-    background: rgba(0, 0, 0, 0.55);
-    border-bottom: 1px solid rgba(0, 255, 255, 0.25);
-    padding: 0;
-    overflow: hidden;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.18);
-    backdrop-filter: blur(4px);
+    height: 44px !important;
+    min-height: 44px !important;
+    background: rgba(2, 6, 14, 0.95) !important;
+    border: 1px solid #00eaff !important; /* Bordo unificato neon completo */
+    border-radius: 8px !important;
+    padding: 0 !important;                /* Fondamentale per far combaciare i bordi */
+    overflow: hidden !important;
+    position: relative !important;
+    z-index: 2 !important;
+    box-shadow: 0 0 16px rgba(0, 234, 255, 0.2) !important;
+    backdrop-filter: blur(8px) !important;
 }
 
+/* TESTATA UNIFICATA INTEGRATA SENZA SPAZI VUOTI */
 .ticker-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-right: 1px solid #00eaff !important; /* Riga divisoria ciano */
+    border-radius: 0 !important;
+    background: rgba(0, 234, 255, 0.15) !important;
+    color: #00eaff !important;
+    font-weight: 900 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 0 8px rgba(0, 234, 255, 0.8) !important;
+    white-space: nowrap !important;
     flex-shrink: 0 !important;
-    font-weight: 800;
-    font-size: 0.95rem;
-    color: #00eaff;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: rgba(0, 255, 255, 0.12);
-    text-shadow: 0 0 6px rgba(0,255,255,0.6);
-    margin-left: 12px;
-    white-space: nowrap;
 }
 
+/* AREA SCORRIMENTO */
 .ticker-content {
     flex-grow: 1 !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
     overflow: hidden !important;
     position: relative !important;
     min-width: 0 !important;
-    margin-left: 8px;
+    padding-left: 16px !important;
 }
 
-#ticker-text {
+/* TESTO E LINK */
+#ticker-text,
+#ticker-text a {
     display: inline-block;
     white-space: nowrap;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
     color: #ffffff;
-    text-shadow: 0 0 6px rgba(0,255,255,0.6);
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.4);
     text-decoration: none;
-    transition: opacity 0.4s ease;
 }
 
-#ticker-text:hover {
-    color: #00faff;
-    text-shadow: 0 0 10px rgba(0,255,255,0.9);
+#ticker-text a:hover {
+    color: #00faff !important;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.9) !important;
 }
 
 @media (max-width: 480px) {
-    .ticker {
-        padding: 6px 0;
-        gap: 8px;
-    }
-
-    .ticker-title {
-        font-size: 0.75rem;
-        padding: 2px 6px;
-        margin-left: 8px;
-    }
-
-    .ticker-content {
-        overflow: hidden;
-        position: relative;
-    }
-
-    #ticker-text {
-        font-size: 0.80rem;
-        white-space: nowrap;
-        display: inline-block;
-        will-change: transform;
-        transform: translateX(0);
-    }
-
-    #ticker-text img {
-        height: 16px;
-        width: 16px;
-        margin-right: 4px;
-        border-radius: 3px;
-    }
+    .ticker { height: 40px !important; min-height: 40px !important; }
+    .ticker-title { font-size: 0.78rem !important; padding: 0 10px !important; }
+    #ticker-text, #ticker-text a { font-size: 0.90rem !important; }
 }
 
 /* ============================
