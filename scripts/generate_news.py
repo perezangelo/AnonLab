@@ -100,7 +100,7 @@ def analyze_with_groq(raw_news):
     """
 
     response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}],
             response_format={"type": "json_object"}
         )
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     print("[1/3] Recupero notizie reali da fonti Tier-1...")
     raw_content = fetch_feed_articles()
     
-    print("[2/3] Elaborazione report intelligence AnonLab con Groq llama-3.1-8b-instant...")
+    print("[2/3] Elaborazione report intelligence AnonLab con openai/gpt...")
     data = analyze_with_groq(raw_content)
     
     # Aggiunge timestamp e settimana di riferimento
