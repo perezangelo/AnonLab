@@ -111,7 +111,7 @@ if __name__ == "__main__":
     print("[1/3] Recupero notizie reali da fonti Tier-1...")
     raw_content = fetch_feed_articles()
     
-    print("[2/3] Elaborazione report intelligence AnonLab con openai/gpt...")
+    print("[2/3] Elaborazione report intelligence AnonLab con Groq...")
     data = analyze_with_groq(raw_content)
     
     # Aggiunge timestamp e settimana di riferimento
@@ -121,16 +121,24 @@ if __name__ == "__main__":
     data["date"] = now.strftime("%d/%m/%Y")
 
     print("[3/3] Trasferimento dati a cyber-news.json su Altervista...")
-    payload = json.dumps(data).encode("utf-8")
-    req = urllib.request.Request(
-        UPDATE_ENDPOINT, 
-        data=payload, 
-        headers={"Content-Type": "application/json"}
-    )
+    payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    
+    # Header da browser reale per superare il WAF di Altervista
+    headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*"
+    }
+    
+    req = urllib.request.Request(UPDATE_ENDPOINT, data=payload, headers=headers)
     
     try:
-        with urllib.request.urlopen(req) as resp:
-            print("[+] Esito server:", resp.read().decode())
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print("[+] Esito server:", resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        corpo_errore = e.read().decode("utf-8", errors="ignore")
+        print(f"[-] Errore HTTP {e.code}: {corpo_errore}")
+        exit(1)
     except Exception as e:
         print("[-] Errore invio ad Altervista:", e)
         exit(1)
