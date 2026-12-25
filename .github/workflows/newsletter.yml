@@ -2,16 +2,35 @@ name: Newsletter settimanale
 
 on:
   schedule:
-    - cron: "0 8 * * 1"   # ogni lunedì alle 08:00
-  workflow_dispatch:
+    # Ogni lunedì alle 08:00 UTC (09:00/10:00 ora italiana)
+    - cron: "0 8 * * 1"
+  workflow_dispatch: # Permette di avviare il test a mano con un click su GitHub
 
 jobs:
-  call-script:
+  dispatch-newsletter:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Esegui invio newsletter
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Configura Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Installa librerie necessarie
+      run: pip install feedparser openai
+
+    - name: Genera analisi AnonLab e aggiorna cyber-news.json
+      env:
+        GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        NEWSLETTER_TOKEN: ${{ secrets.NEWSLETTER_TOKEN }}
+      run: python generate_news.py
+
+    - name: Spedisci newsletter agli iscritti
       run: |
-        echo "Avvio invio newsletter settimanale..."
+        echo "Avvio invio della newsletter settimanale aggiornata..."
+        sleep 3
         RISPOSTA=$(curl -s "https://angelonline.altervista.org/backend/send-weekly-newsletter.php?token=${{ secrets.NEWSLETTER_TOKEN }}")
-        echo "Risposta server: $RISPOSTA"
+        echo "Risposta del server: $RISPOSTA"
