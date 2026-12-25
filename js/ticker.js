@@ -4,6 +4,7 @@
 ============================================================ */
 
 window.tickerNews = window.tickerNews || [];
+window.__tickerLoading = false;
 
 function optimizeTickerImage(rawImg) {
     if (!rawImg) return "";
@@ -18,16 +19,16 @@ function optimizeTickerImage(rawImg) {
     return `https://wsrv.nl/?url=${encodeURIComponent(rawImg)}&w=40&h=40&fit=cover&output=webp`;
 }
 
-/* ============================================================
-   CARICAMENTO NOTIZIE (CON FALLBACK RESILIENTE)
-============================================================ */
-async function loadTickerNews() {
+/* CARICAMENTO NOTIZIE (ESPOSTA GLOBALMENTE SU WINDOW) */
+window.loadTickerNews = async function() {
+    if (window.__tickerLoading) return;
+    window.__tickerLoading = true;
+
     let data = null;
 
-    // 1. Chiedi prima i titoli tradotti in italiano al backend PHP
     try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 4000);
+        const timeout = setTimeout(() => controller.abort(), 4500);
 
         const res = await fetch("https://angelonline.altervista.org/api/ticker.php?t=" + Date.now(), {
             cache: "no-store",
@@ -42,10 +43,9 @@ async function loadTickerNews() {
             }
         }
     } catch (e) {
-        // Timeout o offline: passa al fallback
+        // Fallback silenzioso
     }
 
-    // 2. Fallback su GitHub se AlterVista è irraggiungibile
     if (!data) {
         try {
             const url = "https://raw.githubusercontent.com/perezangelo/AnonLab/refs/heads/main/data/news.json?cache=" + Date.now();
@@ -62,37 +62,23 @@ async function loadTickerNews() {
         ? data
         : [{ title: "Nessun aggiornamento di sicurezza disponibile", link: "#", image: "" }];
 
+    window.__tickerLoading = false;
     buildTickerTrain();
-}
+};
 
-/* ============================================================
-   RENDER DEL "TRENO DI NOTIZIE"
-============================================================ */
+/* RENDER DEL TRENO NOTIZIE */
 function buildTickerTrain() {
     let el = document.getElementById("ticker-text");
 
-    // Se l'HTML parziale non fosse ancora iniettato dentro #ticker, creiamo la struttura
+    // Se ui.js non ha ancora finito di iniettare il partial, riprova tra 60ms
     if (!el) {
-        const container = document.getElementById("ticker");
-        if (container) {
-            container.innerHTML = `
-                <div class="ticker">
-                    <div class="ticker-title">⚡ ULTIM'ORA</div>
-                    <div class="ticker-content">
-                        <span id="ticker-text"></span>
-                    </div>
-                </div>
-            `;
-            el = document.getElementById("ticker-text");
-        }
+        setTimeout(buildTickerTrain, 60);
+        return;
     }
-
-    if (!el) return;
 
     const wrapper = el.parentElement;
     if (wrapper) wrapper.style.overflow = "hidden";
 
-    // Iniezione keyframes CSS se non presenti
     if (!document.getElementById("anonlab-ticker-keyframes")) {
         const style = document.createElement("style");
         style.id = "anonlab-ticker-keyframes";
@@ -100,6 +86,9 @@ function buildTickerTrain() {
             @keyframes anonlabTickerScroll {
                 0%   { transform: translate3d(0, 0, 0); }
                 100% { transform: translate3d(-50%, 0, 0); }
+            }
+            .ticker:hover #ticker-text {
+                animation-play-state: paused !important;
             }
         `;
         document.head.appendChild(style);
@@ -131,7 +120,7 @@ function buildTickerTrain() {
                     loading="lazy"
                     decoding="async"
                     onerror="this.style.display='none'"
-                    style="width:26px;height:26px;object-fit:cover;border-radius:5px;margin-right:8px;flex-shrink:0;">`
+                    style="width:26px;height:26px;object-fit:cover;border-radius:4px;margin-right:8px;flex-shrink:0;">`
             : "";
 
         html += `
@@ -140,27 +129,25 @@ function buildTickerTrain() {
                 text-decoration:none;
                 font-weight:600;
                 font-family:inherit;
-                font-size:1.05rem;
+                font-size:1rem;
                 display:inline-flex;
                 align-items:center;
                 white-space:nowrap;
-                margin-right:50px;
+                margin-right:45px;
                 text-shadow:0 0 8px ${neon};
             ">
                 ${imgTag}
-                <span style="margin-right:8px; font-size:0.95rem;">${icon}</span>
+                <span style="margin-right:8px; font-size:0.90rem;">${icon}</span>
                 <span>${cleanTitle}</span>
             </a>
         `;
     });
 
-    // Duplicato per garantire lo scorrimento continuo infinito senza vuoti
     el.innerHTML = html + html;
     el.style.display = "inline-block";
     el.style.whiteSpace = "nowrap";
     el.style.willChange = "transform";
 
-    // Durata dell'animazione proporzionata al volume di caratteri
     const totalChars = window.tickerNews.reduce((sum, item) => sum + String(item.title || "").length + 14, 0);
     const durationSec = Math.max(30, Math.round((totalChars * 8.5) / 80));
 
@@ -170,9 +157,11 @@ function buildTickerTrain() {
     });
 }
 
-// Avvio automatico al caricamento
+// Avvio automatico se pronto
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadTickerNews);
+    document.addEventListener("DOMContentLoaded", () => {
+        if (!window.tickerNews.length) window.loadTickerNews();
+    });
 } else {
-    loadTickerNews();
+    if (!window.tickerNews.length) window.loadTickerNews();
 }
