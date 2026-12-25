@@ -29,6 +29,11 @@
 <link rel="stylesheet" href="/css/main.css">
 <link rel="stylesheet" href="/css/custom.css">
 
+    <!-- SCRIPT GLOBALI (con defer) -->
+<script defer src="/js/ticker.js"></script>
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/main.js"></script>
+
 <style>
 body {
     background:#0a0a0a;
@@ -270,9 +275,7 @@ table th {
 
 <div id="header"></div>
 
-<div id="ticker" aria-label="Ticker informazioni"></div>
-
-<script src="/js/ticker.js"></script>
+<div id="ticker" aria-label="Ticker informazioni" data-nosnippet></div>
 
 <main class="page">
 <section class="main-column">
@@ -1433,38 +1436,6 @@ AnonLab continua a evolversi come osservatorio tecnico sulle minacce digitali.
 
 <!-- FOOTER -->
 <div id="footer"></div>
-
-<!-- SCRIPT PRINCIPALI -->
-<script defer src="/js/ui.js"></script>
-<script defer src="/js/main.js"></script>
-    
-<script>
-fetch("/partials/sidebar.html")
-  .then(response => {
-      if (!response.ok) {
-          throw new Error("Errore caricamento sidebar: " + response.status);
-      }
-      return response.text();
-  })
-  .then(data => {
-      document.getElementById("sidebar").innerHTML = data;
-
-      if (typeof initCalculator === "function") initCalculator();
-      if (typeof initRadio === "function") initRadio();
-      if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-      if (typeof initOroscopo === "function") initOroscopo();
-      if (typeof initVisitCounter === "function") initVisitCounter();
-  })
-  .catch(error => {
-      console.error("Errore sidebar:", error);
-  });
-
-fetch("/partials/footer.html")
-  .then(r => r.text())
-  .then(html => {
-      document.getElementById("footer").innerHTML = html;
-  });
-</script>
 
 <!-- BACK TO TOP OTTIMIZZATO -->
 <button id="backToTop" aria-label="Torna in cima">↑</button>
