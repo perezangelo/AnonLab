@@ -673,6 +673,13 @@
   }
   </script>
 
+	<!-- ⭐ SCRIPT GLOBALI (con defer) -->
+  <script defer src="/js/ticker.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/js/home-news.js"></script>
+  <script defer src="/js/news.js"></script>
+
   <!-- ⭐ ADSENSE -->
   <meta name="google-adsense-account" content="ca-pub-1655066977213725">
   <script>
@@ -695,12 +702,12 @@
 
 <div id="app" class="gpu-boost">
 
-  <!-- HEADER -->
+  <!-- HEADER (iniettato da ui.js) -->
   <div id="header"></div>
 
-  <!-- TICKER -->
+  <!-- TICKER (iniettato da ui.js e popolato da ticker.js) -->
   <div id="ticker" data-nosnippet></div>
-  <script src="/js/ticker.js" defer></script>
+  <!-- NOTA: qui sotto NON serve rimettere ticker.js perché è già nel <head> -->
 
   <main class="page">
     <section class="main-column">
@@ -3043,10 +3050,6 @@
 
     <!-- SIDEBAR -->
     <div id="sidebar" class="sidebar" data-nosnippet></div>
-
-    <!-- SCRIPT UI & NEWS -->
-    <script src="/js/ui.js" defer></script>
-    <script src="/js/home-news.js" defer></script>
 	  
   </main> <!-- /.page -->
 
@@ -3098,9 +3101,6 @@
       setTimeout(adjustBackToTopPosition, 2500);
   });
   </script>
-	
-  <script src="/js/news.js" defer></script>
-  <script src="/js/main.js" defer></script>
 
   <!-- PULIZIA SERVICE WORKER OBSOLETI -->
   <script>
