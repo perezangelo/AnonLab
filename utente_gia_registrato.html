@@ -154,13 +154,13 @@ body {
   <!-- CORPO CENTRALE -->
   <main class="error-main">
       <div class="error-container">
-          <h1>⚠ Utente già registrato</h1>
+          <h1><span aria-hidden="true">⚠ </span>Utente già registrato</h1>
 
           <p>
-              L'indirizzo email risulta già presente nel sistema.<br>
-              Se hai dimenticato la password, puoi recuperarla dalla pagina dedicata.<br><br>
-              Verrai reindirizzato automaticamente tra pochi secondi.
-          </p>
+    L'indirizzo email risulta già presente nel sistema.<br>
+    Se hai dimenticato la password, puoi recuperarla dalla pagina dedicata.<br><br>
+    Verrai reindirizzato automaticamente tra <strong id="countdown" style="color: #00eaff;">5</strong> secondi.
+</p>
 
           <div class="error-links">
               <a href="/recupera.html">Recupera Password</a>
@@ -173,12 +173,22 @@ body {
   <!-- FOOTER (Iniettato automaticamente da ui.js) -->
   <div id="footer" aria-label="Piè di pagina"></div>
 
-  <!-- Reindirizzamento automatico al login -->
-  <script>
-      setTimeout(() => {
-          window.location.href = "/login.html";
-      }, 5000);
-  </script>
+  <!-- Reindirizzamento automatico con countdown visivo -->
+<script>
+    let secondsLeft = 5;
+    const countdownEl = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+        secondsLeft--;
+        if (countdownEl) {
+            countdownEl.textContent = secondsLeft;
+        }
+        if (secondsLeft <= 0) {
+            clearInterval(timer);
+            window.location.href = "/login.html";
+        }
+    }, 1000);
+</script>
 
 </body>
 </html>
