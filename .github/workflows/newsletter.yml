@@ -4,7 +4,7 @@ on:
   schedule:
     # Ogni lunedì alle 08:00 UTC (09:00/10:00 ora italiana)
     - cron: "0 8 * * 1"
-  workflow_dispatch: # Permette di avviare il test a mano con un click su GitHub
+  workflow_dispatch: # Permette l'avvio manuale con un click
 
 jobs:
   dispatch-newsletter:
@@ -26,11 +26,11 @@ jobs:
       env:
         GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         NEWSLETTER_TOKEN: ${{ secrets.NEWSLETTER_TOKEN }}
-      run: python generate_news.py
+      run: python scripts/generate_news.py
 
     - name: Spedisci newsletter agli iscritti
       run: |
-        echo "Avvio invio della newsletter settimanale aggiornata..."
+        echo "Avvio invio newsletter settimanale aggiornata..."
         sleep 3
         RISPOSTA=$(curl -s "https://angelonline.altervista.org/backend/send-weekly-newsletter.php?token=${{ secrets.NEWSLETTER_TOKEN }}")
         echo "Risposta del server: $RISPOSTA"
