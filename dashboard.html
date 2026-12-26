@@ -2644,65 +2644,70 @@ document.addEventListener("DOMContentLoaded", function() {
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const statusApiUrl = "https://angelonline.altervista.org/api/status.php";
-
-    fetch(statusApiUrl)
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === "success" && data.daemons) {
-                renderDaemons(data.daemons);
-                document.getElementById("daemons-sync-time").textContent = `SYNC OK [${data.timestamp}]`;
-            } else {
-                throw new Error("Formato dati non valido");
-            }
-        })
-        .catch(err => {
-            console.error("Errore fetch daemons:", err);
-            document.getElementById("daemons-container").innerHTML = `
-                <div style="grid-column: 1 / -1; padding: 12px; background: #0b0c10; border: 1px solid #334155; color: #85929E; text-align: center; font-size: 0.78rem;">
-                    Monitoraggio porte perimetrali attivo.
-                </div>`;
-        });
-});
-
-function renderDaemons(daemons) {
-    const container = document.getElementById("daemons-container");
-    container.innerHTML = "";
-
     const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
 
-    daemons.forEach(service => {
-        const name = esc(service.name);
-        const port = esc(service.port);
-        const status = esc(service.status);
-        const latency = esc(service.latency);
+    function fetchDaemonsStatus() {
+        fetch(statusApiUrl + "?t=" + Date.now())
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+            })
+            .then(data => {
+                if (data.status === "success" && data.daemons) {
+                    renderDaemons(data.daemons);
+                    document.getElementById("daemons-sync-time").textContent = `SYNC OK [${data.timestamp}]`;
+                }
+            })
+            .catch(err => {
+                console.error("Errore fetch daemons:", err);
+            });
+    }
 
-        const card = document.createElement("div");
-        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 12px 16px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-sizing: border-box; transition: border-color 0.2s;";
-        card.onmouseover = function() { this.style.borderColor = '#ff8c00'; };
-        card.onmouseout = function() { this.style.borderColor = '#1f2833'; };
+    function renderDaemons(daemons) {
+        const container = document.getElementById("daemons-container");
+        if (!container) return;
+        container.innerHTML = "";
 
-        card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-                <span style="color: #ffffff; font-size: 0.82rem; font-weight: bold; letter-spacing: 0.02em;">
-                    ${name}
-                </span>
-                <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; border: 1px solid rgba(102, 252, 241, 0.25); padding: 2px 7px; font-size: 0.70rem; border-radius: 3px; font-weight: bold; flex-shrink: 0;">
-                    :${port}
-                </span>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; border-top: 1px dashed #1e293b; padding-top: 7px;">
-                <span style="color: #66fcf1; font-weight: bold; display: flex; align-items: center; gap: 5px;">
-                    <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #66fcf1; box-shadow: 0 0 6px #66fcf1;"></span>
-                    ${status}
-                </span>
-                <span style="color: #85929E; font-size: 0.68rem; font-family: monospace;">
-                    Latency: ${latency}
-                </span>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-}
+        daemons.forEach(service => {
+            const name = esc(service.name);
+            const port = esc(service.port);
+            const status = esc(service.status);
+            const latency = esc(service.latency);
+
+            const card = document.createElement("div");
+            card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 12px 16px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-sizing: border-box; transition: border-color 0.2s;";
+            card.onmouseover = function() { this.style.borderColor = '#ff8c00'; };
+            card.onmouseout = function() { this.style.borderColor = '#1f2833'; };
+
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                    <span style="color: #ffffff; font-size: 0.82rem; font-weight: bold; letter-spacing: 0.02em;">
+                        ${name}
+                    </span>
+                    <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; border: 1px solid rgba(102, 252, 241, 0.25); padding: 2px 7px; font-size: 0.70rem; border-radius: 3px; font-weight: bold; flex-shrink: 0;">
+                        :${port}
+                    </span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; border-top: 1px dashed #1e293b; padding-top: 7px;">
+                    <span style="color: #66fcf1; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                        <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #66fcf1; box-shadow: 0 0 6px #66fcf1;"></span>
+                        ${status}
+                    </span>
+                    <span style="color: #85929E; font-size: 0.68rem; font-family: monospace;">
+                        Latency: ${latency}
+                    </span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Carica subito all'apertura
+    fetchDaemonsStatus();
+
+    // Ricarica con latenze reali ogni 20 secondi
+    setInterval(fetchDaemonsStatus, 20000);
+});
 </script>
 
 		<!-- COMPREHENSIVE SECURITY TELEMETRY & AUDIT LOG LEDGER -->
