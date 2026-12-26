@@ -2451,6 +2451,14 @@ document.addEventListener("DOMContentLoaded", function() {
     // CORRETTO: punta al vero dominio di backend su angelonline
     const phpTerminalUrl = "https://angelonline.altervista.org/api/terminal.php";
 
+    // Helper per l'escape HTML anti-XSS
+    const escHtml = window.escHtml || (s => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;"));
+
     function executeCommand() {
         const rawCmd = input.value.trim();
         if (!rawCmd) return;
@@ -2499,7 +2507,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 </script>
-
+		
 		<!-- LIVE NETWORK DAEMONS & PORT STATUS MONITOR -->
 <div class="dashboard-widget daemons-status-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
