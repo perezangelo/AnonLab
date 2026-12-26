@@ -502,8 +502,9 @@
     </span>
   </div>
 
-  <div style="display:grid; grid-template-columns: 1fr 280px; gap:20px; align-items:stretch;">
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px;">
+<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+      
+      <!-- CARD 1 -->
       <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f97316; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Incidenti aperti</span>
@@ -512,6 +513,7 @@
         <p id="soc-incidents" style="font-family:ui-monospace, monospace; color:#f97316; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
+      <!-- CARD 2 -->
       <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #ef4444; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Minacce critiche</span>
@@ -520,6 +522,7 @@
         <p id="soc-critical" style="font-family:ui-monospace, monospace; color:#ef4444; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
+      <!-- CARD 3 -->
       <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #eab308; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Allarmi attivi</span>
@@ -528,6 +531,7 @@
         <p id="soc-alerts" style="font-family:ui-monospace, monospace; color:#eab308; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
+      <!-- CARD 4 -->
       <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #a855f7; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Zero‑day</span>
@@ -535,6 +539,25 @@
         </div>
         <p id="soc-zeroday" style="font-family:ui-monospace, monospace; color:#a855f7; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
+
+      <!-- CARD 5 (NUOVA: Sfruttamento KEV / Exploit) -->
+      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Exploit CISA KEV</span>
+          <span style="font-size:0.90rem;">⚡</span>
+        </div>
+        <p id="soc-kev" style="font-family:ui-monospace, monospace; color:#38bdf8; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">ACTIVE</p>
+      </div>
+
+      <!-- CARD 6 (NUOVA: Nodi Sentinella / Isolamento) -->
+      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Host Isolati</span>
+          <span style="font-size:0.90rem;">🛡️</span>
+        </div>
+        <p id="soc-isolated" style="font-family:ui-monospace, monospace; color:#10b981; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">100%</p>
+      </div>
+
     </div>
 
     <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
@@ -972,7 +995,7 @@
                     const statoColor = data.stato.includes("CRITICO") ? "#ff2828" : (data.stato.includes("ELEVATA") ? "#ffaa00" : "#34d399");
 
                     box.innerHTML = `
-                      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:14px;">
+                      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:14px;">
                         <div style="background:#030712; padding:8px 12px; border:1px solid #1e293b; border-radius:4px;">
                           <span style="color:#8ca3b8; font-size:11.5px;">MINACCE FILTRATE:</span><br>
                           <strong style="color:#00eaff; font-size:15px;">${esc(data.minacce)}</strong>
@@ -2598,7 +2621,7 @@ function renderDaemons(daemons) {
     </div>
 
     <!-- Metriche di Sistema -->
-    <div id="audit-metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px;">
+    <div id="audit-metrics-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;">
         <div style="background: #11141a; border: 1px solid #1f2833; padding: 10px; border-radius: 3px; text-align: center;">
             <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">CPU LOAD</div>
             <div id="metric-cpu" style="color: #66fcf1; font-size: 0.95rem; font-weight: bold;">LIVE</div>
@@ -2722,7 +2745,7 @@ function renderAuditLogs(logs) {
     </div>
 
     <!-- Pannello Statistiche Globali -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;">
         <div style="background: #11141a; border: 1px solid #1f2833; padding: 12px; border-radius: 3px; border-left: 3px solid #66fcf1;">
             <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">THREATS MITIGATED (24H)</div>
             <div id="stat-mitigated" style="color: #66fcf1; font-size: 1.1rem; font-weight: bold;">LIVE</div>
