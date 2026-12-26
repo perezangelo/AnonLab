@@ -479,7 +479,71 @@
   </div>
 </div>
 
-<!-- EXECUTIVE SECURITY POSTURE & KPI TILES -->
+<!-- ============================================================
+     EXECUTIVE SECURITY POSTURE & KPI TILES (PERFECT BALANCE)
+============================================================ -->
+<style>
+  .posture-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .posture-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    height: 100%;
+  }
+  .posture-kpi-tile {
+    background: #030712;
+    border: 1px solid #1e293b;
+    padding: 14px 16px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 84px;
+  }
+  .posture-score-tile {
+    background: #030712;
+    /* Alone radiale ciano che riempie morbidamente lo spazio orizzontale */
+    background-image: radial-gradient(circle at 50% 50%, rgba(0, 234, 255, 0.08) 0%, rgba(3, 7, 18, 0) 75%);
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    gap: 12px;
+    position: relative;
+  }
+
+  @media (max-width: 900px) {
+    .posture-main-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .posture-score-tile {
+      padding: 24px 16px;
+      min-height: 210px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .posture-kpi-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>
+
 <div class="soc-card" style="
   background: #090e17;
   border: 1px solid #1e293b;
@@ -490,6 +554,7 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
 ">
+  <!-- HEADER SEZIONE -->
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #1e293b; padding-bottom:10px;">
     <div>
       <h3 style="margin:0; font-size:0.95rem; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em; font-weight:700;">
@@ -502,10 +567,13 @@
     </span>
   </div>
 
-<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
-      
-      <!-- CARD 1 -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #f97316; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+  <!-- GRIGLIA PRINCIPALE (SINISTRA: 4 KPI 2x2 | DESTRA: SECURITY SCORE) -->
+  <div class="posture-main-grid">
+
+    <!-- SINISTRA: LE 4 CARD KPI -->
+    <div class="posture-kpi-grid">
+      <!-- KPI 1 -->
+      <div class="posture-kpi-tile" style="border-left:3px solid #f97316;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Incidenti aperti</span>
           <span style="font-size:0.90rem;">🔥</span>
@@ -513,8 +581,8 @@
         <p id="soc-incidents" style="font-family:ui-monospace, monospace; color:#f97316; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
-      <!-- CARD 2 -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #ef4444; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+      <!-- KPI 2 -->
+      <div class="posture-kpi-tile" style="border-left:3px solid #ef4444;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Minacce critiche</span>
           <span style="font-size:0.90rem;">🛑</span>
@@ -522,8 +590,8 @@
         <p id="soc-critical" style="font-family:ui-monospace, monospace; color:#ef4444; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
-      <!-- CARD 3 -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #eab308; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+      <!-- KPI 3 -->
+      <div class="posture-kpi-tile" style="border-left:3px solid #eab308;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Allarmi attivi</span>
           <span style="font-size:0.90rem;">⚠️</span>
@@ -531,52 +599,39 @@
         <p id="soc-alerts" style="font-family:ui-monospace, monospace; color:#eab308; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
 
-      <!-- CARD 4 -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #a855f7; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
+      <!-- KPI 4 -->
+      <div class="posture-kpi-tile" style="border-left:3px solid #a855f7;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Zero‑day</span>
           <span style="font-size:0.90rem;">🧪</span>
         </div>
         <p id="soc-zeroday" style="font-family:ui-monospace, monospace; color:#a855f7; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">0</p>
       </div>
+    </div>
 
-      <!-- CARD 5 (NUOVA: Sfruttamento KEV / Exploit) -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #38bdf8; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Exploit CISA KEV</span>
-          <span style="font-size:0.90rem;">⚡</span>
-        </div>
-        <p id="soc-kev" style="font-family:ui-monospace, monospace; color:#38bdf8; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">ACTIVE</p>
+    <!-- DESTRA: SECURITY SCORE (BILANCIATO E CENTRATO AL 100%) -->
+    <div class="posture-score-tile">
+      <!-- Titolo Box -->
+      <div style="font-size:0.72rem; font-weight:700; color:#00eaff; text-transform:uppercase; letter-spacing:0.06em;">
+        Security Index
       </div>
 
-      <!-- CARD 6 (NUOVA: Nodi Sentinella / Isolamento) -->
-      <div style="background:#030712; border:1px solid #1e293b; border-left:3px solid #10b981; padding:12px 14px; border-radius:6px; display:flex; flex-direction:column; justify-content:space-between;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="color:#94a3b8; font-size:0.72rem; font-weight:600; text-transform:uppercase;">Host Isolati</span>
-          <span style="font-size:0.90rem;">🛡️</span>
-        </div>
-        <p id="soc-isolated" style="font-family:ui-monospace, monospace; color:#10b981; font-size:1.8rem; font-weight:800; margin:8px 0 0 0; line-height:1;">100%</p>
-      </div>
-
-    <div style="background:#030712; border:1px solid #1e293b; border-radius:6px; padding:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-      <div style="font-size:0.75rem; font-weight:700; color:#00eaff; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">
-        Security Score
-      </div>
-
+      <!-- Cerchio Metrica Dinamica -->
       <div id="security-circle" style="
-          width: 110px;
-          height: 110px;
+          width: 114px;
+          height: 114px;
           border-radius: 50%;
           background: conic-gradient(#00eaff 0% 78%, #1e293b 78% 100%);
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 16px rgba(0, 234, 255, 0.25);
+          box-shadow: 0 0 20px rgba(0, 234, 255, 0.22);
           transition: background 0.6s ease;
+          flex-shrink: 0;
       ">
         <div style="
-            width: 82px;
-            height: 82px;
+            width: 86px;
+            height: 86px;
             border-radius: 50%;
             background: #030712;
             display: flex;
@@ -584,15 +639,32 @@
             align-items: center;
             justify-content: center;
         ">
-          <span id="security-score" style="font-family:ui-monospace, monospace; color:#fff; font-size:1.7rem; font-weight:800; line-height:1;">0</span>
-          <span style="font-size:0.60rem; color:#64748b; font-weight:600; text-transform:uppercase; margin-top:2px;">INDEX</span>
+          <span id="security-score" style="font-family:ui-monospace, monospace; color:#fff; font-size:1.85rem; font-weight:800; line-height:1;">0</span>
+          <span style="font-size:0.58rem; color:#64748b; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-top:3px;">PTS</span>
         </div>
       </div>
 
-      <div id="security-status" style="color:#00eaff; font-size:0.75rem; font-weight:700; margin-top:10px; font-family:ui-monospace, monospace;">
-        Stato: —
+      <!-- Pillola Stato e Parametro di Riferimento -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:5px; width:100%;">
+        <div id="security-status" style="
+            color:#00eaff;
+            font-size:0.72rem;
+            font-weight:700;
+            font-family:ui-monospace, monospace;
+            background:rgba(0, 234, 255, 0.08);
+            border:1px solid rgba(0, 234, 255, 0.25);
+            padding:3px 12px;
+            border-radius:12px;
+            letter-spacing:0.02em;
+        ">
+          Stato: —
+        </div>
+        <span style="font-size:0.64rem; color:#64748b; font-family:ui-monospace, monospace;">
+          Target SLA &ge; 85%
+        </span>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -2530,6 +2602,26 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 		
 		<!-- LIVE NETWORK DAEMONS & PORT STATUS MONITOR -->
+<style>
+  .daemons-responsive-grid {
+    display: grid;
+    /* Su desktop permette a 4-6 porte di stare perfettamente su un'unica riga */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .daemons-responsive-grid {
+      /* Su mobile piccolo si blocca a 2 colonne simmetriche */
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 380px) {
+    .daemons-responsive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 <div class="dashboard-widget daemons-status-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -2546,7 +2638,8 @@ document.addEventListener("DOMContentLoaded", function() {
         </span>
     </div>
 
-    <div id="daemons-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
+    <!-- CONTENITORE CORRETTO CON GRIGLIA COMPATTA E FLESSIBILE -->
+    <div id="daemons-container" class="daemons-responsive-grid">
         <div style="grid-column: 1 / -1; text-align: center; padding: 15px; color: #ff8c00; font-size: 0.8rem;">
             ⏳ Interrogazione servizi di rete su anonlab.altervista.org in corso...
         </div>
@@ -2582,18 +2675,18 @@ function renderDaemons(daemons) {
 
     daemons.forEach(service => {
         const card = document.createElement("div");
-        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 12px; border-radius: 3px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s;";
+        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 10px 12px; border-radius: 3px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-sizing: border-box; transition: border-color 0.2s;";
         card.onmouseover = function() { this.style.borderColor = '#ff8c00'; };
         card.onmouseout = function() { this.style.borderColor = '#1f2833'; };
 
         card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="color: #ffffff; font-size: 0.8rem; font-weight: bold;">${service.name}</span>
-                <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; padding: 1px 5px; font-size: 0.68rem; border-radius: 2px;">:${service.port}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
+                <span style="color: #ffffff; font-size: 0.78rem; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${service.name}</span>
+                <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; padding: 1px 4px; font-size: 0.65rem; border-radius: 2px; flex-shrink: 0;">:${service.port}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.70rem; margin-top: 4px; border-top: 1px dashed #1a222d; padding-top: 5px;">
                 <span style="color: #66fcf1; font-weight: bold;">● ${service.status}</span>
-                <span style="color: #85929E;">Latency: ${service.latency}</span>
+                <span style="color: #85929E; font-size: 0.65rem;">${service.latency}</span>
             </div>
         `;
         container.appendChild(card);
