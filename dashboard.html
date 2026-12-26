@@ -2601,29 +2601,24 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 		
-		<!-- LIVE NETWORK DAEMONS & PORT STATUS MONITOR -->
+		<!-- LIVE NETWORK DAEMONS & PORT STATUS MONITOR (GRIGLIA 2x2) -->
 <style>
-  .daemons-responsive-grid {
+  .daemons-2x2-grid {
     display: grid;
-    /* Su desktop permette a 4-6 porte di stare perfettamente su un'unica riga */
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
+    /* 2 colonne fisse di uguale larghezza su Desktop e Tablet */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
-  @media (max-width: 600px) {
-    .daemons-responsive-grid {
-      /* Su mobile piccolo si blocca a 2 colonne simmetriche */
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 380px) {
-    .daemons-responsive-grid {
+  @media (max-width: 550px) {
+    .daemons-2x2-grid {
+      /* 1 colonna solo su schermi smartphone molto stretti */
       grid-template-columns: 1fr;
     }
   }
 </style>
 
 <div class="dashboard-widget daemons-status-widget" style="background: #0b0c10; border: 1px solid #1f2833; border-top: 3px solid #ff8c00; padding: 20px; border-radius: 4px; margin-top: 25px; font-family: monospace;">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1f2833; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <span style="font-size: 1.2rem;">⚡</span>
             <div>
@@ -2638,8 +2633,8 @@ document.addEventListener("DOMContentLoaded", function() {
         </span>
     </div>
 
-    <!-- CONTENITORE CORRETTO CON GRIGLIA COMPATTA E FLESSIBILE -->
-    <div id="daemons-container" class="daemons-responsive-grid">
+    <!-- CONTENITORE GRIGLIA 2x2 -->
+    <div id="daemons-container" class="daemons-2x2-grid">
         <div style="grid-column: 1 / -1; text-align: center; padding: 15px; color: #ff8c00; font-size: 0.8rem;">
             ⏳ Interrogazione servizi di rete su anonlab.altervista.org in corso...
         </div>
@@ -2673,20 +2668,36 @@ function renderDaemons(daemons) {
     const container = document.getElementById("daemons-container");
     container.innerHTML = "";
 
+    const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
     daemons.forEach(service => {
+        const name = esc(service.name);
+        const port = esc(service.port);
+        const status = esc(service.status);
+        const latency = esc(service.latency);
+
         const card = document.createElement("div");
-        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 10px 12px; border-radius: 3px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-sizing: border-box; transition: border-color 0.2s;";
+        card.style.cssText = "background: #11141a; border: 1px solid #1f2833; padding: 12px 16px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-sizing: border-box; transition: border-color 0.2s;";
         card.onmouseover = function() { this.style.borderColor = '#ff8c00'; };
         card.onmouseout = function() { this.style.borderColor = '#1f2833'; };
 
         card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
-                <span style="color: #ffffff; font-size: 0.78rem; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${service.name}</span>
-                <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; padding: 1px 4px; font-size: 0.65rem; border-radius: 2px; flex-shrink: 0;">:${service.port}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <span style="color: #ffffff; font-size: 0.82rem; font-weight: bold; letter-spacing: 0.02em;">
+                    ${name}
+                </span>
+                <span style="background: rgba(102, 252, 241, 0.1); color: #66fcf1; border: 1px solid rgba(102, 252, 241, 0.25); padding: 2px 7px; font-size: 0.70rem; border-radius: 3px; font-weight: bold; flex-shrink: 0;">
+                    :${port}
+                </span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.70rem; margin-top: 4px; border-top: 1px dashed #1a222d; padding-top: 5px;">
-                <span style="color: #66fcf1; font-weight: bold;">● ${service.status}</span>
-                <span style="color: #85929E; font-size: 0.65rem;">${service.latency}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; border-top: 1px dashed #1e293b; padding-top: 7px;">
+                <span style="color: #66fcf1; font-weight: bold; display: flex; align-items: center; gap: 5px;">
+                    <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #66fcf1; box-shadow: 0 0 6px #66fcf1;"></span>
+                    ${status}
+                </span>
+                <span style="color: #85929E; font-size: 0.68rem; font-family: monospace;">
+                    Latency: ${latency}
+                </span>
             </div>
         `;
         container.appendChild(card);
