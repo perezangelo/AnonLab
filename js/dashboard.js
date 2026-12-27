@@ -123,7 +123,7 @@
     }
 
     // --- THREAT INTEL FETCH ---
-async function fetchThreat() {
+    async function fetchThreat() {
       try {
         const res = await fetch(THREAT_API + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -137,45 +137,40 @@ async function fetchThreat() {
           attacksChart.update('none');
         }
 
-        if (eventLogBox) {
-          if (Array.isArray(data.event_log) && data.event_log.length > 0) {
-            let htmlBuffer = '';
-            data.event_log.forEach(function (item) {
-              const rawSev = (item.severity || 'INFO').toUpperCase();
-              const sev = escapeHtml(rawSev);
-              const isCrit = rawSev === 'CRITICAL';
-              const isWarn = rawSev === 'WARNING';
-              const badgeColor = isCrit ? '#f87171' : isWarn ? '#fbbf24' : '#38bdf8';
-              const badgeBg = isCrit ? 'rgba(239,68,68,0.1)' : isWarn ? 'rgba(245,158,11,0.1)' : 'rgba(56,189,248,0.1)';
+        if (eventLogBox && Array.isArray(data.event_log) && data.event_log.length) {
+          let htmlBuffer = '';
+          data.event_log.forEach(function (item) {
+            const rawSev = (item.severity || 'INFO').toUpperCase();
+            const sev = escapeHtml(rawSev);
+            const isCrit = rawSev === 'CRITICAL';
+            const isWarn = rawSev === 'WARNING';
+            const badgeColor = isCrit ? '#f87171' : isWarn ? '#fbbf24' : '#38bdf8';
+            const badgeBg = isCrit ? 'rgba(239,68,68,0.1)' : isWarn ? 'rgba(245,158,11,0.1)' : 'rgba(56,189,248,0.1)';
 
-              const itemTime = escapeHtml(item.time || '');
-              const itemId = escapeHtml(item.id || '');
-              const itemSource = escapeHtml(item.source || '');
-              const itemEvent = escapeHtml(item.event || '');
-              const itemVendor = escapeHtml(item.vendor || '');
-              const itemProduct = escapeHtml(item.product || '');
-              const vendorDetails = itemVendor ? ' · ' + itemVendor + (itemProduct ? ' / ' + itemProduct : '') : '';
+            const itemTime = escapeHtml(item.time || '');
+            const itemId = escapeHtml(item.id || '');
+            const itemSource = escapeHtml(item.source || '');
+            const itemEvent = escapeHtml(item.event || '');
+            const itemVendor = escapeHtml(item.vendor || '');
+            const itemProduct = escapeHtml(item.product || '');
+            const vendorDetails = itemVendor ? ' · ' + itemVendor + (itemProduct ? ' / ' + itemProduct : '') : '';
 
-              htmlBuffer += `
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed #1e293b;padding-bottom:6px;gap:8px;">
-                  <div style="min-width:0;flex:1;">
-                    <span style="color:#64748b;">[${itemTime}]</span>
-                    <strong style="color:#38bdf8;margin-left:4px;">${itemId}</strong>
-                    <span style="color:#94a3b8;font-size:0.6rem;margin-left:4px;">${itemSource}</span>
-                    <div style="color:#e2e8f0;margin-top:2px;font-size:0.7rem;word-break:break-word;">
-                      ${itemEvent} ${vendorDetails}
-                    </div>
+            htmlBuffer += `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed #1e293b;padding-bottom:6px;gap:8px;">
+                <div style="min-width:0;flex:1;">
+                  <span style="color:#64748b;">[${itemTime}]</span>
+                  <strong style="color:#38bdf8;margin-left:4px;">${itemId}</strong>
+                  <span style="color:#94a3b8;font-size:0.6rem;margin-left:4px;">${itemSource}</span>
+                  <div style="color:#e2e8f0;margin-top:2px;font-size:0.7rem;word-break:break-word;">
+                    ${itemEvent} ${vendorDetails}
                   </div>
-                  <span style="background:${badgeBg};color:${badgeColor};border:1px solid ${badgeColor};padding:1px 5px;font-size:0.6rem;border-radius:3px;font-weight:bold;white-space:nowrap;">
-                    ${sev}
-                  </span>
-                </div>`;
-            });
-            eventLogBox.innerHTML = htmlBuffer;
-          } else {
-            // Se non ci sono log, mostriamo lo stato pulito senza congelare la UI
-            eventLogBox.innerHTML = '<div style="color:#64748b;text-align:center;margin:auto;font-size:0.75rem;">Nessuna violazione o alert registrato al perimetro.</div>';
-          }
+                </div>
+                <span style="background:${badgeBg};color:${badgeColor};border:1px solid ${badgeColor};padding:1px 5px;font-size:0.6rem;border-radius:3px;font-weight:bold;white-space:nowrap;">
+                  ${sev}
+                </span>
+              </div>`;
+          });
+          eventLogBox.innerHTML = htmlBuffer;
         }
       } catch (e) {
         console.error('SOC threat_intel error:', e);
