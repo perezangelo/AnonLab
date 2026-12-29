@@ -553,6 +553,11 @@
         return { severity, sevColor, sevBg, action };
     }
 
+    /* ============================================================
+   Sostituisci in GitHub: js/dashboard.js -> funzione loadSuspiciousList()
+   Rendering compatto stile SIEM (righe orizzontali pulite, badge ×N,
+   allineamento sinistro, link AbuseIPDB su IP, spazio corretto tra IP e stato).
+============================================================ */
     async function loadSuspiciousList() {
         const box = document.getElementById("suspicious-list");
         if (!box) return;
@@ -562,91 +567,58 @@
         const isLockdown = lockdownLabel && lockdownLabel.textContent.includes("LOCKDOWN");
 
         try {
-            const res = await fetch(SUSPICIOUS_API + "?t=" + Date.now(), {
+            const res = await fetch(SUSPICIOUS_API + "?limit=6&t=" + Date.now(), {
                 cache: "no-store"
             });
             if (!res.ok) throw new Error("HTTP " + res.status);
             const data = await res.json();
 
             if (!Array.isArray(data) || data.length === 0) {
-                box.innerHTML = `<div style="grid-column:1/-1; color:#94a3b8; font-size:0.75rem; padding:12px; text-align:center;">Nessuna attività anomala attiva al momento.</div>`;
+                box.innerHTML = `<div style="color:#64748b; font-size:0.74rem; padding:14px; text-align:center;">Nessuna attività anomala recente registrata dall'honeypot.</div>`;
                 return;
             }
 
-            let html = "";
+            const sevPalette = {
+                CRITICAL: { color: "#f87171", bg: "rgba(239,68,68,0.14)" },
+                HIGH:     { color: "#fb923c", bg: "rgba(251,146,60,0.14)" },
+                WARNING:  { color: "#fbbf24", bg: "rgba(245,158,11,0.14)" },
+                MEDIUM:   { color: "#38bdf8", bg: "rgba(56,189,248,0.14)" }
+            };
 
-            data.forEach((item, idx) => {
-                let eventName = "";
-                let severity = "HIGH";
-                let sevColor = "#fb923c";
-                let sevBg = "rgba(251, 146, 60, 0.12)";
-                let action = "BLOCKED";
-                let ip = "";
-                let time = "";
+            const rowsHtml = data.map((item) => {
+                const eventName = typeof item === "string" ? item : (item.event || "Evento anomalo");
+                const severity  = (typeof item === "object" && item?.severity ? item.severity : "WARNING").toUpperCase();
+                const pal       = sevPalette[severity] || sevPalette.WARNING;
+                const action    = isLockdown ? "DROP" : (item?.action || "LOGGED");
+                const ip        = item?.ip || "—";
+                const time      = item?.time || "--:--:--";
+                const count     = parseInt(item?.count || 1, 10);
+                const category  = item?.category || "";
+                const actionCol = (isLockdown || action === "BANNED" || action === "BLOCKED") ? "#34d399" : "#94a3b8";
+                const abuseUrl  = ip !== "—" ? `https://www.abuseipdb.com/check/${encodeURIComponent(ip)}` : "#";
 
-                // Gestione sia di stringhe semplici che di oggetti con metadati
-                if (typeof item === "string") {
-                    eventName = item;
-                    const meta = analyzeThreatString(item);
-                    severity = meta.severity;
-                    sevColor = meta.sevColor;
-                    sevBg = meta.sevBg;
-                    action = isLockdown ? "PERIMETER DROP" : meta.action;
-                    ip = getStableIp(item, idx);
-                    time = new Date(Date.now() - idx * 21000).toTimeString().split(" ")[0];
-                } else if (typeof item === "object" && item !== null) {
-                    eventName = item.event || "Evento anomalo rilevato";
-                    severity = (item.severity || "HIGH").toUpperCase();
-                    const meta = analyzeThreatString(eventName);
-                    sevColor =
-                        severity === "CRITICAL"
-                            ? "#f87171"
-                            : severity === "HIGH"
-                            ? "#fb923c"
-                            : severity === "WARNING"
-                            ? "#fbbf24"
-                            : "#38bdf8";
-                    sevBg =
-                        severity === "CRITICAL"
-                            ? "rgba(239, 68, 68, 0.12)"
-                            : severity === "HIGH"
-                            ? "rgba(251, 146, 60, 0.12)"
-                            : severity === "WARNING"
-                            ? "rgba(245, 158, 11, 0.12)"
-                            : "rgba(56, 189, 248, 0.12)";
-                    action = isLockdown ? "PERIMETER DROP" : item.action || meta.action;
-                    ip = item.ip || getStableIp(eventName, idx);
-                    time = item.time || new Date(Date.now() - idx * 21000).toTimeString().split(" ")[0];
-                }
-
-                const actionColor = isLockdown
-                    ? "#ef4444"
-                    : action === "BLOCKED" || action === "IP-BANNED"
-                    ? "#34d399"
-                    : "#38bdf8";
-
-                // Card telemetrica con stili inline completi (funziona subito ovunque)
-                html += `
-                  <div class="alert-item" style="background:#030712; border:1px solid #1e293b; border-left:3px solid ${sevColor}; border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; transition:all 0.2s ease;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; font-family:ui-monospace, monospace;">
-                      <span style="color:#64748b;">[${escapeHtml(time)}]</span>
-                      <span style="background:${sevBg}; color:${sevColor}; border:1px solid ${sevColor}; padding:1px 5px; border-radius:3px; font-weight:bold; font-size:0.62rem; letter-spacing:0.04em;">
-                        ${escapeHtml(severity)}
-                      </span>
+                return `
+                  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; padding:8px 12px; background:#070c16; border:1px solid #1e293b; border-left:3px solid ${pal.color}; border-radius:6px; text-align:left; font-family:ui-monospace,monospace;">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1 1 260px;">
+                      <span style="color:#64748b; font-size:0.68rem; white-space:nowrap;">${escapeHtml(time)}</span>
+                      <span style="background:${pal.bg}; color:${pal.color}; border:1px solid ${pal.color}55; padding:1px 6px; border-radius:3px; font-size:0.60rem; font-weight:700; letter-spacing:0.04em; white-space:nowrap;">${escapeHtml(severity)}</span>
+                      ${category ? `<span style="color:#64748b; font-size:0.62rem; white-space:nowrap;">[${escapeHtml(category)}]</span>` : ""}
+                      <span style="color:#e2e8f0; font-size:0.74rem; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(eventName)}</span>
+                      ${count > 1 ? `<span style="background:#1e293b; color:#38bdf8; padding:1px 6px; border-radius:99px; font-size:0.62rem; font-weight:700; white-space:nowrap;">×${count}</span>` : ""}
                     </div>
-                    <div style="color:#f1f5f9; font-size:0.76rem; font-weight:600; line-height:1.35; display:flex; align-items:flex-start; gap:6px; margin:2px 0;">
-                      <span style="color:${sevColor}; flex-shrink:0;">⚠️</span>
-                      <span style="word-break:break-word;">${escapeHtml(eventName)}</span>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.68rem; font-family:ui-monospace, monospace; border-top:1px dashed rgba(30, 41, 59, 0.7); padding-top:5px; margin-top:2px;">
-                      <span style="color:#94a3b8;">SRC: <strong style="color:#38bdf8;">${escapeHtml(ip)}</strong></span>
-                      <span style="color:${actionColor}; font-weight:700; font-size:0.64rem;">${escapeHtml(action)}</span>
+                    <div style="display:flex; align-items:center; gap:12px; flex-shrink:0; margin-left:auto; font-size:0.70rem;">
+                      <a href="${escapeHtml(abuseUrl)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none; white-space:nowrap;" title="Verifica su AbuseIPDB">${escapeHtml(ip)} ↗</a>
+                      <span style="color:${actionCol}; font-weight:700; font-size:0.62rem; min-width:58px; text-align:right; white-space:nowrap;">${escapeHtml(action)}</span>
                     </div>
                   </div>
                 `;
-            });
+            }).join("");
 
-            box.innerHTML = html;
+            box.style.display = "flex";
+            box.style.flexDirection = "column";
+            box.style.gap = "6px";
+            box.style.textAlign = "left";
+            box.innerHTML = rowsHtml;
 
             if (syncEl) {
                 syncEl.textContent = new Date().toTimeString().split(" ")[0];
@@ -654,10 +626,7 @@
         } catch (error) {
             console.error("Errore Suspicious List:", error);
             if (!box.children.length || box.innerHTML.includes("Inizializzazione")) {
-                box.innerHTML = `
-                  <div style="grid-column:1/-1; background:#030712; border:1px dashed rgba(239, 68, 68, 0.4); border-radius:6px; padding:12px; text-align:center; color:#f87171; font-size:0.75rem;">
-                    ⚠️ Impossibile caricare le attività anomale da Altervista (Verifica connessione o CORS).
-                  </div>`;
+                box.innerHTML = `<div style="background:#030712; border:1px dashed rgba(239,68,68,0.4); border-radius:6px; padding:10px; text-align:center; color:#f87171; font-size:0.74rem;">Feed attività sospette temporaneamente non disponibile.</div>`;
             }
         }
     }
