@@ -763,8 +763,8 @@
           </span>
         </div>
 
-        <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
-          Traffico di rete perimetrale suddiviso per protocollo e porta applicativa (KB/s).
+                <p style="color:#94a3b8; font-size:13px; margin-top:8px; margin-bottom:15px; line-height:1.5;">
+          Distribuzione reale dei vettori intercettati dall'honeypot.
         </p>
 
         <div style="width:100%; height:220px; background:#030712; border:1px solid #1e293b; border-radius:6px; padding:15px; box-sizing:border-box;">
@@ -800,15 +800,16 @@
                         type: "bar",
                         data: {
                             labels: data.labels,
-                            datasets: [{
-                                label: "KB/s",
+                                                        datasets: [{
+                                label: "Eventi",
                                 data: data.values,
                                 backgroundColor: [
-                                    "#00eaffbb", // HTTPS
-                                    "#38bdf8bb", // HTTP
-                                    "#34d399bb", // DNS
-                                    "#ffaa00bb", // SSH (osservato)
-                                    "#ff3355bb"  // RDP (critico/scan)
+                                    "#00eaffbb", // Recon 404
+                                    "#ff3355bb", // Secret Probe
+                                    "#a855f7bb", // Config / VCS
+                                    "#ffaa00bb", // DB / Backup
+                                    "#38bdf8bb", // WP Brute
+                                    "#34d399bb"  // Shell / RCE
                                 ],
                                 borderRadius: 4
                             }]
@@ -1436,7 +1437,7 @@
 
             async function loadGeoIP() {
                 try {
-                    const res = await fetch("https://angelonline.altervista.org/soc/geoip_threats.php?nocache=1");
+                    const res = await fetch("https://angelonline.altervista.org/soc/geoip_threats.php");
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     const data = await res.json();
 
@@ -2728,13 +2729,11 @@ document.addEventListener("DOMContentLoaded", function() {
     </div>
 
     <!-- Metriche di Sistema -->
-    <div id="audit-metrics-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;">
-        <div style="background: #11141a; border: 1px solid #1f2833; padding: 10px; border-radius: 3px; text-align: center;">
-            <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">CPU LOAD</div>
+                <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">MEMORIA PHP</div>
             <div id="metric-cpu" style="color: #66fcf1; font-size: 0.95rem; font-weight: bold;">LIVE</div>
         </div>
         <div style="background: #11141a; border: 1px solid #1f2833; padding: 10px; border-radius: 3px; text-align: center;">
-            <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">RAM USAGE</div>
+            <div style="color: #85929E; font-size: 0.68rem; margin-bottom: 4px;">SALUTE CACHE</div>
             <div id="metric-ram" style="color: #ff8c00; font-size: 0.95rem; font-weight: bold;">NORMAL</div>
         </div>
         <div style="background: #11141a; border: 1px solid #1f2833; padding: 10px; border-radius: 3px; text-align: center;">
