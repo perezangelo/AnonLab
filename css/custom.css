@@ -393,6 +393,36 @@
 }
 
 /* ============================
+   FIX MOBILE .cyber-box & #exfilTable
+============================ */
+.cyber-box {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+}
+
+@media screen and (max-width: 768px) {
+    .cyber-box {
+        padding: 14px !important;
+        margin-bottom: 16px !important;
+    }
+
+    #exfilTable {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 0.82rem !important;
+    }
+
+    #exfilTable th,
+    #exfilTable td {
+        padding: 8px 6px !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+}
+
+/* ============================
    PAGINA TECH — NEON STYLE
 ============================ */
 .tech-intro {
