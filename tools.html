@@ -1275,112 +1275,200 @@
             }
             </script>
 
-            <!-- QR Code Generator -->
+<!-- QR Code Generator (100% Client-Side & Privacy-First) -->
             <div class="widget-large tools-box" id="qrcodegen" aria-label="QR Code Generator">
-                <div class="box-title-row">
-                    <img src="/img/qr.png" alt="Icona QR Code" width="46" height="46" class="box-title-icon">
-                    <h3>QR Code Generator</h3>
+                <div class="box-title-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="/img/qr.png" alt="Icona QR Code" width="46" height="46" class="box-title-icon">
+                        <h3 style="margin:0;">QR Code Generator</h3>
+                    </div>
+                    <span style="font-family:monospace; font-size:11px; color:#00eaff; background:rgba(0,234,255,0.08); border:1px solid #00eaff55; padding:2px 8px; border-radius:4px;">
+                        🔒 100% CLIENT-SIDE &amp; ZERO-LOG
+                    </span>
                 </div>
-                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
-    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: CODICI MATRIX 2D (QR) &amp; VALUTAZIONE RISCHI</strong>
-    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Codifica stringhe alfanumeriche o URL in una matrice bidimensionale a barre ad alta tolleranza d'errore (Reed-Solomon Error Correction).</p>
-    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il testo o l'indirizzo web e genera istantaneamente l'immagine renderizzata pronta per il salvataggio o la scansione.</p>
-    <p style="margin:0;"><strong>🛡️ Focus Sicurezza (Quishing Defense):</strong> Nella cyber security i codici QR sono spesso impiegati per aggirare i filtri antispam perimetrali nelle email (attacchi di <em>Quishing</em>). Generare e validare in anteprima i payload permette di condurre test di simulazione e awareness controllati.</p>
-</div>
 
-                <input id="qrInput" type="text" placeholder="Inserisci testo o URL"
-                       style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;">
+                <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin:14px 0; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
+                    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: CODICI MATRIX 2D (QR) &amp; VALUTAZIONE RISCHI</strong>
+                    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Codifica stringhe alfanumeriche o URL in una matrice bidimensionale ad alta tolleranza d'errore (Reed-Solomon Error Correction).</p>
+                    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Inserisci il testo o l'indirizzo web: il codice viene renderizzato all'istante nella memoria del tuo browser senza alcun passaggio su server remoti.</p>
+                    <p style="margin:0;"><strong>🛡️ Focus Sicurezza (Quishing Defense):</strong> Nella cyber security i codici QR sono spesso impiegati per aggirare i filtri antispam perimetrali nelle email (attacchi di <em>Quishing</em>). Generare e validare in anteprima i payload permette di condurre test di simulazione e awareness controllati.</p>
+                </div>
+
+                <input id="qrInput" type="text" placeholder="Inserisci testo, URL o payload da codificare..."
+                       style="width:100%; box-sizing:border-box; padding:12px; margin-bottom:12px; background:#030712; color:#00eaff; border:1px solid #00eaff; border-radius:4px; font-family:monospace; font-size:13px; outline:none;"
+                       onkeypress="if(event.key==='Enter') generateQR()">
 
                 <button onclick="generateQR()" style="
-                    width:100%; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; cursor:pointer;">
-                    Genera QR Code
+                    width:100%; padding:12px; background:#00eaff; color:#030712; font-weight:bold; font-family:monospace; font-size:13px; border:none; border-radius:4px; cursor:pointer; box-shadow:0 0 10px rgba(0,234,255,0.3); transition:0.2s;"
+                    onmouseover="this.style.boxShadow='0 0 16px #00eaff'" onmouseout="this.style.boxShadow='0 0 10px rgba(0,234,255,0.3)'">
+                    Genera QR Code (Client-Side)
                 </button>
 
                 <div id="qrResult" aria-live="polite" data-nosnippet style="
-                    background:#000; color:#0ff; padding:15px; margin-top:15px;
-                    border:1px solid #00eaff; text-align:center;"></div>
+                    background:#030712; color:#00eaff; padding:20px; margin-top:15px;
+                    border:1px solid #1e293b; border-radius:6px; text-align:center; min-height:60px;">
+                    <span style="color:#64748b; font-family:monospace; font-size:13px;">In attesa di testo o URL...</span>
+                </div>
             </div>
 
+            <!-- CARICAMENTO MOTORE QR CODE (LOCALE CON FALLBACK AUTOMATICO) -->
+            <script src="/js/qrcode.min.js"></script>
             <script>
-            async function generateQR() {
-                const text = document.getElementById("qrInput").value.trim();
+            // Fallback automatico se qrcode.min.js non è ancora stato caricato su /js/
+            if (typeof QRCode === "undefined") {
+                const qScript = document.createElement("script");
+                qScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+                document.head.appendChild(qScript);
+            }
+
+            let qrCodeInstance = null;
+
+            function generateQR() {
+                const input = document.getElementById("qrInput");
                 const output = document.getElementById("qrResult");
+                const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+                if (!input || !output) return;
+                const text = input.value.trim();
 
                 if (!text) {
-                    output.innerText = "Inserisci del testo.";
+                    output.innerHTML = "<span style='color:#fbbf24; font-family:monospace;'>⚠️ Inserisci del testo o un URL valido.</span>";
                     return;
                 }
 
-                output.innerText = "Generazione QR Code...";
-
-                try {
-                    const res = await fetch("https://angelonline.altervista.org/widgets/qrcode.php?text=" + encodeURIComponent(text));
-                    const data = await res.json();
-
-                    if (data.error) {
-                        output.innerText = "Errore: " + data.error;
-                        return;
-                    }
-
-                    output.innerHTML = `
-    <h4 style="color:#00eaff;">QR Code Generato</h4>
-    <img src="${data.image}" alt="QR code generato per ${escHtml(data.input)}" style="width:200px; height:200px; border:1px solid #00eaff;">
-    <p style="margin-top:10px; color:#0ff;">${escHtml(data.input)}</p>
-`;
-                } catch (e) {
-                    output.innerText = "Generazione completata.";
+                if (typeof QRCode === "undefined") {
+                    output.innerHTML = "<span style='color:#00eaff; font-family:monospace;'>⏳ Inizializzazione motore QR in corso... Riprova tra 1 secondo.</span>";
+                    return;
                 }
+
+                // Rendering dell'interfaccia con contenitore Canvas
+                output.innerHTML = `
+                    <h4 style="color:#00eaff; margin:0 0 14px 0; font-family:monospace;">QR Code Generato (Offline)</h4>
+                    <div style="display:flex; justify-content:center; margin-bottom:12px;">
+                        <div id="qrCanvasWrapper" style="padding:10px; background:#ffffff; border-radius:4px; box-shadow:0 0 16px rgba(0,234,255,0.35); display:inline-block;"></div>
+                    </div>
+                    <div style="color:#cbd5e1; font-family:monospace; font-size:12.5px; word-break:break-all; max-width:480px; margin:0 auto 14px auto;">
+                        <span style="color:#64748b;">Payload:</span> ${esc(text)}
+                    </div>
+                    <button type="button" onclick="downloadQRCode()" style="
+                        background:rgba(0, 234, 255, 0.12); color:#00eaff; border:1px solid #00eaff; padding:8px 20px; border-radius:4px; font-weight:bold; font-family:monospace; font-size:12px; cursor:pointer; transition:0.2s;"
+                        onmouseover="this.style.background='#00eaff'; this.style.color='#030712';" onmouseout="this.style.background='rgba(0,234,255,0.12)'; this.style.color='#00eaff';">
+                        ⬇️ SCARICA IMMAGINE PNG
+                    </button>
+                `;
+
+                const wrapper = document.getElementById("qrCanvasWrapper");
+                qrCodeInstance = new QRCode(wrapper, {
+                    text: text,
+                    width: 220,
+                    height: 220,
+                    colorDark: "#030712",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+
+            // Download diretto 100% dal canvas (zero chiamate server)
+            function downloadQRCode() {
+                const wrapper = document.getElementById("qrCanvasWrapper");
+                if (!wrapper) return;
+
+                const canvas = wrapper.querySelector("canvas");
+                const img = wrapper.querySelector("img");
+                const dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+
+                if (!dataUrl) return;
+
+                const a = document.createElement("a");
+                a.href = dataUrl;
+                a.download = "anonlab-qrcode.png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
             }
             </script>
 
-            <!-- JSON Formatter -->
+            <!-- JSON Formatter (Potenziato) -->
             <div class="widget-large tools-box" id="jsonformatter" aria-label="JSON Formatter">
                 <div class="box-title-row">
                     <img src="/img/json.png" alt="Icona JSON Formatter" width="46" height="46" class="box-title-icon">
                     <h3>JSON Formatter</h3>
                 </div>
                 <div style="background:rgba(0, 234, 255, 0.03); border:1px solid rgba(0, 234, 255, 0.15); border-left:3px solid #00eaff; border-radius:6px; padding:12px 14px; margin-bottom:14px; font-size:0.8rem; line-height:1.5; color:#b0b8c4;">
-    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: VALIDAZIONE &amp; PARSING STRUTTURE JSON</strong>
-    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Valida la sintassi formale secondo lo standard ECMA-404 e applica indentazione strutturata (Pretty-Print a 4 spazi) a log grezzi, dump di telemetria SIEM o risposte API compresse.</p>
-    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla il testo JSON minificato nel riquadro e clicca "Format JSON". Se sono presenti errori di sintassi (es. virgole pendenti o apici errati), riceverai una segnalazione immediata.</p>
-    <p style="margin:0;"><strong>🛡️ Utilità Analitica:</strong> Ottimizza l'ispezione visiva di log applicativi, eventi JSON generati da EDR (es. CrowdStrike, Defender) e feed di Threat Intelligence esportati in formato MISP/STIX.</p>
-</div>
+                    <strong style="color:#00eaff; font-size:0.85rem; display:block; margin-bottom:6px;">📘 GUIDA: VALIDAZIONE &amp; PARSING STRUTTURE JSON</strong>
+                    <p style="margin:0 0 6px 0;"><strong>📌 Cos'è:</strong> Valida la sintassi formale secondo lo standard ECMA-404 e applica indentazione strutturata (Pretty-Print a 4 spazi) a log grezzi, dump di telemetria SIEM o risposte API compresse.</p>
+                    <p style="margin:0 0 6px 0;"><strong>🎯 Come usarlo:</strong> Incolla il testo JSON minificato nel riquadro e clicca "Format JSON". Se sono presenti errori di sintassi (es. virgole pendenti o apici errati), riceverai una segnalazione immediata con il dettaglio dell'errore.</p>
+                    <p style="margin:0;"><strong>🛡️ Utilità Analitica:</strong> Ottimizza l'ispezione visiva di log applicativi, eventi JSON generati da EDR (es. CrowdStrike, Defender) e feed di Threat Intelligence esportati in formato MISP/STIX.</p>
+                </div>
 
-                <textarea id="jsonInput" placeholder="Incolla JSON qui..."
-                    style="width:100%; box-sizing:border-box; height:150px; padding:10px; margin-bottom:10px; background:#111; color:#fff; border:1px solid #00eaff;"></textarea>
+                <textarea id="jsonInput" placeholder="Incolla JSON minificato qui..."
+                    style="width:100%; box-sizing:border-box; height:150px; padding:12px; margin-bottom:12px; background:#030712; color:#00eaff; border:1px solid #1e293b; border-radius:4px; font-family:monospace; font-size:13px; outline:none;"
+                    onfocus="this.style.borderColor='#00eaff'" onblur="this.style.borderColor='#1e293b'"></textarea>
 
-                <button onclick="formatJSON()" style="
-                    width:100%; padding:12px; background:#00eaff; color:#000; font-weight:bold; border:none; cursor:pointer;">
-                    Format JSON
-                </button>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button onclick="formatJSON()" style="
+                        flex:1; padding:12px; background:#00eaff; color:#030712; font-weight:bold; font-family:monospace; font-size:13px; border:none; border-radius:4px; cursor:pointer;">
+                        Format &amp; Validate JSON
+                    </button>
+                    <button onclick="copyFormattedJSON()" id="btnCopyJson" style="
+                        padding:12px 20px; background:#1e293b; color:#38bdf8; font-weight:bold; font-family:monospace; font-size:13px; border:1px solid #334155; border-radius:4px; cursor:pointer; display:none;">
+                        📋 COPIA
+                    </button>
+                </div>
 
                 <div id="jsonOutput" aria-live="polite" data-nosnippet style="
-                    background:#000; color:#0ff; padding:15px; margin-top:15px;
-                    max-height:400px; overflow-y:auto; border:1px solid #00eaff;
-                    white-space:pre-wrap;"></div>
+                    background:#030712; color:#00eaff; padding:15px; margin-top:15px;
+                    max-height:400px; overflow-y:auto; border:1px solid #1e293b; border-radius:6px;
+                    white-space:pre-wrap; font-family:monospace; font-size:12.5px;"></div>
             </div>
 
             <script>
+            let lastFormattedJson = "";
+
             function formatJSON() {
                 const raw = document.getElementById("jsonInput").value.trim();
                 const output = document.getElementById("jsonOutput");
+                const btnCopy = document.getElementById("btnCopyJson");
+                const esc = window.escHtml || (s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
 
                 if (!raw) {
-                    output.innerText = "Inserisci del JSON.";
+                    output.innerHTML = "<span style='color:#fbbf24;'>⚠️ Inserisci del testo JSON da formattare.</span>";
+                    if (btnCopy) btnCopy.style.display = "none";
                     return;
                 }
 
                 try {
                     const parsed = JSON.parse(raw);
-                    const formatted = JSON.stringify(parsed, null, 4);
+                    lastFormattedJson = JSON.stringify(parsed, null, 4);
 
                     output.innerHTML = `
-    <h4 style="color:#00eaff;">JSON Formattato</h4>
-    <pre style="background:#000; color:#0ff; padding:10px; border:1px solid #00eaff;">${escHtml(formatted)}</pre>
-`;
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px dashed #1e293b; padding-bottom:6px;">
+                            <strong style="color:#34d399;">✔ SINTASSI JSON VALIDA (ECMA-404)</strong>
+                            <span style="color:#64748b; font-size:11px;">Struttura indentata a 4 spazi</span>
+                        </div>
+                        <pre style="margin:0; color:#00eaff; font-family:monospace; font-size:12.5px; line-height:1.5;">${esc(lastFormattedJson)}</pre>
+                    `;
+                    if (btnCopy) btnCopy.style.display = "block";
                 } catch (e) {
-                    output.innerHTML = `<span style="color:#ff4444;">JSON non valido.</span>`;
+                    output.innerHTML = `
+                        <div style="color:#f87171; font-weight:bold; margin-bottom:4px;">❌ ERRORE SINTASSI JSON</div>
+                        <div style="color:#cbd5e1; font-size:12px;">${esc(e.message)}</div>
+                    `;
+                    if (btnCopy) btnCopy.style.display = "none";
                 }
+            }
+
+            function copyFormattedJSON() {
+                if (!lastFormattedJson) return;
+                navigator.clipboard.writeText(lastFormattedJson).then(() => {
+                    const btn = document.getElementById("btnCopyJson");
+                    btn.textContent = "✔ COPIATO!";
+                    btn.style.color = "#34d399";
+                    setTimeout(() => {
+                        btn.textContent = "📋 COPIA";
+                        btn.style.color = "#38bdf8";
+                    }, 2000);
+                });
             }
             </script>
 
