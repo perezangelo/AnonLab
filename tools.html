@@ -1275,7 +1275,7 @@
             }
             </script>
 
-<!-- QR Code Generator (100% Client-Side & Privacy-First) -->
+<!-- QR Code Generator (100% Client-Side con Tasto Reset) -->
             <div class="widget-large tools-box" id="qrcodegen" aria-label="QR Code Generator">
                 <div class="box-title-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                     <div style="display:flex; align-items:center; gap:10px;">
@@ -1311,10 +1311,9 @@
                 </div>
             </div>
 
-            <!-- CARICAMENTO MOTORE QR CODE (LOCALE CON FALLBACK AUTOMATICO) -->
+            <!-- MOTORE QR CODE LOCALE & LOGICA RESET -->
             <script src="/js/qrcode.min.js"></script>
             <script>
-            // Fallback automatico se qrcode.min.js non è ancora stato caricato su /js/
             if (typeof QRCode === "undefined") {
                 const qScript = document.createElement("script");
                 qScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
@@ -1337,24 +1336,35 @@
                 }
 
                 if (typeof QRCode === "undefined") {
-                    output.innerHTML = "<span style='color:#00eaff; font-family:monospace;'>⏳ Inizializzazione motore QR in corso... Riprova tra 1 secondo.</span>";
+                    output.innerHTML = "<span style='color:#00eaff; font-family:monospace;'>⏳ Inizializzazione motore QR... Riprova tra 1 secondo.</span>";
                     return;
                 }
 
-                // Rendering dell'interfaccia con contenitore Canvas
+                // Rendering del QR con i due pulsanti (Scarica PNG + Chiudi e Azzera)
                 output.innerHTML = `
                     <h4 style="color:#00eaff; margin:0 0 14px 0; font-family:monospace;">QR Code Generato (Offline)</h4>
+                    
                     <div style="display:flex; justify-content:center; margin-bottom:12px;">
                         <div id="qrCanvasWrapper" style="padding:10px; background:#ffffff; border-radius:4px; box-shadow:0 0 16px rgba(0,234,255,0.35); display:inline-block;"></div>
                     </div>
-                    <div style="color:#cbd5e1; font-family:monospace; font-size:12.5px; word-break:break-all; max-width:480px; margin:0 auto 14px auto;">
+                    
+                    <div style="color:#cbd5e1; font-family:monospace; font-size:12.5px; word-break:break-all; max-width:480px; margin:0 auto 16px auto;">
                         <span style="color:#64748b;">Payload:</span> ${esc(text)}
                     </div>
-                    <button type="button" onclick="downloadQRCode()" style="
-                        background:rgba(0, 234, 255, 0.12); color:#00eaff; border:1px solid #00eaff; padding:8px 20px; border-radius:4px; font-weight:bold; font-family:monospace; font-size:12px; cursor:pointer; transition:0.2s;"
-                        onmouseover="this.style.background='#00eaff'; this.style.color='#030712';" onmouseout="this.style.background='rgba(0,234,255,0.12)'; this.style.color='#00eaff';">
-                        ⬇️ SCARICA IMMAGINE PNG
-                    </button>
+                    
+                    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                        <button type="button" onclick="downloadQRCode()" style="
+                            background:rgba(0, 234, 255, 0.12); color:#00eaff; border:1px solid #00eaff; padding:8px 18px; border-radius:4px; font-weight:bold; font-family:monospace; font-size:12px; cursor:pointer; transition:0.2s;"
+                            onmouseover="this.style.background='#00eaff'; this.style.color='#030712';" onmouseout="this.style.background='rgba(0,234,255,0.12)'; this.style.color='#00eaff';">
+                            ⬇️ SCARICA PNG
+                        </button>
+                        
+                        <button type="button" onclick="resetQR()" style="
+                            background:rgba(239, 68, 68, 0.1); color:#f87171; border:1px solid rgba(239, 68, 68, 0.35); padding:8px 18px; border-radius:4px; font-weight:bold; font-family:monospace; font-size:12px; cursor:pointer; transition:0.2s;"
+                            onmouseover="this.style.background='rgba(239, 68, 68, 0.25)'; this.style.borderColor='#f87171';" onmouseout="this.style.background='rgba(239, 68, 68, 0.1)'; this.style.borderColor='rgba(239, 68, 68, 0.35)';">
+                            ✖ CHIUDI E AZZERA
+                        </button>
+                    </div>
                 `;
 
                 const wrapper = document.getElementById("qrCanvasWrapper");
@@ -1368,7 +1378,24 @@
                 });
             }
 
-            // Download diretto 100% dal canvas (zero chiamate server)
+            // Funzione di ripristino per ritornare allo stato iniziale
+            function resetQR() {
+                const input = document.getElementById("qrInput");
+                const output = document.getElementById("qrResult");
+
+                if (input) {
+                    input.value = "";
+                    input.focus();
+                }
+
+                if (output) {
+                    output.innerHTML = "<span style='color:#64748b; font-family:monospace; font-size:13px;'>In attesa di testo o URL...</span>";
+                }
+
+                qrCodeInstance = null;
+            }
+
+            // Download diretto da canvas
             function downloadQRCode() {
                 const wrapper = document.getElementById("qrCanvasWrapper");
                 if (!wrapper) return;
@@ -1381,13 +1408,13 @@
 
                 const a = document.createElement("a");
                 a.href = dataUrl;
-                a.download = "anonlab-qrcode.png";
+                a.download = "anonlab-qr-" + Date.now() + ".png";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
             }
             </script>
-
+            
             <!-- JSON Formatter (Potenziato) -->
             <div class="widget-large tools-box" id="jsonformatter" aria-label="JSON Formatter">
                 <div class="box-title-row">
