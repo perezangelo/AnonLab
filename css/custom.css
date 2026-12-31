@@ -393,32 +393,77 @@
 }
 
 /* ============================
-   FIX MOBILE .cyber-box & #exfilTable
+   FIX RESPONSIVE .cyber-grid, .cyber-box & #exfilTable
 ============================ */
+.cyber-analytics,
+.cyber-card,
 .cyber-box {
     box-sizing: border-box !important;
     max-width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: auto !important;
+    min-width: 0 !important; /* FONDAMENTALE: impedisce alla tabella di forzare la griglia */
+}
+
+.cyber-box {
+    overflow-x: hidden !important;
+}
+
+/* Impedisce a .cyber-grid di creare due colonne troppo strette (sotto i 1024px impila pulito) */
+@media screen and (max-width: 1050px) {
+    .cyber-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+}
+
+/* Regole fisse per #exfilTable su tutti gli schermi stretti/mobile */
+#exfilTable {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    box-sizing: border-box !important;
+}
+
+#exfilTable th,
+#exfilTable td {
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    vertical-align: middle !important;
+}
+
+/* Proporzioni esatte delle 3 colonne: somma = 100%, zero tagli a destra */
+#exfilTable th:nth-child(1),
+#exfilTable td:nth-child(1) {
+    width: 36% !important;
+}
+
+#exfilTable th:nth-child(2),
+#exfilTable td:nth-child(2) {
+    width: 40% !important;
+}
+
+#exfilTable th:nth-child(3),
+#exfilTable td:nth-child(3) {
+    width: 24% !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
 }
 
 @media screen and (max-width: 768px) {
     .cyber-box {
-        padding: 14px !important;
+        padding: 14px 12px !important;
         margin-bottom: 16px !important;
     }
 
     #exfilTable {
-        width: 100% !important;
-        table-layout: fixed !important;
-        font-size: 0.82rem !important;
+        font-size: 0.76rem !important;
     }
 
     #exfilTable th,
     #exfilTable td {
-        padding: 8px 6px !important;
-        overflow-wrap: anywhere !important;
-        word-break: break-word !important;
+        padding: 8px 4px !important;
     }
 }
 
