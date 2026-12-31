@@ -1151,7 +1151,7 @@ async function loadSIEM() {
     }
 
     // Mostra le prime 6-7 vulnerabilità (quantità perfetta per pareggiare la colonna destra)
-    box.innerHTML = data.slice(0, 6).map(a => {
+    box.innerHTML = data.slice(0, 4).map(a => {
       const isCrit = a.sev === "CRIT";
       const isHigh = a.sev === "HIGH";
       const sevColor = isCrit ? "#ff3b5c" : isHigh ? "#ff7b00" : "#ffaa00";
