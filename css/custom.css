@@ -963,10 +963,19 @@
 }
 
 #tiMapBox {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 2 / 1 !important; /* Mantiene la proiezione equirettangolare esatta su tutti gli schermi */
     background-image: url("/img/threat-map-5.jpg");
     background-position: center;
-    background-size: cover;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
+}
+
+#AttackMapCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
 }
 
 /* ================================
