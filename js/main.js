@@ -17,19 +17,6 @@ function initRadio() {
     });
 }
 
-function initYouTubePlayer() {
-    const selector = document.getElementById("ytSelector");
-    const iframe   = document.getElementById("ytPlayer");
-
-    if (!selector || !iframe || selector.dataset.ready === "true") return;
-    selector.dataset.ready = "true";
-
-    selector.addEventListener("change", () => {
-        const id = selector.value;
-        if (id) iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1`;
-    });
-}
-
 // Delegazione eventi unica per la navbar mobile
 document.addEventListener("click", function (e) {
     const toggle = e.target.closest(".nav-toggle");
@@ -85,7 +72,6 @@ function initSessionTimer() {
 
 function startAnonLabApp() {
     if (typeof initRadio === "function") initRadio();
-    if (typeof initYouTubePlayer === "function") initYouTubePlayer();
     initSessionTimer();
 }
 
