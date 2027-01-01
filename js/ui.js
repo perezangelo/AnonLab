@@ -307,13 +307,30 @@ async function loadMeteo() {
             const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&models=${encodeURIComponent(model)}&current=relative_humidity_2m,precipitation,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset,daylight_duration,moonrise,moonset&timezone=Europe%2FRome&forecast_days=1`;
             const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${VARESE_LAT}&longitude=${VARESE_LON}&domains=cams_europe&current=european_aqi,pm2_5,pm10,dust,uv_index,alder_pollen,birch_pollen,grass_pollen,olive_pollen&timezone=Europe%2FRome`;
 
-            const [wxRes, aqRes] = await Promise.allSettled([
+const [wxRes, aqRes] = await Promise.allSettled([
                 fetch(wxUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null),
                 fetch(aqUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null)
             ]);
 
             const wxVal = wxRes.status === "fulfilled" ? wxRes.value : null;
-            renderData(wxVal?.current || null, wxVal?.daily || null, aqRes.status === "fulfilled" ? aqRes.value?.current : null);
+            const wx    = wxVal?.current || null;
+            const daily = wxVal?.daily   || null;
+            const aq    = aqRes.status === "fulfilled" ? aqRes.value?.current : null;
+
+            renderData(wx, daily, aq);
+
+            if (force) {
+                const satImg = document.getElementById("anon-eumetsat-img");
+                if (satImg) {
+                    satImg.src = `https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000&_t=${Date.now()}`;
+                }
+            }
+
+            try {
+                if (wx || aq) {
+                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), model, wx, daily, aq }));
+                }
+            } catch (_) {}
 
             if (btn) btn.textContent = "🔄 Live";
         } catch (_) {
@@ -414,14 +431,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (sidebarEl) {
             sidebarEl.innerHTML = sbHtml;
 
-            // 3B Meteo (solo su tocco/mouse)
+            // 3B Meteo (solo su tocco/mouse — con taglio sotto la Sicilia)
             const bmeteoBox = document.getElementById("bmeteo-container");
             if (bmeteoBox) {
                 let bmeteoLoaded = false;
+                const syncBmeteoHeight = () => {
+                    const w = bmeteoBox.clientWidth || 284;
+                    bmeteoBox.style.setProperty("overflow", "hidden", "important");
+                    bmeteoBox.style.setProperty("height", Math.round(w * 0.98 + 70) + "px", "important");
+                };
                 const load3BMeteo = () => {
                     if (bmeteoLoaded) return;
                     bmeteoLoaded = true;
+                    syncBmeteoHeight();
                     bmeteoBox.innerHTML = '<iframe src="https://www.3bmeteo.com/moduli_esterni/italia_7_giorni/ffffff/1461a1/5e5e5e" sandbox="allow-scripts allow-same-origin allow-popups" width="100%" height="700" frameborder="0" scrolling="no" style="display:block;border:0;" title="Previsioni meteo 7 giorni" loading="lazy"></iframe>';
+                    window.addEventListener("resize", syncBmeteoHeight, { passive: true });
                 };
                 ["wheel", "touchstart", "mousemove", "keydown"].forEach(ev => {
                     window.addEventListener(ev, load3BMeteo, { once: true, passive: true });
