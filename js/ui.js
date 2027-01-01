@@ -677,16 +677,16 @@ function initCyberPlayer() {
     // Dataset Locale Verificato per Slane Castle
     const CATALOG = {
         u2: [
-            { id: 'yZEBjBbNZpw', title: '01. Elevation (Live Slane 2001)', sub: '04:55' },
-            { id: 'EWrtgjTBSKq', title: '02. Beautiful Day', sub: '04:30' },
-            { id: 'dXGRIXrbGlk', title: '03. Until the End of the World', sub: '05:10' },
-            { id: 'BjCPk1yN1Lc', title: '04. Sunday Bloody Sunday', sub: '06:20' },
-            { id: 'tw3GuCUKJAM', title: '05. Wake Up Dead Man', sub: '05:40' },
-            { id: 'iYVEik7Lvc4', title: '06. Stuck in a Moment', sub: '04:45' },
-            { id: 'krPvj5KTuWc', title: '07. Where The Streets Have No Name', sub: '06:10' },
-            { id: 'A165-cZzCTs', title: '08. With Or Without You', sub: '05:30' },
-            { id: '6yXkdPZtH9c', title: '09. One', sub: '05:15' },
-            { id: 'coKx1W3Z1Xw', title: '10. Walk On', sub: '06:00' }
+            { id: 'yZEBjBbNZpw', title: '01. Elevation (Live Slane Castle)', sub: '04:55' },
+            { id: 'F3e2f4bzumY', title: '02. Streets / All I Want Is You (Slane)', sub: '10:30' },
+            { id: '1mdDFyrGkCE', title: '03. Beautiful Day (Live BBC Orchestral)', sub: '05:12' },
+            { id: 'Ke8VccK9zRM', title: '04. Until The End Of The World (Live)', sub: '05:10' },
+            { id: 'bCP9rkTsbKQ', title: '05. Sunday Bloody Sunday (Live Slane)', sub: '06:20' },
+            { id: 'mYMyd2DX34o', title: '06. With Or Without You (Elevation Tour)', sub: '05:30' },
+            { id: 'jkwIQCoawxs', title: '07. Bad (Live Elevation Tour)', sub: '06:15' },
+            { id: 'I2bdZ2xUsp0', title: '08. Walk On (Live Elevation Tour)', sub: '05:40' },
+            { id: 'sIyGPVQR8mk', title: '09. The Fly (Live Elevation Tour)', sub: '04:45' },
+            { id: 'iYVEik7Lvc4', title: '10. Every Breaking Wave (Live Acoustic)', sub: '04:45' }
         ],
         cyber: [
             { id: 'jfKfPfyJRdk', title: 'Synthwave Radio 24/7 // Chill & Hack', sub: 'LIVE' },
@@ -722,7 +722,7 @@ function initCyberPlayer() {
     // ⭐ FIX ERRORE 153: include referrerpolicy corretto e origin esatta
     function loadVideo(id, title) {
         activeTrackId = id;
-        nowTitle.textContent = title;
+        nowTitle.innerHTML = `${title} <a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer" style="color:#00eaff;margin-left:6px;text-decoration:none;font-weight:bold;font-size:9px;background:rgba(0,234,255,0.1);padding:1px 4px;border-radius:3px;border:1px solid rgba(0,234,255,0.3);">[ ↗ YT ]</a>`;
         statusBadge.textContent = 'STREAMING';
         statusBadge.classList.add('live');
 
