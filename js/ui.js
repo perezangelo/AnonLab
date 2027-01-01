@@ -868,41 +868,55 @@ function initCyberPlayer() {
 }
 
 /* ============================================================
-   ANONLAB · HYPER-SCALE SPEEDTEST ENGINE (ADAPTIVE 1M -> 25G+)
-   Progettato per: ADSL, 4G/5G, FTTC, FTTH 1G, 2.5G, 10G, 25G+
+   ANONLAB · DEFINITIVE CYBER SPEEDTEST ENGINE (HYPER-SCALE 25G+)
+   Metadata Edge, Bufferbloat Grade, P90 Throughput & ASCII Report
 ============================================================ */
 function initSpeedtestWidget() {
     const root = document.getElementById("anon-speedtest-widget");
     if (!root || root.dataset.ready === "true") return;
     root.dataset.ready = "true";
 
-    const needle     = document.getElementById("st-needle");
-    const liveSpeed  = document.getElementById("st-live-speed");
-    const liveUnit   = document.getElementById("st-live-unit");
-    const badge      = document.getElementById("st-badge");
-    const statusDot  = document.getElementById("st-status-dot");
-    const progFill   = document.getElementById("st-progress-fill");
-    const startBtn   = document.getElementById("st-start-btn");
+    const needle       = document.getElementById("st-needle");
+    const liveSpeed    = document.getElementById("st-live-speed");
+    const liveUnit     = document.getElementById("st-live-unit");
+    const badge        = document.getElementById("st-badge");
+    const statusDot    = document.getElementById("st-status-dot");
+    const progFill     = document.getElementById("st-progress-fill");
+    const startBtn     = document.getElementById("st-start-btn");
+    const copyBtn      = document.getElementById("st-copy-btn");
 
-    const pingEl     = document.getElementById("st-ping");
-    const jitterEl   = document.getElementById("st-jitter");
-    const downEl     = document.getElementById("st-down");
-    const upEl       = document.getElementById("st-up");
+    const pingEl       = document.getElementById("st-ping");
+    const jitterEl     = document.getElementById("st-jitter");
+    const downEl       = document.getElementById("st-down");
+    const upEl         = document.getElementById("st-up");
+    const bloatGradeEl = document.getElementById("st-bloat-grade");
+    const bloatMsEl    = document.getElementById("st-bloat-ms");
+    const lossEl       = document.getElementById("st-loss-val");
+    const metaIspEl    = document.getElementById("st-meta-isp");
+    const metaNodeEl   = document.getElementById("st-meta-node");
 
     if (!startBtn || !needle) return;
 
     let isTesting = false;
+    let lastTelemetryReport = null;
+    let netMetadata = {
+        isp: "In attesa...",
+        asn: "--",
+        ip: "--",
+        colo: "--",
+        city: "--",
+        proto: "HTTP/2"
+    };
 
-    // Calcolo automatico della scala tachimetro (Auto-Ranging Ceiling)
+    // Auto-Ranging ceiling: da 100M fino a 25.000 Mbps
     function getDynamicCeiling(currentMbps) {
-        if (currentMbps < 80)    return 100;     // Scala ADSL / Mobile base
-        if (currentMbps < 850)   return 1000;    // Scala FTTC / FTTH 1 Gbps
-        if (currentMbps < 2300)  return 2500;    // Scala FTTH 2.5 Gbps
-        if (currentMbps < 9200)  return 10000;   // Scala FTTH 10 Gbps (XGS-PON)
-        return 25000;                            // Scala Futura 25 Gbps+
+        if (currentMbps < 80)    return 100;
+        if (currentMbps < 850)   return 1000;
+        if (currentMbps < 2300)  return 2500;
+        if (currentMbps < 9200)  return 10000;
+        return 25000;
     }
 
-    // Posizionamento lancetta fluido su curva logaritmica adattiva
     function updateNeedle(mbps) {
         const val = Math.max(0, Number(mbps) || 0);
         const ceiling = getDynamicCeiling(val);
@@ -911,18 +925,11 @@ function initSpeedtestWidget() {
         needle.setAttribute("transform", `rotate(${deg.toFixed(1)} 80 85)`);
     }
 
-    // Formattazione intelligente: passa a Gbps oltre i 1000 Mbps
     function formatSpeed(mbps) {
         if (mbps >= 1000) {
-            return {
-                val: (mbps / 1000).toFixed(2),
-                unit: "Gbps"
-            };
+            return { val: (mbps / 1000).toFixed(2), unit: "Gbps" };
         }
-        return {
-            val: (mbps >= 100) ? Math.round(mbps) : mbps.toFixed(1),
-            unit: "Mbps"
-        };
+        return { val: (mbps >= 100) ? Math.round(mbps) : mbps.toFixed(1), unit: "Mbps" };
     }
 
     function setHUD(mbps, stageLabel, progressPercent) {
@@ -934,29 +941,74 @@ function initSpeedtestWidget() {
         }
     }
 
-    // 1. LATENZA & JITTER ULTRA-PRECISI (Precisione sub-millisecondo)
-    async function testPingAndJitter() {
+    // Calcolo 90° Percentile scientifico (scarta i micro-drop di sistema)
+    function calculateP90(samples) {
+        if (!samples || samples.length === 0) return 0;
+        const valid = samples.filter(s => s > 0).sort((a, b) => a - b);
+        if (valid.length === 0) return 0;
+        const idx = Math.floor(valid.length * 0.90);
+        return valid[Math.min(idx, valid.length - 1)];
+    }
+
+    // 0. TELEMETRIA EDGE AUTOMATICA (ISP / POP / Protocollo)
+    async function fetchNetworkMetadata() {
+        try {
+            const res = await fetch("https://speed.cloudflare.com/meta", { cache: "no-store", mode: "cors" });
+            if (res.ok) {
+                const data = await res.json();
+                netMetadata = {
+                    isp: data.asOrganization || `AS${data.asn}`,
+                    asn: `AS${data.asn || "--"}`,
+                    ip: data.clientIp || "--",
+                    colo: data.colo || "--",
+                    city: data.city || "--",
+                    proto: data.httpProtocol || "HTTP/2"
+                };
+            }
+        } catch (_) {
+            netMetadata.isp = "Rete Esterna";
+            netMetadata.colo = "MXP";
+        }
+        if (metaIspEl)  metaIspEl.textContent = netMetadata.isp;
+        if (metaNodeEl) metaNodeEl.textContent = `${netMetadata.colo} (${netMetadata.proto})`;
+    }
+
+    // Rileva metadata fin dal primo rendering
+    fetchNetworkMetadata();
+
+    // 1. LATENZA IDLE, JITTER & PACKET LOSS
+    async function testPingAndLoss() {
         const samples = [];
+        let lostCount = 0;
+        const totalPings = 10;
         const pingUrl = "https://speed.cloudflare.com/__down?bytes=0";
 
-        for (let i = 0; i < 9; i++) {
+        for (let i = 0; i < totalPings; i++) {
             const start = performance.now();
             try {
-                await fetch(`${pingUrl}&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
-                const rtt = performance.now() - start;
-                if (i > 0) samples.push(rtt); // Scarta primo warmup DNS/TLS
-            } catch (_) {}
-            await new Promise(r => setTimeout(r, 40));
+                const r = await fetch(`${pingUrl}&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
+                if (r.ok) {
+                    const rtt = performance.now() - start;
+                    if (i > 0) samples.push(rtt);
+                } else {
+                    lostCount++;
+                }
+            } catch (_) {
+                lostCount++;
+            }
+            await new Promise(r => setTimeout(r, 35));
         }
 
-        if (samples.length === 0) return { ping: 18, jitter: 1 };
+        const lossPct = ((lostCount / totalPings) * 100).toFixed(1);
+        if (lossEl) {
+            lossEl.textContent = `${lossPct}%`;
+            lossEl.style.color = (Number(lossPct) > 0) ? "#ff4a4a" : "#00ff99";
+        }
 
-        // Rimozione outlier (Trimmed Mean)
+        if (samples.length === 0) return { idlePing: 20, jitter: 1, lossPct };
+
         samples.sort((a, b) => a - b);
-        if (samples.length > 4) {
-            samples.pop();
-            samples.shift();
-        }
+        if (samples.length > 4) { samples.pop(); samples.shift(); }
 
         const avgPing = samples.reduce((a, b) => a + b, 0) / samples.length;
         let diffs = 0;
@@ -965,58 +1017,55 @@ function initSpeedtestWidget() {
         }
         const jitter = diffs / (samples.length - 1);
 
-        return { 
-            ping: Math.max(1, Math.round(avgPing)), 
-            jitter: Math.max(1, Math.round(jitter)) 
+        return {
+            idlePing: Math.max(1, Math.round(avgPing)),
+            jitter: Math.max(1, Math.round(jitter)),
+            lossPct
         };
     }
 
-    // 2. DOWNLOAD ADATTIVO AD ALTA VELOCITÀ (Multi-Worker Pipelining)
-    async function testDownloadAdaptive() {
-        const TOTAL_DURATION_MS = 6500;  // 6.5s di test complessivo
-        const WARMUP_MS         = 1500;  // 1.5s scartati rigorosamente
-        
-        // Fase Probe (0.5s iniziale per decidere la concorrenza ideale)
+    // 2. DOWNLOAD ADATTIVO MULTI-STREAM CON MONITOR BUFFERBLOAT
+    async function testDownloadWithBloat(idlePing) {
+        const TOTAL_DURATION = 6500;
+        const WARMUP_TIME    = 1500;
         let concurrency = 3;
-        let chunkSize   = 15000000; // 15 MB default
+        let chunkSize   = 15000000;
 
+        // Micro-probe per tarare il numero di stream
         try {
-            const probeStart = performance.now();
-            const probeRes = await fetch(`https://speed.cloudflare.com/__down?bytes=2500000&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
-            const pBuf = await probeRes.arrayBuffer();
-            const probeDur = (performance.now() - probeStart) / 1000;
-            const probeSpeed = ((pBuf.byteLength * 8) / probeDur) / 1000000;
+            const t0 = performance.now();
+            const pRes = await fetch(`https://speed.cloudflare.com/__down?bytes=2500000&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
+            const pBuf = await pRes.arrayBuffer();
+            const pSpeed = ((pBuf.byteLength * 8) / ((performance.now() - t0) / 1000)) / 1e6;
 
-            // Scala automaticamente i worker e le dimensioni dei blocchi
-            if (probeSpeed > 1800) {
-                concurrency = 8;        // 2.5G - 10G+ -> 8 flussi paralleli
-                chunkSize   = 60000000; // Chunk da 60 MB
-            } else if (probeSpeed > 600) {
-                concurrency = 6;        // 1 Gbps -> 6 flussi paralleli
-                chunkSize   = 35000000; // Chunk da 35 MB
-            } else if (probeSpeed > 150) {
-                concurrency = 4;        // 200M - 500M -> 4 flussi
-                chunkSize   = 20000000; // Chunk da 20 MB
-            } else {
-                concurrency = 2;        // ADSL / Mobile -> 2 flussi leggeri
-                chunkSize   = 5000000;  // Chunk da 5 MB
-            }
+            if (pSpeed > 1800) { concurrency = 8; chunkSize = 60000000; }
+            else if (pSpeed > 600) { concurrency = 6; chunkSize = 35000000; }
+            else if (pSpeed > 150) { concurrency = 4; chunkSize = 20000000; }
+            else { concurrency = 2; chunkSize = 5000000; }
         } catch (_) {}
 
         const controller = new AbortController();
         const startTime = performance.now();
 
         let totalLoaded = 0;
-        let warmupLoaded = 0;
         let warmupPassed = false;
-        let warmupTimestamp = startTime;
-
         let lastSampleTime = startTime;
         let lastSampleBytes = 0;
+        const throughputSamples = [];
+        const loadedPings = [];
 
-        const stopTimeout = setTimeout(() => controller.abort(), TOTAL_DURATION_MS);
+        const stopTimeout = setTimeout(() => controller.abort(), TOTAL_DURATION);
 
-        // Worker a ciclo continuo
+        // Monitor Latenza sotto carico (Loaded Ping) ogni 400ms
+        const bloatInterval = setInterval(async () => {
+            if (controller.signal.aborted) return;
+            const pStart = performance.now();
+            try {
+                await fetch(`https://speed.cloudflare.com/__down?bytes=0&_t=${Math.random()}`, { signal: controller.signal, cache: "no-store", mode: "cors" });
+                loadedPings.push(performance.now() - pStart);
+            } catch (_) {}
+        }, 400);
+
         async function streamWorker() {
             while (!controller.signal.aborted) {
                 try {
@@ -1031,24 +1080,22 @@ function initSpeedtestWidget() {
                         totalLoaded += value.byteLength;
                         const now = performance.now();
 
-                        // Trascorsi 1.5 secondi scarta il riscaldamento TCP
-                        if (!warmupPassed && (now - startTime) >= WARMUP_MS) {
+                        if (!warmupPassed && (now - startTime) >= WARMUP_TIME) {
                             warmupPassed = true;
-                            warmupLoaded = totalLoaded;
-                            warmupTimestamp = now;
                         }
 
-                        // Campionamento fluido HUD ogni 90ms
                         if (now - lastSampleTime >= 90) {
                             const deltaSec = (now - lastSampleTime) / 1000;
                             const deltaBits = (totalLoaded - lastSampleBytes) * 8;
-                            const instantMbps = (deltaBits / deltaSec) / 1000000;
+                            const instantMbps = (deltaBits / deltaSec) / 1e6;
+
+                            if (warmupPassed && instantMbps > 0) {
+                                throughputSamples.push(instantMbps);
+                            }
 
                             const elapsed = now - startTime;
-                            const progress = 20 + ((elapsed / TOTAL_DURATION_MS) * 40);
-
                             updateNeedle(instantMbps);
-                            setHUD(instantMbps, "Down", progress);
+                            setHUD(instantMbps, "Down", 20 + ((elapsed / TOTAL_DURATION) * 40));
 
                             lastSampleTime = now;
                             lastSampleBytes = totalLoaded;
@@ -1060,91 +1107,89 @@ function initSpeedtestWidget() {
             }
         }
 
-        const activeWorkers = Array.from({ length: concurrency }, () => streamWorker());
-        await Promise.allSettled(activeWorkers);
+        const workers = Array.from({ length: concurrency }, () => streamWorker());
+        await Promise.allSettled(workers);
         clearTimeout(stopTimeout);
+        clearInterval(bloatInterval);
 
-        const endTime = performance.now();
+        // Calcolo P90
+        const p90Down = calculateP90(throughputSamples);
+        const avgLoadedPing = loadedPings.length ? (loadedPings.reduce((a, b) => a + b, 0) / loadedPings.length) : idlePing;
 
-        // Calcolo matematico puro escludendo il transitorio iniziale
-        if (warmupPassed && endTime > warmupTimestamp) {
-            const validSec = (endTime - warmupTimestamp) / 1000;
-            const validBits = (totalLoaded - warmupLoaded) * 8;
-            return (validBits / validSec) / 1000000;
-        } else {
-            const fbSec = (endTime - startTime) / 1000;
-            return ((totalLoaded * 8) / fbSec) / 1000000;
-        }
+        return {
+            downMbps: p90Down || ((totalLoaded * 8) / (TOTAL_DURATION / 1000) / 1e6),
+            loadedPingDown: Math.round(avgLoadedPing)
+        };
     }
 
     // 3. UPLOAD ADATTIVO MULTI-SOCKET
-    function testUploadAdaptive() {
+    function testUploadAdaptive(idlePing) {
         return new Promise((resolve) => {
-            const DURATION_MS = 5500;
-            const WARMUP_MS   = 1400;
-            const CONCURRENCY = 4;
-            const CHUNK_SIZE  = 10 * 1024 * 1024; // 10 MB per worker
+            const TOTAL_DURATION = 5500;
+            const WARMUP_TIME    = 1200;
+            const CONCURRENCY    = 4;
+            const CHUNK_SIZE     = 8 * 1024 * 1024; // 8MB
 
             const payload = new Uint8Array(CHUNK_SIZE);
             const startTime = performance.now();
 
             let activeXHRs = [];
             let totalSent = 0;
-            let warmupSent = 0;
             let warmupPassed = false;
-            let warmupTimestamp = startTime;
-
             let lastSampleTime = startTime;
             let lastSampleBytes = 0;
+            const upSamples = [];
+            const loadedPingsUp = [];
 
             const stopAll = () => {
                 activeXHRs.forEach(x => { try { x.abort(); } catch(_) {} });
+                clearInterval(bloatUpInt);
             };
 
             const endTimer = setTimeout(() => {
                 stopAll();
-                const endTime = performance.now();
-                if (warmupPassed && endTime > warmupTimestamp) {
-                    const validSec = (endTime - warmupTimestamp) / 1000;
-                    const validBits = (totalSent - warmupSent) * 8;
-                    resolve((validBits / validSec) / 1000000);
-                } else {
-                    const fallbackSec = (endTime - startTime) / 1000;
-                    resolve(((totalSent * 8) / fallbackSec) / 1000000);
-                }
-            }, DURATION_MS);
+                const p90Up = calculateP90(upSamples);
+                const avgLoadedUp = loadedPingsUp.length ? (loadedPingsUp.reduce((a, b) => a + b, 0) / loadedPingsUp.length) : idlePing;
+                resolve({
+                    upMbps: p90Up || ((totalSent * 8) / (TOTAL_DURATION / 1000) / 1e6),
+                    loadedPingUp: Math.round(avgLoadedUp)
+                });
+            }, TOTAL_DURATION);
 
-            function spawnUploadWorker() {
-                if (performance.now() - startTime >= DURATION_MS) return;
+            const bloatUpInt = setInterval(async () => {
+                const p0 = performance.now();
+                try {
+                    await fetch(`https://speed.cloudflare.com/__down?bytes=0&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
+                    loadedPingsUp.push(performance.now() - p0);
+                } catch (_) {}
+            }, 450);
 
+            function spawnWorker() {
+                if (performance.now() - startTime >= TOTAL_DURATION) return;
                 const xhr = new XMLHttpRequest();
                 activeXHRs.push(xhr);
                 xhr.open("POST", `https://speed.cloudflare.com/__up?_t=${Math.random()}`, true);
 
-                let prevLoaded = 0;
-
+                let prev = 0;
                 xhr.upload.onprogress = (e) => {
                     const now = performance.now();
-                    const delta = e.loaded - prevLoaded;
-                    prevLoaded = e.loaded;
-                    totalSent += delta;
+                    totalSent += (e.loaded - prev);
+                    prev = e.loaded;
 
-                    if (!warmupPassed && (now - startTime) >= WARMUP_MS) {
+                    if (!warmupPassed && (now - startTime) >= WARMUP_TIME) {
                         warmupPassed = true;
-                        warmupSent = totalSent;
-                        warmupTimestamp = now;
                     }
 
                     if (now - lastSampleTime >= 90) {
                         const deltaSec = (now - lastSampleTime) / 1000;
                         const deltaBits = (totalSent - lastSampleBytes) * 8;
-                        const instantMbps = (deltaBits / deltaSec) / 1000000;
+                        const instantUp = (deltaBits / deltaSec) / 1e6;
+
+                        if (warmupPassed && instantUp > 0) upSamples.push(instantUp);
 
                         const elapsed = now - startTime;
-                        const progress = 60 + ((elapsed / DURATION_MS) * 40);
-
-                        updateNeedle(instantMbps);
-                        setHUD(instantMbps, "Up", progress);
+                        updateNeedle(instantUp);
+                        setHUD(instantUp, "Up", 60 + ((elapsed / TOTAL_DURATION) * 40));
 
                         lastSampleTime = now;
                         lastSampleBytes = totalSent;
@@ -1152,25 +1197,31 @@ function initSpeedtestWidget() {
                 };
 
                 xhr.onload = xhr.onerror = () => {
-                    if (performance.now() - startTime < DURATION_MS) {
-                        spawnUploadWorker();
-                    }
+                    if (performance.now() - startTime < TOTAL_DURATION) spawnWorker();
                 };
-
                 xhr.send(payload);
             }
 
-            for (let i = 0; i < CONCURRENCY; i++) {
-                spawnUploadWorker();
-            }
+            for (let i = 0; i < CONCURRENCY; i++) spawnWorker();
         });
     }
 
-    // GESTORE ESECUZIONE COMPLETA
+    // Valutazione Bufferbloat Grading (Waveform Standard)
+    function evaluateBufferbloat(deltaMs) {
+        if (deltaMs <= 5)   return { grade: "A+", col: "#00ff99" };
+        if (deltaMs <= 25)  return { grade: "A",  col: "#00ff99" };
+        if (deltaMs <= 60)  return { grade: "B",  col: "#7fdfff" };
+        if (deltaMs <= 150) return { grade: "C",  col: "#ffaa00" };
+        if (deltaMs <= 300) return { grade: "D",  col: "#ff7b00" };
+        return { grade: "F", col: "#ff4a4a" };
+    }
+
+    // ESECUZIONE COMPLETA
     async function runSpeedTest() {
         if (isTesting) return;
         isTesting = true;
         startBtn.disabled = true;
+        copyBtn.disabled = true;
         startBtn.textContent = "DIAGNOSTICA AVANZATA...";
         if (statusDot) statusDot.classList.add("active");
 
@@ -1180,18 +1231,23 @@ function initSpeedtestWidget() {
         if (jitterEl) jitterEl.textContent = "--";
         if (downEl) downEl.textContent = "--";
         if (upEl) upEl.textContent = "--";
+        if (bloatGradeEl) { bloatGradeEl.textContent = "--"; bloatGradeEl.style.color = "#00ff99"; }
+        if (bloatMsEl) bloatMsEl.textContent = "(--)";
 
-        // Fase 1: Latenza & Jitter
-        if (badge) { badge.textContent = "PING / RTT"; badge.classList.add("working"); }
-        const { ping, jitter } = await testPingAndJitter();
-        if (pingEl) pingEl.textContent = ping;
+        // Refresh metadata ISP
+        await fetchNetworkMetadata();
+
+        // 1. Ping, Jitter & Loss
+        if (badge) { badge.textContent = "PING & LOSS"; badge.classList.add("working"); }
+        const { idlePing, jitter, lossPct } = await testPingAndLoss();
+        if (pingEl) pingEl.textContent = idlePing;
         if (jitterEl) jitterEl.textContent = jitter;
         setHUD(0, "", 20);
 
-        // Fase 2: Download Adattivo Multi-Stream
-        if (badge) badge.textContent = "DOWNLOAD (AUTO-SCALE)";
-        const finalDown = await testDownloadAdaptive();
-        const fmtDown = formatSpeed(finalDown);
+        // 2. Download P90 + Loaded Ping
+        if (badge) badge.textContent = "DOWNLOAD (P90)";
+        const { downMbps, loadedPingDown } = await testDownloadWithBloat(idlePing);
+        const fmtDown = formatSpeed(downMbps);
         if (downEl) {
             downEl.innerHTML = `${fmtDown.val} <small style="font-size:8px;color:#7fdfff;">${fmtDown.unit}</small>`;
         }
@@ -1200,24 +1256,69 @@ function initSpeedtestWidget() {
         setHUD(0, "", 60);
         await new Promise(r => setTimeout(r, 200));
 
-        // Fase 3: Upload Adattivo
+        // 3. Upload P90 + Loaded Ping Up
         if (badge) badge.textContent = "UPLOAD (MULTI-XHR)";
-        const finalUp = await testUploadAdaptive();
-        const fmtUp = formatSpeed(finalUp);
+        const { upMbps, loadedPingUp } = await testUploadAdaptive(idlePing);
+        const fmtUp = formatSpeed(upMbps);
         if (upEl) {
             upEl.innerHTML = `${fmtUp.val} <small style="font-size:8px;color:#7fdfff;">${fmtUp.unit}</small>`;
         }
 
-        // Conclusione
-        setHUD(finalDown, "Down", 100);
-        updateNeedle(finalDown);
+        // Calcolo Bufferbloat finale
+        const maxBloatDelta = Math.max(0, Math.max(loadedPingDown, loadedPingUp) - idlePing);
+        const bloatRating = evaluateBufferbloat(maxBloatDelta);
+        if (bloatGradeEl) {
+            bloatGradeEl.textContent = bloatRating.grade;
+            bloatGradeEl.style.color = bloatRating.col;
+        }
+        if (bloatMsEl) {
+            bloatMsEl.textContent = `(+${Math.round(maxBloatDelta)}ms)`;
+        }
+
+        // Ripristino Finale
+        setHUD(downMbps, "Down", 100);
+        updateNeedle(downMbps);
         if (badge) { badge.textContent = "DIAGNOSTICA COMPLETATA"; badge.classList.remove("working"); }
         if (statusDot) statusDot.classList.remove("active");
 
         startBtn.disabled = false;
+        copyBtn.disabled = false;
         startBtn.textContent = "🔄 RIPETI DIAGNOSTICA";
         isTesting = false;
+
+        // Salva stringa report formattata ASCII
+        const adesso = new Date();
+        lastTelemetryReport = 
+`===========================================
+⚡ ANONLAB // NET.SPEED TELEMETRY REPORT
+===========================================
+TIMESTAMP:    ${adesso.toLocaleDateString("it-IT")} - ${adesso.toLocaleTimeString("it-IT")}
+ISP / ASN:    ${netMetadata.isp} (${netMetadata.asn})
+EDGE NODE:    ${netMetadata.city} [${netMetadata.colo}] // ${netMetadata.proto}
+CLIENT IP:    ${netMetadata.ip}
+-------------------------------------------
+PING IDLE:    ${idlePing} ms  |  JITTER: ${jitter} ms
+PACKET LOSS:  ${lossPct}%
+BUFFERBLOAT:  +${Math.round(maxBloatDelta)} ms  [Grade: ${bloatRating.grade}]
+DOWNLOAD P90: ${fmtDown.val} ${fmtDown.unit}
+UPLOAD P90:   ${fmtUp.val} ${fmtUp.unit}
+ENGINE:       Hyper-Scale Adaptive Pipelining
+===========================================`;
     }
+
+    // COPIA REPORT SOC
+    copyBtn.addEventListener("click", () => {
+        if (!lastTelemetryReport) return;
+        navigator.clipboard.writeText(lastTelemetryReport).then(() => {
+            const oldTxt = copyBtn.textContent;
+            copyBtn.textContent = "✓ COPIATO!";
+            copyBtn.style.color = "#00ff99";
+            setTimeout(() => {
+                copyBtn.textContent = oldTxt;
+                copyBtn.style.color = "#38bdf8";
+            }, 2000);
+        });
+    });
 
     startBtn.addEventListener("click", runSpeedTest);
 }
