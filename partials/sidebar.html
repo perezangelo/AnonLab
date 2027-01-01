@@ -1411,47 +1411,284 @@
   </ul>
 </div>
      
-<!-- CALCOLATRICE (SINTASSI HTML CORRETTA) -->
-<div class="sidebar-box" aria-label="Calcolatrice"
-     style="border:1px solid #00eaff55; box-shadow:0 0 12px #00eaffaa; border-radius:8px; padding: 12px;">
-  <h3 style="color:#00eaff; text-shadow:0 0 6px #00eaff; margin-bottom:10px;">Calcolatrice</h3>
+<!-- ============================================================
+     CYBER CORE // TACTICAL CALC HUD v3.0 (COMPLETA)
+============================================================ -->
+<div class="sidebar-box cyber-calc-card" role="region" aria-label="Calcolatrice Tattica Cyber">
+  
+  <!-- Angoli HUD Tech -->
+  <span class="calc-corner tl" aria-hidden="true"></span>
+  <span class="calc-corner tr" aria-hidden="true"></span>
+  <span class="calc-corner bl" aria-hidden="true"></span>
+  <span class="calc-corner br" aria-hidden="true"></span>
 
-  <div style="text-align:center; margin-bottom:12px;">
-    <img src="/img/calc-neon.webp"
-         alt="Calcolatrice Neon"
-         width="180" height="180"
-         loading="lazy" decoding="async"
-         style="width:100%; max-width:180px; height:auto; aspect-ratio: 1 / 1; filter:drop-shadow(0 0 8px #00eaff);">
+  <!-- Header Console -->
+  <div class="calc-top-bar">
+    <div class="calc-brand">
+      <span class="calc-pulse-node" aria-hidden="true"></span>
+      <span class="calc-title">SOC.MATH // 0xLAB</span>
+    </div>
+    <div class="calc-controls">
+      <button type="button" id="calc-sci-toggle" class="calc-chip-btn" aria-label="Espandi funzioni scientifiche">SCI [+/-]</button>
+    </div>
   </div>
 
-  <div id="calc-display"
-       style="background:#050a18; color:#8be9ff; font-size:1.4rem; text-align:right;
-              padding:10px; border-radius:6px; margin-bottom:10px;">0</div>
+  <!-- Display Multiplo con Effetto CRT -->
+  <div class="calc-screen-deck">
+    <div id="c-history" class="c-history" aria-hidden="true">&nbsp;</div>
+    <div id="calc-display" class="c-main-val" role="status" aria-live="polite">0</div>
+    
+    <!-- Radix Strip Live (HEX & BIN per Cyber/SOC) -->
+    <div class="c-radix-strip" aria-hidden="true">
+      <div class="c-radix-item"><span class="r-tag">HEX:</span> <span id="c-hex-val">0x0</span></div>
+      <div class="c-radix-item"><span class="r-tag">BIN:</span> <span id="c-bin-val">0000</span></div>
+    </div>
+  </div>
 
-  <div id="calc-buttons" style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
-    <button type="button" class="calc-btn">7</button>
-    <button type="button" class="calc-btn">8</button>
-    <button type="button" class="calc-btn">9</button>
-    <button type="button" class="calc-btn">/</button>
+  <!-- Cassetto Funzioni Scientifiche -->
+  <div id="c-sci-drawer" class="calc-sci-drawer">
+    <button type="button" class="c-key c-fn" data-op="sq">x²</button>
+    <button type="button" class="c-key c-fn" data-op="sqrt">√x</button>
+    <button type="button" class="c-key c-fn" data-op="mod">%</button>
+    <button type="button" class="c-key c-fn" data-op="pi">π</button>
+    <button type="button" class="c-key c-fn" data-op="sign">±</button>
+  </div>
 
-    <button type="button" class="calc-btn">4</button>
-    <button type="button" class="calc-btn">5</button>
-    <button type="button" class="calc-btn">6</button>
-    <button type="button" class="calc-btn">*</button>
+  <!-- Tastiera Principale -->
+  <div class="calc-keypad">
+    <button type="button" class="c-key c-danger" data-action="ac" aria-label="Azzera">AC</button>
+    <button type="button" class="c-key c-warn" data-action="del" aria-label="Cancella">DEL</button>
+    <button type="button" class="c-key c-op" data-op="/" aria-label="Diviso">÷</button>
+    <button type="button" class="c-key c-op" data-op="*" aria-label="Moltiplicato">×</button>
 
-    <button type="button" class="calc-btn">1</button>
-    <button type="button" class="calc-btn">2</button>
-    <button type="button" class="calc-btn">3</button>
-    <button type="button" class="calc-btn">-</button>
+    <button type="button" class="c-key c-num" data-num="7">7</button>
+    <button type="button" class="c-key c-num" data-num="8">8</button>
+    <button type="button" class="c-key c-num" data-num="9">9</button>
+    <button type="button" class="c-key c-op" data-op="-" aria-label="Sottrazione">−</button>
 
-    <button type="button" class="calc-btn">0</button>
-    <button type="button" class="calc-btn">.</button>
-    <button type="button" class="calc-btn">=</button>
-    <button type="button" class="calc-btn">+</button>
+    <button type="button" class="c-key c-num" data-num="4">4</button>
+    <button type="button" class="c-key c-num" data-num="5">5</button>
+    <button type="button" class="c-key c-num" data-num="6">6</button>
+    <button type="button" class="c-key c-op" data-op="+" aria-label="Addizione">+</button>
 
-    <button type="button" class="calc-btn" style="grid-column: span 4; background:#ff0040; color:white; font-weight:bold; min-height:38px; border:none; border-radius:4px; cursor:pointer;">C</button>
+    <button type="button" class="c-key c-num" data-num="1">1</button>
+    <button type="button" class="c-key c-num" data-num="2">2</button>
+    <button type="button" class="c-key c-num" data-num="3">3</button>
+    <button type="button" class="c-key c-exec" data-action="eval" aria-label="Uguale">=</button>
+
+    <button type="button" class="c-key c-num c-span2" data-num="0">0</button>
+    <button type="button" class="c-key c-num" data-num=".">.</button>
   </div>
 </div>
+
+<style>
+.cyber-calc-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(8, 14, 30, 0.95) 0%, rgba(3, 7, 18, 0.98) 100%) !important;
+  border: 1px solid rgba(0, 234, 255, 0.3) !important;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.12), inset 0 0 15px rgba(0, 234, 255, 0.04) !important;
+  border-radius: 10px !important;
+  padding: 14px !important;
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+  box-sizing: border-box !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  overflow: hidden;
+}
+
+.calc-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #00eaff;
+  border-style: solid;
+  pointer-events: none;
+}
+.calc-corner.tl { top: 2px; left: 2px; border-width: 2px 0 0 2px; }
+.calc-corner.tr { top: 2px; right: 2px; border-width: 2px 2px 0 0; }
+.calc-corner.bl { bottom: 2px; left: 2px; border-width: 0 0 2px 2px; }
+.calc-corner.br { bottom: 2px; right: 2px; border-width: 0 2px 2px 0; }
+
+.calc-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(0, 234, 255, 0.2);
+}
+.calc-brand { display: flex; align-items: center; gap: 7px; }
+.calc-pulse-node {
+  width: 8px; height: 8px;
+  background: #00ff9d; border-radius: 50%;
+  box-shadow: 0 0 8px #00ff9d;
+  animation: calcPulseNode 1.8s infinite;
+}
+@keyframes calcPulseNode {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+.calc-title {
+  color: #00eaff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 6px rgba(0, 234, 255, 0.4);
+}
+.calc-chip-btn {
+  background: rgba(0, 234, 255, 0.08);
+  border: 1px solid rgba(0, 234, 255, 0.35);
+  color: #8be9ff;
+  font-size: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.calc-chip-btn:hover, .calc-chip-btn.active {
+  background: #00eaff;
+  color: #030712;
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.6);
+}
+
+.calc-screen-deck {
+  position: relative;
+  background: #02050e;
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+}
+.calc-screen-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.c-history {
+  color: #4b6a8a;
+  font-size: 11px;
+  min-height: 14px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.c-main-val {
+  color: #a8f5ff;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: right;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.25;
+  margin: 4px 0;
+}
+
+.c-radix-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(0, 234, 255, 0.12);
+  font-size: 10px;
+}
+.c-radix-item { color: #627d98; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-radix-item .r-tag { color: #ffaa00; font-weight: bold; }
+#c-hex-val, #c-bin-val { color: #34d399; }
+
+.calc-sci-drawer {
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+  padding: 6px;
+  background: rgba(0, 234, 255, 0.04);
+  border: 1px dashed rgba(0, 234, 255, 0.2);
+  border-radius: 6px;
+}
+.calc-sci-drawer.open { display: grid; }
+
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.c-key {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: #091326;
+  color: #d1e8ff;
+  transition: all 0.1s ease;
+  outline: none;
+}
+.c-key:hover { filter: brightness(1.25); transform: translateY(-1px); }
+.c-key:active { transform: translateY(1px); }
+
+.c-num { border-color: rgba(255, 255, 255, 0.06); }
+.c-num:hover { border-color: rgba(0, 234, 255, 0.4); box-shadow: 0 0 8px rgba(0, 234, 255, 0.25); }
+.c-span2 { grid-column: span 2; }
+
+.c-op {
+  background: rgba(0, 234, 255, 0.08);
+  color: #00eaff;
+  border-color: rgba(0, 234, 255, 0.3);
+}
+.c-op:hover { background: rgba(0, 234, 255, 0.22); box-shadow: 0 0 10px rgba(0, 234, 255, 0.4); }
+
+.c-fn {
+  background: rgba(168, 85, 247, 0.1);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.3);
+  font-size: 11px;
+  min-height: 30px;
+}
+.c-fn:hover { background: rgba(168, 85, 247, 0.25); box-shadow: 0 0 8px rgba(168, 85, 247, 0.4); }
+
+.c-danger {
+  background: rgba(255, 0, 77, 0.12);
+  color: #ff4d79;
+  border-color: rgba(255, 0, 77, 0.35);
+  font-size: 11px;
+}
+.c-danger:hover { background: #ff004d; color: #fff; box-shadow: 0 0 10px rgba(255, 0, 77, 0.6); }
+
+.c-warn {
+  background: rgba(255, 170, 0, 0.1);
+  color: #ffaa00;
+  border-color: rgba(255, 170, 0, 0.3);
+  font-size: 11px;
+}
+.c-warn:hover { background: rgba(255, 170, 0, 0.25); }
+
+.c-exec {
+  grid-row: span 2;
+  background: linear-gradient(180deg, #00eaff 0%, #00b4d8 100%);
+  color: #020713;
+  font-weight: 800;
+  font-size: 18px;
+  border: 1px solid #00eaff;
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.5);
+}
+.c-exec:hover { background: #4df0ff; box-shadow: 0 0 18px rgba(0, 234, 255, 0.8); }
+</style>
      
 <!-- OROSCOPO -->
 <div class="sidebar-box" id="oroscopo-box" style="padding:16px; display:flex; flex-direction:column; gap:14px; text-align:center;">
