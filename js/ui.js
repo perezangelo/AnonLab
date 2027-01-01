@@ -667,23 +667,23 @@ window.addEventListener("scroll", () => {
 })();
 
 /* ============================================================
-   CYBER HUD AUDIO ENGINE v3.0 (GLOBAL SEARCH + SLANE 2001)
+   CYBER HUD AUDIO ENGINE v3.1 (FIX ERRORE 153 & SEARCH)
 ============================================================ */
 function initCyberPlayer() {
     const root = document.querySelector('.cyber-player-card');
     if (!root || root.dataset.ready === "true") return;
     root.dataset.ready = "true";
 
-    // Dataset Locale (U2 Slane Castle + Synthwave)
+    // Dataset Locale Verificato per Slane Castle
     const CATALOG = {
         u2: [
             { id: 'yZEBjBbNZpw', title: '01. Elevation (Live Slane 2001)', sub: '04:55' },
-            { id: 'u6pws4Pfq2M', title: '02. Beautiful Day', sub: '04:30' },
+            { id: 'EWrtgjTBSKq', title: '02. Beautiful Day', sub: '04:30' },
             { id: 'dXGRIXrbGlk', title: '03. Until the End of the World', sub: '05:10' },
             { id: 'BjCPk1yN1Lc', title: '04. Sunday Bloody Sunday', sub: '06:20' },
             { id: 'tw3GuCUKJAM', title: '05. Wake Up Dead Man', sub: '05:40' },
             { id: 'iYVEik7Lvc4', title: '06. Stuck in a Moment', sub: '04:45' },
-            { id: 'qNky7LgVn7Y', title: '07. Where The Streets Have No Name', sub: '06:10' },
+            { id: 'krPvj5KTuWc', title: '07. Where The Streets Have No Name', sub: '06:10' },
             { id: 'A165-cZzCTs', title: '08. With Or Without You', sub: '05:30' },
             { id: '6yXkdPZtH9c', title: '09. One', sub: '05:15' },
             { id: 'coKx1W3Z1Xw', title: '10. Walk On', sub: '06:00' }
@@ -719,27 +719,31 @@ function initCyberPlayer() {
         return match ? match[1] : '';
     }
 
-    // Carica video nell'iframe
+    // ⭐ FIX ERRORE 153: include referrerpolicy corretto e origin esatta
     function loadVideo(id, title) {
         activeTrackId = id;
         nowTitle.textContent = title;
         statusBadge.textContent = 'STREAMING';
         statusBadge.classList.add('live');
 
+        const origin = window.location.origin ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+        const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&enablejsapi=1${origin}`;
+
         if (!isEngaged) {
             isEngaged = true;
             facade.style.display = 'none';
             iframeWrap.style.display = 'block';
             iframeWrap.innerHTML = `
-                <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                <iframe src="${embedUrl}"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen
                         title="AnonLab Cyber Audio Stream"></iframe>
             `;
         } else {
             const iframe = iframeWrap.querySelector('iframe');
             if (iframe) {
-                iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+                iframe.src = embedUrl;
             }
         }
         highlightActiveTrack();
@@ -755,7 +759,7 @@ function initCyberPlayer() {
         const list = items || CATALOG[activeChannel] || [];
 
         if (list.length === 0) {
-            playlistBox.innerHTML = '<div style="font-size:10px; color:#64748b; padding:12px; text-align:center;">Nessun risultato disponibile. Esegui una ricerca sopra.</div>';
+            playlistBox.innerHTML = '<div style="font-size:10px; color:#64748b; padding:12px; text-align:center;">Nessun brano in questa lista. Esegui una ricerca sopra.</div>';
             return;
         }
 
@@ -772,24 +776,25 @@ function initCyberPlayer() {
         });
     }
 
-    // Ricerca Globale Online su YouTube tramite il backend Altervista
+    // Ricerca Globale tramite Backend Altervista
     async function executeGlobalSearch(query) {
         if (!query || query.trim().length < 2) return;
 
-        // Se l'utente ha incollato direttamente un link o ID YouTube
+        // Se è già un link o un ID YouTube diretto
         const directId = extractYouTubeId(query);
         if (directId) {
             loadVideo(directId, `Custom Track [${directId}]`);
             return;
         }
 
-        // Passa al tab Risultati Web
         switchTab('search');
         playlistBox.innerHTML = '<div style="font-size:11px; color:#00eaff; padding:12px; text-align:center;">🛰️ Scansione satellitare YouTube in corso...</div>';
 
         try {
             const endpoint = `https://angelonline.altervista.org/api/yt-search.php?q=${encodeURIComponent(query.trim())}`;
             const res = await fetch(endpoint);
+            if (!res.ok) throw new Error("Backend offline");
+
             const data = await res.json();
 
             if (data && data.results && data.results.length > 0) {
@@ -800,10 +805,10 @@ function initCyberPlayer() {
                 }));
                 renderPlaylist(CATALOG.search);
             } else {
-                playlistBox.innerHTML = '<div style="font-size:10px; color:#ff7b00; padding:12px; text-align:center;">Nessun video trovato. Riprova con un altro titolo.</div>';
+                playlistBox.innerHTML = '<div style="font-size:10px; color:#ff7b00; padding:12px; text-align:center;">Nessun video trovato per questo termine.</div>';
             }
         } catch (_) {
-            playlistBox.innerHTML = '<div style="font-size:10px; color:#ff4d79; padding:12px; text-align:center;">Errore di connessione con il gateway audio.</div>';
+            playlistBox.innerHTML = '<div style="font-size:10px; color:#ff4d79; padding:12px; text-align:center;">Assicurati che <b>yt-search.php</b> sia caricato su Altervista in /api/!</div>';
         }
     }
 
