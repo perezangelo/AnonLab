@@ -389,9 +389,6 @@ function iscriviOroscopo() {
    DOM READY — CHUNKING GRAFICO (ZERO TBT)
 ============================================================ */
 document.addEventListener("DOMContentLoaded", async () => {
-   
-   const yrEl = document.getElementById("current-year");
-if (yrEl) yrEl.textContent = new Date().getFullYear();
 
     // Frame 1: Solo Header e Ticker (Priorità Assoluta FCP / LCP)
     const [hHtml, tHtml] = await Promise.all([partialsCache.header, partialsCache.ticker]);
@@ -412,6 +409,7 @@ if (yrEl) yrEl.textContent = new Date().getFullYear();
     requestAnimationFrame(async () => {
         const [sbHtml, fHtml] = await Promise.all([partialsCache.sidebar, partialsCache.footer]);
 
+        // Iniezione Sidebar e inizializzazione widget
         const sidebarEl = document.getElementById("sidebar");
         if (sidebarEl) {
             sidebarEl.innerHTML = sbHtml;
@@ -435,9 +433,8 @@ if (yrEl) yrEl.textContent = new Date().getFullYear();
                 initOroscopo();
                 if (typeof window.initVareseTelemetry === "function") window.initVareseTelemetry();
                 if (typeof initRadio === "function") initRadio();
-                if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-               initCalculator();
-               initCyberPlayer();
+                initCalculator();   // Calcolatrice HUD
+                initCyberPlayer();  // Super Player YouTube
             };
 
             // rootMargin 0px: Su mobile Lighthouse non carica i widget pesanti a vuoto!
@@ -454,8 +451,15 @@ if (yrEl) yrEl.textContent = new Date().getFullYear();
             }
         }
 
+        // Iniezione Footer e aggiornamento ANNO DINAMICO
         const footerEl = document.getElementById("footer");
-        if (footerEl) footerEl.innerHTML = fHtml;
+        if (footerEl) {
+            footerEl.innerHTML = fHtml;
+            
+            // ⭐ AGGIORNAMENTO ANNO ESATTO: ora l'elemento esiste nel DOM!
+            const yrEl = document.getElementById("current-year");
+            if (yrEl) yrEl.textContent = new Date().getFullYear();
+        }
     });
 
     // Operazioni di background posticipate (non rubano banda a Lighthouse)
