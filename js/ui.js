@@ -462,6 +462,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 copyEl.innerHTML = copyEl.innerHTML.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`);
             }
         }
+       });
 
     // Operazioni di background posticipate (non rubano banda a Lighthouse)
     const runIdleTasks = () => {
