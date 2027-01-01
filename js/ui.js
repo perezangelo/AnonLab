@@ -434,6 +434,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (typeof initRadio === "function") initRadio();
                 if (typeof initYouTubePlayer === "function") initYouTubePlayer();
                initCalculator();
+               initCyberPlayer();
             };
 
             // rootMargin 0px: Su mobile Lighthouse non carica i widget pesanti a vuoto!
@@ -664,6 +665,169 @@ window.addEventListener("scroll", () => {
   // Espone globalmente per il loader della sidebar
   window.initCalculator = initCyberCalc;
 })();
+
+/* ============================================================
+   CYBER HUD AUDIO ENGINE v3.0 (GLOBAL SEARCH + SLANE 2001)
+============================================================ */
+function initCyberPlayer() {
+    const root = document.querySelector('.cyber-player-card');
+    if (!root || root.dataset.ready === "true") return;
+    root.dataset.ready = "true";
+
+    // Dataset Locale (U2 Slane Castle + Synthwave)
+    const CATALOG = {
+        u2: [
+            { id: 'yZEBjBbNZpw', title: '01. Elevation (Live Slane 2001)', sub: '04:55' },
+            { id: 'u6pws4Pfq2M', title: '02. Beautiful Day', sub: '04:30' },
+            { id: 'dXGRIXrbGlk', title: '03. Until the End of the World', sub: '05:10' },
+            { id: 'BjCPk1yN1Lc', title: '04. Sunday Bloody Sunday', sub: '06:20' },
+            { id: 'tw3GuCUKJAM', title: '05. Wake Up Dead Man', sub: '05:40' },
+            { id: 'iYVEik7Lvc4', title: '06. Stuck in a Moment', sub: '04:45' },
+            { id: 'qNky7LgVn7Y', title: '07. Where The Streets Have No Name', sub: '06:10' },
+            { id: 'A165-cZzCTs', title: '08. With Or Without You', sub: '05:30' },
+            { id: '6yXkdPZtH9c', title: '09. One', sub: '05:15' },
+            { id: 'coKx1W3Z1Xw', title: '10. Walk On', sub: '06:00' }
+        ],
+        cyber: [
+            { id: 'jfKfPfyJRdk', title: 'Synthwave Radio 24/7 // Chill & Hack', sub: 'LIVE' },
+            { id: '4xDzrJKXOOY', title: 'Cyberpunk Dark Synth Beats', sub: 'LIVE' },
+            { id: '5qap5aO4i9A', title: 'Lofi Cyber Cafe Live', sub: 'LIVE' }
+        ],
+        search: []
+    };
+
+    let activeChannel = 'u2';
+    let activeTrackId = CATALOG.u2[0].id;
+    let isEngaged = false;
+
+    const facade = document.getElementById('c-yt-facade');
+    const iframeWrap = document.getElementById('c-yt-iframe-wrap');
+    const startBtn = document.getElementById('c-yt-start-btn');
+    const nowTitle = document.getElementById('c-yt-now-title');
+    const statusBadge = document.getElementById('p-status-badge');
+    const searchForm = document.getElementById('c-yt-search-form');
+    const searchInput = document.getElementById('c-yt-search-input');
+    const playlistBox = document.getElementById('c-yt-playlist');
+    const channelBtns = root.querySelectorAll('.p-tab-btn');
+
+    function extractYouTubeId(urlOrId) {
+        if (!urlOrId) return '';
+        const trimmed = urlOrId.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/;
+        const match = trimmed.match(regExp);
+        return match ? match[1] : '';
+    }
+
+    // Carica video nell'iframe
+    function loadVideo(id, title) {
+        activeTrackId = id;
+        nowTitle.textContent = title;
+        statusBadge.textContent = 'STREAMING';
+        statusBadge.classList.add('live');
+
+        if (!isEngaged) {
+            isEngaged = true;
+            facade.style.display = 'none';
+            iframeWrap.style.display = 'block';
+            iframeWrap.innerHTML = `
+                <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        title="AnonLab Cyber Audio Stream"></iframe>
+            `;
+        } else {
+            const iframe = iframeWrap.querySelector('iframe');
+            if (iframe) {
+                iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+            }
+        }
+        highlightActiveTrack();
+    }
+
+    function highlightActiveTrack() {
+        playlistBox.querySelectorAll('.p-track-item').forEach(item => {
+            item.classList.toggle('playing', item.dataset.id === activeTrackId);
+        });
+    }
+
+    function renderPlaylist(items) {
+        const list = items || CATALOG[activeChannel] || [];
+
+        if (list.length === 0) {
+            playlistBox.innerHTML = '<div style="font-size:10px; color:#64748b; padding:12px; text-align:center;">Nessun risultato disponibile. Esegui una ricerca sopra.</div>';
+            return;
+        }
+
+        playlistBox.innerHTML = list.map(t => `
+            <div class="p-track-item ${t.id === activeTrackId ? 'playing' : ''}" data-id="${t.id}" data-title="${t.title}" role="button" tabindex="0">
+                <span class="p-track-title">${t.title}</span>
+                ${t.sub ? `<span class="p-track-sub">${t.sub}</span>` : ''}
+                <span class="p-track-btn">▶</span>
+            </div>
+        `).join('');
+
+        playlistBox.querySelectorAll('.p-track-item').forEach(item => {
+            item.onclick = () => loadVideo(item.dataset.id, item.dataset.title);
+        });
+    }
+
+    // Ricerca Globale Online su YouTube tramite il backend Altervista
+    async function executeGlobalSearch(query) {
+        if (!query || query.trim().length < 2) return;
+
+        // Se l'utente ha incollato direttamente un link o ID YouTube
+        const directId = extractYouTubeId(query);
+        if (directId) {
+            loadVideo(directId, `Custom Track [${directId}]`);
+            return;
+        }
+
+        // Passa al tab Risultati Web
+        switchTab('search');
+        playlistBox.innerHTML = '<div style="font-size:11px; color:#00eaff; padding:12px; text-align:center;">🛰️ Scansione satellitare YouTube in corso...</div>';
+
+        try {
+            const endpoint = `https://angelonline.altervista.org/api/yt-search.php?q=${encodeURIComponent(query.trim())}`;
+            const res = await fetch(endpoint);
+            const data = await res.json();
+
+            if (data && data.results && data.results.length > 0) {
+                CATALOG.search = data.results.map(r => ({
+                    id: r.id,
+                    title: r.title,
+                    sub: r.duration || r.channel || ''
+                }));
+                renderPlaylist(CATALOG.search);
+            } else {
+                playlistBox.innerHTML = '<div style="font-size:10px; color:#ff7b00; padding:12px; text-align:center;">Nessun video trovato. Riprova con un altro titolo.</div>';
+            }
+        } catch (_) {
+            playlistBox.innerHTML = '<div style="font-size:10px; color:#ff4d79; padding:12px; text-align:center;">Errore di connessione con il gateway audio.</div>';
+        }
+    }
+
+    function switchTab(targetChannel) {
+        activeChannel = targetChannel;
+        channelBtns.forEach(b => b.classList.toggle('active', b.dataset.channel === targetChannel));
+        renderPlaylist();
+    }
+
+    // Eventi
+    startBtn.onclick = () => loadVideo(activeTrackId, nowTitle.textContent);
+
+    channelBtns.forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.channel);
+    });
+
+    searchForm.onsubmit = (e) => {
+        e.preventDefault();
+        executeGlobalSearch(searchInput.value);
+    };
+
+    renderPlaylist();
+}
+
 /* ============================================================
    ANONLAB — CONTATORE VISITE
 ============================================================ */
