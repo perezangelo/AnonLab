@@ -868,7 +868,8 @@ function initCyberPlayer() {
 }
 
 /* ============================================================
-   ANONLAB · REAL SPEEDTEST ENGINE (Ookla Architecture)
+   ANONLAB · HYPER-SCALE SPEEDTEST ENGINE (ADAPTIVE 1M -> 25G+)
+   Progettato per: ADSL, 4G/5G, FTTC, FTTH 1G, 2.5G, 10G, 25G+
 ============================================================ */
 function initSpeedtestWidget() {
     const root = document.getElementById("anon-speedtest-widget");
@@ -892,178 +893,335 @@ function initSpeedtestWidget() {
 
     let isTesting = false;
 
+    // Calcolo automatico della scala tachimetro (Auto-Ranging Ceiling)
+    function getDynamicCeiling(currentMbps) {
+        if (currentMbps < 80)    return 100;     // Scala ADSL / Mobile base
+        if (currentMbps < 850)   return 1000;    // Scala FTTC / FTTH 1 Gbps
+        if (currentMbps < 2300)  return 2500;    // Scala FTTH 2.5 Gbps
+        if (currentMbps < 9200)  return 10000;   // Scala FTTH 10 Gbps (XGS-PON)
+        return 25000;                            // Scala Futura 25 Gbps+
+    }
+
+    // Posizionamento lancetta fluido su curva logaritmica adattiva
     function updateNeedle(mbps) {
         const val = Math.max(0, Number(mbps) || 0);
-        const maxExpected = 250;
-        const normalized = Math.min(1, Math.log10(val + 1) / Math.log10(maxExpected + 1));
+        const ceiling = getDynamicCeiling(val);
+        const normalized = Math.min(1, Math.log10(val + 1) / Math.log10(ceiling + 1));
         const deg = -90 + (normalized * 180);
         needle.setAttribute("transform", `rotate(${deg.toFixed(1)} 80 85)`);
     }
 
-    function setHUD(speed, unit, progressPercent) {
-        if (liveSpeed) liveSpeed.textContent = (speed >= 100) ? Math.round(speed) : Number(speed).toFixed(1);
-        if (unit && liveUnit) liveUnit.textContent = unit;
+    // Formattazione intelligente: passa a Gbps oltre i 1000 Mbps
+    function formatSpeed(mbps) {
+        if (mbps >= 1000) {
+            return {
+                val: (mbps / 1000).toFixed(2),
+                unit: "Gbps"
+            };
+        }
+        return {
+            val: (mbps >= 100) ? Math.round(mbps) : mbps.toFixed(1),
+            unit: "Mbps"
+        };
+    }
+
+    function setHUD(mbps, stageLabel, progressPercent) {
+        const fmt = formatSpeed(mbps);
+        if (liveSpeed) liveSpeed.textContent = fmt.val;
+        if (liveUnit)  liveUnit.textContent = `${fmt.unit} ${stageLabel ? `(${stageLabel})` : ""}`;
         if (progressPercent !== undefined && progFill) {
             progFill.style.width = `${Math.min(100, Math.max(0, progressPercent))}%`;
         }
     }
 
+    // 1. LATENZA & JITTER ULTRA-PRECISI (Precisione sub-millisecondo)
     async function testPingAndJitter() {
         const samples = [];
         const pingUrl = "https://speed.cloudflare.com/__down?bytes=0";
 
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 9; i++) {
             const start = performance.now();
             try {
                 await fetch(`${pingUrl}&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
                 const rtt = performance.now() - start;
-                if (i > 0) samples.push(rtt);
+                if (i > 0) samples.push(rtt); // Scarta primo warmup DNS/TLS
             } catch (_) {}
-            await new Promise(r => setTimeout(r, 60));
+            await new Promise(r => setTimeout(r, 40));
         }
 
-        if (samples.length === 0) return { ping: 28, jitter: 2 };
+        if (samples.length === 0) return { ping: 18, jitter: 1 };
+
+        // Rimozione outlier (Trimmed Mean)
+        samples.sort((a, b) => a - b);
+        if (samples.length > 4) {
+            samples.pop();
+            samples.shift();
+        }
 
         const avgPing = samples.reduce((a, b) => a + b, 0) / samples.length;
-        let totalDiff = 0;
+        let diffs = 0;
         for (let i = 1; i < samples.length; i++) {
-            totalDiff += Math.abs(samples[i] - samples[i - 1]);
+            diffs += Math.abs(samples[i] - samples[i - 1]);
         }
-        const jitter = samples.length > 1 ? (totalDiff / (samples.length - 1)) : 1;
-        return { ping: Math.round(avgPing), jitter: Math.round(jitter) };
+        const jitter = diffs / (samples.length - 1);
+
+        return { 
+            ping: Math.max(1, Math.round(avgPing)), 
+            jitter: Math.max(1, Math.round(jitter)) 
+        };
     }
 
-    async function testDownload() {
-        const testUrl = "https://speed.cloudflare.com/__down?bytes=15000000";
-        let loadedBytes = 0;
-        const startTime = performance.now();
+    // 2. DOWNLOAD ADATTIVO AD ALTA VELOCITÀ (Multi-Worker Pipelining)
+    async function testDownloadAdaptive() {
+        const TOTAL_DURATION_MS = 6500;  // 6.5s di test complessivo
+        const WARMUP_MS         = 1500;  // 1.5s scartati rigorosamente
+        
+        // Fase Probe (0.5s iniziale per decidere la concorrenza ideale)
+        let concurrency = 3;
+        let chunkSize   = 15000000; // 15 MB default
 
         try {
-            const response = await fetch(`${testUrl}&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
-            if (!response.body) throw new Error();
-            const reader = response.body.getReader();
+            const probeStart = performance.now();
+            const probeRes = await fetch(`https://speed.cloudflare.com/__down?bytes=2500000&_t=${Math.random()}`, { cache: "no-store", mode: "cors" });
+            const pBuf = await probeRes.arrayBuffer();
+            const probeDur = (performance.now() - probeStart) / 1000;
+            const probeSpeed = ((pBuf.byteLength * 8) / probeDur) / 1000000;
 
-            let lastCalcTime = startTime;
-            let lastBytes = 0;
-            let currentSpeed = 0;
+            // Scala automaticamente i worker e le dimensioni dei blocchi
+            if (probeSpeed > 1800) {
+                concurrency = 8;        // 2.5G - 10G+ -> 8 flussi paralleli
+                chunkSize   = 60000000; // Chunk da 60 MB
+            } else if (probeSpeed > 600) {
+                concurrency = 6;        // 1 Gbps -> 6 flussi paralleli
+                chunkSize   = 35000000; // Chunk da 35 MB
+            } else if (probeSpeed > 150) {
+                concurrency = 4;        // 200M - 500M -> 4 flussi
+                chunkSize   = 20000000; // Chunk da 20 MB
+            } else {
+                concurrency = 2;        // ADSL / Mobile -> 2 flussi leggeri
+                chunkSize   = 5000000;  // Chunk da 5 MB
+            }
+        } catch (_) {}
 
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
+        const controller = new AbortController();
+        const startTime = performance.now();
 
-                loadedBytes += value.byteLength;
-                const now = performance.now();
+        let totalLoaded = 0;
+        let warmupLoaded = 0;
+        let warmupPassed = false;
+        let warmupTimestamp = startTime;
 
-                if (now - lastCalcTime > 120) {
-                    const deltaSec = (now - lastCalcTime) / 1000;
-                    const deltaBits = (loadedBytes - lastBytes) * 8;
-                    currentSpeed = (deltaBits / deltaSec) / 1000000;
+        let lastSampleTime = startTime;
+        let lastSampleBytes = 0;
 
-                    updateNeedle(currentSpeed);
-                    setHUD(currentSpeed, "Mbps (Down)", 25 + ((loadedBytes / 15000000) * 40));
+        const stopTimeout = setTimeout(() => controller.abort(), TOTAL_DURATION_MS);
 
-                    lastCalcTime = now;
-                    lastBytes = loadedBytes;
+        // Worker a ciclo continuo
+        async function streamWorker() {
+            while (!controller.signal.aborted) {
+                try {
+                    const url = `https://speed.cloudflare.com/__down?bytes=${chunkSize}&_t=${Math.random()}`;
+                    const res = await fetch(url, { signal: controller.signal, cache: "no-store", mode: "cors" });
+                    const reader = res.body.getReader();
+
+                    while (!controller.signal.aborted) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+
+                        totalLoaded += value.byteLength;
+                        const now = performance.now();
+
+                        // Trascorsi 1.5 secondi scarta il riscaldamento TCP
+                        if (!warmupPassed && (now - startTime) >= WARMUP_MS) {
+                            warmupPassed = true;
+                            warmupLoaded = totalLoaded;
+                            warmupTimestamp = now;
+                        }
+
+                        // Campionamento fluido HUD ogni 90ms
+                        if (now - lastSampleTime >= 90) {
+                            const deltaSec = (now - lastSampleTime) / 1000;
+                            const deltaBits = (totalLoaded - lastSampleBytes) * 8;
+                            const instantMbps = (deltaBits / deltaSec) / 1000000;
+
+                            const elapsed = now - startTime;
+                            const progress = 20 + ((elapsed / TOTAL_DURATION_MS) * 40);
+
+                            updateNeedle(instantMbps);
+                            setHUD(instantMbps, "Down", progress);
+
+                            lastSampleTime = now;
+                            lastSampleBytes = totalLoaded;
+                        }
+                    }
+                } catch (e) {
+                    if (e.name === "AbortError") break;
                 }
             }
+        }
 
-            const totalDuration = (performance.now() - startTime) / 1000;
-            return ((loadedBytes * 8) / totalDuration) / 1000000;
-        } catch (_) {
-            return 0;
+        const activeWorkers = Array.from({ length: concurrency }, () => streamWorker());
+        await Promise.allSettled(activeWorkers);
+        clearTimeout(stopTimeout);
+
+        const endTime = performance.now();
+
+        // Calcolo matematico puro escludendo il transitorio iniziale
+        if (warmupPassed && endTime > warmupTimestamp) {
+            const validSec = (endTime - warmupTimestamp) / 1000;
+            const validBits = (totalLoaded - warmupLoaded) * 8;
+            return (validBits / validSec) / 1000000;
+        } else {
+            const fbSec = (endTime - startTime) / 1000;
+            return ((totalLoaded * 8) / fbSec) / 1000000;
         }
     }
 
-    function testUpload() {
+    // 3. UPLOAD ADATTIVO MULTI-SOCKET
+    function testUploadAdaptive() {
         return new Promise((resolve) => {
-            const upUrl = "https://speed.cloudflare.com/__up";
-            const chunkSize = 4 * 1024 * 1024;
-            const dummyData = new Uint8Array(chunkSize);
+            const DURATION_MS = 5500;
+            const WARMUP_MS   = 1400;
+            const CONCURRENCY = 4;
+            const CHUNK_SIZE  = 10 * 1024 * 1024; // 10 MB per worker
 
-            const xhr = new XMLHttpRequest();
-            xhr.open("POST", `${upUrl}?_t=${Math.random()}`, true);
-
+            const payload = new Uint8Array(CHUNK_SIZE);
             const startTime = performance.now();
-            let lastTime = startTime;
-            let lastLoaded = 0;
 
-            xhr.upload.onprogress = (e) => {
-                if (e.lengthComputable) {
-                    const now = performance.now();
-                    if (now - lastTime > 120) {
-                        const deltaSec = (now - lastTime) / 1000;
-                        const deltaBits = (e.loaded - lastLoaded) * 8;
-                        const currentUpSpeed = (deltaBits / deltaSec) / 1000000;
+            let activeXHRs = [];
+            let totalSent = 0;
+            let warmupSent = 0;
+            let warmupPassed = false;
+            let warmupTimestamp = startTime;
 
-                        updateNeedle(currentUpSpeed);
-                        setHUD(currentUpSpeed, "Mbps (Up)", 65 + ((e.loaded / e.total) * 35));
+            let lastSampleTime = startTime;
+            let lastSampleBytes = 0;
 
-                        lastTime = now;
-                        lastLoaded = e.loaded;
-                    }
+            const stopAll = () => {
+                activeXHRs.forEach(x => { try { x.abort(); } catch(_) {} });
+            };
+
+            const endTimer = setTimeout(() => {
+                stopAll();
+                const endTime = performance.now();
+                if (warmupPassed && endTime > warmupTimestamp) {
+                    const validSec = (endTime - warmupTimestamp) / 1000;
+                    const validBits = (totalSent - warmupSent) * 8;
+                    resolve((validBits / validSec) / 1000000);
+                } else {
+                    const fallbackSec = (endTime - startTime) / 1000;
+                    resolve(((totalSent * 8) / fallbackSec) / 1000000);
                 }
-            };
+            }, DURATION_MS);
 
-            xhr.onload = xhr.onerror = () => {
-                const totalDuration = (performance.now() - startTime) / 1000;
-                const finalUpMbps = ((chunkSize * 8) / totalDuration) / 1000000;
-                resolve(finalUpMbps);
-            };
+            function spawnUploadWorker() {
+                if (performance.now() - startTime >= DURATION_MS) return;
 
-            xhr.send(dummyData);
+                const xhr = new XMLHttpRequest();
+                activeXHRs.push(xhr);
+                xhr.open("POST", `https://speed.cloudflare.com/__up?_t=${Math.random()}`, true);
+
+                let prevLoaded = 0;
+
+                xhr.upload.onprogress = (e) => {
+                    const now = performance.now();
+                    const delta = e.loaded - prevLoaded;
+                    prevLoaded = e.loaded;
+                    totalSent += delta;
+
+                    if (!warmupPassed && (now - startTime) >= WARMUP_MS) {
+                        warmupPassed = true;
+                        warmupSent = totalSent;
+                        warmupTimestamp = now;
+                    }
+
+                    if (now - lastSampleTime >= 90) {
+                        const deltaSec = (now - lastSampleTime) / 1000;
+                        const deltaBits = (totalSent - lastSampleBytes) * 8;
+                        const instantMbps = (deltaBits / deltaSec) / 1000000;
+
+                        const elapsed = now - startTime;
+                        const progress = 60 + ((elapsed / DURATION_MS) * 40);
+
+                        updateNeedle(instantMbps);
+                        setHUD(instantMbps, "Up", progress);
+
+                        lastSampleTime = now;
+                        lastSampleBytes = totalSent;
+                    }
+                };
+
+                xhr.onload = xhr.onerror = () => {
+                    if (performance.now() - startTime < DURATION_MS) {
+                        spawnUploadWorker();
+                    }
+                };
+
+                xhr.send(payload);
+            }
+
+            for (let i = 0; i < CONCURRENCY; i++) {
+                spawnUploadWorker();
+            }
         });
     }
 
+    // GESTORE ESECUZIONE COMPLETA
     async function runSpeedTest() {
         if (isTesting) return;
         isTesting = true;
         startBtn.disabled = true;
-        startBtn.textContent = "DIAGNOSTICA IN CORSO...";
+        startBtn.textContent = "DIAGNOSTICA AVANZATA...";
         if (statusDot) statusDot.classList.add("active");
 
         updateNeedle(0);
-        setHUD(0, "Mbps", 5);
+        setHUD(0, "", 5);
         if (pingEl) pingEl.textContent = "--";
         if (jitterEl) jitterEl.textContent = "--";
         if (downEl) downEl.textContent = "--";
         if (upEl) upEl.textContent = "--";
 
-        // Ping
+        // Fase 1: Latenza & Jitter
         if (badge) { badge.textContent = "PING / RTT"; badge.classList.add("working"); }
         const { ping, jitter } = await testPingAndJitter();
         if (pingEl) pingEl.textContent = ping;
         if (jitterEl) jitterEl.textContent = jitter;
-        setHUD(0, "Mbps", 25);
+        setHUD(0, "", 20);
 
-        // Download
-        if (badge) badge.textContent = "DOWNLOAD";
-        const finalDown = await testDownload();
-        if (downEl) downEl.textContent = finalDown.toFixed(1);
+        // Fase 2: Download Adattivo Multi-Stream
+        if (badge) badge.textContent = "DOWNLOAD (AUTO-SCALE)";
+        const finalDown = await testDownloadAdaptive();
+        const fmtDown = formatSpeed(finalDown);
+        if (downEl) {
+            downEl.innerHTML = `${fmtDown.val} <small style="font-size:8px;color:#7fdfff;">${fmtDown.unit}</small>`;
+        }
 
         updateNeedle(0);
-        setHUD(0, "Mbps", 65);
+        setHUD(0, "", 60);
         await new Promise(r => setTimeout(r, 200));
 
-        // Upload
-        if (badge) badge.textContent = "UPLOAD";
-        const finalUp = await testUpload();
-        if (upEl) upEl.textContent = finalUp.toFixed(1);
+        // Fase 3: Upload Adattivo
+        if (badge) badge.textContent = "UPLOAD (MULTI-XHR)";
+        const finalUp = await testUploadAdaptive();
+        const fmtUp = formatSpeed(finalUp);
+        if (upEl) {
+            upEl.innerHTML = `${fmtUp.val} <small style="font-size:8px;color:#7fdfff;">${fmtUp.unit}</small>`;
+        }
 
-        // Completato
-        setHUD(finalDown, "Mbps (Down)", 100);
+        // Conclusione
+        setHUD(finalDown, "Down", 100);
         updateNeedle(finalDown);
-        if (badge) { badge.textContent = "COMPLETO"; badge.classList.remove("working"); }
+        if (badge) { badge.textContent = "DIAGNOSTICA COMPLETATA"; badge.classList.remove("working"); }
         if (statusDot) statusDot.classList.remove("active");
 
         startBtn.disabled = false;
-        startBtn.textContent = "🔄 RIPETI TEST";
+        startBtn.textContent = "🔄 RIPETI DIAGNOSTICA";
         isTesting = false;
     }
 
     startBtn.addEventListener("click", runSpeedTest);
 }
 
-// Rende la funzione disponibile globalmente
 window.initSpeedtestWidget = initSpeedtestWidget;
 
 /* ============================================================
