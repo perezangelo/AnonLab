@@ -1895,9 +1895,9 @@
 </div>
 
 <!-- ============================================================
-     CYBER CORE // AUDIO CONSOLE v3.0 (GLOBAL SEARCH + U2 PRESET)
+     CYBER CORE // AUDIO CONSOLE v3.1 (FIX LAYOUT & ERROR 153)
 ============================================================ -->
-<div class="sidebar-box cyber-player-card" role="region" aria-label="Console Audio Cyber e Ricerca Globale">
+<div class="sidebar-box cyber-player-card" role="region" aria-label="Console Audio Cyber">
 
   <!-- Angoli Tech HUD -->
   <span class="p-corner tl" aria-hidden="true"></span>
@@ -1914,7 +1914,7 @@
     <span id="p-status-badge" class="p-badge">STANDBY</span>
   </div>
 
-  <!-- Screen Deck (Facciata Zero-Lighthouse) -->
+  <!-- Screen Deck / Player Area -->
   <div class="p-screen-deck">
     <div id="c-yt-facade" class="p-facade">
       <div class="p-scanlines"></div>
@@ -1944,18 +1944,18 @@
     <button type="button" class="p-tab-btn" data-channel="search">RISULTATI WEB</button>
   </div>
 
-  <!-- Barra Ricerca Globale Online -->
+  <!-- Barra Ricerca FIXATA (CSS Grid: mai più schiacciata) -->
   <form id="c-yt-search-form" class="p-search-form" onsubmit="return false;">
     <div class="p-search-wrap">
       <span class="p-prompt">&gt;_</span>
-      <input type="text" id="c-yt-search-input" placeholder="Cerca qualsiasi brano o artista..." autocomplete="off">
+      <input type="text" id="c-yt-search-input" placeholder="Cerca brano o artista..." autocomplete="off">
     </div>
     <button type="submit" id="c-yt-search-btn" class="p-search-submit">CERCA</button>
   </form>
 
   <!-- Lista Risultati / Playlist -->
   <div id="c-yt-playlist" class="p-playlist-deck" role="list">
-    <!-- Popolata in tempo reale dal JavaScript -->
+    <!-- Popolata dal JavaScript -->
   </div>
 
 </div>
@@ -2129,7 +2129,7 @@
   color: #94a3b8;
   border: 1px solid rgba(0, 234, 255, 0.15);
   border-radius: 4px;
-  padding: 5px 2px;
+  padding: 6px 2px;
   font-family: inherit;
   font-size: 9px;
   font-weight: 700;
@@ -2147,52 +2147,63 @@
   box-shadow: 0 0 8px rgba(0, 234, 255, 0.4);
 }
 
+/* FIX LAYOUT: CSS Grid garantisce spazio fisso per input e bottone */
 .p-search-form {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 8px;
+  display: grid !important;
+  grid-template-columns: 1fr 75px !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 .p-search-wrap {
-  position: relative;
-  flex: 1;
+  position: relative !important;
+  width: 100% !important;
 }
 .p-prompt {
-  position: absolute;
-  left: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #00ff9d;
-  font-size: 11px;
-  font-weight: bold;
-  pointer-events: none;
+  position: absolute !important;
+  left: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #00ff9d !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  pointer-events: none !important;
 }
 .p-search-wrap input {
-  width: 100%;
-  box-sizing: border-box;
-  background: #020611;
-  border: 1px solid rgba(0, 234, 255, 0.3);
-  border-radius: 4px;
-  padding: 6px 8px 6px 24px;
-  font-family: inherit;
-  font-size: 11px;
-  color: #e2f8ff;
-  outline: none;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  background: #020611 !important;
+  border: 1px solid rgba(0, 234, 255, 0.3) !important;
+  border-radius: 4px !important;
+  padding: 6px 8px 6px 26px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  color: #e2f8ff !important;
+  outline: none !important;
+  display: block !important;
 }
 .p-search-wrap input:focus {
-  border-color: #00ff9d;
-  box-shadow: 0 0 8px rgba(0, 255, 157, 0.3);
+  border-color: #00ff9d !important;
+  box-shadow: 0 0 8px rgba(0, 255, 157, 0.3) !important;
 }
 .p-search-submit {
-  background: linear-gradient(135deg, #00eaff 0%, #00ff9d 100%);
-  color: #010a12;
-  border: none;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 0 10px;
-  cursor: pointer;
-  transition: all 0.12s;
+  height: 36px !important;
+  min-height: 36px !important;
+  width: 100% !important;
+  background: linear-gradient(135deg, #00eaff 0%, #00ff9d 100%) !important;
+  color: #010a12 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: all 0.12s !important;
 }
 .p-search-submit:hover { filter: brightness(1.2); }
 
