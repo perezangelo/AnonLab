@@ -451,16 +451,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
 
-        // Iniezione Footer e aggiornamento ANNO DINAMICO
+        // Iniezione Footer e aggiornamento ANNO AUTOMATICO
         const footerEl = document.getElementById("footer");
         if (footerEl) {
             footerEl.innerHTML = fHtml;
             
-            // ⭐ AGGIORNAMENTO ANNO ESATTO: ora l'elemento esiste nel DOM!
-            const yrEl = document.getElementById("current-year");
-            if (yrEl) yrEl.textContent = new Date().getFullYear();
+            // ⭐ Cerca direttamente .footer-copy e aggiorna l'anno dopo il simbolo ©
+            const copyEl = footerEl.querySelector(".footer-copy");
+            if (copyEl) {
+                copyEl.innerHTML = copyEl.innerHTML.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`);
+            }
         }
-    });
 
     // Operazioni di background posticipate (non rubano banda a Lighthouse)
     const runIdleTasks = () => {
