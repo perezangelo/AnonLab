@@ -1894,25 +1894,365 @@
   </select>
 </div>
 
-<!-- PLAYER YOUTUBE MUSICALE -->
-<div class="sidebar-box yt-box">
-  <h3>Video Musicali</h3>
-  <iframe id="ytPlayer" width="100%" height="180"
-        src="https://www.youtube.com/embed/iYVEik7Lvc4"
-        style="width:100%; height:180px; border:0;"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen="" loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        data-iub-no-consent="true"
-        title="Video musicale YouTube"></iframe>
+<!-- ============================================================
+     CYBER CORE // AUDIO CONSOLE v3.0 (GLOBAL SEARCH + U2 PRESET)
+============================================================ -->
+<div class="sidebar-box cyber-player-card" role="region" aria-label="Console Audio Cyber e Ricerca Globale">
 
-  <label for="ytSelector" class="visually-hidden">Video musicale</label>
-  <select id="ytSelector" class="yt-select" style="margin-top:8px; width:100%;">
-    <option value="">Seleziona un video…</option>
-       <option value="yZEBjBbNZpw">U2 – Elevation (Live Slane Castle 2001)</option>
-    <option value="iYVEik7Lvc4">U2 – Every Breaking Wave</option>
-  </select>
+  <!-- Angoli Tech HUD -->
+  <span class="p-corner tl" aria-hidden="true"></span>
+  <span class="p-corner tr" aria-hidden="true"></span>
+  <span class="p-corner bl" aria-hidden="true"></span>
+  <span class="p-corner br" aria-hidden="true"></span>
+
+  <!-- Header Console -->
+  <div class="p-top-bar">
+    <div class="p-brand">
+      <span class="p-pulse-node" aria-hidden="true"></span>
+      <span class="p-title">AUDIO.CORE // GLOBAL_STREAM</span>
+    </div>
+    <span id="p-status-badge" class="p-badge">STANDBY</span>
+  </div>
+
+  <!-- Screen Deck (Facciata Zero-Lighthouse) -->
+  <div class="p-screen-deck">
+    <div id="c-yt-facade" class="p-facade">
+      <div class="p-scanlines"></div>
+      <div class="p-facade-meta">
+        <span class="p-facade-sub">● ENGINE AUDIO IN STANDBY (0 KB LOAD)</span>
+        <h4 id="c-yt-facade-title" class="p-facade-title">U2 — Live at Slane Castle</h4>
+        <button type="button" id="c-yt-start-btn" class="p-play-trigger" aria-label="Avvia stream audio">
+          ▶ ENGAGE ENGINE
+        </button>
+      </div>
+    </div>
+
+    <!-- Iframe reale iniettato SOLO al click -->
+    <div id="c-yt-iframe-wrap" class="p-iframe-wrap" style="display:none;"></div>
+  </div>
+
+  <!-- Barra Info Brano Attivo -->
+  <div class="p-now-playing">
+    <span class="p-now-tag">ON AIR:</span>
+    <span id="c-yt-now-title" class="p-now-text">01. Elevation (Live at Slane Castle)</span>
+  </div>
+
+  <!-- Switch Canali / Modalità -->
+  <div class="p-channel-nav" role="tablist">
+    <button type="button" class="p-tab-btn active" data-channel="u2">U2 SLANE 2001</button>
+    <button type="button" class="p-tab-btn" data-channel="cyber">SYNTHWAVE 24/7</button>
+    <button type="button" class="p-tab-btn" data-channel="search">RISULTATI WEB</button>
+  </div>
+
+  <!-- Barra Ricerca Globale Online -->
+  <form id="c-yt-search-form" class="p-search-form" onsubmit="return false;">
+    <div class="p-search-wrap">
+      <span class="p-prompt">&gt;_</span>
+      <input type="text" id="c-yt-search-input" placeholder="Cerca qualsiasi brano o artista..." autocomplete="off">
+    </div>
+    <button type="submit" id="c-yt-search-btn" class="p-search-submit">CERCA</button>
+  </form>
+
+  <!-- Lista Risultati / Playlist -->
+  <div id="c-yt-playlist" class="p-playlist-deck" role="list">
+    <!-- Popolata in tempo reale dal JavaScript -->
+  </div>
+
 </div>
+
+<style>
+.cyber-player-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(8, 14, 30, 0.95) 0%, rgba(3, 7, 18, 0.98) 100%) !important;
+  border: 1px solid rgba(0, 234, 255, 0.3) !important;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.12), inset 0 0 15px rgba(0, 234, 255, 0.04) !important;
+  border-radius: 10px !important;
+  padding: 14px !important;
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+  box-sizing: border-box !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  overflow: hidden;
+}
+
+.p-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #00eaff;
+  border-style: solid;
+  pointer-events: none;
+}
+.p-corner.tl { top: 2px; left: 2px; border-width: 2px 0 0 2px; }
+.p-corner.tr { top: 2px; right: 2px; border-width: 2px 2px 0 0; }
+.p-corner.bl { bottom: 2px; left: 2px; border-width: 0 0 2px 2px; }
+.p-corner.br { bottom: 2px; right: 2px; border-width: 0 2px 2px 0; }
+
+.p-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(0, 234, 255, 0.2);
+}
+.p-brand { display: flex; align-items: center; gap: 7px; }
+.p-pulse-node {
+  width: 8px; height: 8px;
+  background: #00ff9d; border-radius: 50%;
+  box-shadow: 0 0 8px #00ff9d;
+  animation: pNodePulse 1.8s infinite;
+}
+@keyframes pNodePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+.p-title {
+  color: #00eaff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 6px rgba(0, 234, 255, 0.4);
+}
+.p-badge {
+  color: #ffaa00;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  background: rgba(255, 170, 0, 0.1);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 3px;
+}
+.p-badge.live {
+  color: #00ff9d;
+  background: rgba(0, 255, 157, 0.1);
+  border-color: #00ff9d;
+  box-shadow: 0 0 8px rgba(0, 255, 157, 0.3);
+}
+
+.p-screen-deck {
+  position: relative;
+  background: #02050e;
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+}
+.p-facade {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at center, #091a2e 0%, #030812 100%);
+  padding: 12px;
+}
+.p-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.p-facade-meta { position: relative; z-index: 2; width: 100%; }
+.p-facade-sub {
+  display: block;
+  font-size: 9px;
+  color: #64748b;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.p-facade-title {
+  color: #8be9ff;
+  font-size: 13px;
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-play-trigger {
+  background: linear-gradient(135deg, #00eaff 0%, #00ff9d 100%);
+  color: #010a12;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 7px 14px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.5);
+  transition: all 0.15s ease;
+}
+.p-play-trigger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(0, 255, 157, 0.8);
+}
+
+.p-iframe-wrap { width: 100%; height: 100%; }
+.p-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.p-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  background: #020611;
+  border: 1px solid rgba(0, 234, 255, 0.15);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.p-now-tag { color: #ffaa00; font-weight: bold; flex-shrink: 0; }
+.p-now-text {
+  color: #34d399;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-channel-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.p-tab-btn {
+  background: #091326;
+  color: #94a3b8;
+  border: 1px solid rgba(0, 234, 255, 0.15);
+  border-radius: 4px;
+  padding: 5px 2px;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-tab-btn:hover { color: #00eaff; border-color: rgba(0, 234, 255, 0.4); }
+.p-tab-btn.active {
+  color: #010a12;
+  background: #00eaff;
+  border-color: #00eaff;
+  box-shadow: 0 0 8px rgba(0, 234, 255, 0.4);
+}
+
+.p-search-form {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.p-search-wrap {
+  position: relative;
+  flex: 1;
+}
+.p-prompt {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00ff9d;
+  font-size: 11px;
+  font-weight: bold;
+  pointer-events: none;
+}
+.p-search-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #020611;
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  border-radius: 4px;
+  padding: 6px 8px 6px 24px;
+  font-family: inherit;
+  font-size: 11px;
+  color: #e2f8ff;
+  outline: none;
+}
+.p-search-wrap input:focus {
+  border-color: #00ff9d;
+  box-shadow: 0 0 8px rgba(0, 255, 157, 0.3);
+}
+.p-search-submit {
+  background: linear-gradient(135deg, #00eaff 0%, #00ff9d 100%);
+  color: #010a12;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 0 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.p-search-submit:hover { filter: brightness(1.2); }
+
+.p-playlist-deck {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-right: 2px;
+}
+.p-playlist-deck::-webkit-scrollbar { width: 4px; }
+.p-playlist-deck::-webkit-scrollbar-track { background: #02050e; }
+.p-playlist-deck::-webkit-scrollbar-thumb { background: #00eaff44; border-radius: 2px; }
+
+.p-track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #050d1d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  color: #cbd5e1;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+.p-track-item:hover {
+  background: #0a1b38;
+  border-color: rgba(0, 234, 255, 0.4);
+  color: #00eaff;
+  transform: translateX(2px);
+}
+.p-track-item.playing {
+  background: rgba(0, 255, 157, 0.1);
+  border-color: #00ff9d;
+  color: #00ff9d;
+  box-shadow: 0 0 8px rgba(0, 255, 157, 0.2);
+}
+.p-track-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.p-track-sub {
+  font-size: 9px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.p-track-btn {
+  font-size: 9px;
+  color: #00eaff;
+  flex-shrink: 0;
+}
+</style>
     
 <!-- MISURAINTERNET -->
 <div class="sidebar-box misura-box" aria-label="MisuraInternet AGCOM">
