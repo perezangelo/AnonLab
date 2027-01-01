@@ -459,6 +459,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (typeof initRadio === "function") initRadio();
                 initCalculator();   // Calcolatrice HUD
                 initCyberPlayer();  // Super Player YouTube
+                initSpeedtestWidget();
             };
 
             // rootMargin 0px: Su mobile Lighthouse non carica i widget pesanti a vuoto!
