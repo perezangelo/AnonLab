@@ -433,6 +433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (typeof window.initVareseTelemetry === "function") window.initVareseTelemetry();
                 if (typeof initRadio === "function") initRadio();
                 if (typeof initYouTubePlayer === "function") initYouTubePlayer();
+               initCalculator();
             };
 
             // rootMargin 0px: Su mobile Lighthouse non carica i widget pesanti a vuoto!
@@ -482,41 +483,189 @@ window.addEventListener("scroll", () => {
     lastScrollUi = current;
 }, { passive: true });
 
-document.addEventListener("click", function (e) {
-    const dropdown = document.querySelector(".dropdown-news");
-    if (dropdown) dropdown.classList.toggle("open", dropdown.contains(e.target));
-});
+<!-- ============================================================
+     LOGICA JS AUTO-INIZIALIZZANTE (ZERO CONFLITTI)
+============================================================ -->
+<script>
+(function() {
+  function initCyberCalc() {
+    const root = document.querySelector('.cyber-calc-card');
+    if (!root || root.dataset.ready === "true") return;
+    root.dataset.ready = "true";
 
-document.addEventListener("click", function (e) {
-    const btn = e.target.closest(".calc-btn");
-    if (!btn) return;
-    e.preventDefault();
-    const display = document.getElementById("calc-display");
-    if (!display) return;
+    const display = document.getElementById('calc-display');
+    const hist = document.getElementById('c-history');
+    const hexEl = document.getElementById('c-hex-val');
+    const binEl = document.getElementById('c-bin-val');
+    const sciDrawer = document.getElementById('c-sci-drawer');
+    const sciBtn = document.getElementById('calc-sci-toggle');
 
-    const value = btn.textContent.trim();
-    if (value === "C") { display.textContent = "0"; return; }
-    if (value === "=" || value === "==") {
-        try {
-            let expr = display.textContent.trim().replace(/×/g, "*").replace(/÷/g, "/");
-            if (!/^[0-9+\-*/.() ]+$/.test(expr)) { display.textContent = "Errore"; return; }
-            const result = Function('"use strict"; return (' + expr + ')')();
-            display.textContent = (!isFinite(result)) ? "Errore" : String(Math.round(result * 100000000) / 100000000);
-        } catch { display.textContent = "Errore"; }
-        return;
+    let current = '0';
+    let stored = '';
+    let op = null;
+    let fresh = false;
+
+    // Toggle Scientific Drawer
+    if (sciBtn && sciDrawer) {
+      sciBtn.addEventListener('click', () => {
+        const isOpen = sciDrawer.classList.toggle('open');
+        sciBtn.classList.toggle('active', isOpen);
+      });
     }
 
-    if (display.textContent === "0" || display.textContent === "Errore") {
-        display.textContent = (["+", "-", "*", "/"].includes(value)) ? ("0" + value) : value;
-    } else {
-        const lastChar = display.textContent.slice(-1);
-        if (["+", "-", "*", "/"].includes(lastChar) && ["+", "-", "*", "/"].includes(value)) {
-            display.textContent = display.textContent.slice(0, -1) + value;
+    // Aggiornamento visualizzazioni e Radix
+    function render() {
+      display.textContent = current;
+      if (op && stored !== '') {
+        const symbol = op === '*' ? '×' : (op === '/' ? '÷' : op);
+        hist.textContent = `${stored} ${symbol}`;
+      } else {
+        hist.textContent = '\u00A0';
+      }
+
+      // Convertitore HEX & BIN
+      const num = parseFloat(current);
+      if (!isNaN(num) && isFinite(num)) {
+        const intVal = Math.floor(Math.abs(num));
+        if (intVal <= 0xFFFFFFFF) {
+          hexEl.textContent = (num < 0 ? '-' : '') + '0x' + intVal.toString(16).toUpperCase();
+          const bStr = intVal.toString(2);
+          binEl.textContent = (num < 0 ? '-' : '') + (bStr.length > 12 ? '...' + bStr.slice(-12) : bStr);
         } else {
-            display.textContent += value;
+          hexEl.textContent = 'OVRFLOW';
+          binEl.textContent = 'OVRFLOW';
         }
+      } else {
+        hexEl.textContent = '0x0';
+        binEl.textContent = '0000';
+      }
     }
-});
+
+    function inputDigit(d) {
+      if (current === '0' || fresh || current === 'ERROR') {
+        current = (d === '.') ? '0.' : d;
+        fresh = false;
+      } else {
+        if (d === '.' && current.includes('.')) return;
+        if (current.length >= 13) return;
+        current += d;
+      }
+      render();
+    }
+
+    function handleOp(nextOp) {
+      if (op && !fresh) calculate();
+      stored = current;
+      op = nextOp;
+      fresh = true;
+      render();
+    }
+
+    function calculate() {
+      if (!op || stored === '') return;
+      const prev = parseFloat(stored);
+      const curr = parseFloat(current);
+      let res = 0;
+
+      switch(op) {
+        case '+': res = prev + curr; break;
+        case '-': res = prev - curr; break;
+        case '*': res = prev * curr; break;
+        case '/': 
+          if (curr === 0) {
+            current = 'ERR_DIV_0';
+            op = null; stored = ''; fresh = true;
+            render();
+            return;
+          }
+          res = prev / curr; 
+          break;
+        default: return;
+      }
+
+      // Arrotondamento floating point pulito
+      res = Math.round(res * 10000000) / 10000000;
+      hist.textContent = `${stored} ${op === '*' ? '×' : op} ${current} =`;
+      current = String(res);
+      op = null;
+      stored = '';
+      fresh = true;
+      render();
+    }
+
+    function handleSpecial(action) {
+      const num = parseFloat(current);
+      if (isNaN(num)) return;
+
+      switch(action) {
+        case 'sq': current = String(Math.round(Math.pow(num, 2) * 100000) / 100000); break;
+        case 'sqrt': 
+          if (num < 0) { current = 'ERR_SQRT'; break; }
+          current = String(Math.round(Math.sqrt(num) * 100000) / 100000); 
+          break;
+        case 'mod': current = String(num / 100); break;
+        case 'pi': current = String(Math.PI.toFixed(6)); break;
+        case 'sign': current = String(num * -1); break;
+      }
+      fresh = true;
+      render();
+    }
+
+    // Delegazione click
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      e.preventDefault();
+
+      if (btn.dataset.num) inputDigit(btn.dataset.num);
+      if (btn.dataset.op) handleOp(btn.dataset.op);
+      if (btn.dataset.action === 'eval') calculate();
+      if (btn.dataset.action === 'ac') {
+        current = '0'; stored = ''; op = null; fresh = false;
+        render();
+      }
+      if (btn.dataset.action === 'del') {
+        if (fresh || current.length <= 1 || current.startsWith('ERR')) current = '0';
+        else current = current.slice(0, -1);
+        render();
+      }
+      // Tasti scientifici
+      if (btn.classList.contains('c-fn')) {
+        handleSpecial(btn.dataset.op);
+      }
+    });
+
+    // Tastiera fisica
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key >= '0' && e.key <= '9') inputDigit(e.key);
+      else if (e.key === '.' || e.key === ',') inputDigit('.');
+      else if (['+', '-', '*', '/'].includes(e.key)) handleOp(e.key);
+      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculate(); }
+      else if (e.key === 'Backspace') {
+        if (fresh || current.length <= 1) current = '0';
+        else current = current.slice(0, -1);
+        render();
+      }
+      else if (e.key === 'Escape') {
+        current = '0'; stored = ''; op = null; fresh = false;
+        render();
+      }
+    });
+
+    render();
+  }
+
+  // Si auto-avvia sia se il DOM è già pronto, sia quando viene iniettata asincronamente
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCyberCalc);
+  } else {
+    initCyberCalc();
+  }
+  // Espone globalmente per il loader della sidebar
+  window.initCalculator = initCyberCalc;
+})();
+</script>
 
 /* ============================================================
    ANONLAB — CONTATORE VISITE
