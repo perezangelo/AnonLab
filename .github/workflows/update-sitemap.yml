@@ -1,0 +1,39 @@
+name: Aggiornamento Automatico Sitemap
+
+on:
+  schedule:
+    # Si avvia in automatico ogni 1° Gennaio alle 00:00 UTC
+    - cron: '0 0 1 1 *'
+  workflow_dispatch: # Ti permette di avviare l'aggiornamento a mano con un clic da GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Aggiorna le date lastmod
+        run: |
+          NEW_DATE="$(date +'%Y')-01-01"
+          echo "Imposto lastmod a: $NEW_DATE"
+          
+          # Aggiorna tutte le date in sitemap-static.xml e sitemap.xml
+          sed -i -E "s|<lastmod>[0-9]{4}-[0-9]{2}-[0-9]{2}</lastmod>|<lastmod>$NEW_DATE</lastmod>|g" sitemap-static.xml
+          sed -i -E "s|<lastmod>[0-9]{4}-[0-9]{2}-[0-9]{2}</lastmod>|<lastmod>$NEW_DATE</lastmod>|g" sitemap.xml
+
+      - name: Commit e Push automatico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Verifica se ci sono state modifiche prima di fare commit
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -am "chore(seo): aggiornamento automatico lastmod sitemap $(date +'%Y')"
+            git push
+          else
+            echo "Date già aggiornate, nessun commit necessario."
+          fi
