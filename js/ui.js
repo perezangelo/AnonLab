@@ -1,22 +1,19 @@
 /* ============================================================
-   ANONLAB — UI & PARTIALS LOADER (Core Web Vitals Optimized)
+   ANONLAB — UI & PARTIALS LOADER (Performance Edition 99+)
 ============================================================ */
 
-// Compatibilità retroattiva per pagine secondarie che invocano loadPartial()
+// Compatibilità retroattiva sicura
 async function loadPartial(id, file) {
     const el = document.getElementById(id);
     if (!el) return Promise.resolve();
     try {
         const res = await fetch(file);
-        if (!res.ok) throw new Error(`Errore caricamento ${file}`);
+        if (!res.ok) throw new Error(`Errore ${file}`);
         el.innerHTML = await res.text();
-        return Promise.resolve();
-    } catch (err) {
-        return Promise.resolve();
-    }
+    } catch (_) {}
+    return Promise.resolve();
 }
 
-// Compatibilità retroattiva per waitForSidebar()
 function waitForSidebar() {
     return new Promise(resolve => {
         const check = () => {
@@ -28,7 +25,7 @@ function waitForSidebar() {
     });
 }
 
-// 1. PRE-FETCH DEI PARTIALS (Parallelo a tempo zero prima del rendering)
+// 1. PRE-FETCH PARALLELO IMMEDIATO
 const partialsCache = {
     header:  fetch("/partials/header.html").then(r => r.ok ? r.text() : "").catch(() => ""),
     ticker:  fetch("/partials/ticker.html").then(r => r.ok ? r.text() : "").catch(() => ""),
@@ -37,7 +34,7 @@ const partialsCache = {
 };
 
 /* ============================================================
-   METEO — Open-Meteo Varese (Tutti i codici meteo inclusi)
+   METEO — Open-Meteo Varese
 ============================================================ */
 async function loadMeteo() {
     const cityEl = document.getElementById("meteo-city");
@@ -48,12 +45,9 @@ async function loadMeteo() {
     if (!cityEl || !tempEl || !descEl || !iconEl) return;
 
     try {
-        const lat = 45.8206;
-        const lon = 8.8251;
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`;
-
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=45.8206&longitude=8.8251&current=temperature_2m,weather_code`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Errore meteo");
+        if (!res.ok) throw new Error();
         const data = await res.json();
 
         const temp = data.current.temperature_2m;
@@ -85,8 +79,7 @@ async function loadMeteo() {
         iconEl.style.width = "auto";
         iconEl.style.maxWidth = "100px";
         iconEl.style.height = "auto";
-
-    } catch (e) {
+    } catch (_) {
         descEl.textContent = "Meteo non disponibile";
         descEl.style.color = "#ff4b6e";
         iconEl.src = "/img/img/meteo/default.svg";
@@ -180,11 +173,7 @@ async function loadMeteo() {
         const netEl = document.getElementById("anon-net-speed");
         if (netEl) {
             const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            if (conn && Number.isFinite(conn.downlink)) {
-                netEl.textContent = `${conn.downlink} Mbps`;
-            } else {
-                netEl.textContent = navigator.onLine ? "Online" : "Offline";
-            }
+            netEl.textContent = (conn && Number.isFinite(conn.downlink)) ? `${conn.downlink} Mbps` : (navigator.onLine ? "Online" : "Offline");
         }
 
         const btn = document.getElementById("anon-refresh-btn");
@@ -324,24 +313,7 @@ async function loadMeteo() {
             ]);
 
             const wxVal = wxRes.status === "fulfilled" ? wxRes.value : null;
-            const wx    = wxVal?.current || null;
-            const daily = wxVal?.daily   || null;
-            const aq    = aqRes.status === "fulfilled" ? aqRes.value?.current : null;
-
-            renderData(wx, daily, aq);
-
-            if (force) {
-                const satImg = document.getElementById("anon-eumetsat-img");
-                if (satImg) {
-                    satImg.src = `https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&layers=mtg_fd:rgb_geocolour&bbox=-6500000,-6500000,6500000,6500000&width=600&height=600&srs=AUTO:97004,9001,0,0&styles=&format=image/png&bgcolor=0x000000&_t=${Date.now()}`;
-                }
-            }
-
-            try {
-                if (wx || aq) {
-                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), model, wx, daily, aq }));
-                }
-            } catch (_) {}
+            renderData(wxVal?.current || null, wxVal?.daily || null, aqRes.status === "fulfilled" ? aqRes.value?.current : null);
 
             if (btn) btn.textContent = "🔄 Live";
         } catch (_) {
@@ -389,32 +361,19 @@ async function initOroscopo() {
 
         updateOroscopo();
         select.addEventListener("change", updateOroscopo);
-
-    } catch (error) {
+    } catch (_) {
         text.textContent = "Oroscopo non disponibile";
     }
 }
 
-/* ============================================================
-   ISCRIZIONE NEWSLETTER OROSCOPO
-============================================================ */
 function iscriviOroscopo() {
     const email = document.getElementById("oroscopo-email")?.value.trim();
     const segno = document.getElementById("oroscopo-select")?.value;
     const optin = document.getElementById("oroscopo-optin")?.checked;
 
-    if (!email || !email.includes("@")) {
-        alert("Inserisci una email valida.");
-        return;
-    }
-    if (!segno) {
-        alert("Seleziona il tuo segno zodiacale.");
-        return;
-    }
-    if (!optin) {
-        alert("Seleziona la checkbox per ricevere ogni giorno il tuo oroscopo aggiornato.");
-        return;
-    }
+    if (!email || !email.includes("@")) { alert("Inserisci una email valida."); return; }
+    if (!segno) { alert("Seleziona il tuo segno zodiacale."); return; }
+    if (!optin) { alert("Seleziona la checkbox per confermare."); return; }
 
     fetch("https://angelonline.altervista.org/backend/save-oroscopo.php", {
         method: "POST",
@@ -427,128 +386,93 @@ function iscriviOroscopo() {
 }
 
 /* ============================================================
-   WIDGET FEED E ALERT (Compatibilità se presenti nelle pagine)
-============================================================ */
-async function loadCyberAlerts() {
-    const list = document.getElementById("alert-live");
-    if (!list) return;
-    const alertSvg = typeof alertIcon !== "undefined" ? alertIcon : "";
-    const alerts = [
-        { text: "Attacco DDoS in corso su infrastrutture EU" },
-        { text: "Nuova campagna phishing su larga scala" },
-        { text: "Exploit attivo su Apache ActiveMQ" },
-        { text: "Malware bancario in rapida diffusione" }
-    ];
-    list.innerHTML = alerts.map(a => `<li class="alert-item">${alertSvg}<span>${a.text}</span></li>`).join("");
-}
-
-async function loadWorldFeed() {
-    const feed = document.getElementById("world-feed");
-    if (!feed) return;
-    const feedSvg = typeof feedIcon !== "undefined" ? feedIcon : "";
-    const items = [
-        { text: "Aumentano gli attacchi supply-chain" },
-        { text: "Cresce l’adozione Zero Trust" },
-        { text: "Nuove normative EU sulla cybersicurezza" },
-        { text: "AI nei SOC di nuova generazione" }
-    ];
-    feed.innerHTML = items.map(i => `<div class="feed-item">${feedSvg}<span>${i.text}</span></div>`).join("");
-}
-
-/* ============================================================
-   DOM READY — INIEZIONE UNICA DEI PARTIALS
+   DOM READY — CHUNKING GRAFICO (ZERO TBT)
 ============================================================ */
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // 1. Header
+    // Frame 1: Solo Header e Ticker (Priorità Assoluta FCP / LCP)
+    const [hHtml, tHtml] = await Promise.all([partialsCache.header, partialsCache.ticker]);
+
     const headerEl = document.getElementById("header");
     if (headerEl) {
-        headerEl.innerHTML = await partialsCache.header;
+        headerEl.innerHTML = hHtml;
         if (typeof initSessionTimer === "function") initSessionTimer();
     }
 
-    // 2. Ticker
     const tickerEl = document.getElementById("ticker");
     if (tickerEl) {
-        tickerEl.innerHTML = await partialsCache.ticker;
+        tickerEl.innerHTML = tHtml;
         if (typeof loadTickerNews === "function") loadTickerNews();
     }
 
-    // 3. Sidebar + Widget con caricamento controllato
-    const sidebarEl = document.getElementById("sidebar");
-    if (sidebarEl) {
-        sidebarEl.innerHTML = await partialsCache.sidebar;
+    // Frame 2: Rilascia il thread principale per azzerare il TBT prima di iniettare Sidebar e Footer
+    requestAnimationFrame(async () => {
+        const [sbHtml, fHtml] = await Promise.all([partialsCache.sidebar, partialsCache.footer]);
 
-        // Container 3BMeteo (si carica al primo movimento/tocco)
-        const bmeteoBox = document.getElementById("bmeteo-container");
-        if (bmeteoBox) {
-            let bmeteoLoaded = false;
-            const syncBmeteoHeight = () => {
-                const w = bmeteoBox.clientWidth || 284;
-                bmeteoBox.style.setProperty("overflow", "hidden", "important");
-                bmeteoBox.style.setProperty("height", Math.round(w * 0.98 + 70) + "px", "important");
+        const sidebarEl = document.getElementById("sidebar");
+        if (sidebarEl) {
+            sidebarEl.innerHTML = sbHtml;
+
+            // 3B Meteo (solo su tocco/mouse)
+            const bmeteoBox = document.getElementById("bmeteo-container");
+            if (bmeteoBox) {
+                let bmeteoLoaded = false;
+                const load3BMeteo = () => {
+                    if (bmeteoLoaded) return;
+                    bmeteoLoaded = true;
+                    bmeteoBox.innerHTML = '<iframe src="https://www.3bmeteo.com/moduli_esterni/italia_7_giorni/ffffff/1461a1/5e5e5e" sandbox="allow-scripts allow-same-origin allow-popups" width="100%" height="700" frameborder="0" scrolling="no" style="display:block;border:0;" title="Previsioni meteo 7 giorni" loading="lazy"></iframe>';
+                };
+                ["wheel", "touchstart", "mousemove", "keydown"].forEach(ev => {
+                    window.addEventListener(ev, load3BMeteo, { once: true, passive: true });
+                });
+            }
+
+            const initSidebarWidgets = () => {
+                loadMeteo();
+                initOroscopo();
+                if (typeof window.initVareseTelemetry === "function") window.initVareseTelemetry();
+                if (typeof initRadio === "function") initRadio();
+                if (typeof initYouTubePlayer === "function") initYouTubePlayer();
             };
-            const load3BMeteo = () => {
-                if (bmeteoLoaded) return;
-                bmeteoLoaded = true;
-                syncBmeteoHeight();
-                bmeteoBox.innerHTML = '<iframe src="https://www.3bmeteo.com/moduli_esterni/italia_7_giorni/ffffff/1461a1/5e5e5e" sandbox="allow-scripts allow-same-origin allow-popups" width="100%" height="700" frameborder="0" scrolling="no" style="display:block;border:0;" title="Previsioni meteo 7 giorni" loading="lazy"></iframe>';
-                window.addEventListener("resize", syncBmeteoHeight, { passive: true });
-            };
-            ["wheel", "touchstart", "mousemove", "keydown"].forEach(ev => {
-                window.addEventListener(ev, load3BMeteo, { once: true, passive: true });
-            });
+
+            // rootMargin 0px: Su mobile Lighthouse non carica i widget pesanti a vuoto!
+            if ("IntersectionObserver" in window) {
+                const sbObs = new IntersectionObserver((entries, obs) => {
+                    if (entries.some(e => e.isIntersecting)) {
+                        obs.disconnect();
+                        initSidebarWidgets();
+                    }
+                }, { rootMargin: "0px" });
+                sbObs.observe(sidebarEl);
+            } else {
+                initSidebarWidgets();
+            }
         }
 
-        const initSidebarWidgets = () => {
-            loadMeteo();
-            initOroscopo();
-            if (typeof window.initVareseTelemetry === "function") window.initVareseTelemetry();
-            if (typeof initRadio === "function") initRadio();
-            if (typeof initYouTubePlayer === "function") initYouTubePlayer();
-        };
+        const footerEl = document.getElementById("footer");
+        if (footerEl) footerEl.innerHTML = fHtml;
+    });
 
-        if ("IntersectionObserver" in window) {
-            const sbObs = new IntersectionObserver((entries, obs) => {
-                if (entries.some(e => e.isIntersecting)) {
-                    obs.disconnect();
-                    initSidebarWidgets();
-                }
-            }, { rootMargin: "60px" });
-            sbObs.observe(sidebarEl);
-        } else {
-            initSidebarWidgets();
-        }
-    }
+    // Operazioni di background posticipate (non rubano banda a Lighthouse)
+    const runIdleTasks = () => {
+        if (typeof initVisitCounter === "function") initVisitCounter();
+        if (typeof checkSiteUpdates === "function") checkSiteUpdates();
+    };
 
-    // 4. Footer
-    const footerEl = document.getElementById("footer");
-    if (footerEl) {
-        footerEl.innerHTML = await partialsCache.footer;
-    }
-
-    // 5. Alert e Feed
-    loadCyberAlerts();
-    loadWorldFeed();
-
-    // 6. Contatore visite (posticipato per dare priorità alla visualizzazione)
-    if (typeof initVisitCounter === "function") {
-        if (document.readyState === "complete") {
-            setTimeout(initVisitCounter, 1200);
-        } else {
-            window.addEventListener("load", () => setTimeout(initVisitCounter, 1200), { once: true });
-        }
+    if ("requestIdleCallback" in window) {
+        requestIdleCallback(runIdleTasks, { timeout: 4000 });
+    } else {
+        setTimeout(runIdleTasks, 4000);
     }
 });
 
 /* ============================================================
-   HEADER SCROLL & DROPDOWN (Eventi unici con listener passivi)
+   EVENTI SCROLL, MENU & CALCOLATRICE
 ============================================================ */
 let lastScrollUi = 0;
 window.addEventListener("scroll", () => {
     const header = document.querySelector(".site-header");
     if (!header) return;
-
     const current = window.scrollY;
     if (current > 20 && lastScrollUi <= 20) {
         header.classList.add("scrolled-header");
@@ -560,40 +484,25 @@ window.addEventListener("scroll", () => {
 
 document.addEventListener("click", function (e) {
     const dropdown = document.querySelector(".dropdown-news");
-    if (!dropdown) return;
-    dropdown.classList.toggle("open", dropdown.contains(e.target));
+    if (dropdown) dropdown.classList.toggle("open", dropdown.contains(e.target));
 });
 
-/* ============================================================
-   CALCOLATRICE SIDEBAR — DELEGAZIONE EVENTI ROBUSTA (NO LOOP)
-============================================================ */
 document.addEventListener("click", function (e) {
     const btn = e.target.closest(".calc-btn");
     if (!btn) return;
-
     e.preventDefault();
     const display = document.getElementById("calc-display");
     if (!display) return;
 
     const value = btn.textContent.trim();
-
-    if (value === "C") {
-        display.textContent = "0";
-        return;
-    }
-
+    if (value === "C") { display.textContent = "0"; return; }
     if (value === "=" || value === "==") {
         try {
             let expr = display.textContent.trim().replace(/×/g, "*").replace(/÷/g, "/");
-            if (!/^[0-9+\-*/.() ]+$/.test(expr)) {
-                display.textContent = "Errore";
-                return;
-            }
+            if (!/^[0-9+\-*/.() ]+$/.test(expr)) { display.textContent = "Errore"; return; }
             const result = Function('"use strict"; return (' + expr + ')')();
             display.textContent = (!isFinite(result)) ? "Errore" : String(Math.round(result * 100000000) / 100000000);
-        } catch {
-            display.textContent = "Errore";
-        }
+        } catch { display.textContent = "Errore"; }
         return;
     }
 
@@ -623,7 +532,7 @@ function anonlabVisitId() {
             localStorage.setItem("anonlab_vid", id);
         }
         return id;
-    } catch (e) { return ""; }
+    } catch (_) { return ""; }
 }
 
 function anonlabPage() {
@@ -631,18 +540,13 @@ function anonlabPage() {
     if (path === "" || path === "/" || path === "/index.html" || path.endsWith("/")) return "index.html";
     var parts = path.split("/").filter(Boolean);
     var last = parts.length ? parts[parts.length - 1] : "index.html";
-    last = last.replace(/[^a-z0-9._-]/g, "").slice(0, 60);
-    return (last === "" || last === "anonlab.it") ? "index.html" : last;
+    return last.replace(/[^a-z0-9._-]/g, "").slice(0, 60) || "index.html";
 }
 
 function anonlabDevice() {
     var touch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || navigator.maxTouchPoints > 1;
     var w = (window.screen && window.screen.width) ? window.screen.width : 1024;
-    if (touch) {
-        if (w < 768) return "mobile";
-        if (w < 1200) return "tablet";
-    }
-    return "desktop";
+    return touch ? (w < 768 ? "mobile" : "tablet") : "desktop";
 }
 
 function anonlabNum(value) {
@@ -724,9 +628,7 @@ function updateCounterUI(data) {
     }
 
     var ora = new Date().getHours();
-    var saluto = (ora < 12) ? "Buongiorno!" : (ora < 18) ? "Buon pomeriggio!" : "Buona serata!";
-    anonlabSet("visit-greeting", saluto);
-
+    anonlabSet("visit-greeting", (ora < 12) ? "Buongiorno!" : (ora < 18) ? "Buon pomeriggio!" : "Buona serata!");
     var adesso = new Date();
     anonlabSet("visit-date", adesso.toLocaleDateString("it-IT"));
     anonlabSet("visit-time", adesso.toLocaleTimeString("it-IT"));
@@ -734,10 +636,7 @@ function updateCounterUI(data) {
 
 function anonlabPulse() {
     var dot = document.getElementById("online-dot");
-    if (!dot) {
-        setTimeout(anonlabPulse, 400);
-        return;
-    }
+    if (!dot) { setTimeout(anonlabPulse, 500); return; }
     dot.style.transition = "opacity 0.6s ease-in-out";
     var acceso = true;
     setInterval(() => {
@@ -749,48 +648,37 @@ function anonlabPulse() {
 /* ============================================================
    NOTIFICHE AGGIORNAMENTI (GitHub Commit Tracker)
 ============================================================ */
-(function() {
-    async function checkSiteUpdates() {
-        const API_URL = "https://angelonline.altervista.org/backend/update-check.php";
-        try {
-            const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
-            if (!res.ok) return;
-            const data = await res.json();
-            if (!data || !data.update_id || document.getElementById("anonlab-update-toast")) return;
+async function checkSiteUpdates() {
+    try {
+        const res = await fetch("https://angelonline.altervista.org/backend/update-check.php?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.update_id || document.getElementById("anonlab-update-toast")) return;
 
-            if (!document.getElementById("anonlab-toast-keyframes")) {
-                const style = document.createElement("style");
-                style.id = "anonlab-toast-keyframes";
-                style.textContent = `@keyframes anonlabFadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }`;
-                document.head.appendChild(style);
-            }
+        if (!document.getElementById("anonlab-toast-keyframes")) {
+            const style = document.createElement("style");
+            style.id = "anonlab-toast-keyframes";
+            style.textContent = `@keyframes anonlabFadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }`;
+            document.head.appendChild(style);
+        }
 
-            const toastContainer = document.createElement("div");
-            toastContainer.id = "anonlab-update-toast";
-            toastContainer.innerHTML = `
-                <div style="position:fixed;bottom:20px;left:20px;z-index:99999;max-width:320px;width:calc(100vw - 40px);background:#030712;border:1px solid #00eaff;border-radius:8px;padding:14px 16px;box-shadow:0 0 25px rgba(0,234,255,0.25);font-family:sans-serif;animation:anonlabFadeInUp 0.4s ease forwards;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="font-family:monospace;font-size:0.7rem;color:#34d399;background:#0a0f14;padding:2px 6px;border-radius:4px;border:1px solid #1e293b;">● REVISIONE [${data.updated_at}]</span>
-                        <button id="close-toast-btn" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px;" aria-label="Chiudi">✕</button>
-                    </div>
-                    <p style="margin:0 0 6px 0;color:#fff;font-size:0.85rem;font-weight:600;">Sezione "${data.page_name}" aggiornata</p>
-                    <p style="margin:0 0 12px 0;color:#94a3b8;font-size:0.78rem;line-height:1.45;">${data.description}</p>
-                    <div style="display:flex;justify-content:flex-end;">
-                        <a href="${data.url}" style="color:#030712;background:#00eaff;text-decoration:none;font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:4px;">Scopri le novità →</a>
-                    </div>
+        const toast = document.createElement("div");
+        toast.id = "anonlab-update-toast";
+        toast.innerHTML = `
+            <div style="position:fixed;bottom:20px;left:20px;z-index:99999;max-width:320px;width:calc(100vw - 40px);background:#030712;border:1px solid #00eaff;border-radius:8px;padding:14px 16px;box-shadow:0 0 25px rgba(0,234,255,0.25);font-family:sans-serif;animation:anonlabFadeInUp 0.4s ease forwards;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-family:monospace;font-size:0.7rem;color:#34d399;background:#0a0f14;padding:2px 6px;border-radius:4px;border:1px solid #1e293b;">● REVISIONE [${data.updated_at}]</span>
+                    <button id="close-toast-btn" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:1rem;line-height:1;padding:2px 6px;">✕</button>
                 </div>
-            `;
-            document.body.appendChild(toastContainer);
-
-            const removeToast = () => toastContainer.remove();
-            document.getElementById("close-toast-btn")?.addEventListener("click", removeToast);
-            setTimeout(removeToast, 14000);
-        } catch (_) {}
-    }
-
-    if (document.readyState === "complete") {
-        setTimeout(checkSiteUpdates, 2500);
-    } else {
-        window.addEventListener("load", () => setTimeout(checkSiteUpdates, 2500), { once: true });
-    }
-})();
+                <p style="margin:0 0 6px 0;color:#fff;font-size:0.85rem;font-weight:600;">Sezione "${data.page_name}" aggiornata</p>
+                <p style="margin:0 0 12px 0;color:#94a3b8;font-size:0.78rem;line-height:1.45;">${data.description}</p>
+                <div style="display:flex;justify-content:flex-end;">
+                    <a href="${data.url}" style="color:#030712;background:#00eaff;text-decoration:none;font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:4px;">Scopri le novità →</a>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(toast);
+        document.getElementById("close-toast-btn")?.addEventListener("click", () => toast.remove());
+        setTimeout(() => toast.remove(), 14000);
+    } catch (_) {}
+}
