@@ -389,6 +389,9 @@ function iscriviOroscopo() {
    DOM READY — CHUNKING GRAFICO (ZERO TBT)
 ============================================================ */
 document.addEventListener("DOMContentLoaded", async () => {
+   
+   const yrEl = document.getElementById("current-year");
+if (yrEl) yrEl.textContent = new Date().getFullYear();
 
     // Frame 1: Solo Header e Ticker (Priorità Assoluta FCP / LCP)
     const [hHtml, tHtml] = await Promise.all([partialsCache.header, partialsCache.ticker]);
