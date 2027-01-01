@@ -483,9 +483,9 @@ window.addEventListener("scroll", () => {
     lastScrollUi = current;
 }, { passive: true });
 
-<!-- ============================================================
-     LOGICA JS AUTO-INIZIALIZZANTE (ZERO CONFLITTI)
-============================================================ -->
+/* ============================================================
+   LOGICA JS AUTO-INIZIALIZZANTE (ZERO CONFLITTI)
+============================================================ */
 (function() {
   function initCyberCalc() {
     const root = document.querySelector('.cyber-calc-card');
@@ -664,7 +664,6 @@ window.addEventListener("scroll", () => {
   // Espone globalmente per il loader della sidebar
   window.initCalculator = initCyberCalc;
 })();
-
 /* ============================================================
    ANONLAB — CONTATORE VISITE
 ============================================================ */
